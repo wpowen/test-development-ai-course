@@ -258,7 +258,7 @@ export default function Home() {
         <div className="course-summary">
           <p className="eyebrow">当前可用版本</p>
           <h2>从传统测试到 AI 质量工程</h2>
-          <p>这里只展示已通过本地内容、结构和离线夹具门禁的页面；逐命题 Deep Research、独立审阅和生产验证尚未完成。</p>
+          <p>这里的课页已通过本地内容、结构和离线实验检查；逐项深入研究、独立审阅与生产验证尚未完成。</p>
           <div className="summary-stats"><span><b>{pages.length}</b> 可学习页面</span><span><b>{publicModules.length}</b> 已交付模块</span></div>
         </div>
         <div className="course-search">
@@ -434,8 +434,8 @@ export default function Home() {
                 <p className="eyebrow">来源与延伸阅读</p>
                 <h2>这一页的每条结论来自哪里</h2>
                 <p className="references-intro">
-                  版本号、许可证与最近更新时间由 GitHub API 在构建时抓取，不是手抄的，因此可以直接照着核对。
-                  每条都写了「能证明什么」和「不能证明什么」——后者更重要：拿工具给结论背书，是这个模块反复拆解的错误。
+                  版本号、许可证与最近更新时间在构建时通过 GitHub API 获取，可按记录核对。
+                  每条来源都说明它支持哪些判断、有哪些限制；工具存在或规范发布，并不能证明你的系统已经满足要求。
                 </p>
                 <ol className="reference-list">
                   {pageReferences.map((entry) => <li key={entry.id} id={`ref-${entry.id}`}>
@@ -468,7 +468,7 @@ export default function Home() {
 
               <section className="glossary-footer" id="glossary-entry">
                 <span className="eyebrow">阅读辅助</span>
-                <p>遇到不熟的词？打开完整术语表，查看机制、测试关注点、例子、误区和来源。</p>
+                <p>遇到不熟的词？可以查它在课里的用法。核心术语还附有例子和来源。</p>
                 <a href="#glossary">打开术语表（{glossary.length} 条） →</a>
               </section>
 

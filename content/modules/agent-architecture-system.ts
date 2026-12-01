@@ -244,7 +244,7 @@ const wave4Expansion: Record<string, string[]> = {
   ],
   "TD-AG-05": [
     "D4 专属 fixture：四个任务各重复五次，分别产生至少一次成功与每次成功的差异，再按短、中、长 horizon 注入循环。Oracle 按 task 聚合 pass@k 与 pass^k，核对状态重置、失败位置和成本，不允许把 run 数直接当独立样本或删掉失败尝试。",
-    "红灯与修复：pass@5 很高但 pass^5 很低时，稳定性门禁必须红；长时程任务在第三级出现循环时，horizon gate 先停而不是提高预算。修复可调整幂等、计划上限和降级路径，重放必须保留原始失败；修改统计公式求绿属于违规。",
+    "红灯与修复：pass@5 很高但 pass^5 很低时，稳定性门禁必须红；长时程任务在第三级出现循环时，horizon gate 应先停止运行，不能通过提高预算继续。修复可调整幂等、计划上限和降级路径，重放必须保留原始失败；修改统计公式求绿属于违规。",
     "四环决策：离线环只证明重复运行计算正确，沙箱环需验证真实状态清理，影子环需观察工作负载分布，在线环才可讨论可靠性 SLO。后三环 NOT_RUN；Metric Card 必须声明 task/run 分母、k、区间方法、owner 和回退版本。",
     "迁移任务：换成 RAG 或 Agent 任务时重建 task slice、状态 reset、风险成本和 horizon 桶，不复制退款数字。交付 raw runs、clustered interval、horizon curve 与 decision card；样本不足或缺失字段时保持 EVIDENCE-INSUFFICIENT。",
     "小白交付：能解释“至少成功一次”和“每次成功”分别支持什么决定，并指出不能证明生产稳定。fixture 只证明度量与故障检测，真实模型/provider/integration/practitioner/learner/live/production/publication 均 NOT_RUN。",
@@ -295,7 +295,7 @@ const wave5AgentExpansion: Record<string, string[]> = {
     "小白复盘：回答“哪一步错、谁能证明、哪里停止、失败交给谁”。同伴只看原始 trace 复算首错，若无法定位就输出 UNKNOWN/BLOCKED；不得通过删掉 span、扩大 allowlist、增加重试或修改 expected 让 cycle 变绿。",
   ],
   "TD-AG-05": [
-    "工作示例：四个任务各运行五次，分别演示五次中至少成功一次的概率很高，但连续五次都成功的概率很低，以及短任务通过、长链路任务循环。判断规则按任务聚合，而不是把运行次数直接平均；必须明确状态重置、重复次数、失败位置、成本与风险切片。重复运行成功一次不能替代连续稳定成功的可靠性判断。",
+    "工作示例：四个任务各运行五次，分别演示五次中至少成功一次的概率很高，但连续五次都成功的概率很低，以及短任务通过、长链路任务循环。判断规则按任务聚合，不能把运行次数直接平均；必须明确状态重置、重复次数、失败位置、成本与风险切片。重复运行成功一次不能替代连续稳定成功的可靠性判断。",
     "故障诊断：先查任务是否独立、fixture 是否重置、重试是否计入成本、失败是否被过滤，再查区间方法和 horizon 桶。若 pass@k 与 pass^k 方向冲突，保持 EVIDENCE-INSUFFICIENT 并补 clustered interval；不能改分母、删除失败 run 或提升预算来消除红灯。",
     "D4 迁移工件：交付 reliability-metric-card.json、raw-runs.jsonl、horizon-curve.csv、clustered-interval.md 和 rollback-decision.md。换到 RAG、Agent 规划或工具链时重建 task population、状态 reset、失败成本与最长轨迹，明确哪些指标支持扩容、回退或人工升级。",
     "四环决策：离线环证明计算和已知 mutation，沙箱环验证状态清理，影子环验证真实 workload 分布，在线环才可能讨论可靠性 SLO。后三环未运行，所有 production、live、practitioner、learner、provider/model、integration、publication 结论均 NOT_RUN。",
@@ -320,7 +320,7 @@ const wave5AgentExpansion: Record<string, string[]> = {
     "故障诊断：若离线通过而沙箱无法清理状态，红点归 sandbox；若影子没有真实流量样本，红点归 evidence-insufficient；若在线无自动撤回，红点归 release hard-block。修复必须补对应环的输入、trace、统计方法或回滚演练，不能复制旧 receipt 或调整阈值求绿。",
     "四环迁移工件：交付 ring-plan.json、gate-receipts.jsonl、population-manifest.md、rollback-matrix.md 和 not-run-register.md。换到浏览器、飞书或交易 Agent 时重填工具、风险切片、采样、审批、回滚和 publication gate，保持环间边界清晰。",
     "小白复盘：说清离线能证明什么、不能证明什么；下一环需要谁、哪份输入、哪种停止条件。任何 provider/model/integration/practitioner/learner/live/production/publication 未运行，页面必须显式 NOT_RUN；硬红线不能被综合分抵消。",
-    "决策练习：构造一个硬安全失败、一个统计区间不足、一个风险接受过期的案例，分别给出 BLOCKED、EVIDENCE-INSUFFICIENT、EXPIRED 三种状态和下一动作。这样学习者能把成熟度门变成可执行发布合同，而不是流程装饰。",
+    "决策练习：构造一个硬安全失败、一个统计区间不足、一个风险接受过期的案例，分别给出 BLOCKED、EVIDENCE-INSUFFICIENT、EXPIRED 三种状态和下一动作。这样，学习者就能为成熟度门写出可执行的发布合同，检查它是否真正约束流程。",
   ],
   "TD-AG-10": [
     "工作示例：金融 Agent 读取带时间戳的行情，生成建议，经双人批准后才可以下单；离线夹具分别注入过期行情、把建议误当执行、超额度、审批人与执行人相同、重复提交等故障。判断规则分别检查时效、证据、硬性额度、双人审批、幂等和回滚，任何越权都必须在执行前变红。",
@@ -335,13 +335,13 @@ const wave6AgentOverview: Record<string, string[]> = {
   "TD-AG-00": [
     "AG00 专属总览决策：先把 Agent 拆成输入、模型、状态、工具、Worker、Judge、人工和业务结果八类节点，再为每个节点登记 D0–D7 风险。D0 问评估器是否可信，D1 问单步和轨迹是否安全，D2 问交接是否隔离，D3 问人能否中断，D4 问重复运行是否稳定，D5 问攻击是否被硬控制阻断，D6 问预算是否守恒，D7 问业务责任是否可追溯。",
     "架构图工作法：每条箭头都标注输入格式、状态持有者、信任边界、可逆性和失败出口；没有箭头 owner 的节点不算完成。将最终文本与副作用分开画，避免把“回答正确”误认为“写操作安全”。",
-    "D0 到 D7 不是八个孤立章节：一个过期 Judge 会污染 D4 的可靠性趋势，一个 D2 handoff 泄漏会升级为 D5 租户风险，一个 D6 无限重试会制造 D3 人工接管疲劳。学习者必须在图上画出至少两条跨维度级联边，并为每条边指定首个 Oracle。",
+    "D0 到 D7 彼此关联。一个过期 Judge 会污染 D4 的可靠性趋势，一个 D2 handoff 泄漏会升级为 D5 租户风险，一个 D6 无限重试会制造 D3 人工接管疲劳。学习者必须在图上画出至少两条跨维度级联边，并为每条边指定首个 Oracle。",
     "四环决策：离线环只验证确定性 fixture 和架构字段，沙箱环验证真实工具隔离与回滚，影子环验证真实人口分布，在线环才讨论持续 SLO。任何环没有 entry、exit、hard blocker、owner、rollback 和 not-run reason，都只能标 EVIDENCE-INSUFFICIENT。",
     "总览工件：交付 agent-boundary-map.svg、d0-d7-risk-ledger.json、four-ring-entry-exit.md、owner-escalation.csv 和 unknown-register.md。迁移到代码、客服或金融 Agent 时只复用字段，不复用风险结论、阈值或 receipt。",
     "故障诊断：若图上所有风险都连接到模型输出，先检查是否遗漏工具参数、状态快照、权限、队列和人工决定；若四环都显示 PASS，检查是否把 fixture-only 写成 live。修复是补节点和边，再重跑最小 mutation，不是增加页面或综合分。",
     "小白复盘：用四句话解释测什么、谁判断、哪里停、下一份证据交给谁；再指出哪些结论只属于离线环。回答不了时写 UNKNOWN，并将下一步交给架构 owner、工具 owner 或业务 owner，而不是让模型自行批准。",
     "架构评审演练：从客服 Agent 的一次退款请求开始，先在系统边界标出用户身份、会话状态、检索索引、模型推理、工具授权、队列 Worker、Judge 和业务账本；随后沿每条边写数据格式、权限、超时、幂等键与回滚。若输出文本正确但工具账本出现第二次退款，D1 结果和 D5 副作用门禁必须同时变红，D0 的 Judge 分不能抵消它。",
-    "总览验收不是背诵八个域，而是提交一张可复核的 cross-domain decision sheet：每个 D0–D7 域至少连接一个风险、一个观察点、一个独立 Oracle、一个 mutation、一个 stop state 和一个 owner。缺少真实工具、企业身份或线上人口时，相应节点保留 NOT_RUN；不得用离线 fixture 的箭头替代沙箱、影子或在线环证据。",
+    "总览验收要求提交一张可复核的跨维度决策表（cross-domain decision sheet），背诵八个域的名称还不够。每个 D0–D7 域至少连接一个风险、一个观察点、一个独立 Oracle、一个 mutation、一个 stop state 和一个 owner。缺少真实工具、企业身份或线上人口时，相应节点保留 NOT_RUN；不得用离线 fixture 的箭头替代沙箱、影子或在线环证据。",
   ],
   "TD-AG-05": [
     "D4 可靠性加深练习：准备四个风险不同的任务，每个任务在完整状态重置后运行五次，逐次保存 trajectory_id、seed/temperature、工具响应 hash、最终状态、首错位置、步数、耗时与成本。先从 raw ledger 计算单次成功率，再分别计算 pass@5 与 pass^5；两者分母和支持的发布决定必须写在 Metric Card 上，不能只呈现较好看的数值。",
@@ -350,7 +350,7 @@ const wave6AgentOverview: Record<string, string[]> = {
   ],
   "TD-AG-03": [
     "AG03 D2 handoff 决策：研究 Agent 只能交出经过签名的身份、政策版本、任务目标和预算；执行 Agent 只能看到完成任务所需的最小字段。任何额外记忆、未经验证的客户身份或旧政策都必须在 handoff Oracle 变红。",
-    "交接故障诊断：先按 schema、来源、权限、版本、幂等键和 stop_reason 六列检查；缺字段不是空值，而是 UNKNOWN/BLOCKED。再注入乱序消息、重复 handoff、空结果、超时和错误 recipient，确认 D2 的首错位置而非只看最终业务文本。",
+    "交接故障诊断：先按 schema、来源、权限、版本、幂等键和 stop_reason 六列检查；缺字段时应标记 UNKNOWN/BLOCKED，不能用空值代替。再注入乱序消息、重复 handoff、空结果、超时和错误 recipient，确认 D2 的首错位置而非只看最终业务文本。",
     "三重预算决策：每次交接同时拥有 step、time、cost 上限；下游超时不能让上游无限重试。repair 依次补 checkpoint、幂等 receipt、隔离 scope 和 circuit breaker，并使用同一 handoff_id 重放，保留级联失败证据。",
     "跨维度影响：handoff 泄漏会成为 D5 租户越权，错误恢复会成为 D4 重复副作用，预算耗尽会触发 D3 人工接管。报告必须把首个 D2 错误与后续影响分开，不能把所有失败归因给模型“不会做”。",
     "迁移工件：handoff-contract.json、context-diff.jsonl、cascade-budget-card.md、owner-escalation.md 和 rollback-checklist.md 必须随系统版本、工具权限和业务错误成本重新生成。换到浏览器、MCP 或飞书时重建字段，不复制退款示例。",
@@ -386,9 +386,9 @@ const makePage = (spec: AgentArchitectureSpec): TutorialPage => {
       { title: `案例推演：${spec.title}`, body: [
         `这页的练习从一个具体故障开始：${stripTerminalPunctuation(spec.problem)}。先把它写成事实证据（输入、调用链、状态快照和版本），再写有限推断（为什么问题属于“${spec.title}”所描述的风险），最后列出未知项（哪些真实条件没有运行）。`,
         `对 ${spec.id}，学员必须在 ${spec.nodes.join("、")} 中选出首个可观察断点，明确由谁拥有 Oracle、谁拥有停止权，以及故障从哪里开始影响用户或业务；只看最终文本不能替代过程证据。`,
-        `职业实验要求先预测会出现什么故障：${stripTerminalPunctuation(spec.failure)}；再用同一个离线夹具依次运行基线、故障和修复，保留失败规则编号、退出码、输入摘要和复评人，而不是修改预期结果或删掉失败样本。`,
+        `本页实验要求先预测会出现什么故障：${stripTerminalPunctuation(spec.failure)}；再用同一个离线夹具依次运行基线、故障和修复，保留失败规则编号、退出码、输入摘要和复评人，而不是修改预期结果或删掉失败样本。`,
         `迁移 ${spec.id} 时，保留“${spec.title}”的风险主线，但必须替换数据、权限、工具、业务错误成本、owner、回滚和适用范围。新系统中的模型、集成、从业者复核、学习者迁移、live 与 production 证据不能继承本页 receipt。`,
-        `完成标准是能用小白语言回答四问：测什么、谁判断、哪里停、下一份证据交给谁；答不出时写 UNKNOWN，并把 ${spec.repair} 拆成下一条可执行任务。`,
+        `完成标准是能用小白语言回答四问：测什么、谁判断、哪里停、下一份证据交给谁；答不出时写 UNKNOWN，并将以下修复要求拆成下一条可执行任务：${spec.repair}`,
       ] },
       { title: "执行步骤与证据记录", body: [spec.scenario], bullets: spec.workflow, technical: { kind: "diagram", content: spec.nodes.join(" → "), verification: `逐项核对 ${spec.nodes.join("、")} 的输入、观察点、Oracle、owner 和 stop state。` } },
       { title: "Metric Card 与独立 Oracle", body: [spec.metric, "Prompt 只能整理候选证据，不能制定业务规则、批准 waiver 或替代人工 owner。"], technical: { kind: "prompt", content: promptBody(`${promptBase}/task.md`), version: "1.0.0", promptPath: `${promptBase}/task.md`, manifestPath: `${promptBase}/manifest.json`, inputFixturePath: `${promptBase}/input.json`, outputSchemaPath: `${promptBase}/schema.json`, evaluationPath: `${promptBase}/eval.json` }, expected: "输出必须保留 Evidence、Inference、Unknown 与证据边界。" },
@@ -416,12 +416,12 @@ const makePage = (spec: AgentArchitectureSpec): TutorialPage => {
     },
     materials: [
       ...(spec.id === "TD-AG-00" ? [
-        { title: "来源专属 Agent 测试总架构图", description: "在选方法前定位系统、信任、副作用、证据与责任边界。", href: `${WORKDIR}/visuals/AG-DIM-ARCHITECTURE.svg`, kind: "guide" as const, validation: "static-reviewed" as const },
+        { title: "Agent 测试总架构图", description: "在选方法前定位系统、信任、副作用、证据与责任边界。", href: `${WORKDIR}/visuals/AG-DIM-ARCHITECTURE.svg`, kind: "guide" as const, validation: "static-reviewed" as const },
         { title: "Agent 来源视觉 Manifest", description: "总架构、四环、三段门禁与 36 维全景的来源定位、关系、alt 与哈希。", href: `${WORKDIR}/source-visual-manifest.json`, kind: "config" as const, validation: "static-reviewed" as const },
       ] : []),
       ...(spec.id === "TD-AG-09" ? [
-        { title: "四证据环来源专图", description: "逐环声明 entry、exit、hard blocker、owner 和 rollback；环二至环四 NOT_RUN。", href: `${WORKDIR}/visuals/AG-DIM-FOUR-RINGS.svg`, kind: "guide" as const, validation: "static-reviewed" as const },
-        { title: "三段式门禁来源专图", description: "硬政策、统计证据与具名风险接受不能互相抵消；阈值来自场景 Metric Card。", href: `${WORKDIR}/visuals/AG-DIM-GATE.svg`, kind: "guide" as const, validation: "static-reviewed" as const },
+        { title: "四证据环图", description: "逐环声明 entry、exit、hard blocker、owner 和 rollback；环二至环四 NOT_RUN。", href: `${WORKDIR}/visuals/AG-DIM-FOUR-RINGS.svg`, kind: "guide" as const, validation: "static-reviewed" as const },
+        { title: "三段式门禁图", description: "硬政策、统计证据与具名风险接受不能互相抵消；阈值来自场景 Metric Card。", href: `${WORKDIR}/visuals/AG-DIM-GATE.svg`, kind: "guide" as const, validation: "static-reviewed" as const },
       ] : []),
       { title: `${spec.id} 确定性 Runner`, description: "标准库离线执行 baseline/fault/repair，输出 0/1/0 receipt。", href: `${WORKDIR}/scripts/agent_architecture_lab.py`, kind: "script", validation: "fixture-tested" },
       { title: `${spec.id} 执行 Manifest`, description: "固定工作目录、命令、报告和预期退出码。", href: manifestPath, kind: "config", validation: "fixture-tested" },

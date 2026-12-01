@@ -176,8 +176,8 @@ a { color: inherit; }
 .glossary-filters button:hover { border-color: #cbd5e1; color: var(--ink); }
 .glossary-filters button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 .glossary-count { margin: 0 0 16px; color: var(--muted); font-size: 12px; }
-.glossary-list { display: grid; gap: 10px; }
-.glossary-entry { padding: 16px 18px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
+.glossary-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.glossary-entry { min-width: 0; overflow-wrap: anywhere; padding: 16px 18px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
 .glossary-entry.core { border-left: 2px solid var(--ink); }
 .glossary-category-label { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; color: var(--muted); font-size: 11px; font-weight: 650; }
 .glossary-category-label small { padding: 2px 7px; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); font-size: 10px; font-weight: 600; }

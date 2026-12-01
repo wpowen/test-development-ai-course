@@ -25,7 +25,21 @@ for(const s of specs){
  if(!['visuals/','materials/'].some(p=>s.path.startsWith(p))||s.path.includes('..'))throw Error(`bad path ${s.path}`);
  if(!s.sourceRefs?.length||s.sections?.length!==3)throw Error(`${s.id}: missing sources or detail sections`);
  for(const r of s.sourceRefs){if(r.path.startsWith('/'))throw Error(`${s.id}: absolute source ref`);const raw=await readFile(resolve(root,r.path),'utf8');if(!raw.includes(r.quote)&&!raw.replaceAll('\\"','"').includes(r.quote))throw Error(`${s.id}: source quote not found in ${r.path}: ${r.quote}`);}
- let svg;if(s.approvedAsset){svg=(await readFile(resolve(root,s.approvedAsset),'utf8')).replace('role="img"','data-redraw-version="2" role="img"').replace('样图 01 · 待确认','TD-M04 · 模块全景').replace('</desc>',`</desc><metadata>${esc(JSON.stringify({sourceRefs:s.sourceRefs,pageIds:s.pageIds,approvedReference:s.approvedAsset}))}</metadata>`);}else{svg=await renderSpec(s,viz);}const target=resolve(assetRoot,s.path);const old=await readFile(target,'utf8').catch(()=>readFile(resolve(root,'public',s.path),'utf8'));
+ let svg;
+ if(s.approvedAsset){
+  let asset=await readFile(resolve(root,s.approvedAsset),'utf8');
+  for(const {from,to} of s.approvedAssetTextEdits ?? []){
+   if(asset.split(esc(from)).length!==2)throw Error(`${s.id}: expected one approved design copy target`);
+   asset=asset.replace(esc(from),esc(to));
+  }
+  svg=asset.replace('role="img"','data-redraw-version="2" role="img"')
+   .replace('样图 01 · 待确认','TD-M04 · 模块全景')
+   .replace('</desc>',`</desc><metadata>${esc(JSON.stringify({sourceRefs:s.sourceRefs,pageIds:s.pageIds,approvedReference:s.approvedAsset}))}</metadata>`);
+ }else{
+  svg=await renderSpec(s,viz);
+ }
+ const target=resolve(assetRoot,s.path);
+ const old=await readFile(target,'utf8').catch(()=>readFile(resolve(root,'public',s.path),'utf8'));
 
  if(!dry){await mkdir(dirname(target),{recursive:true});await writeFile(target,svg);}
  manifest.push({id:s.id,path:s.path,pageIds:s.pageIds,primaryPageIds:s.primaryPageIds,layout:s.layout,title:s.title,sourceRefs:s.sourceRefs,supplementalSources:s.supplementalSources||[],nodeCount:s.nodes.length,edgeCount:s.edges.length,sha256:hash(svg),spec_sha256:hash(JSON.stringify(s)),before_sha256:originalHashes['public/'+s.path]||hash(old),bytes:Buffer.byteLength(svg)});

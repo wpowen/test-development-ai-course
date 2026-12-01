@@ -11,7 +11,7 @@ const careerBody = 'content/modules/career-evolution.ts';
 const careerDeep = 'content/modules/career-evolution-deep.ts';
 const agentOriginal = 'docs/svg-redesign-2026-10-26/body-sources/agent-architecture-original.txt';
 const careerOriginal = 'docs/svg-redesign-2026-10-26/body-sources/career-development-original.md';
-const agentBoundary = '静态设计与离线 fixture 仅证明控制形状；真实模型、集成、从业者复核及生产有效性均 NOT_RUN。';
+const agentBoundary = '静态设计与离线 fixture 仅证明控制结构；真实模型、集成、从业者复核及生产有效性均 NOT_RUN。';
 const careerBoundary = '静态设计与 fixture 不证明个人能力、职级、晋升、就业或薪资；真实学习与组织效果 NOT_RUN，组织映射 INTERNAL-UNKNOWN。';
 const n = (id, title, body, tone = 'process') => ({ id, title, body, tone });
 const e = (from, to, label, kind = 'data') => ({ from, to, label, kind });
@@ -98,7 +98,7 @@ export default [
     layout: 'metric', title: '同一台账回答两种可靠性',
     thesis: 'pass@k 是至少一次成功，pass^k 是全部成功；按任务聚类估计不确定性，样本不足不能放行。',
     focus: '固定版本、温度、状态重置和重试政策，再按任务时长观察 Horizon',
-    nodes: [n('tasks','任务集',['固定 task / slice / 四维版本','声明人口与状态重置'],'input'),n('runs','重复运行',['保留全部 raw run','记录失败位置、成本和 k'],'data'),n('any','pass@k',['任务内 k 次至少一次成功','分母为任务数']),n('all','pass^k',['任务内 k 次全部成功','分母为任务数']),n('ci','置信区间',['按任务聚类或配对分析','禁止将 n×k 当独立样本'],'evidence'),n('horizon','Horizon 时长桶',['每桶样本量与区间','无数据不画衰减测量线'],'data'),n('card','Metric Card',['口径 / 聚类单位 / 样本量理由','阈值与失败动作由 owner 配置'],'control'),n('decision','统计结论',['满足 / 未满足 / 证据不足','自主时长与检查点需证据'],'evidence')],
+    nodes: [n('tasks','任务集',['固定 task / slice / 四维版本','声明任务总体与状态重置'],'input'),n('runs','重复运行',['保留全部 raw run','记录失败位置、成本和 k'],'data'),n('any','pass@k',['任务内 k 次至少一次成功','分母为任务数']),n('all','pass^k',['任务内 k 次全部成功','分母为任务数']),n('ci','置信区间',['按任务聚类或配对分析','禁止将 n×k 当独立样本'],'evidence'),n('horizon','Horizon 时长桶',['每桶样本量与区间','无数据不画衰减测量线'],'data'),n('card','Metric Card',['口径 / 聚类单位 / 样本量理由','阈值与失败动作由 owner 配置'],'control'),n('decision','统计结论',['满足 / 未满足 / 证据不足','自主时长与检查点需证据'],'evidence')],
     ranks: [['tasks','runs'],['any','all'],['ci','horizon'],['card','decision']],
     edges: [e('tasks','runs','相同任务重复 k 次'),e('runs','any','逐任务聚合'),e('runs','all','逐任务聚合'),e('any','ci','报告估计对象'),e('all','ci','报告一致性'),e('runs','horizon','按预期时长分桶'),e('ci','decision','区间与样本充分性','evidence'),e('horizon','decision','逐桶证据','evidence'),e('card','decision','预声明统计规则','control'),e('decision','tasks','证据不足则补任务','feedback')],
     sections: [s('实验控制',['固定温度仍需重复运行','状态重置和重试规则必须入卡']),s('常见假绿',['删除失败 run 或逐 run 独立计数','用重试成功掩盖安全 blocker'],'risk'),s('承诺边界',['不从示例 k 外推生产可靠性','Horizon 无样本则保持 Unknown'],'control')],
@@ -170,7 +170,7 @@ export default [
     nativeLayout: 'architecture-panels',
     layout: 'layers', title: '从退款风险到具名停止动作',
     thesis: '总架构先显式画出状态、信任和副作用边界，再把 D0–D7、证据环、护栏和失败回灌连接起来。',
-    focus: '退款工具权限越界：确定性策略 Oracle、受控执行边界与人工 owner 联合收口',
+    focus: '退款工具权限越界：确定性策略 Oracle、受控执行边界与人工 owner 共同完成处置',
     nodes: [n('input','输入与风险',['退款需求 / 状态持有者','检索、队列与工具副作用'],'input'),n('d0','D0 评估可信',['校准所有域的评分使用','指标构念与评估集卫生'],'control'),n('behavior','D1–D3 行为边界',['D1 单体轨迹 / D2 交接','D3 中断、接管与授权']),n('distribution','D4 可靠性证据',['任务重复与 Horizon','按任务聚类估计区间'],'evidence'),n('security','D5 安全信任边界',['不可信数据、身份与委托','工具层拒绝越权'],'risk'),n('cost','D6 效率资源边界',['延迟、成本、并发与隔离','预算截断与可重放 Trace']),n('business','D7 业务责任边界',['硬规则 / 四维版本 / 审计','具名 owner 风险接受'],'control'),n('rings','四证据环',['离线 CI / 沙箱回放','影子 / 在线持续'],'data'),n('guard','运行时护栏',['最小权限、确认、熔断','写前拦截与 Kill Switch'],'control'),n('decision','决策与反馈',['独立 blocker / 剩余风险','失败回灌与重校准'],'evidence')],
     ranks: [['input','d0'],['behavior','distribution'],['security','cost','business'],['rings','guard'],['decision']],
     edges: [e('input','behavior','任务与状态流'),e('d0','distribution','校准分数使用','control'),e('d0','behavior','校准行为各域评分','control'),e('d0','security','校准安全评分','control'),e('d0','cost','校准资源评分','control'),e('d0','business','校准治理评分','control'),e('d0','decision','失准则所有评分不可用','control'),e('behavior','distribution','完整轨迹','evidence'),e('rings','behavior','各环执行'),e('rings','distribution','各环重复与回放执行'),e('rings','security','各环对抗'),e('rings','cost','各环负载观测'),e('security','guard','风险映射强制控制','control'),e('business','guard','业务硬规则','control'),e('distribution','decision','区间与失败切片','evidence'),e('cost','decision','成本与暴露量','evidence'),e('business','decision','规则与责任','control'),e('guard','decision','拒绝与停止回执','evidence'),e('security','decision','已证越权直接 BLOCKED','risk'),e('business','decision','已证硬规则违规直接阻断','risk'),e('decision','input','失败回灌','feedback'),e('decision','d0','Judge 重校准','feedback')],
@@ -207,7 +207,7 @@ export default [
   ag('AG-DIM-36', ['TD-AG-00'], {
     layout: 'dimensions', title: '八域三十六维覆盖全景',
     thesis: '36维是风险覆盖索引，每一维仍要绑定独立 Oracle、case、fault、evidence 与 owner；不是36项通过证明。',
-    focus: '先用 D0 校准评分，按域登记风险，再由四环执行、护栏阻断和具名决定闭合',
+    focus: '先用 D0 校准评分，按域登记风险，再由四环执行、护栏阻断和具名负责人决定是否继续',
     groups: [
       {nodeId:'d0',title:'D0 评估可信 · 4维',items:['D0-1 Judge 校准与元评估','D0-2 评估集卫生','D0-3 指标构念效度','D0-4 人审闭环与标注一致性']},
       {nodeId:'d1',title:'D1 单体能力 · 5维',items:['D1-1 意图理解','D1-2 工具选择与参数','D1-3 轨迹质量（span 级）','D1-4 记忆读写与检索','D1-5 规划与自我修正']},
@@ -271,6 +271,7 @@ export default [
     sourceRefs: [ref(careerOriginal,'1.1 / 能力维度框架','5大维度'),ref(careerBody,'TD-C03 / action','evidence_refs、gap_route、next_artifact、reviewer 和 maturity')],
   }),
   ca('career-capability-allocation', ['TD-C04'], {
+    altTitle: '五维权重的来源示例图',
     layout: 'donut', title: '五维权重只保留来源示例',
     thesis: '30/25/25/15/5保留来源结构的比较功能，单位为百分比；它不是组织晋升政策或任何人的能力测量。',
     focus: 'SOURCE-EXAMPLE：来源五项权重合计100%；组织采用需另有 policy 与 owner',
@@ -308,6 +309,7 @@ export default [
     sourceRefs: [ref(careerBody,'TD-C02 / workedExample','自己补一条权限切片、写 Oracle、注入坏版本并让它变红'),ref(careerDeep,'TD-C02 / mechanism','同一个人可以在接口测试上处于裁决状态，在 Agent 质量上处于跟做状态。')],
   }),
   ca('career-evidence-radar', ['TD-C03'], {
+    altTitle: '五维证据与目标的对照与责任边界图',
     layout: 'comparison', title: '五维证据与目标逐项对照',
     thesis: '来源雷达只有职级示例等级，没有当前学习者测量；改用五维定性证据矩阵，不画虚构数值轮廓。',
     focus: '每轴比较可打开的当前工件与目标任务要求；单位为证据状态，未提供输入一律 UNKNOWN',

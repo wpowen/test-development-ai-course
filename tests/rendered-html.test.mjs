@@ -33,7 +33,7 @@ test("server-renders the test-development AI tutorial shell", async () => {
   for (const label of ["Learn · 学会", "Do · 完成任务", "Look up · 查证", "Understand · 理解", "Report / Decide · 报告决策"]) {
     assert.match(html, new RegExp(label));
   }
-  assert.match(html, /逐命题 Deep Research、独立审阅和生产验证尚未完成/);
+  assert.match(html, /逐项深入研究、独立审阅与生产验证尚未完成/);
   assert.doesNotMatch(html, /已经完成逐题研究|已通过逐题研究/);
   assert.doesNotMatch(html, />设计思路</);
   assert.match(html, /机制|测试开发看什么|延伸来源/);

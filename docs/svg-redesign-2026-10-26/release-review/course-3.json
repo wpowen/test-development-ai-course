@@ -1,8 +1,8 @@
 {
-  "reviewer": "Independent visual reviewers plus verified inheritance of unchanged assets",
+  "reviewer": "课程发布复核",
   "scope": "course-3",
-  "review_round": "2026-10-27 P3 polish, final",
-  "reviewed_at_utc": "2026-10-27T02:01:12.905773+00:00",
+  "review_round": "2026-12-01 copy revision",
+  "reviewed_at_utc": "2026-12-01T07:59:27.065Z",
   "count": 27,
   "summary": {
     "PASS": 27,
@@ -12,80 +12,41 @@
       "P2": 0,
       "P3": 0
     },
-    "fresh_visual_reviews": 6,
-    "inherited_unchanged_visual_reviews": 21
+    "fresh_visual_reviews": 5,
+    "inherited_unchanged_visual_reviews": 22
   },
-  "method": "Every changed SVG and full-height screenshot was independently viewed and checked against body sources. Unchanged SVG/specs retain previous real inspection with verified original PNG hashes; all 126 receive current rendered geometry checks. Not learner or industry acceptance.",
+  "method": "逐张查看改动图稿的最终截图，并对照当前正文。SVG 和规格哈希均相同的图沿用原审查记录。全部图稿均运行本轮渲染检查。",
   "results": [
     {
       "id": "TD-X601",
       "path": "visuals/course/TD-X601.svg",
-      "sha256": "7da4276901ff02ebc3a28abeb21af53262c1c2759c400451d6c98ff807f18bc2",
+      "sha256": "2a12f51cbbd6f174bb23172261096a852707c3f93d42d9b916fdbbffd430791c",
+      "screenshot_sha256": "50ef631769c869f08b404c3882f7bfadb933193eda484f6551d737cd78b7570f",
       "visual_inspected": true,
       "body_checked": true,
       "verdict": "PASS",
       "findings": [],
-      "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/course/TD-X601.svg",
-      "screenshot": "output/svg-release-20261027-polish/screenshots-before/visuals__course__TD-X601.png",
-      "screenshot_sha256": "6559f49d1134ff637281f6ffccb8be6104a4933493558b069c743dc24b3e2908",
-      "render_input_sha256": "a75b88c4afe41b60835d645bf2876ae642c7cb3c52383290c7ea874f93bcd426",
-      "dimensions": {
-        "width": 1600,
-        "height": 1685
-      },
-      "inspection_method": "view_image original；长图使用全宽、120px重叠裁块覆盖全高。",
-      "inspected_regions": [
-        {
-          "top": 0,
-          "height": 1685
-        }
-      ],
-      "inspected_crops_match_current_png": true,
-      "batch_binding_checked": {
-        "candidate_sha": true,
-        "render_input_sha": true
-      },
-      "source_refs_checked": [
+      "visual_check_summary": "分组与独立抽样两条路径能追到决定卡。新版“再决定是否接受”在 07 内正常折行，底部阻断条件完整。",
+      "body_check_summary": "最差切片触发 blocker 或人工纠正不生效时停止放行。总体平均不能抵消 blocker，证据不足时不作排名。",
+      "previous_finding_check": null,
+      "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/course/TD-X601.svg",
+      "screenshot": "output/svg-copy-release-20261201/screenshots/visuals__course__TD-X601.png",
+      "checked_sources": [
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-3.json",
           "locator": "TD-X601 / 架构节点与交付物",
-          "quote": "独立随机抽样供人工复核，不由系统置信度筛选",
-          "source_sha256": "dc88904f97e29a0b3a02eae67e65856d27a91499265b7284275926e1019eb9c8"
+          "quote": "独立随机抽样供人工复核，不由系统置信度筛选"
         },
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-3.json",
           "locator": "TD-X601 / 完成标准与停止条件",
-          "quote": "最差切片超过预注册 blocker 界时阻断发布；总体平均分折抵次数 = 0",
-          "source_sha256": "dc88904f97e29a0b3a02eae67e65856d27a91499265b7284275926e1019eb9c8"
+          "quote": "最差切片超过预注册 blocker 界时阻断发布；总体平均分折抵次数 = 0"
         }
       ],
-      "body_check_summary": "已核对伤害模型、合法切片、分母和区间、最坏组 blocker、独立人工复核及具名风险接受；平均分不得抵消严重伤害，fixture 不作公平证明。",
-      "visual_check_summary": "两条独立证据链及红线均可辨；底部回流有少量交点，颜色、条件和终点仍能连续追踪。",
-      "prior_findings": [],
-      "body_snapshot": {
-        "path": "docs/svg-redesign-2026-10-26/body-sources/course-3.json",
-        "sha256": "dc88904f97e29a0b3a02eae67e65856d27a91499265b7284275926e1019eb9c8",
-        "id": "TD-X601",
-        "title": "AI 对不同人群结果不一致时，怎样评估公平性并保留人工复核"
-      },
-      "evidence_origin": {
-        "review_round": 2,
-        "report": "docs/svg-redesign-2026-10-26/release-review/round-2/course-3.json",
-        "carried_forward": true,
-        "current_svg_png_source_sha_revalidated": true
-      },
-      "review_inheritance": {
-        "mode": "UNCHANGED_SVG_AND_SPEC",
-        "source_report": "round-3/course-3.json",
-        "source_report_sha256": "f30ce98a6b3340e1aa5e7857d274f9b2bec5058edf9c01ba1803f84a9bac9132",
-        "svg_sha256_verified": "7da4276901ff02ebc3a28abeb21af53262c1c2759c400451d6c98ff807f18bc2",
-        "original_screenshot_sha256_verified": "6559f49d1134ff637281f6ffccb8be6104a4933493558b069c743dc24b3e2908",
-        "explanation": "Inherited actual prior visual/body review; no new human/agent visual inspection claimed for this unchanged SVG."
-      },
-      "current_geometry_screenshot": {
-        "path": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-X601.png",
-        "sha256": "6559f49d1134ff637281f6ffccb8be6104a4933493558b069c743dc24b3e2908",
-        "evidence_scope": "Current Chrome geometry/QC; distinct from the visual inspection screenshot where inherited."
+      "prior_review": {
+        "commit": "fb89c01275875651bd0b3ef8cd78d1e0c3ab2ebe",
+        "sha256": "7da4276901ff02ebc3a28abeb21af53262c1c2759c400451d6c98ff807f18bc2",
+        "screenshot_sha256": "6559f49d1134ff637281f6ffccb8be6104a4933493558b069c743dc24b3e2908"
       }
     },
     {
@@ -924,228 +885,38 @@
     {
       "id": "TD-B04",
       "path": "visuals/course/TD-B04.svg",
-      "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/course/TD-B04.svg",
-      "sha256": "da3c224195aabcb49540a2fbf687ab5114b4cdffc6060eeead1d1c8e17f6f72a",
-      "screenshot": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-B04.png",
-      "screenshot_sha256": "7952f485ee3e38353bf6f6e6f0d425674011295a3ebec4433fdc1215738870e5",
+      "sha256": "b10cfe9d774580fe92602a50ef9aa00e2a068bb6019bcfdcb328ed0a8dc9be4a",
+      "screenshot_sha256": "49ea8b327e958cc82cf32556bfff7de9963ae142b7a2608af454d998bb1b403c",
       "visual_inspected": true,
       "body_checked": true,
       "verdict": "PASS",
       "findings": [],
-      "layout_recheck": [
-        {
-          "severity": "P3",
-          "issue": "A/B同级实验臂仍分处不同行，比较布局不够直接。",
-          "resolved": true,
-          "status": "CLOSED",
-          "old_report": "output/svg-release-20261027-polish/review-before/course-3.json",
-          "old_sha256": "87ffa786514166cd8537bc7ec53f4e310be0bc93ecec9a809d5c36796d90fcff",
-          "evidence": "实看 y684–864：A/B 卡片同高、同宽、同色，左右对称；Locked Dataset/Model 同处上层，分别沿左右外轨约束同一 Harness。两臂各自向 Harness 输入控制条件，没有 A→B 执行边。快照完整成词。"
-        }
-      ],
-      "inspection_scope": {
-        "method": "实际调用 tools.view_image(detail=original)，逐张查看全宽重叠裁块；不继承旧轮实看结论。",
-        "dimensions": {
-          "width": 1600,
-          "height": 2198
-        },
-        "full_width": true,
-        "all_pixel_rows_covered": true,
-        "covered_rows_inclusive": [
-          0,
-          2197
-        ],
-        "overlap_rows": 160,
-        "regions": [
-          {
-            "path": "output/svg-release-20261027-polish/review-course3-crops/TD-B04-y0-1439.png",
-            "sha256": "6525fa66d5627d874922c511fface43d9039fd1171f3a2e480277c65afb5b786",
-            "x": 0,
-            "top": 0,
-            "width": 1600,
-            "height": 1440,
-            "last_row_inclusive": 1439,
-            "view_image_original": true
-          },
-          {
-            "path": "output/svg-release-20261027-polish/review-course3-crops/TD-B04-y1280-2197.png",
-            "sha256": "1247138da47909b05b56edc7a512356da7939d8716c979d604689b39fc5540e9",
-            "x": 0,
-            "top": 1280,
-            "width": 1600,
-            "height": 918,
-            "last_row_inclusive": 2197,
-            "view_image_original": true
-          }
-        ],
-        "areas_checked": [
-          "标题与副标题",
-          "全部节点与文字",
-          "全部真实语义边与箭头落点",
-          "分叉/汇入/条件/门禁",
-          "三个正文检查卡",
-          "故障动作与交付",
-          "证据边界和图例"
-        ],
-        "scope_limit": "本组六张候选图与所引本地正文；不代表其余12项旧P3已关闭，也不代表真实集成、生产或部署验收。"
-      },
-      "visual_check_summary": "标题、共享控制、两臂与逐题结果层级清楚；7 条边逐条可追踪，底部 raw→paired→有限归因方向明确。无文字遮挡、裁切或关键短语断词。",
-      "body_check_summary": "单模型单数据集下只改变一项协议变量；共享 Harness 不表示先执行 A 再执行 B。原始 A/B 逐题结果落盘后按 case 配对，再以差值与噪声支持有限归因；跨 harness 版本另建基线，不把分辨不出解释为等效。",
-      "custom_layout_semantic_recheck": "自定义布局仅将控制输入和 A/B 做对称排布；8 个节点和 7 条语义边保持完整。",
-      "body_sections_checked": [
-        "架构节点与交付物",
-        "五个扰动变量怎么测、往哪个方向偏",
-        "先量出协议敏感度，再谈模型差异",
-        "完成标准与停止条件"
-      ],
-      "source_refs_checked": [
+      "visual_check_summary": "同排 A/B 各有单独控制边，进入同一 harness，再保存配对原始运行，左右读图顺序直接。",
+      "body_check_summary": "固定模型和数据，一轮只改一项，harness 升级时重做基线。实验指出哪个变量有影响，根因仍需追查。",
+      "previous_finding_check": "A/B 实验臂已在同一行，分别接入 harness，原先上下排列造成的比较困难未复现。",
+      "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/course/TD-B04.svg",
+      "screenshot": "output/svg-copy-release-20261201/screenshots/visuals__course__TD-B04.png",
+      "checked_sources": [
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-3.json",
           "locator": "TD-B04 / 五个扰动变量怎么测、往哪个方向偏",
-          "quote": "每一行都是一次「固定模型、只改这一项」的实验。",
-          "quote_verified": true,
-          "source_sha256": "dc88904f97e29a0b3a02eae67e65856d27a91499265b7284275926e1019eb9c8"
+          "quote": "每一行都是一次「固定模型、只改这一项」的实验。"
         },
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-3.json",
           "locator": "TD-B04 / 架构节点与交付物",
-          "quote": "单变量实验能告诉你哪个变量有影响，不能告诉你为什么",
-          "quote_verified": true,
-          "source_sha256": "dc88904f97e29a0b3a02eae67e65856d27a91499265b7284275926e1019eb9c8"
+          "quote": "它能告诉你哪个变量有影响，不能告诉你为什么"
         },
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-3.json",
           "locator": "TD-B04 / 先量出协议敏感度，再谈模型差异",
-          "quote": "harness 升级后必须重建基线，不能与旧分数直接连成曲线。",
-          "quote_verified": true,
-          "source_sha256": "dc88904f97e29a0b3a02eae67e65856d27a91499265b7284275926e1019eb9c8"
+          "quote": "harness 升级后必须重建基线，不能与旧分数直接连成曲线。"
         }
       ],
-      "body_snapshot": {
-        "path": "docs/svg-redesign-2026-10-26/body-sources/course-3.json",
-        "sha256": "dc88904f97e29a0b3a02eae67e65856d27a91499265b7284275926e1019eb9c8",
-        "id": "TD-B04",
-        "title": "评测分数变了，是模型变了还是测试工具变了"
-      },
-      "spec_source": {
-        "path": "scripts/visuals/specs/course-3.mjs",
-        "sha256": "f27e97d476999e5389fee38f4deecbe1fa6f109066acfedbd355559fbc867b71",
-        "manifest_spec_sha256": "0f253c4baf97aece480043da62a854efac9d324037327ef74434915bce0d47a5"
-      },
-      "edges_checked": [
-        {
-          "from": "data",
-          "to": "runner",
-          "label": "锁定样本",
-          "kind": "control",
-          "edge_id": "TD-B04-e0",
-          "path_d": "M190 240 L100 240 L100 850 L550 850",
-          "marker_end": "url(#arr-control)",
-          "exists_exactly_once": true,
-          "visually_traced": true
-        },
-        {
-          "from": "model",
-          "to": "runner",
-          "label": "锁定模型",
-          "kind": "control",
-          "edge_id": "TD-B04-e1",
-          "path_d": "M1410 240 L1500 240 L1500 850 L1050 850",
-          "marker_end": "url(#arr-control)",
-          "exists_exactly_once": true,
-          "visually_traced": true
-        },
-        {
-          "from": "a",
-          "to": "runner",
-          "label": "基准条件",
-          "kind": "control",
-          "edge_id": "TD-B04-e2",
-          "path_d": "M430 630 L430 690 L680 690 L680 750",
-          "marker_end": "url(#arr-control)",
-          "exists_exactly_once": true,
-          "visually_traced": true
-        },
-        {
-          "from": "b",
-          "to": "runner",
-          "label": "单变量对照",
-          "kind": "control",
-          "edge_id": "TD-B04-e3",
-          "path_d": "M1170 630 L1170 690 L920 690 L920 750",
-          "marker_end": "url(#arr-control)",
-          "exists_exactly_once": true,
-          "visually_traced": true
-        },
-        {
-          "from": "runner",
-          "to": "raw",
-          "label": "分别保存 A/B 结果",
-          "kind": "data",
-          "edge_id": "TD-B04-e4",
-          "path_d": "M800 940 L800 1010 L280 1010 L280 1090",
-          "marker_end": "url(#arr-data)",
-          "exists_exactly_once": true,
-          "visually_traced": true
-        },
-        {
-          "from": "raw",
-          "to": "paired",
-          "label": "按 case 配对",
-          "kind": "data",
-          "edge_id": "TD-B04-e5",
-          "path_d": "M460 1215 L610 1215",
-          "marker_end": "url(#arr-data)",
-          "exists_exactly_once": true,
-          "visually_traced": true
-        },
-        {
-          "from": "paired",
-          "to": "attribution",
-          "label": "差值与噪声证据",
-          "kind": "evidence",
-          "edge_id": "TD-B04-e6",
-          "path_d": "M980 1215 L1130 1215",
-          "marker_end": "url(#arr-evidence)",
-          "exists_exactly_once": true,
-          "visually_traced": true
-        }
-      ],
-      "binding_checked": {
-        "candidate_manifest_sha256_match": true,
-        "current_candidate_batch_sha256_match": true,
-        "render_input_sha256_match": true,
-        "render_input_sha256": "5213e7922a85733672567c3fc4b50b7b4f151477c356b021ed2ccc2d748c544a",
-        "screenshot_dimensions_match_current_batch": true,
-        "crop_pixels_match_screenshot": true,
-        "batch_report": "output/svg-release-20261027-polish/candidate/batch-verification.json",
-        "historical_docs_batch_used_for_binding": false
-      },
-      "independent_review": {
-        "report": "polish/review-course3.json",
-        "sha256": "63b6837daaf6c3905a39f9941a86818db022e5a6263cbb3c66b96c4981e838b2",
-        "reviewer": "独立视觉与正文复审 / course3 six diagrams"
-      },
-      "prior_polish_findings": [
-        {
-          "severity": "P3",
-          "issue": "A/B同级实验臂仍分处不同行，比较布局不够直接。",
-          "evidence": "新图Variant A在上层中部，Variant B在下一层左侧；线路可按编号追踪，但识别对照关系仍依赖文字而非空间对称。原“快照”孤字已修复。",
-          "suggested_fix": "后续可将A/B做成同层对称两列，共享模型和数据控制居上。",
-          "resolved": true,
-          "status": "CLOSED",
-          "closure_report": "polish/review-course3.json"
-        }
-      ],
-      "previous_review": {
-        "report": "round-3/course-3.json",
-        "sha256": "f30ce98a6b3340e1aa5e7857d274f9b2bec5058edf9c01ba1803f84a9bac9132",
-        "svg_sha256": "87ffa786514166cd8537bc7ec53f4e310be0bc93ecec9a809d5c36796d90fcff"
-      },
-      "current_geometry_screenshot": {
-        "path": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-B04.png",
-        "sha256": "7952f485ee3e38353bf6f6e6f0d425674011295a3ebec4433fdc1215738870e5",
-        "evidence_scope": "Current Chrome geometry/QC; distinct from the visual inspection screenshot where inherited."
+      "prior_review": {
+        "commit": "fb89c01275875651bd0b3ef8cd78d1e0c3ab2ebe",
+        "sha256": "da3c224195aabcb49540a2fbf687ab5114b4cdffc6060eeead1d1c8e17f6f72a",
+        "screenshot_sha256": "7952f485ee3e38353bf6f6e6f0d425674011295a3ebec4433fdc1215738870e5"
       }
     },
     {
@@ -1715,89 +1486,38 @@
     {
       "id": "TD-QP02",
       "path": "visuals/course/TD-QP02.svg",
-      "sha256": "bdbb5751c6a54379a93908f6ac60493b2c495c5abae6049093adc618d2ad3e95",
+      "sha256": "e9cf5c7f284b14552bc4ed13d0d04a87bd562d36d9329f9569143238e31f11bd",
+      "screenshot_sha256": "2f56b54c569cd654c6a5496c1bffc270eac84a7e06dce459c935a6cbce3d6d6b",
       "visual_inspected": true,
       "body_checked": true,
       "verdict": "PASS",
       "findings": [],
-      "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/course/TD-QP02.svg",
-      "screenshot": "output/svg-release-20261027-polish/screenshots-before/visuals__course__TD-QP02.png",
-      "screenshot_sha256": "dbd32dcf6372f8febd0d645b2bd0ce6f1b9905797104d7b0b4a9ec86a29dc8dd",
-      "render_input_sha256": "db1f0f017796ed15100dc6af089323c40415396544240ac15ac7af53e62ce535",
-      "dimensions": {
-        "width": 1600,
-        "height": 2867
-      },
-      "inspection_method": "view_image original；长图使用全宽、120px重叠裁块覆盖全高。",
-      "inspected_regions": [
-        {
-          "top": 0,
-          "height": 1550
-        },
-        {
-          "top": 1430,
-          "height": 1437
-        }
-      ],
-      "inspected_crops_match_current_png": true,
-      "batch_binding_checked": {
-        "candidate_sha": true,
-        "render_input_sha": true
-      },
-      "source_refs_checked": [
+      "visual_check_summary": "当前 SHA 与各 job 的 digest 是独立输入。04、05 分别核证报告和当前 SHA，阻断路径和标识清楚。",
+      "body_check_summary": "缺报告、格式不符、数量不对或证据过期时判失败，离线夹具不表示真实受保护分支配置已验证。",
+      "previous_finding_check": null,
+      "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/course/TD-QP02.svg",
+      "screenshot": "output/svg-copy-release-20261201/screenshots/visuals__course__TD-QP02.png",
+      "checked_sources": [
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-3.json",
           "locator": "TD-QP02 / 旧 SHA 的绿色 Pipeline 不能放行当前 MR",
-          "quote": "证据的 SHA 必须等于当前待发布的 SHA。",
-          "source_sha256": "dc88904f97e29a0b3a02eae67e65856d27a91499265b7284275926e1019eb9c8"
+          "quote": "证据的 SHA 必须等于当前待发布的 SHA。"
         },
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-3.json",
           "locator": "TD-QP02 / 架构节点与交付物",
-          "quote": "报告缺失、格式异常、suite 数量对不上，一律判失败而不是跳过。",
-          "source_sha256": "dc88904f97e29a0b3a02eae67e65856d27a91499265b7284275926e1019eb9c8"
+          "quote": "报告缺失、格式异常、suite 数量对不上时，一律判失败，不能跳过。"
         },
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-3.json",
           "locator": "TD-QP02 / 证据聚合必须回答的四个问题",
-          "quote": "状态带时间戳与目标 SHA，超期即失效",
-          "source_sha256": "dc88904f97e29a0b3a02eae67e65856d27a91499265b7284275926e1019eb9c8"
+          "quote": "状态带时间戳与目标 SHA，超期即失效"
         }
       ],
-      "body_check_summary": "当前HEAD SHA、事件幂等、Artifact摘要、status/TTL和最终Gate fail-closed与正文一致；旧SHA或过期证据不能绿灯。",
-      "visual_check_summary": "01/05/08绑定轨与流水线分离，HEAD和聚合器控制线不再形成旧同色X，最终状态落点清楚。",
-      "prior_findings": [
-        {
-          "severity": "P2",
-          "issue": "HEAD 控制线穿越证据链，且与聚合结论线同色相交。",
-          "resolved": true,
-          "current_evidence": "HEAD绑定及聚合器输出改为独立编号轨，旧同色X已消除。"
-        }
-      ],
-      "body_snapshot": {
-        "path": "docs/svg-redesign-2026-10-26/body-sources/course-3.json",
-        "sha256": "dc88904f97e29a0b3a02eae67e65856d27a91499265b7284275926e1019eb9c8",
-        "id": "TD-QP02",
-        "title": "代码已经更新，为什么测试报告可能还是旧版本的"
-      },
-      "evidence_origin": {
-        "review_round": 2,
-        "report": "docs/svg-redesign-2026-10-26/release-review/round-2/course-3.json",
-        "carried_forward": true,
-        "current_svg_png_source_sha_revalidated": true
-      },
-      "review_inheritance": {
-        "mode": "UNCHANGED_SVG_AND_SPEC",
-        "source_report": "round-3/course-3.json",
-        "source_report_sha256": "f30ce98a6b3340e1aa5e7857d274f9b2bec5058edf9c01ba1803f84a9bac9132",
-        "svg_sha256_verified": "bdbb5751c6a54379a93908f6ac60493b2c495c5abae6049093adc618d2ad3e95",
-        "original_screenshot_sha256_verified": "dbd32dcf6372f8febd0d645b2bd0ce6f1b9905797104d7b0b4a9ec86a29dc8dd",
-        "explanation": "Inherited actual prior visual/body review; no new human/agent visual inspection claimed for this unchanged SVG."
-      },
-      "current_geometry_screenshot": {
-        "path": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-QP02.png",
-        "sha256": "b94ae247af505f1f2ea36845a3f5269e5f1bfaea28212dae1d77fc72ea34c07f",
-        "evidence_scope": "Current Chrome geometry/QC; distinct from the visual inspection screenshot where inherited."
+      "prior_review": {
+        "commit": "fb89c01275875651bd0b3ef8cd78d1e0c3ab2ebe",
+        "sha256": "bdbb5751c6a54379a93908f6ac60493b2c495c5abae6049093adc618d2ad3e95",
+        "screenshot_sha256": "dbd32dcf6372f8febd0d645b2bd0ce6f1b9905797104d7b0b4a9ec86a29dc8dd"
       }
     },
     {
@@ -2074,81 +1794,37 @@
       "id": "TD-C01",
       "path": "visuals/course/TD-C01.svg",
       "sha256": "69b2305e12bc7939ac179fc0e359bc9d87f280ec3fde0c2aab35b24d188d4abf",
+      "screenshot_sha256": "92594c8415a4b0a6d7720532e301f240ed59c386089fcf6a6f0939151a59d128",
       "visual_inspected": true,
       "body_checked": true,
       "verdict": "PASS",
       "findings": [],
-      "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/course/TD-C01.svg",
-      "screenshot": "output/svg-release-20261027-polish/screenshots-before/visuals__course__TD-C01.png",
-      "screenshot_sha256": "164844d795e61cbbdcf7fbcc9d3d8e2a323be3376d218a4ef5ebb7c70992af23",
-      "render_input_sha256": "293cac776948230d68c4e0a09f9adafbfaf5fe64442d3d3dc686404cb2166ddf",
-      "dimensions": {
-        "width": 1600,
-        "height": 2544
-      },
-      "inspection_method": "view_image original；长图使用全宽、120px重叠裁块覆盖全高。",
-      "inspected_regions": [
-        {
-          "top": 0,
-          "height": 1550
-        },
-        {
-          "top": 1430,
-          "height": 1114
-        }
-      ],
-      "inspected_crops_match_current_png": true,
-      "batch_binding_checked": {
-        "candidate_sha": true,
-        "render_input_sha": true
-      },
-      "source_refs_checked": [
+      "visual_check_summary": "两张输入卡接入五维差距，再到有日期的练习和复评反馈。替代文本与图一致。",
+      "body_check_summary": "五维定位、复做和他人复评均与课文一致，90 天是计划范围。",
+      "previous_finding_check": null,
+      "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/course/TD-C01.svg",
+      "screenshot": "output/svg-copy-release-20261201/screenshots/visuals__course__TD-C01.png",
+      "checked_sources": [
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-3.json",
           "locator": "TD-C01 / 架构节点与交付物",
-          "quote": "在 AI 理解、测试方法、AI 特有能力、工程能力、协作五维上定位差距",
-          "source_sha256": "dc88904f97e29a0b3a02eae67e65856d27a91499265b7284275926e1019eb9c8"
+          "quote": "在 AI 理解、测试方法、AI 特有能力、工程能力、协作五维上定位差距"
         },
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-3.json",
           "locator": "TD-C01 / 能力迁移最常见的失败，是把「学过」当成「能证明」",
-          "quote": "同样的方法、同样的证据结构，用公开数据或自造场景重做一遍。",
-          "source_sha256": "dc88904f97e29a0b3a02eae67e65856d27a91499265b7284275926e1019eb9c8"
+          "quote": "同样的方法、同样的证据结构，用公开数据或自造场景重做一遍。"
         },
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-3.json",
           "locator": "TD-C01 / 架构节点与交付物",
-          "quote": "由他人复评而非自评，复评意见留痕",
-          "source_sha256": "dc88904f97e29a0b3a02eae67e65856d27a91499265b7284275926e1019eb9c8"
+          "quote": "由他人复评而非自评，复评意见留痕"
         }
       ],
-      "body_check_summary": "五类能力缺口、90天工件、作品集、独立复评与反馈一致；未把练习证据写成招聘/晋升承诺。",
-      "visual_check_summary": "缺口、任务、证据和06回流路径明确，文字层级与留白适中。",
-      "prior_findings": [],
-      "body_snapshot": {
-        "path": "docs/svg-redesign-2026-10-26/body-sources/course-3.json",
-        "sha256": "dc88904f97e29a0b3a02eae67e65856d27a91499265b7284275926e1019eb9c8",
-        "id": "TD-C01",
-        "title": "传统测试开发转向 AI 质量岗位，需要补哪些能力和作品"
-      },
-      "evidence_origin": {
-        "review_round": 2,
-        "report": "docs/svg-redesign-2026-10-26/release-review/round-2/course-3.json",
-        "carried_forward": true,
-        "current_svg_png_source_sha_revalidated": true
-      },
-      "review_inheritance": {
-        "mode": "UNCHANGED_SVG_AND_SPEC",
-        "source_report": "round-3/course-3.json",
-        "source_report_sha256": "f30ce98a6b3340e1aa5e7857d274f9b2bec5058edf9c01ba1803f84a9bac9132",
-        "svg_sha256_verified": "69b2305e12bc7939ac179fc0e359bc9d87f280ec3fde0c2aab35b24d188d4abf",
-        "original_screenshot_sha256_verified": "164844d795e61cbbdcf7fbcc9d3d8e2a323be3376d218a4ef5ebb7c70992af23",
-        "explanation": "Inherited actual prior visual/body review; no new human/agent visual inspection claimed for this unchanged SVG."
-      },
-      "current_geometry_screenshot": {
-        "path": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-C01.png",
-        "sha256": "0b07f633fc6a5925f2e7360cbc0af2800d6b50d5bdfba4834921ec70e827d3cc",
-        "evidence_scope": "Current Chrome geometry/QC; distinct from the visual inspection screenshot where inherited."
+      "prior_review": {
+        "commit": "fb89c01275875651bd0b3ef8cd78d1e0c3ab2ebe",
+        "sha256": "69b2305e12bc7939ac179fc0e359bc9d87f280ec3fde0c2aab35b24d188d4abf",
+        "screenshot_sha256": "164844d795e61cbbdcf7fbcc9d3d8e2a323be3376d218a4ef5ebb7c70992af23"
       }
     },
     {
@@ -3147,182 +2823,38 @@
     {
       "id": "TD-AP07",
       "path": "visuals/course/TD-AP07.svg",
-      "sha256": "d3217afc4400e11d3a0438d54c4935e29a3db91acbcbdf27af0e33230b4cd324",
+      "sha256": "f336d105f9362e5c89b3d5d96147f3a040748453991f0778679d7bc975313eb1",
+      "screenshot_sha256": "e2a50dfec930d4a3dece9e17bbb2429f3f10ff3f70ef10629f2b17b006d47c4b",
       "visual_inspected": true,
       "body_checked": true,
       "verdict": "PASS",
       "findings": [],
-      "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/course/TD-AP07.svg",
-      "screenshot": "output/svg-release-20261027-polish/screenshots-before/visuals__course__TD-AP07.png",
-      "screenshot_sha256": "711ab042190e75d67d254ab1c5dfd64afb0289e36f475c6d740052307e57753d",
-      "render_input_sha256": "e122230c3bf0c5ff1f1c5ef7cc0f16973d6b5682819951e0c48c2bd336f128ba",
-      "dimensions": {
-        "width": 1600,
-        "height": 3073
-      },
-      "inspection_method": "view_image最新完整PNG及1600px全宽、120px重叠裁块；从顶部到图例全部实际查看。",
-      "inspected_regions": [
-        {
-          "top": 0,
-          "height": 1550
-        },
-        {
-          "top": 1430,
-          "height": 1550
-        },
-        {
-          "top": 2860,
-          "height": 213
-        }
-      ],
-      "inspected_crops_match_current_png": true,
-      "batch_binding_checked": {
-        "candidate_sha": true,
-        "render_input_sha": true
-      },
-      "source_refs_checked": [
+      "visual_check_summary": "左右两组编号路径将资源走势与清理回执分开，负载比例和 SLO 拐点的说明完整，没有压住连线。",
+      "body_check_summary": "固定负载和版本。缓存上限、对象类型与清理回执用于区分候选，条件中途变化使结论作废，区间跨零并不能证明无泄漏。",
+      "previous_finding_check": null,
+      "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/course/TD-AP07.svg",
+      "screenshot": "output/svg-copy-release-20261201/screenshots/visuals__course__TD-AP07.png",
+      "checked_sources": [
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-3.json",
           "locator": "TD-AP07 / AP07 Project lab：八小时 soak 的慢变量证据",
-          "quote": "上升后平台要结合缓存上限和对象类型判断。",
-          "source_sha256": "dc88904f97e29a0b3a02eae67e65856d27a91499265b7284275926e1019eb9c8"
+          "quote": "上升后平台要结合缓存上限和对象类型判断。"
         },
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-3.json",
           "locator": "TD-AP07 / AP07 验收标准",
-          "quote": "中途变更会使本轮结论失效。",
-          "source_sha256": "dc88904f97e29a0b3a02eae67e65856d27a91499265b7284275926e1019eb9c8"
+          "quote": "中途变更会使本轮结论失效。"
         },
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-3.json",
           "locator": "TD-AP07 / 完成标准与停止条件",
-          "quote": "区间跨 0 只说明未测出增长，不得单独写成「无泄漏」。",
-          "source_sha256": "dc88904f97e29a0b3a02eae67e65856d27a91499265b7284275926e1019eb9c8"
+          "quote": "区间跨 0 只说明未测出增长，不得单独写成「无泄漏」。"
         }
       ],
-      "body_check_summary": "重新读取Project lab、验收标准及三段停止条件正文。固定版本、workload、资源与窗口；趋势、首中尾差分和cleanup联合支持候选；上升后平台仍检查缓存上限，有正斜率也只形成需复验候选。观测不足为证据不足，区间跨零不等于无泄漏；中途部署/重启/扩缩容使本轮结论失效。图保留合成slope、目标运行时重新定合同与production soak NOT_RUN，九条连接均符合这些判据。",
-      "visual_check_summary": "已实际view_image最新全图及三幅1600px全宽重叠裁块，覆盖3073px全高。01趋势、02快照、03cleanup由不变条件分别控制；04趋势趋稳和05快照有界性独立进入平台期；06趋势正斜率、07增长对象和08回收失败线索独立进入泄漏候选。04/05与06/07/08无原先同色贴行混接，交点有跨线桥并可按端口配对。09条件改变独立红轨进入实验污染，不混入候选证据。文字层次与条件可读，图长未造成关系不清，原P2已消除，未发现新的P1/P2。",
-      "prior_findings": [
-        {
-          "severity": "P2",
-          "issue": "平台期与泄漏候选的证据线同色交叉，关键条件贴近交点。",
-          "resolved": true,
-          "current_evidence": "R3实际看图确认：平台期04/05、泄漏06/07/08及污染09分别走独立轨道和端口；原趋势→泄漏与快照→平台的同色交点已用分轨和跨线桥消歧，红色污染线也独立。",
-          "review_round": 1
-        },
-        {
-          "review_round": 2,
-          "severity": "P2",
-          "issue": "趋势→泄漏和快照→平台两条同色证据线仍相交并贴行，平台/泄漏的核心条件归属不清。",
-          "original_evidence": "当前A区资源与任务趋势、首中尾快照差分的下方，“稳态持续正斜率”对应的趋势→泄漏紫线与“检查有界性”对应的快照→平台紫线相交，并在两候选卡上方近乎共享一段水平走廊；无编号端口或跨线桥。右侧条件改变红线已外移，但未消除这个核心同色交点。",
-          "resolved": true,
-          "current_evidence": "R3实际看图确认：平台期04/05、泄漏06/07/08及污染09分别走独立轨道和端口；原趋势→泄漏与快照→平台的同色交点已用分轨和跨线桥消歧，红色污染线也独立。"
-        }
-      ],
-      "body_snapshot": {
-        "path": "docs/svg-redesign-2026-10-26/body-sources/course-3.json",
-        "sha256": "dc88904f97e29a0b3a02eae67e65856d27a91499265b7284275926e1019eb9c8",
-        "id": "TD-AP07",
-        "title": "Agent 连续运行几天后变慢：区分缓存、漂移和资源泄漏"
-      },
-      "round_2_binding": {
-        "sha256": "1896b09a07445205b56d3da54910a65d46a5fd499449e9a125a7c2b908675c06",
-        "screenshot_sha256": "b184e6b2837e8bc095d63fc460cb5046170e0115e64be5ac649bea38e2ce69de",
-        "verdict": "REWORK",
-        "report": "docs/svg-redesign-2026-10-26/release-review/round-2/course-3.json"
-      },
-      "connection_checks": [
-        {
-          "port": "01",
-          "from": "contract",
-          "to": "trend",
-          "label": "固定条件持续采样",
-          "kind": "control",
-          "visually_matched": true
-        },
-        {
-          "port": "02",
-          "from": "contract",
-          "to": "snapshots",
-          "label": "分窗口快照",
-          "kind": "control",
-          "visually_matched": true
-        },
-        {
-          "port": "03",
-          "from": "contract",
-          "to": "cleanup",
-          "label": "固定回收观察",
-          "kind": "control",
-          "visually_matched": true
-        },
-        {
-          "port": "04",
-          "from": "trend",
-          "to": "plateau",
-          "label": "观察到趋稳",
-          "kind": "evidence",
-          "visually_matched": true
-        },
-        {
-          "port": "05",
-          "from": "snapshots",
-          "to": "plateau",
-          "label": "检查有界性",
-          "kind": "evidence",
-          "visually_matched": true
-        },
-        {
-          "port": "06",
-          "from": "trend",
-          "to": "leak",
-          "label": "稳态持续正斜率",
-          "kind": "evidence",
-          "visually_matched": true
-        },
-        {
-          "port": "07",
-          "from": "snapshots",
-          "to": "leak",
-          "label": "增长对象证据",
-          "kind": "evidence",
-          "visually_matched": true
-        },
-        {
-          "port": "08",
-          "from": "cleanup",
-          "to": "leak",
-          "label": "回收失败线索",
-          "kind": "evidence",
-          "visually_matched": true
-        },
-        {
-          "port": "09",
-          "from": "contract",
-          "to": "invalid",
-          "label": "条件中途改变",
-          "kind": "risk",
-          "visually_matched": true
-        }
-      ],
-      "inspected_at_utc": "2026-10-27T00:16:13.954213+00:00",
-      "evidence_origin": {
-        "review_round": 3,
-        "carried_forward": false,
-        "latest_png_and_full_width_crops_actually_viewed": true
-      },
-      "review_inheritance": {
-        "mode": "UNCHANGED_SVG_AND_SPEC",
-        "source_report": "round-3/course-3.json",
-        "source_report_sha256": "f30ce98a6b3340e1aa5e7857d274f9b2bec5058edf9c01ba1803f84a9bac9132",
-        "svg_sha256_verified": "d3217afc4400e11d3a0438d54c4935e29a3db91acbcbdf27af0e33230b4cd324",
-        "original_screenshot_sha256_verified": "711ab042190e75d67d254ab1c5dfd64afb0289e36f475c6d740052307e57753d",
-        "explanation": "Inherited actual prior visual/body review; no new human/agent visual inspection claimed for this unchanged SVG."
-      },
-      "current_geometry_screenshot": {
-        "path": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-AP07.png",
-        "sha256": "13aca1edd4596ae6a6637d34692b0e6ba64bb06a1a3d7701e2595837269a8eca",
-        "evidence_scope": "Current Chrome geometry/QC; distinct from the visual inspection screenshot where inherited."
+      "prior_review": {
+        "commit": "fb89c01275875651bd0b3ef8cd78d1e0c3ab2ebe",
+        "sha256": "d3217afc4400e11d3a0438d54c4935e29a3db91acbcbdf27af0e33230b4cd324",
+        "screenshot_sha256": "711ab042190e75d67d254ab1c5dfd64afb0289e36f475c6d740052307e57753d"
       }
     },
     {
@@ -3413,5 +2945,6 @@
         "evidence_scope": "Current Chrome geometry/QC; distinct from the visual inspection screenshot where inherited."
       }
     }
-  ]
+  ],
+  "inheritance_baseline_commit": "fb89c01275875651bd0b3ef8cd78d1e0c3ab2ebe"
 }

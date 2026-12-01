@@ -50,6 +50,16 @@ const servingActions: Record<ServingPageId, string> = {
   "TD-C01": "把岗位自评绑定可复验作品",
 };
 
+const servingSectionStem: Record<ServingPageId, string> = {
+  "TD-A01": "生成请求与版本指纹",
+  "TD-A02": "流式与工具协议",
+  "TD-A03": "延迟、吞吐与成本",
+  "TD-A04": "到达模型与容量",
+  "TD-A05": "Queue、GPU 与 KV 瓶颈",
+  "TD-A06": "重试预算与降级",
+  "TD-C01": "岗位迁移与作品证据",
+};
+
 // Wave 3 learner-facing expansion: each page uses its own worked example and
 // transfer checklist. These paragraphs are deliberately not shared scaffolding.
 const wave3Expansion: Record<string, string[]> = {
@@ -72,7 +82,7 @@ const wave3Expansion: Record<string, string[]> = {
     "练习复盘：把一个浮动模型别名拆成四次调用记录，分别标出客户端可见、网关可见、供应商不可见和推断所得字段。对每个字段写“能否复现、由谁负责、缺失时怎么停”。如果学员只能写出一个总版本号，说明尚未理解生成服务的组合版本；应回到 Prompt、Schema、Tool 和采样层逐项补证。",
     "反例拆解：状态码、响应时间和非空文本都通过时，报告看似完整，却没有回答“这次回答由哪一个组合产生”。将 model_alias 固定而 Prompt hash 漂移，会造成测试结果无法比较；将内部 revision 猜成 v7，会把推断冒充证据。学员要把两种错误分别标成可观测性缺口和越界陈述，并写出阻断动作。",
     "交付检查：Manifest 至少包含输入脱敏标识、请求时间、request_id、协议版本、模型别名、Prompt/Schema/Tool hash、采样参数、区域、错误类别、retryable、owner 和证据级别。缺一个字段不能直接补默认值；必须说明字段不可见、采集失败或尚未执行，并把 UNKNOWN 传播到结论。",
-    "复用路径：拿这张五层表去评审一个客服、代码生成或文档摘要接口时，只替换业务场景和 Oracle，不复制结论。先列协议共同项，再列生成新增项，最后逐项检查行为、成本与可靠性是否有真实 owner；这样模板是结构复用，不是把退款例子伪装成通用答案。",
+    "复用路径：拿这张五层表去评审一个客服、代码生成或文档摘要接口时，只替换业务场景和 Oracle，不复制结论。先列协议共同项，再列生成新增项，最后逐项检查行为、成本与可靠性是否有真实 owner；这样可以复用模板结构，不能把退款例子伪装成通用答案。",
     "小结练习：面对接口 200 但答案不稳定的问题，先收集五次相同输入的 request_id 和版本指纹，再判断是行为分布、路由漂移、Prompt 漂移还是字段不可见。每种候选都要有最小检查、阻断条件和修复后重放动作；如果只能说模型有随机性，说明还没有建立可审计测试面。",
   ],
   "TD-A02": [
@@ -92,7 +102,7 @@ const wave3Expansion: Record<string, string[]> = {
     "可观察工件：交付公式卡、原始事件 CSV、机器可读重算报告和一张分母审计表。审查者随机删除一条失败费用或一个质量标记，报告应立即显示 Goodput 或单位成功成本变化；如果删除字段仍然不影响结论，说明指标 Oracle 没有真正消费证据。",
     "练习复盘：先给出五条请求的事件表，其中一条首 Token 缺失、一条质量失败、一条重试两次。学习者必须说明哪些行能进入 TTFT 分位数、哪些行仍进入 Goodput 分母、失败费用如何摊入 cost_per_success。再将聊天和批处理分开切片，解释为什么同一个 p95 在不同 Token 分布下不能直接比较。",
     "迁移审查：当真实系统只返回总耗时而没有 Token 事件时，报告必须把 TPOT、ITL 和 prefill/decode 拆分标为 UNKNOWN，并提出最小新增采集字段。不能用采样估算填补缺失字段后宣称已完成指标建设；采集改动、数据保留和隐私 owner 都要进入迁移清单。",
-    "指标推导：TTFT 关注请求到首 Token，TPOT 关注首末 Token 间生成速度，ITL 关注相邻 Token 间隔；三者分别暴露排队/prefill、decode 长尾和流式抖动。Goodput 不是“完成数除以时间”，而是满足质量、安全、完整性与 SLO 的成功数除以所有计划到达；cost_per_success 必须把失败和重试放回分子。",
+    "指标推导：TTFT 关注请求到首 Token，TPOT 关注首末 Token 间生成速度，ITL 关注相邻 Token 间隔；三者分别暴露排队/prefill、decode 长尾和流式抖动。Goodput 按满足质量、安全、完整性与 SLO 的成功数除以所有计划到达计算，不能按“完成数除以时间”计算；cost_per_success 必须把失败和重试放回分子。",
     "切片练习：把短问答、长文档、工具调用和拒答分成四个 slice，分别记录 Token 长度、质量失败、重试次数和费用。若只公布总 p95，读者无法知道长上下文是否拖慢所有用户；若只公布平均成本，异常重试会被稀释。学习者应在报告中同时保留总体值和风险切片，并解释分母变化。",
     "复用路径：把事件模型交给日志、Trace 或数据仓库团队时，先提供字段字典和重算 SQL/脚本，再由业务 owner 确认 quality_pass。采集系统只能提供事实，不能自动决定“可接受”；指标门禁需要指定时间窗、样本量、缺失策略和人工风险接受者，避免 dashboard 颜色代替决策。",
     "小结练习：写一份指标审查单，逐项回答测量起点、测量终点、分母、切片、失败归属、重试归属、缺失处理和 owner。让另一名同学只看原始事件重算一次，再比较两份结果；若公式、分母或切片不同，先修定义卡再谈性能趋势。",
@@ -102,8 +112,8 @@ const wave3Expansion: Record<string, string[]> = {
     "迁移条件：迁移到真实压测前锁定 workload hash、输入/输出 Token 分布、缓存命中、到达率、并发、稳态时长、恢复窗口和停止条件。容量报告要把裸 RPS、SLO 合格吞吐和质量约束 Goodput 分开，并明确安全余量属于该版本、该流量切片，不能写成机器或供应商承诺。",
     "可观察工件：交付 workload Manifest、每级到达守恒表、阶梯曲线和停止/恢复记录。复盘者应能从计划到达数重新加总四类结果，并定位第一条 SLO 破坏发生在哪一级；若总数对不上，先修负载生成器或账本，不得继续解释拐点。",
     "练习复盘：将同一工作负载分别用 open-loop 和 closed-loop 运行，故意让响应时间在第三级翻倍。学习者要计算两种模型的实际到达数，并指出 closed-loop 为什么在系统变慢时自己减少压力。再把 dropped arrivals 从账本删除，要求写出被放大的 Goodput 与被掩盖的容量风险。",
-    "容量决策：安全余量不是一个固定百分比。学习者需依据质量失败、长上下文比例、恢复速度和成本上界说明余量来源，并把“继续加压”“停止并修复生成器”“回退到前一级”三种动作绑定到不同证据。这样容量卡才是可执行决策，而不是一张漂亮曲线。",
-    "负载构造：不要只发固定 Hello Prompt。先统计输入/输出 Token 分布、工具比例、缓存命中、请求优先级和质量风险，再用 workload hash 固定样本。短请求会掩盖 prefill，长请求会放大 KV，工具请求会把下游等待算进服务时间；每种人口都要有独立的 SLO 和 Goodput 口径。",
+    "容量决策：安全余量不是一个固定百分比。学习者需依据质量失败、长上下文比例、恢复速度和成本上界说明余量来源，并把“继续加压”“停止并修复生成器”“回退到前一级”三种动作绑定到不同证据。这样容量卡才能支持可执行决策，不能只展示漂亮曲线。",
+    "负载构造：不要只发固定 Hello Prompt。先统计输入/输出 Token 分布、工具比例、缓存命中、请求优先级和质量风险，再用 workload hash 固定样本。短请求会掩盖 prefill，长请求会放大 KV，工具请求会把下游等待算进服务时间；每类请求都要有独立的 SLO 和 Goodput 口径。",
     "守恒推演：第三级计划 100 个到达，完成 62、失败 8、dropped 20、queued 10 才是完整账本。若只写完成 62，或把 dropped 从分母删掉，容量曲线会看起来更漂亮但完全不可用于容量决策。学习者要在每级结束后先验算守恒，再判断是否达到稳态，最后才允许计算拐点。",
     "复用路径：把阶梯实验交给真实环境前，先让平台 owner 审核停止条件和恢复窗口，数据 owner 审核脱敏与成本，业务 owner 审核质量切片。只有三者都确认，才能把 fixture 的实验设计迁移为受控压测；本页数字仍然不代表硬件能力、供应商限额或生产 SLA。",
     "小结练习：对每个容量级别写继续、停止、回退三种决策，并绑定到到达守恒、Goodput、SLO、成本和恢复证据。遇到 queued 长时间不归零时不能只等结果，应检查负载发送器、账本完整性和停止条件是否生效。",
@@ -115,7 +125,7 @@ const wave3Expansion: Record<string, string[]> = {
     "练习复盘：准备四条相同总时长但阶段分解不同的 Trace：排队长、prefill 长、decode 长、工具长。学习者必须分别给出首个检查、支持证据、反证和最小修复；若只凭 GPU 利用率选择 GPU，判定为相关性误判。然后用一次只改到达率的对照，验证哪条假设被推翻。",
     "交接规则：当托管平台不提供 queue 或 KV 指标时，诊断报告不能把空白当成零。应记录缺失字段、请求平台补充的字段、临时替代信号及其误差风险，并把“不能定位”作为可交付结论。只有补齐 trace/profiler 后，才可把候选根因升级为 owner 的修复任务。",
     "阶段判别：TTFT 高而 TPOT 稳，优先排 Queue 或 Prefill；TTFT 稳而 TPOT/ITL 高，优先排 Decode；显存逼近上限且 eviction 增加，才有 KV 证据；模型 span 正常而总时长高，才看工具或下游。每次判别都要保存支持与反证，不能因为 GPU 利用率高就跳过队列检查。",
-    "实验记录：假设 H1 是 Queue，改变到达率；H2 是 Prefill，改变输入长度；H3 是 Decode，改变输出长度或 batch；H4 是 KV，改变长上下文并发。一次只改变一个变量，保留不变项、预期信号、实际信号、结论和回滚；若预期信号不变，结论是推翻候选而不是实验失败。",
+    "实验记录：假设 H1 是 Queue，改变到达率；H2 是 Prefill，改变输入长度；H3 是 Decode，改变输出长度或 batch；H4 是 KV，改变长上下文并发。一次只改变一个变量，保留不变项、预期信号、实际信号、结论和回滚；若预期信号不变，应判定候选假设被推翻，不能将其视为实验失败。",
     "复用路径：把症状分流表接入值班流程时，告警必须携带 request_id、TTFT/TPOT、Token 数、queue/prefill/decode span 和版本信息。缺少关键字段的告警先进入 observability backlog，不能直接升级为扩容工单；这样减少误扩容，也能把平台可观测性缺口变成明确的工程任务。",
     "小结练习：给四个候选根因各写一条反证：Queue 反证是低到达率下 queue_time 仍低却 TTFT 高；Prefill 反证是输入长度不变而 prefill 不变；Decode 反证是 TPOT 稳定；KV 反证是无 eviction/preemption。诊断树必须能记录反证，否则只是按关键词猜答案。",
   ],
@@ -134,7 +144,7 @@ const wave3Expansion: Record<string, string[]> = {
 
 const wave3Extra: Record<string, string[]> = {
   "TD-A02": [
-    "协议评审工件：在状态机旁边增加事件字段字典，写清 event_id、sequence、request_id、task_id、tool_name、idempotency_key、finish_reason 和 error_class 的来源、允许为空的条件及保留时间。评审者先用非法顺序、重复回调、缺少结束事件和权限变更四个 mutation 逐项打红，再检查 repair 是否恢复唯一终态；这样协议检查可以被另一个项目直接复用，而不是只复述 SSE 概念。",
+    "协议评审工件：在状态机旁边增加事件字段字典，写清 event_id、sequence、request_id、task_id、tool_name、idempotency_key、finish_reason 和 error_class 的来源、允许为空的条件及保留时间。评审者先用非法顺序、重复回调、缺少结束事件和权限变更四个 mutation 逐项打红，再检查 repair 是否恢复唯一终态；这样另一个项目就能直接复用协议检查，不能只复述 SSE 概念。",
     "学习迁移：如果换成 RAG 或 Agent，过程仍然分为检索请求、候选文档、重排、生成、工具和异步回调，只是状态名不同。学员要把每个状态的输入、输出、超时、取消、重试和副作用写入同一张表，并标出哪些字段来自系统事实、哪些只是模型候选。没有过程证据时，最终答案再完整也只能保持 UNKNOWN。",
     "逐步演练：第一遍只验证 SSE 事件 reducer，输入一条正常序列和一条缺失 completed 的序列；第二遍加入 Structured Schema 合法但业务字段矛盾的样例；第三遍让工具请求在授权后超时，比较“重新执行”和“查询幂等状态”两种结果；第四遍让异步回调重复或乱序，检查 task_id、签名和唯一终态。每遍都保存输入 hash、预期红点、实际红点与修复后的重放结果，不能只截一张最终页面。",
     "新人复用时的最低标准：任何新协议至少有正常、取消、超时、重复、部分失败五类样例；每类样例至少有一个过程断言、一个终态断言和一个用户提示。只断言最终文本的用例归为低价值 smoke，不得作为流式、工具或异步可靠性证据。",
@@ -149,7 +159,7 @@ const wave3Extra: Record<string, string[]> = {
     "手算检查：一条请求在 t=0 到达、t=120 结束排队、t=400 收到首 Token、t=1400 收到最后 Token，共 101 个输出 Token；另一条请求首 Token 缺失但最终失败。学员应明确第一条 TTFT=280ms、TPOT 按 100 个间隔计算，第二条不能进入成功延迟分位数却仍进入 Goodput 到达分母。这个小例子用来检查起点、终点、Token 间隔和失败分母是否真正理解。",
     "质量与性能分离：如果输出格式正确但事实错误，不能因为 TTFT 和 TPOT 达标就计入 Goodput；如果答案正确但安全策略拒绝，业务 owner 也不能擅自计为成功。页面工件要并列记录 latency_pass、quality_pass、safety_pass、completeness_pass 和 cost_attempt，说明哪个条件阻断了单位成功成本。",
     "统计复盘：同一 p95 可能来自少量极慢请求，也可能来自大量长上下文请求；必须同时查看样本数、分布、缺失比例和风险切片。若只保留一个百分位数，后续无法区分系统变慢、工作量变大还是失败被排除。学习者应把原始事件、聚合 SQL、过滤条件和图表一起归档，确保另一个人能从分母复算结论。",
-    "指标落地：先给每个字段指定采集点和保留时长，再给每个公式指定 owner、质量条件和停止动作。指标平台不能自行猜测缺失 Token 或失败质量；缺失就显示 UNKNOWN，质量评测过期就阻断 Goodput。这样指标定义卡可以被研发、测试、数据和业务共同评审，而不是只在仪表盘里展示一个数字。",
+    "指标落地：先给每个字段指定采集点和保留时长，再给每个公式指定 owner、质量条件和停止动作。指标平台不能自行猜测缺失 Token 或失败质量；缺失就显示 UNKNOWN，质量评测过期就阻断 Goodput。这样研发、测试、数据和业务就能共同评审指标定义卡，不能只在仪表盘里展示一个数字。",
     "完整练习：从原始事件创建一张逐请求核对表，列出 arrival、queue_end、first_token、token_events、last_token、finish_reason、quality_pass、safety_pass、retry_count 和 cost_attempt。对正常、截断、拒答、超时、重试成功、质量失败六类请求分别计算哪些指标可用、哪些指标必须排除、哪些记录仍进入 Goodput 分母。再把结果按短请求、长上下文、工具调用切片，说明为什么总体 p95 或平均成本不能替代风险切片。",
     "指标工程复盘：如果事件流缺少 first_token，就只能报告总耗时和缺失原因；如果 output_tokens 为 1，TPOT 分母不能出现除零；如果请求重试后成功，原始失败尝试仍要进入成本，不能只保留最后一次。学习者应为每个异常写校验规则、错误提示和修复责任，让指标脚本在数据坏时先阻断而不是静默给出数字。",
   ],
@@ -160,8 +170,8 @@ const wave3Extra: Record<string, string[]> = {
     "负载变更纪律：改变输出 Token 分布等同于改变工作量，改变缓存命中率等同于改变服务路径，改变工具比例等同于引入下游瓶颈；任何一项都必须新建 workload hash。学习者要在差异表中列出旧值、新值、预期影响和实际影响，避免把不同实验拼成一条虚假的容量趋势。",
     "容量复盘：当某一级 Goodput 下降时，先区分是质量门禁变严、请求被 dropped、队列未排空、Token 工作量变大还是服务本身变慢。每种解释都要对应一条账本字段和一个对照实验；若缺少字段，容量结论保持 UNKNOWN。这样“容量下降”不会被误报成单纯吞吐下降，也能避免无证据扩容。",
     "容量报告验收：复核者随机抽取一级压测，读取 workload hash、计划到达和四类结果，独立重算 Goodput 与 SLO breach。若与报告不一致，先标记账本或聚合逻辑缺陷；不能通过调整图表范围、隐藏 dropped 或删除失败行来“修复”趋势。验收通过后才可进入下一等级，保持逐级加压的可解释性。",
-    "完整练习：设计一个五级阶梯，分别说明每级到达率、稳态时长、warm-up、排空窗口、停止条件和恢复条件。为每级构造短聊天、长报告和工具请求人口，并保持 workload hash 可追踪。运行后先验证 planned=completed+failed+dropped+queued，再判断 SLO、Goodput、质量和成本是否满足；如果第三级开始 queue 不归零，必须停止并记录恢复失败，而不是继续追求更高裸 RPS。最后用 open-loop 与 closed-loop 对照解释 coordinated omission，并写出该实验不能证明的真实硬件或生产结论。",
-    "容量解释复盘：一个级别的平均延迟下降可能只是发送器因变慢而自动减压，也可能是长请求比例减少；因此每级必须比较实际到达、Token 工作量、人口比例和排队排空时间。学习者要把“容量增加”“负载变轻”“统计口径改变”三种解释分开，并为每种解释指定下一次实验，避免把图表变化直接写成系统升级效果。",
+    "完整练习：设计一个五级阶梯，分别说明每级到达率、稳态时长、warm-up、排空窗口、停止条件和恢复条件。为每级构造短聊天、长报告和工具请求三类负载，并保持 workload hash 可追踪。运行后先验证 planned=completed+failed+dropped+queued，再判断 SLO、Goodput、质量和成本是否满足；如果第三级开始 queue 不归零，必须停止并记录恢复失败，而不是继续追求更高裸 RPS。最后用 open-loop 与 closed-loop 对照解释 coordinated omission，并写出该实验不能证明的真实硬件或生产结论。",
+    "容量解释复盘：一个级别的平均延迟下降可能只是发送器因变慢而自动减压，也可能是长请求比例减少；因此每级必须比较实际到达、Token 工作量、请求类型比例和排队排空时间。学习者要把“容量增加”“负载变轻”“统计口径改变”三种解释分开，并为每种解释指定下一次实验，避免把图表变化直接写成系统升级效果。",
   ],
   "TD-A05": [
     "诊断工件：每个候选根因至少记录症状、直接证据、支持证据、反证、下一检查、单变量改变、预期信号、实际信号、修复动作和复跑结果。若 queue_time、prefill_time、decode_time 不能加总到总时延，先修 trace 采集；若 GPU 饱和但 queue 占比更高，GPU 只能作为伴随信号。这个账本让团队可以复盘错误假设，而不是只保留最终猜测。",
@@ -276,7 +286,7 @@ const contracts: PageContract[] = [
   {
     id: "TD-C01", moduleId: "TD-M10", title: "传统测试开发转向 AI 质量岗位，需要补哪些能力和作品", type: "项目", duration: "60 分钟",
     summary: "把传统测试能力映射到 Quality Engineering、AI Eval、开发者生产力和 Reliability/Platform，并用可复验工件完成自评。",
-    why: "工具清单和就业口号不能证明能力；职业迁移需要当前基线、目标岗位责任、能力差距、作品证据和明确的非承诺边界。",
+    why: "工具清单和就业口号不能证明能力；职业迁移需要当前基线、目标岗位责任、能力差距和作品证据，还要明确不承诺什么。",
     prerequisites: ["TD-A06", "TD-T12"], outcomes: ["选择可组合而非互斥的岗位路径", "完成带证据的能力自评", "设计不夸大成熟度的作品集"], artifact: "岗位路径图、能力自评 JSON、90 天计划与作品集证据表",
     control: "怎样把已有测试能力迁移到可验证的新责任，并用作品证明，而不承诺就业、薪资或某一岗位必然存在？",
     method: "先以 O*NET/SFIA/ISTQB/NIST 等职业与能力框架建立责任基线，再按风险设计、代码/数据、AI Eval、serving/可靠性、沟通治理五维自评；每个分数必须绑定 evidence_ref。",
@@ -293,6 +303,7 @@ const contracts: PageContract[] = [
 const technicalBlocks = (page: PageContract): TutorialBlock[] => {
   const id = page.id;
   const action = servingActions[id];
+  const section = servingSectionStem[id];
   const wave5 = id === "TD-C01" ? [
     "工作示例：把“我想转 AI 测试”改成可以审查的岗位决策。先列 AI 评测、在线服务可靠性、质量平台治理三条路径，为每条填写可承担的决定、最低工件、失败成本、组织负责人和 90 天复评；只有工具熟练度而没有独立判断依据时，仍属于在指导下执行。",
     "故障诊断：当 portfolio 评审者说“报告像模型摘要”，沿 Evidence→Inference→Unknown 回溯 raw input、fault、failed_oracle_ids、版本 hash、reviewer 和复评日期。缺一项就修证据链，不用术语或截图数量掩盖；修复后让另一名评审者仅凭 receipt 重建决定。",
@@ -311,24 +322,24 @@ const technicalBlocks = (page: PageContract): TutorialBlock[] => {
   return [
     ...(wave5.length ? [{ title: "用作品证据判断岗位方向", body: wave5 }] : []),
     ...(wave6.length ? [{ title: "从现有测试经验迁移到 AI 质量职责", body: wave6 }] : []),
-    { title: `${action}：用一个业务例子验证方法，并说明迁移条件`, body: [...wave3Expansion[id], ...(wave3Extra[id] ?? [])] },
-    { title: `${id} 专属责任四态与可复验证据`, body: [
-      `针对 ${id}，不要把“会压测/会看指标”当作成熟度。请将责任状态写成 guided-execution、independent-scoped-ownership、system-cross-team-leverage 或 strategy-governance-mentoring，并为本页绑定输入版本、${page.artifact}、命名 fault、独立 Oracle、失败动作和 reviewer。`,
+    { title: `${section}：业务案例与迁移条件`, body: [...wave3Expansion[id], ...(wave3Extra[id] ?? [])] },
+    { title: `${section}：四种责任状态与证据`, body: [
+      `针对 ${id}，${id === "TD-C01" ? "以下几节以 Serving 方向的作品验证为例。" : ""}不要把“会压测/会看指标”当作成熟度。请将责任状态写成 guided-execution、independent-scoped-ownership、system-cross-team-leverage 或 strategy-governance-mentoring，并为本页绑定输入版本、${page.artifact}、命名 fault、独立 Oracle、失败动作和 reviewer。`,
       "没有可打开的 evidence_ref 就保持 UNKNOWN；fixture-only 的 0/1/0 只证明测试资产能检测声明故障，不能升级成真实模型、供应商集成、从业者、学习者或 production 结论。",
     ], bullets: [
-      `先说明 ${page.control} 的 decision_rights 与必须升级的高风险决定，再运行同一 manifest。`,
+      `先回答本页的控制问题：${page.control}再说明 decision_rights 与必须升级的高风险决定，最后运行同一 manifest。`,
       "把实际输出、失败收据、复评日期和适用范围写入证据表；不要用吞掉 fault 或修改 expected 换绿。",
       "迁移到真实 serving 前重新锁定模型、流量、硬件、阈值、owner、回滚和边界；本页数字不可外推。",
     ] },
-    { title: `${action}：从指标练习到可复用 Serving 实验`, body: [
-      `不要从“压出多少 QPS”开始。先写 ${page.control} 的场景、错误成本、到达人口、模型/Prompt/硬件版本和停止条件；再把每一条结论绑定 raw event、独立 Oracle、Metric Card、owner 与失败动作。${page.scenario} 只用于说明方法，不代表任何供应商或生产系统。`,
+    { title: `${section}：可复用实验的输入与边界`, body: [
+      `不要从“压出多少 QPS”开始。先回答本页的控制问题：${page.control}再写清场景、错误成本、请求总体（arrival population）、模型/Prompt/硬件版本和停止条件；再把每一条结论绑定 raw event、独立 Oracle、Metric Card、owner 与失败动作。${page.scenario}这一场景只用于说明方法，不代表任何供应商或生产系统。`,
       `一轮可复用实验必须保留 baseline、单一 fault、repair、重放命令、输入 hash、失败字段、时间/成本分母和 UNKNOWN 清单。若看不到队列、Token、工具副作用、质量约束或回退原因，就不能把漂亮的均值升级成性能、可靠性或经济性结论。`,
       `迁移到真实环境时，重新确认 API/SDK、模型别名与内部版本、流量分布、数据隐私、GPU/队列、阈值、owner、回滚和审批；模型、integration、practitioner、learner、live、production 在本页均保持 NOT_RUN，直到对应证据门禁执行。`,
     ] },
     { title: action, body: [page.control, page.method, page.oracle] },
-    { title: `${action}：把协议和决策写成可检查模型`, body: [page.protocol], technical: { kind: "pseudocode", content: `BASELINE(${id})\n  verify page manifest and versioned input\nFAULT(${id})\n  apply only the declared mutation\n  require the target Oracle to fail\nREPAIR(${id})\n  restore implementation, not the Oracle`, verification: `运行 ${id} 的 cycle，实际子步骤必须为 0/1/0；检查 evidence/${id}/ 下四份报告。`, implementationPath: `${bundle}/scripts/serving_lab.py` }, expected: page.repair },
-    { title: `${action}：版本化 Prompt/Eval/Mutation`, body: [`本页 Prompt 只解决“${page.control}”`, `Critic 以“${page.oracle}”为专业审查点；UNKNOWN、NOT_RUN 和禁止事项不可由模型改写。`], technical: { kind: "prompt", content: promptBody(`${bundle}/prompts/${id}/task-v1.md`), version: "1.0.0", promptPath: `${bundle}/prompts/${id}/task-v1.md`, manifestPath: `${bundle}/prompts/${id}/manifest.json`, inputFixturePath: `${bundle}/fixtures/${id}-input.json`, outputSchemaPath: `${bundle}/schemas/${id}-output.schema.json`, evaluationPath: `${bundle}/evals/${id}-eval.json` }, expected: page.id === "TD-A05" ? "Queue/GPU/KV 的模型与集成均 NOT_RUN；版本化 Prompt 包只通过确定性 schema/eval/mutation 夹具，不能替代 profiler 或 trace。" : "模型为 NOT_RUN；版本化 Prompt 包只通过确定性 schema/eval/mutation 夹具。" },
-    { title: `${action}：重放 0 → 1 → 0`, body: [page.failure, page.repair, page.boundary], technical: { kind: "command", content: `python3 scripts/serving_lab.py --manifest manifests/${id}.json --mode cycle`, manifestPath: `${bundle}/manifests/${id}.json`, stepId: "cycle", workingDirectory: bundle, expectedExitCode: 0, expectedArtifacts: [`evidence/${id}/baseline.json`, `evidence/${id}/fault.json`, `evidence/${id}/repair.json`, `evidence/${id}/cycle.json`] }, expected: page.id === "TD-A05" ? "该页 cycle 外层退出 0，内部仍严格为 0/1/0；fault 退出 1 只证明瓶颈归因门禁能拦截错误 GPU 结论。" : "cycle 自身退出 0，内部实际退出码严格为 0/1/0；fault 退出 1 是检测力证据。" },
+    { title: `${section}：协议与决策模型`, body: [page.protocol], technical: { kind: "pseudocode", content: `BASELINE(${id})\n  verify page manifest and versioned input\nFAULT(${id})\n  apply only the declared mutation\n  require the target Oracle to fail\nREPAIR(${id})\n  restore implementation, not the Oracle`, verification: `运行 ${id} 的 cycle，实际子步骤必须为 0/1/0；检查 evidence/${id}/ 下四份报告。`, implementationPath: `${bundle}/scripts/serving_lab.py` }, expected: page.repair },
+    { title: `${section}：版本化 Prompt/Eval/Mutation`, body: [`本页 Prompt 只解决“${page.control}”`, `Critic 以“${page.oracle}”为专业审查点；UNKNOWN、NOT_RUN 和禁止事项不可由模型改写。`], technical: { kind: "prompt", content: promptBody(`${bundle}/prompts/${id}/task-v1.md`), version: "1.0.0", promptPath: `${bundle}/prompts/${id}/task-v1.md`, manifestPath: `${bundle}/prompts/${id}/manifest.json`, inputFixturePath: `${bundle}/fixtures/${id}-input.json`, outputSchemaPath: `${bundle}/schemas/${id}-output.schema.json`, evaluationPath: `${bundle}/evals/${id}-eval.json` }, expected: page.id === "TD-A05" ? "Queue/GPU/KV 的模型与集成均 NOT_RUN；版本化 Prompt 包只通过确定性 schema/eval/mutation 夹具，不能替代 profiler 或 trace。" : "模型为 NOT_RUN；版本化 Prompt 包只通过确定性 schema/eval/mutation 夹具。" },
+    { title: `${section}：重放 0 → 1 → 0`, body: [page.failure, page.repair, page.boundary], technical: { kind: "command", content: `python3 scripts/serving_lab.py --manifest manifests/${id}.json --mode cycle`, manifestPath: `${bundle}/manifests/${id}.json`, stepId: "cycle", workingDirectory: bundle, expectedExitCode: 0, expectedArtifacts: [`evidence/${id}/baseline.json`, `evidence/${id}/fault.json`, `evidence/${id}/repair.json`, `evidence/${id}/cycle.json`] }, expected: page.id === "TD-A05" ? "该页 cycle 外层退出 0，内部仍严格为 0/1/0；fault 退出 1 只证明瓶颈归因门禁能拦截错误 GPU 结论。" : "cycle 自身退出 0，内部实际退出码严格为 0/1/0；fault 退出 1 是检测力证据。" },
   ];
 };
 
@@ -365,16 +376,16 @@ export const aiServingCareerPages: TutorialPage[] = (contracts.map((page) => ({
   outcomes: page.outcomes,
   artifact: page.artifact,
   blocks: [
-    { title: `${servingActions[page.id]}：职业场景与失败代价`, body: [page.scenario, page.why] },
+    { title: `${servingSectionStem[page.id]}：场景与失败代价`, body: [page.scenario, page.why] },
     ...technicalBlocks(page),
     ...(servingDiagnosisBlocks[page.id] ? [servingDiagnosisBlocks[page.id]!] : []),
-    { title: `${servingActions[page.id]}：证据边界与迁移`, body: [page.boundary, page.id === "TD-C01" ? "岗位路径和自评只用于学习规划与作品复盘；任何招聘、晋升或薪资判断必须由具体组织基于当前岗位独立作出。" : page.id === "TD-A05" ? "迁移瓶颈诊断到真实 serving 前，必须重新取得 queue/prefill/decode trace、GPU/KV profiler、流量切片、阈值、owner、回滚和审批；本页 fixture 只演示如何推翻一个错误归因。" : "迁移到真实 serving 前必须重新锁定 API/SDK、模型、Prompt、硬件、流量、阈值、owner 和回滚；fixture 数值不得外推."], warning: page.boundary },
+    { title: `${servingSectionStem[page.id]}：证据边界与迁移`, body: [page.boundary, page.id === "TD-C01" ? "岗位路径和自评只用于学习规划与作品复盘；任何招聘、晋升或薪资判断必须由具体组织基于当前岗位独立作出。" : page.id === "TD-A05" ? "迁移瓶颈诊断到真实 serving 前，必须重新取得 queue/prefill/decode trace、GPU/KV profiler、流量切片、阈值、owner、回滚和审批；本页 fixture 只演示如何推翻一个错误归因。" : "迁移到真实 serving 前必须重新锁定 API/SDK、模型、Prompt、硬件、流量、阈值、owner 和回滚；fixture 数值不得外推."], warning: page.boundary },
   ],
   practice: page.practice,
   completion: page.completion,
   sourceIds: page.sourceIds,
   evidenceBoundary: page.boundary,
-  architecture: { title: `${page.title} 证据链`, caption: `${page.control} 任一关键证据缺失时保持 UNKNOWN/BLOCKED。`, nodes: page.nodes },
+  architecture: { title: `${servingSectionStem[page.id]}证据链`, caption: `图中证据用于回答以下问题：${page.control}任一关键证据缺失时，保持 UNKNOWN/BLOCKED。`, nodes: page.nodes },
   materials: [
     { title: `${page.id} 输入夹具`, description: "版本化场景、批准假设与 fixture-only 数值。", href: `${bundle}/fixtures/${page.id}-input.json`, kind: "fixture", validation: "fixture-tested" },
     { title: `${page.id} 运行 Manifest`, description: "页级 owners、Oracle、fault、required files 和 0/1/0 步骤。", href: `${bundle}/manifests/${page.id}.json`, kind: "config", validation: "fixture-tested" },

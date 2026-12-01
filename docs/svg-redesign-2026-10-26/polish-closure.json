@@ -11,9 +11,16 @@
       "issue": "决策节点顶边八个入端口过密，编号识别较费力。",
       "suggested_fix": "加宽决策卡或把硬阻断端口与统计/责任证据分放两侧，给编号增加水平间隔。",
       "status": "CLOSED",
-      "reviewed_sha256": "b6ec2fc298064c728e13d619e7a1c12b76b0b5ece0d3c2bae1be4949003241da",
-      "screenshot_sha256": "1c656e8996dff2a53397c310113515584587b73b18921f4b0644a3ff7e3ea23b",
-      "closure_report": "polish/review-main-seven.json"
+      "reviewed_sha256": "ed78e65b2a9e171f380639f497ae5408f8d833061a1d12a0eb4bdd21a0dfe5ea",
+      "screenshot_sha256": "c48a0809b2746f5672f614683e3108ba78156683520237603f657ff8e6a2988e",
+      "closure_report": "modules-aliases.json",
+      "copy_release_recheck": {
+        "reviewed_at_utc": "2026-12-01T07:59:27.065Z",
+        "previous_reviewed_sha256": "b6ec2fc298064c728e13d619e7a1c12b76b0b5ece0d3c2bae1be4949003241da",
+        "previous_screenshot_sha256": "1c656e8996dff2a53397c310113515584587b73b18921f4b0644a3ff7e3ea23b",
+        "previous_closure_report": "polish/review-main-seven.json",
+        "verification": "原先密集的八个入端口已拆为 A1、A4 和 A5。A5 当前四个端口清晰，未复现原问题。"
+      }
     },
     {
       "id": "TD-T06",
@@ -24,8 +31,15 @@
       "suggested_fix": "在保持两个Runner并列的前提下，将输入卡片居中或减少A区宽度。",
       "status": "CLOSED",
       "reviewed_sha256": "255affcf2432f34822436efd3667b13bd5605a23277a2562bfaee5bc769e209d",
-      "screenshot_sha256": "82cc6ef38a0798da39f790a62d74be4a70d0688c1a9856aa6f26637eb3554a77",
-      "closure_report": "polish/review-course2.json"
+      "screenshot_sha256": "0dd92ab729c04aac52668ef21925188a4bfe73f13914228b87802b4fc2123c6f",
+      "closure_report": "course-2.json",
+      "copy_release_recheck": {
+        "reviewed_at_utc": "2026-12-01T07:59:27.065Z",
+        "previous_reviewed_sha256": "255affcf2432f34822436efd3667b13bd5605a23277a2562bfaee5bc769e209d",
+        "previous_screenshot_sha256": "82cc6ef38a0798da39f790a62d74be4a70d0688c1a9856aa6f26637eb3554a77",
+        "previous_closure_report": "polish/review-course2.json",
+        "verification": "对照上一版，上方候选卡仍居中，正常代码和相同候选两条支路分别占左右两侧，Runner 同行且宽度一致。原上半区右侧偏空的问题未复现。"
+      }
     },
     {
       "id": "TD-A02",
@@ -35,9 +49,16 @@
       "issue": "四协议与工具子流程均可追踪，但证据汇总的外轨路程较长。",
       "suggested_fix": "后续可用四列协议概览配单独工具放大图减少查线距离，保留当前明确编号。",
       "status": "CLOSED",
-      "reviewed_sha256": "8ae8786f2e742857d1bfef3e8cf30dde11460881650bb7aa2b2a40b0fd0e029b",
-      "screenshot_sha256": "d43a72aab816a0869bf38b07cd4e60946af8f551782b065d50ea4e33e26a0f4a",
-      "closure_report": "polish/review-course2.json"
+      "reviewed_sha256": "f4da23b40b0950e60e8f796e7397dac91fcc7d7430a9ca851c3dda0f81a13da2",
+      "screenshot_sha256": "b3ab54dc29b42983f9437d089fcab2a9cd099f0b395a90b14711aaabf1fc9341",
+      "closure_report": "course-2.json",
+      "copy_release_recheck": {
+        "reviewed_at_utc": "2026-12-01T07:59:27.065Z",
+        "previous_reviewed_sha256": "8ae8786f2e742857d1bfef3e8cf30dde11460881650bb7aa2b2a40b0fd0e029b",
+        "previous_screenshot_sha256": "d43a72aab816a0869bf38b07cd4e60946af8f551782b065d50ea4e33e26a0f4a",
+        "previous_closure_report": "polish/review-course2.json",
+        "verification": "对照上一版，账本和门禁用同号卡复用。A1 的 14–19 均在各协议列落地，A3 的 07、10、13 就近进账本，20、21 分别进门禁。旧跨多排汇总外轨没有回归。"
+      }
     },
     {
       "id": "TD-T10",
@@ -47,9 +68,16 @@
       "issue": "最终top-k与缺失原因的入边在局部贴近交叉，仍需沿色线追踪。",
       "suggested_fix": "将top-k蓝边走05上方独立通道，避免贴着红色miss汇入边。",
       "status": "CLOSED",
-      "reviewed_sha256": "6f92c26f9e69e5dab8b1055d8b30a20b2509585830416880e9256e71dce31b65",
-      "screenshot_sha256": "1d59d2ad6c8046a66940a642297f1f31959c04c20b4f2a111125f4c2e75ee094",
-      "closure_report": "polish/review-course2.json"
+      "reviewed_sha256": "85596cd041a6f4c5cb37afa8a82301b31487e0c48209b36fba0d4acd889c00cf",
+      "screenshot_sha256": "10481f6a6d39bdbd6d8cc1215e47b4e15caabeac9c2702c36ae5d22a530d8f02",
+      "closure_report": "course-2.json",
+      "copy_release_recheck": {
+        "reviewed_at_utc": "2026-12-01T07:59:27.065Z",
+        "previous_reviewed_sha256": "6f92c26f9e69e5dab8b1055d8b30a20b2509585830416880e9256e71dce31b65",
+        "previous_screenshot_sha256": "1d59d2ad6c8046a66940a642297f1f31959c04c20b4f2a111125f4c2e75ee094",
+        "previous_closure_report": "polish/review-course2.json",
+        "verification": "对照上一版，07「最终 top-k」垂直进入左列 Context，08「排序压出窗口」向右进入对应的缺失原因卡，10 从 Context 另向右处理组装丢失。旧入边贴近交叉没有回归。"
+      }
     },
     {
       "id": "TD-T12",
@@ -59,9 +87,16 @@
       "issue": "生成输出与无支撑交接支路仍有局部交叉。",
       "suggested_fix": "把05→07支路走左外缘后进入Handoff，避开生成输出分叉。",
       "status": "CLOSED",
-      "reviewed_sha256": "e2b687d04e6a1708c6ae1a19f2c9c35e0eab60a7516db5db0007886c16cf4bd3",
-      "screenshot_sha256": "6b8b852bd8d7761b11509d0253020f77f8a7f8f6914905fd636ce0d11233db22",
-      "closure_report": "polish/review-course2.json"
+      "reviewed_sha256": "bd8d306332aefc5f4826336737bddd3e8c3f1fe17b5abade0b7b5b0a25892f3f",
+      "screenshot_sha256": "93d9e971210668ab6455a6d86318ace021140aaf9994ddf9a5dfc6a92d89b70b",
+      "closure_report": "course-2.json",
+      "copy_release_recheck": {
+        "reviewed_at_utc": "2026-12-01T07:59:27.065Z",
+        "previous_reviewed_sha256": "e2b687d04e6a1708c6ae1a19f2c9c35e0eab60a7516db5db0007886c16cf4bd3",
+        "previous_screenshot_sha256": "6b8b852bd8d7761b11509d0253020f77f8a7f8f6914905fd636ce0d11233db22",
+        "previous_closure_report": "polish/review-course2.json",
+        "verification": "对照上一版，05「回答与引用」从 Generator 沿左列垂直下接 Faithfulness。07「无支撑或冲突」从下一层单独向右进 Handoff，04 则在 Retriever 同行另接 Handoff。旧生成输出与无支撑交接支路交叉没有回归。"
+      }
     },
     {
       "id": "TD-T15",
@@ -71,9 +106,16 @@
       "issue": "三层并列评测的跨列紫色证据线仍有一次交叉。",
       "suggested_fix": "使state与ledger各自分叉后沿外侧进入对应判据，减少同色交叉。",
       "status": "CLOSED",
-      "reviewed_sha256": "513562b55ba2b70282b5c565eb8e8d6bfd0928409ff6e8a7f1a5fd63133574c9",
-      "screenshot_sha256": "f953696e1661e009f3dd4a2486124ec5a3def137deb357dc7456bfe48c44b58f",
-      "closure_report": "polish/review-course2.json"
+      "reviewed_sha256": "ac6396baf32fec086da558b72a728c15d60afba3db264b3ec7821b42df01b8a0",
+      "screenshot_sha256": "da95e95083f7e6cb597b3eb3ef8c34ef825778ec4db43071e14258ef4540dd33",
+      "closure_report": "course-2.json",
+      "copy_release_recheck": {
+        "reviewed_at_utc": "2026-12-01T07:59:27.065Z",
+        "previous_reviewed_sha256": "513562b55ba2b70282b5c565eb8e8d6bfd0928409ff6e8a7f1a5fd63133574c9",
+        "previous_screenshot_sha256": "f953696e1661e009f3dd4a2486124ec5a3def137deb357dc7456bfe48c44b58f",
+        "previous_closure_report": "polish/review-course2.json",
+        "verification": "前轮三层并列评测的跨列紫色证据线交叉仍已关闭。当前左、中两列的证据线分别直下。03 与 04 从右列的同号卡片发出，在同一列内走两条独立路径和各自入端，无跨列交叉。"
+      }
     },
     {
       "id": "TD-W03",
@@ -95,9 +137,16 @@
       "issue": "A/B同级实验臂仍分处不同行，比较布局不够直接。",
       "suggested_fix": "后续可将A/B做成同层对称两列，共享模型和数据控制居上。",
       "status": "CLOSED",
-      "reviewed_sha256": "da3c224195aabcb49540a2fbf687ab5114b4cdffc6060eeead1d1c8e17f6f72a",
-      "screenshot_sha256": "7952f485ee3e38353bf6f6e6f0d425674011295a3ebec4433fdc1215738870e5",
-      "closure_report": "polish/review-course3.json"
+      "reviewed_sha256": "b10cfe9d774580fe92602a50ef9aa00e2a068bb6019bcfdcb328ed0a8dc9be4a",
+      "screenshot_sha256": "49ea8b327e958cc82cf32556bfff7de9963ae142b7a2608af454d998bb1b403c",
+      "closure_report": "course-3.json",
+      "copy_release_recheck": {
+        "reviewed_at_utc": "2026-12-01T07:59:27.065Z",
+        "previous_reviewed_sha256": "da3c224195aabcb49540a2fbf687ab5114b4cdffc6060eeead1d1c8e17f6f72a",
+        "previous_screenshot_sha256": "7952f485ee3e38353bf6f6e6f0d425674011295a3ebec4433fdc1215738870e5",
+        "previous_closure_report": "polish/review-course3.json",
+        "verification": "A/B 实验臂已在同一行，分别接入 harness，原先上下排列造成的比较困难未复现。"
+      }
     },
     {
       "id": "TD-B05",
@@ -167,9 +216,16 @@
       "issue": "两条回灌反馈在上部贴近并多次穿越，仍有非阻断整理空间。",
       "suggested_fix": "两条反馈分别沿左右外围返回证据包，保持独立端口与就近标签。",
       "status": "CLOSED",
-      "reviewed_sha256": "5ff7d24dfe5accd82e54802832a04887cae0bfb8a337462f93d8ff324ed1de46",
-      "screenshot_sha256": "5796a4d4ceea7c1572e136f9da5e679a6af387cc4bcd01118f2c3c75fe417f30",
-      "closure_report": "polish/review-main-seven.json"
+      "reviewed_sha256": "f11a27cf0736cdf763d807059355dd7f18337f6dceec297306dd38b371a5ec09",
+      "screenshot_sha256": "ccbabbbaf9d779f81c2183070acd65b616b9992b6bcc2fa25ff19a13ee0668e6",
+      "closure_report": "materials.json",
+      "copy_release_recheck": {
+        "reviewed_at_utc": "2026-12-01T07:59:27.065Z",
+        "previous_reviewed_sha256": "5ff7d24dfe5accd82e54802832a04887cae0bfb8a337462f93d8ff324ed1de46",
+        "previous_screenshot_sha256": "5796a4d4ceea7c1572e136f9da5e679a6af387cc4bcd01118f2c3c75fe417f30",
+        "previous_closure_report": "polish/review-main-seven.json",
+        "verification": "14 和 15 回灌从左右分开进入候选证据包，未出现旧版相贴并多次相穿的情况。"
+      }
     },
     {
       "id": "AG-DIM-36",
@@ -179,9 +235,16 @@
       "issue": "四环依赖带“分别驱动”措辞容易被理解为环与域一一配对。",
       "suggested_fix": "改为“四环按各自输入与覆盖范围横向驱动D1、D4、D5、D6”，避免把四环与四域逐一对应。",
       "status": "CLOSED",
-      "reviewed_sha256": "439e037aee1713a5d03533798118e26dc4052d8006c9b46c20ad46214932c63a",
-      "screenshot_sha256": "88cd8d94c0bf95396a1cae600ec62c8a49b183e26be20f97e0ce5c2c803136a2",
-      "closure_report": "polish/review-main-seven.json"
+      "reviewed_sha256": "583150a3517af5b1050c929f227ee7a49897591c0f15a3774aafe171e355612b",
+      "screenshot_sha256": "e24e128f1f933d0901cb1ea813c1e43b272ddc195d192c481d9213771d6e5e6d",
+      "closure_report": "materials.json",
+      "copy_release_recheck": {
+        "reviewed_at_utc": "2026-12-01T07:59:27.065Z",
+        "previous_reviewed_sha256": "439e037aee1713a5d03533798118e26dc4052d8006c9b46c20ad46214932c63a",
+        "previous_screenshot_sha256": "88cd8d94c0bf95396a1cae600ec62c8a49b183e26be20f97e0ce5c2c803136a2",
+        "previous_closure_report": "polish/review-main-seven.json",
+        "verification": "依赖带明确写为四环按各自输入和覆盖范围横向驱动，域与环不呈一一配对。"
+      }
     },
     {
       "id": "career-evidence-gantt",
@@ -203,9 +266,20 @@
       "issue": "人工复核入口附近的紫色证据曲线仍局部交叉，读图需要短暂回追。",
       "suggested_fix": "后续可给 DOM→组合证据单独下移的通道，或在该处加跨线桥，并为人工入口留出更清楚的端口间距。",
       "status": "CLOSED",
-      "reviewed_sha256": "bdb94e1aae2a42c575ff2ddfd1bab49fb1207329edda1991e6fbd5912b022c01",
-      "screenshot_sha256": "9b17f96503dbb72b0e9cd3395d5fea77b42a22c79d241d5d58f1f4557a483626",
-      "closure_report": "polish/review-main-seven.json"
+      "reviewed_sha256": "8d1d48497b292e40a0751e1b97410264c29ccf3739bb22a9f5875211ef0a3f79",
+      "screenshot_sha256": "ba3b3a96fecb4b1763d3aa4e784077a9458de4b259340b051ee5858555db912a",
+      "closure_report": "course-1.json",
+      "copy_release_recheck": {
+        "reviewed_at_utc": "2026-12-01T07:59:27.065Z",
+        "previous_reviewed_sha256": "bdb94e1aae2a42c575ff2ddfd1bab49fb1207329edda1991e6fbd5912b022c01",
+        "previous_screenshot_sha256": "9b17f96503dbb72b0e9cd3395d5fea77b42a22c79d241d5d58f1f4557a483626",
+        "previous_closure_report": "polish/review-main-seven.json",
+        "verification": {
+          "issue": "人工复核入口附近的紫色证据曲线仍局部交叉，读图需要短暂回追。",
+          "resolved": true,
+          "evidence": "已在候选与前版 PNG 复核。原键盘旅程→人工复核的紫线改走 05 外轨，DOM 规则结果沿 07 到组合证据卡，在候选图 x≈615、y≈1765 处有白底跨线桥，可分辨穿越与接入。05 到人工卡，07、08、09 到组合证据卡，端口均可独立追踪。"
+        }
+      }
     },
     {
       "id": "TD-PS06",
@@ -225,5 +299,7 @@
   "changed_svg_paths": 19,
   "unchanged_svg_and_specs": 107,
   "new_review_findings_closed": 3,
-  "current_open_findings": 0
+  "current_open_findings": 0,
+  "copy_release_rechecked_at_utc": "2026-12-01T07:59:27.065Z",
+  "copy_release_rechecked_targets": 10
 }

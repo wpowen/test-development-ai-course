@@ -217,7 +217,7 @@ export const renderDeepBlocks = (content: DeepPageContent): DeepBlocks => ({
           }, content.evolution),
           {
             title: content.evolution.invariantTitle,
-            body: ["下面这些不因为被测对象换成 AI 系统而失效。它们是上面那张表里「融合后的新做法」能够成立的前提——地基塌了，新做法只是换了个说法的空话。"],
+            body: ["下面这些原则在 AI 系统中仍然适用，也是上表各项新做法成立的前提。缺少这些条件，只调整做法的名称无法解决问题。"],
             bullets: content.evolution.invariant,
           },
         ]

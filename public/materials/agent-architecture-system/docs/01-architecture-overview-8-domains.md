@@ -169,7 +169,7 @@ D7 ──收口──► 风险接受
 | 只做检索问答 | RAG 专项更贴合 | [方法论 07.2](https://local/methodology/07-AI系统专项方案.md) |
 | 你测的是模型服务本身 | 那是 Serving，看 TTFT/Goodput | [方法论 07.5](https://local/methodology/07-AI系统专项方案.md) |
 
-**判据是「路径由谁决定」，不是产品叫不叫 Agent。** 一个叫"智能客服"的产品可能同时包含固定路由 Workflow、自主 Agent 和异步 Worker——必须分别按对应方案测。
+**应根据「路径由谁决定」判断系统类型，不能只看产品是否叫 Agent。** 一个叫"智能客服"的产品可能同时包含固定路由 Workflow、自主 Agent 和异步 Worker——必须分别按对应方案测。
 
 ## 1.6 最小起步：只做三件事
 

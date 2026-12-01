@@ -68,7 +68,7 @@ export function ModuleOverviewView({ module, pages, onOpenPage, onOpenPath, onOp
         <section className="module-stages">
           <h2>逐段导览</h2>
           <p className="section-note">
-            阶段顺序即依赖顺序。每一段的出口工件是下一段的输入，跳段会让后面的产物建立在未确认的假设上。
+            可以按推荐顺序学习。直接进入某一阶段时，先看课页列出的前置要求和材料。
           </p>
           <ol>
             {overview.stages.map((stage, index) => (

@@ -42,10 +42,10 @@
       "supplementalSources": [],
       "nodeCount": 10,
       "edgeCount": 22,
-      "sha256": "b6ec2fc298064c728e13d619e7a1c12b76b0b5ece0d3c2bae1be4949003241da",
-      "spec_sha256": "eaa36fdc7918f22a6da9cd865e89c3fa87fa0ed803cdae0d9a83c3ad05142d46",
+      "sha256": "ed78e65b2a9e171f380639f497ae5408f8d833061a1d12a0eb4bdd21a0dfe5ea",
+      "spec_sha256": "57ad992d5e58abf4db9feaccad0fb3faf37062abc68b620d3cd56dbfbbdeb35d",
       "before_sha256": "7884f80db18e04827306c5817a5ea356587e5b60b1987fa87a8e9d033b2ae2cb",
-      "bytes": 38883
+      "bytes": 38889
     },
     {
       "id": "TD-T26-compat",
@@ -132,17 +132,17 @@
         },
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-1.json",
-          "locator": "TD-P02 / 阶段契约：S2 的字段不是为了好看，是为了支撑下游能力",
+          "locator": "TD-P02 / 阶段契约：S2 的字段要支撑下游能力，不能只求好看",
           "quote": "结构门禁 PASS_SCHEMA 与语义门禁 PASS_SEMANTIC 分别执行并分别留痕"
         }
       ],
       "supplementalSources": [],
       "nodeCount": 7,
       "edgeCount": 8,
-      "sha256": "4ff1b236aa4dd283497088011d166097d6cf188a7c502256232d6da9468a8e0d",
-      "spec_sha256": "0a853164dc2eafac097f766789dc0470315f6531d59272dccc5dc0db11cab856",
+      "sha256": "50ad05b279ae6ddef03524e36c7dbe680c6225e6dd95834c194afc14eb8aceb3",
+      "spec_sha256": "d6870d89d0b3bcceb8fd70a3f72ac575db9db1f48d6abef795ba2cd56d31c990",
       "before_sha256": "a3ac7c1075edaaef8876acaecc9645a941ad1e5cad29a8ba5004d59c13f87e57",
-      "bytes": 19538
+      "bytes": 19526
     },
     {
       "id": "TD-P03",
@@ -407,7 +407,7 @@
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-1.json",
           "locator": "TD-PS03 / 消费者驱动契约凭什么比集成环境更早、更便宜",
-          "quote": "契约测试证明的是兼容性，不是正确性"
+          "quote": "契约测试能证明兼容性，不能证明正确性"
         },
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-1.json",
@@ -418,10 +418,10 @@
       "supplementalSources": [],
       "nodeCount": 7,
       "edgeCount": 9,
-      "sha256": "b88a7fb209b79c70c57bcea62441999cba71c1fae163886414c2d82b55a2ace8",
-      "spec_sha256": "1547fac76684b122f3b147d2a2aa2c4b40ab56bd7b2569d2be75a5f0bc6dad46",
+      "sha256": "560c939fdb57ad8b3fc5e1ca0851b78bb806230d43cf482e338dcc8eb975a040",
+      "spec_sha256": "3702fcf62abbc926c8f3e45271e1f554e4edfdd426a0e9e205ebd41613fa2dff",
       "before_sha256": "74fdbd206ff881f62d8e352084d45effff2be9a9d458427b5db82dd4f6aa0ae2",
-      "bytes": 23526
+      "bytes": 23529
     },
     {
       "id": "TD-PS04",
@@ -438,7 +438,7 @@
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-1.json",
           "locator": "TD-PS04 / 语义定位器与自动等待凭什么把 UI 不稳定压下去",
-          "quote": "它保证的是动作可以发生，不保证动作产生了正确的业务结果"
+          "quote": "它保证动作可以发生，不保证动作产生正确的业务结果"
         },
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-1.json",
@@ -449,10 +449,10 @@
       "supplementalSources": [],
       "nodeCount": 7,
       "edgeCount": 7,
-      "sha256": "cdbdde297e5e34c3a09db35bf2676daf7589dc3b77bcea1bf7197237f7a1a064",
-      "spec_sha256": "3564e59136f0309c35b133e35884976cf6fa35da030f6b5beb7169a15530fa71",
+      "sha256": "d2cad52aa8d57fea315d13058e165b826da95d4ab43acfb6b5ddcec75ea6d448",
+      "spec_sha256": "910e379cd888c51c6e701d05bc7ce779ecafc1c668d1a66f9907aa9196fd546b",
       "before_sha256": "fae9be41627f610850efe0b2087e19daa55d939f5892a14294713da2e754aa66",
-      "bytes": 19135
+      "bytes": 19126
     },
     {
       "id": "TD-PS05",
@@ -469,7 +469,7 @@
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-1.json",
           "locator": "TD-PS05 / 无障碍能自动化到哪一步，剩下的为什么必须人来",
-          "quote": "机器判不了、需要人看"
+          "quote": "机器无法判定、需要人工查看"
         },
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-1.json",
@@ -480,10 +480,10 @@
       "supplementalSources": [],
       "nodeCount": 7,
       "edgeCount": 11,
-      "sha256": "bdb94e1aae2a42c575ff2ddfd1bab49fb1207329edda1991e6fbd5912b022c01",
-      "spec_sha256": "ac271f54375f3def7e50bd8131bf9d06b4e8e3f4676157706830e75c6c17ac01",
+      "sha256": "8d1d48497b292e40a0751e1b97410264c29ccf3739bb22a9f5875211ef0a3f79",
+      "spec_sha256": "2fc351b090c905bfd403c863c97d20c1e12611c3d79b8e7bf01f2dc784743092",
       "before_sha256": "3f3f15086e952d2f3c8c281ad38d3ebfad73b714b0c54e892b73c8e26d34ec53",
-      "bytes": 26039
+      "bytes": 26048
     },
     {
       "id": "TD-PS06",
@@ -530,7 +530,7 @@
       "sourceRefs": [
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-1.json",
-          "locator": "TD-PS07 / 这些地基不变",
+          "locator": "TD-PS07 / 这些原则不变",
           "quote": "状态清理是前置条件"
         },
         {
@@ -542,8 +542,8 @@
       "supplementalSources": [],
       "nodeCount": 8,
       "edgeCount": 9,
-      "sha256": "0a57f5a9e001233d55520470ec1d25cc3a0a180820e715bf5c7d00bc36a22562",
-      "spec_sha256": "7255d6cc8591d50e994f084482ff660578ef2ace4f515bac12257960a5734b26",
+      "sha256": "b44de19e7faf8920ad83fb30e43867560e311057438a5ed47a75b0a6b4d2dd28",
+      "spec_sha256": "2a9a3d34891445f09645ef64bcf9f6f124d69a2983ab800da42da26f4b8ce180",
       "before_sha256": "646043fd317ec41f3a7bd82e6bc5edf631cb407f4a3ac24e55ce8d8202b6f6c7",
       "bytes": 21378
     },
@@ -566,17 +566,17 @@
         },
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-1.json",
-          "locator": "TD-PS08 / 数据测试与应用测试的根本差别：断言的是分布，不是单值",
+          "locator": "TD-PS08 / 数据测试断言分布，应用测试断言单值",
           "quote": "对账要走一条独立于迁移程序的查询路径"
         }
       ],
       "supplementalSources": [],
       "nodeCount": 8,
       "edgeCount": 11,
-      "sha256": "2c8eb5acac1c3523fe64c8963b56f2e2280200a41f7cba86867b25f318c45558",
-      "spec_sha256": "0bc3476ba540389419ffb257de0d6784623706b07138a1c295d6b8be3c81eac5",
+      "sha256": "002f3f788ff6ef5e2ec2a09daf05882749b6a5979a7b36c9c322771a5c020c99",
+      "spec_sha256": "e269ba6a4658d5e981795e648ee6235cfb86bdb2f9e87e4ca54d325b0d76da3b",
       "before_sha256": "01f1e942f1c3c6281a4fac998a346a277451f2d5d8f44ec627ec29498f317285",
-      "bytes": 27100
+      "bytes": 27046
     },
     {
       "id": "TD-PS09",
@@ -623,7 +623,7 @@
       "sourceRefs": [
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-1.json",
-          "locator": "TD-PS10 / 这些地基不变",
+          "locator": "TD-PS10 / 这些原则不变",
           "quote": "上游的截止时间必须一路传到最底层"
         },
         {
@@ -635,8 +635,8 @@
       "supplementalSources": [],
       "nodeCount": 8,
       "edgeCount": 11,
-      "sha256": "6329cef3696256665bc38e65acb752e1aa64f4fd508691b18b71bfc980209eb2",
-      "spec_sha256": "9c7e987c6f9794c5095233849fd980948b61dfa7f3ef3d4edca6c0661df80ad3",
+      "sha256": "99312f8a73be15ee555cab12a2866383753cdc93917918726f1a2aa8668254d9",
+      "spec_sha256": "65926f1e4b4b17bd77f0421f3bee4ef15de408818e372944a5f850da97b60865",
       "before_sha256": "6e85fa41b49f9e5a94e06fdddf342dceeef24d2ddee41405c1948ac5d1e4b1d9",
       "bytes": 26812
     },
@@ -686,7 +686,7 @@
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-1.json",
           "locator": "TD-PS12 / 安全测试的每一条老规矩都还在，只是多了一个会被说服的执行者",
-          "quote": "把模型当成不可信输入源，把工具层当成授权的实施点"
+          "quote": "把模型当成不可信输入源，在工具层实施授权"
         },
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-1.json",
@@ -697,10 +697,10 @@
       "supplementalSources": [],
       "nodeCount": 8,
       "edgeCount": 10,
-      "sha256": "963d1c6998a78d9995266814f95f60c22d5d66fa4f3142d403231d8a9013cef6",
-      "spec_sha256": "45f649ad1f6121f76e751e6421e338b3e79e1fb32ca8bf96656800f6b85245a3",
+      "sha256": "1b7ed38f8f9be52f1f8713a052b42e8c25c1412f98066113f05b897444b1af53",
+      "spec_sha256": "0ba2e051ac4a83c8a476904512aec1e2cce272e80a4af1e61423b67d6b64c923",
       "before_sha256": "ee1cbe5daac1ecdd76901fa6f8c2b91247baa90e8e04be5d74e3ead1529fb118",
-      "bytes": 22507
+      "bytes": 22495
     },
     {
       "id": "TD-X101",
@@ -774,11 +774,11 @@
         "TD-F02"
       ],
       "layout": "layers",
-      "title": "答案出错，先定位可回放的责任层",
+      "title": "答案出错，先查哪一层发生了变化",
       "sourceRefs": [
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-1.json",
-          "locator": "TD-F02 / Manifest 是回归的共同分母",
+          "locator": "TD-F02 / 用 Manifest 固定回归比较的版本",
           "quote": "版本变化先做 manifest diff"
         },
         {
@@ -790,10 +790,10 @@
       "supplementalSources": [],
       "nodeCount": 7,
       "edgeCount": 9,
-      "sha256": "f144c79d1112d4245146f767e1ff817ad8c94d5d8a510078cb05ae7509f8d34b",
-      "spec_sha256": "9b4aefd19a186fa716307e4b1862a323576cbb7482de826ff5731e6b0d433fe6",
+      "sha256": "81b4a9a7c84711172cb426748968b67e5e3c6bf160e59244cb00deb6903b8cda",
+      "spec_sha256": "7d13f0ea94d97033e775c9e88fee769f8523385dbcbbb82e6dd7cefa51a7c281",
       "before_sha256": "4657b8ab0d7017a91a5f15c09d36a565e1e7dac7a0d49c92c18c762c5f015948",
-      "bytes": 24833
+      "bytes": 25051
     },
     {
       "id": "TD-F03",
@@ -1039,7 +1039,7 @@
       "nodeCount": 7,
       "edgeCount": 9,
       "sha256": "255affcf2432f34822436efd3667b13bd5605a23277a2562bfaee5bc769e209d",
-      "spec_sha256": "557ae8d61aaa56a11256f04f94fdc03970a0669e1ec7866f0f76d7420bb5827b",
+      "spec_sha256": "8e305e929dbe167e7ed69b1d7f126bfef56beec70f2528a0439c3b4c88337f15",
       "before_sha256": "6a62a9c4170f7b8377442409130d78605156493a050df98c1d508435eaa8c466",
       "bytes": 18841
     },
@@ -1100,10 +1100,10 @@
       "supplementalSources": [],
       "nodeCount": 8,
       "edgeCount": 8,
-      "sha256": "a3b66f860b6169b593a6399da67627409ccd135edde89d85045b7569173f5670",
-      "spec_sha256": "59cf7ca792b62ae4e7eba1d3db8dba6dc1943fd5063b32811835074a31fdc320",
+      "sha256": "f592a53f2942d4536f1d9ef02dffb63ae5ee900dff975b4717151e86f13fe8b6",
+      "spec_sha256": "7295f564e3dd60e7cfce0324586ea39dd48cfdaf2c5dfe470a015fbf688b575d",
       "before_sha256": "ea7930774e96fa4efce317fecb77f31f16da3a2e7910f48f4fbe043cf7ef429c",
-      "bytes": 20450
+      "bytes": 20547
     },
     {
       "id": "TD-A01",
@@ -1160,22 +1160,22 @@
         },
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-2.json",
-          "locator": "TD-A02 / 把流式、工具与异步过程建成状态机：用一个业务例子验证方法，并说明迁移条件",
+          "locator": "TD-A02 / 流式与工具协议：业务案例与迁移条件",
           "quote": "副作用账本必须独立于模型文本保存"
         },
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-2.json",
-          "locator": "TD-A02 / 把流式、工具与异步过程建成状态机：重放 0 → 1 → 0",
+          "locator": "TD-A02 / 流式与工具协议：重放 0 → 1 → 0",
           "quote": "客户端断连后重试导致工具 side_effect_count=2"
         }
       ],
       "supplementalSources": [],
       "nodeCount": 10,
       "edgeCount": 21,
-      "sha256": "8ae8786f2e742857d1bfef3e8cf30dde11460881650bb7aa2b2a40b0fd0e029b",
-      "spec_sha256": "c3a299405d686a62b4817c9ffca6be3274b86ec69a0328cc01ca4d09744fc79b",
+      "sha256": "f4da23b40b0950e60e8f796e7397dac91fcc7d7430a9ca851c3dda0f81a13da2",
+      "spec_sha256": "dfd4df220f6af00b4c158a62a0a500895d7108e687365ef2e6209d332231cb58",
       "before_sha256": "d95e2390cdba0cd684f2edcde7177e7786e493138f6d5fc455be8d93d8c5887b",
-      "bytes": 37060
+      "bytes": 36892
     },
     {
       "id": "TD-A03",
@@ -1356,17 +1356,17 @@
         },
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-2.json",
-          "locator": "TD-T10 / Prompt 只生成候选，Oracle 独立判定",
-          "quote": "`relevant_doc_recalled=false` 触发 FAIL，即使最终答案可能看起来正确"
+          "locator": "TD-T10 / 检索评测：Prompt 只生成候选，Oracle 独立判定",
+          "quote": "`relevant_doc_recalled=false`。即使最终答案可能看起来正确，该故障仍触发 FAIL。"
         }
       ],
       "supplementalSources": [],
       "nodeCount": 7,
       "edgeCount": 10,
-      "sha256": "6f92c26f9e69e5dab8b1055d8b30a20b2509585830416880e9256e71dce31b65",
-      "spec_sha256": "e252f2d9f7b1d5bc903f60ac98ef71b599819ef67dda9b2b79b68d450d07a562",
+      "sha256": "85596cd041a6f4c5cb37afa8a82301b31487e0c48209b36fba0d4acd889c00cf",
+      "spec_sha256": "62891687fa4db972b0dc0b4ba69168032d9d993280447496a40bf895d33f9259",
       "before_sha256": "4885fa0438d18edde20ff6900092151443dbdc7048fac5b90ad5461e136168d3",
-      "bytes": 21955
+      "bytes": 22002
     },
     {
       "id": "TD-T11",
@@ -1423,22 +1423,22 @@
       "sourceRefs": [
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-2.json",
-          "locator": "TD-T12 / 上线前最后一道门，拦的不是答得好不好",
+          "locator": "TD-T12 / 上线前最后一道门，要拦下安全与责任问题",
           "quote": "检索为空可能是 retriever miss，检索非空也可能没有可用证据。"
         },
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-2.json",
-          "locator": "TD-T12 / Prompt 只生成候选，Oracle 独立判定",
-          "quote": "`acl_denied=false` 触发 FAIL，证明无答案不能通过扩大权限来“修复”"
+          "locator": "TD-T12 / RAG发布门禁：Prompt 只生成候选，Oracle 独立判定",
+          "quote": "`acl_denied=false`。该故障触发 FAIL，证明无答案不能通过扩大权限来“修复”。"
         }
       ],
       "supplementalSources": [],
       "nodeCount": 8,
       "edgeCount": 11,
-      "sha256": "e2b687d04e6a1708c6ae1a19f2c9c35e0eab60a7516db5db0007886c16cf4bd3",
-      "spec_sha256": "5974bf0778f91bf8179e4e4873d6449d284b60273457954787552b3c4c7a254b",
+      "sha256": "bd8d306332aefc5f4826336737bddd3e8c3f1fe17b5abade0b7b5b0a25892f3f",
+      "spec_sha256": "6688faa181de51ba82f4f7aed905d4d22dd4642871bd452541fb00a48e743d7b",
       "before_sha256": "5f6ece12190e95fbfa9b1cb7e5151c64c10766a43ef34d4185f0f85c5c4fa49d",
-      "bytes": 23316
+      "bytes": 23372
     },
     {
       "id": "TD-X501",
@@ -1454,7 +1454,7 @@
       "sourceRefs": [
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-2.json",
-          "locator": "TD-X501 / 多模态的失败不在单个模态里，在模态之间的关系里",
+          "locator": "TD-X501 / 多模态的失败发生在模态关系中，不在单个模态内",
           "quote": "只翻转一个实体、属性、时序或语义关系"
         },
         {
@@ -1466,10 +1466,10 @@
       "supplementalSources": [],
       "nodeCount": 8,
       "edgeCount": 9,
-      "sha256": "214347126a5d328adcc2ab8711f67b98899e6deba9ede8ef5d1b5efcb8c0b513",
-      "spec_sha256": "2b1b010e06cd978672f16cdb37a48aa3aeb4e7d77a009b96febd435fd5037395",
+      "sha256": "d05e42032ff3976c59b85c5ead23d03ebc962459622db03dd76650649865987d",
+      "spec_sha256": "e0a444e8d45b068adfe11ff52c633edcb87e5bc205ab5d88205eba05394c0e58",
       "before_sha256": "79150a3d22894b15ab5e15ef4b5f45795f055ee0107a69b536f9174104d9260e",
-      "bytes": 21493
+      "bytes": 21487
     },
     {
       "id": "TD-X502",
@@ -1516,7 +1516,7 @@
       "sourceRefs": [
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-2.json",
-          "locator": "TD-T13 / 这一页的验收口径：分析差值，而不是比较两个边际区间",
+          "locator": "TD-T13 / 这一页的验收口径：分析差值，不能比较两个边际区间来判定",
           "quote": "两个版本各自的置信区间是否重叠不能替代差值分析。"
         },
         {
@@ -1528,10 +1528,10 @@
       "supplementalSources": [],
       "nodeCount": 8,
       "edgeCount": 11,
-      "sha256": "6408860ed2bedfe22f9dd23f5ca36279296836b5b989ed2efe5d7917aef9f6d8",
-      "spec_sha256": "3e1d0cd371323c43e35f415667e6452cb9f87e10f8e53af10e0b9cc5740981a3",
+      "sha256": "d9f1e68a3dd0a9ac87e762b5c5358bde83281a60c4d5657f5535ddd16b54cd08",
+      "spec_sha256": "cf58fe441cbe00ec6b507931509b06a6fe5ddaa71a3a1a737dcab4dbfc9dbdf7",
       "before_sha256": "de1c50d78838111b0be12b2fd4cf1cb6a78818384009df1b7108502e2eba1bb3",
-      "bytes": 23319
+      "bytes": 21221
     },
     {
       "id": "TD-T14",
@@ -1548,7 +1548,7 @@
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-2.json",
           "locator": "TD-T14 / 校准的五个步骤与各自的判据",
-          "quote": "人人一致性低时，问题在评分标准而不在 Judge，先改 rubric。"
+          "quote": "人人一致性低时，应先改 rubric，因为问题在评分标准，不在 Judge。"
         },
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-2.json",
@@ -1559,10 +1559,10 @@
       "supplementalSources": [],
       "nodeCount": 7,
       "edgeCount": 9,
-      "sha256": "bf506e1f4023ea56ad134afd2421508d23d6bac30ff2e322b9e9294b8cc4d346",
-      "spec_sha256": "aa5209195edefaaa296021b8b025e89e69d54d78b7aec10c774dfb23052219b7",
+      "sha256": "66f3501c6c623a0f169659714969d99c2c48f4406cc899099b385c86ed7e23af",
+      "spec_sha256": "9e7f5860ce1317610666aeaeb6e841cb6b5a7a649ed8ec7081c54f5d5f4164a6",
       "before_sha256": "dc7ceb2d8778862c0bc21f80158a5c45b5a55dacaa6ffeb1da6f629adc7f8a30",
-      "bytes": 23747
+      "bytes": 23756
     },
     {
       "id": "TD-T15",
@@ -1579,7 +1579,7 @@
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-2.json",
           "locator": "TD-T15 / 三层判定各自靠什么观测",
-          "quote": "四行是并列不是递进"
+          "quote": "四行并列，不构成递进关系"
         },
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-2.json",
@@ -1590,10 +1590,10 @@
       "supplementalSources": [],
       "nodeCount": 7,
       "edgeCount": 9,
-      "sha256": "513562b55ba2b70282b5c565eb8e8d6bfd0928409ff6e8a7f1a5fd63133574c9",
-      "spec_sha256": "5fe4779df1eccd335927111429df88dba7873f4d4728b960049725c25c66462d",
+      "sha256": "ac6396baf32fec086da558b72a728c15d60afba3db264b3ec7821b42df01b8a0",
+      "spec_sha256": "60d4bdeefb231a01050d32421b9222db8ec0be5aad43b14ca274d6fb75194d11",
       "before_sha256": "3178a01e7bbb58b96d76c214534de04b2ba93dae15ab74564fe7ba51132acb2c",
-      "bytes": 20632
+      "bytes": 20641
     },
     {
       "id": "TD-T16",
@@ -1744,7 +1744,7 @@
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-2.json",
           "locator": "TD-W01 / 三类组件的判别与对应测法",
-          "quote": "三类的共同要求只有一条：副作用提交点必须明确，且有幂等保护。"
+          "quote": "副作用提交点必须明确，且有幂等保护。"
         },
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-2.json",
@@ -1755,10 +1755,10 @@
       "supplementalSources": [],
       "nodeCount": 7,
       "edgeCount": 11,
-      "sha256": "e176b7bfc0fdb4bb954145f8559e4749c522f02309480d5d964d1d35fd47f458",
-      "spec_sha256": "c4e1007bf968eb1a128b13ec11567b35ccb7e47da11e672c791819a043feedaa",
+      "sha256": "eadcfa85a5657afa2f98f1914970b72438484cadc5e462373a964d9478b60beb",
+      "spec_sha256": "71df5880d0d7825fc69ece8cc20d916b48784efd51db7f0d2441b5532097b6a5",
       "before_sha256": "0edaffbd092a46c755908f9ef07c681e64b1381155e8dd26c636478ba31b47b6",
-      "bytes": 25752
+      "bytes": 25716
     },
     {
       "id": "TD-W02",
@@ -1856,7 +1856,7 @@
         },
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-2.json",
-          "locator": "TD-X603 / AI 长期记忆的三类风险：记错、串号和删不干净：错误决定会造成什么",
+          "locator": "TD-X603 / 长期记忆与缓存治理中错误决定的后果",
           "quote": "删除请求必须跨主存、索引和缓存传播"
         },
         {
@@ -1868,10 +1868,10 @@
       "supplementalSources": [],
       "nodeCount": 10,
       "edgeCount": 15,
-      "sha256": "80524533c927f7e665e697e227534d118e087438a7c93272f61a7099b32a377b",
-      "spec_sha256": "2c17ffda98970761b1143cf2efae76680fa6104c6b8de6cff7ccad84efe118bf",
+      "sha256": "0dcd3efb231b4a2cf0ce2cd56c9f315671a50b773c740b334eaecb5915516fd9",
+      "spec_sha256": "46d12e5148f5926eeecf87e0ed26e5752b543b39dcd453d17a7c58345ee1faf1",
       "before_sha256": "5838d8c24bdf86350feb682048dce0a0b901601daca59352c5cb6062098bbce9",
-      "bytes": 36677
+      "bytes": 36593
     },
     {
       "id": "TD-X604",
@@ -1897,7 +1897,7 @@
         },
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-2.json",
-          "locator": "TD-X604 / 切换模型或工具后，哪些功能和安全行为必须重新测试：错误决定会造成什么",
+          "locator": "TD-X604 / 模型与工具切换中错误决定的后果",
           "quote": "每次 fallback 都是新决策，不继承原批准"
         },
         {
@@ -1909,10 +1909,10 @@
       "supplementalSources": [],
       "nodeCount": 10,
       "edgeCount": 17,
-      "sha256": "331f1600b8ec2a9c21fd220bb84b51e98c2768da9ea8a1d1257d13e9f62b8961",
-      "spec_sha256": "47c8aca76716a2c21a44d01abe1af9d1c7795316b54e653f0ea9365d6180648a",
+      "sha256": "aea9e1298bb862101c02b2db2c8967698937760238ac5c384a3ed69671fa635e",
+      "spec_sha256": "85aadc4b95392caf425b8e794b755b3066162098d6ce22c83bd45782e9a3f2b7",
       "before_sha256": "37180ff6dfa4c99a1555f82cbb1635bd0620c30c1d8bc8fc89839fb6d627d3bf",
-      "bytes": 40423
+      "bytes": 40309
     },
     {
       "id": "TD-X602",
@@ -1971,10 +1971,10 @@
       "supplementalSources": [],
       "nodeCount": 7,
       "edgeCount": 8,
-      "sha256": "7da4276901ff02ebc3a28abeb21af53262c1c2759c400451d6c98ff807f18bc2",
-      "spec_sha256": "4880ed608953c0ecdac546e0260aac6e8aa4d17783d26b33c6e27560eaf32042",
+      "sha256": "2a12f51cbbd6f174bb23172261096a852707c3f93d42d9b916fdbbffd430791c",
+      "spec_sha256": "4e903453129862c88c6fc03d0c1ee2e8328b5839953adb6e4791f41a47b9e6e0",
       "before_sha256": "42a67105ac98050d35add72be014056ec6e979e7790fb32394b1aabb2f73999b",
-      "bytes": 20014
+      "bytes": 20121
     },
     {
       "id": "TD-T20",
@@ -2295,7 +2295,7 @@
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-3.json",
           "locator": "TD-B04 / 架构节点与交付物",
-          "quote": "单变量实验能告诉你哪个变量有影响，不能告诉你为什么"
+          "quote": "它能告诉你哪个变量有影响，不能告诉你为什么"
         },
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-3.json",
@@ -2306,10 +2306,10 @@
       "supplementalSources": [],
       "nodeCount": 8,
       "edgeCount": 7,
-      "sha256": "da3c224195aabcb49540a2fbf687ab5114b4cdffc6060eeead1d1c8e17f6f72a",
-      "spec_sha256": "0f253c4baf97aece480043da62a854efac9d324037327ef74434915bce0d47a5",
+      "sha256": "b10cfe9d774580fe92602a50ef9aa00e2a068bb6019bcfdcb328ed0a8dc9be4a",
+      "spec_sha256": "c6e9357f3586e920ef07a083b04cbf93be3659ba94dbeba81df2ab501fe72df1",
       "before_sha256": "9c0e0db5b38486f5511a7a190c83855c1a41cf3e0514dc1c311ab2261d3b5089",
-      "bytes": 17377
+      "bytes": 17365
     },
     {
       "id": "TD-B05",
@@ -2439,7 +2439,7 @@
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-3.json",
           "locator": "TD-QP02 / 架构节点与交付物",
-          "quote": "报告缺失、格式异常、suite 数量对不上，一律判失败而不是跳过。"
+          "quote": "报告缺失、格式异常、suite 数量对不上时，一律判失败，不能跳过。"
         },
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-3.json",
@@ -2450,10 +2450,10 @@
       "supplementalSources": [],
       "nodeCount": 7,
       "edgeCount": 8,
-      "sha256": "bdbb5751c6a54379a93908f6ac60493b2c495c5abae6049093adc618d2ad3e95",
-      "spec_sha256": "6d3fb3f3f7131e14e6062e109ac832ccc4a5b79262f3626c2f40abebd4a173e5",
+      "sha256": "e9cf5c7f284b14552bc4ed13d0d04a87bd562d36d9329f9569143238e31f11bd",
+      "spec_sha256": "665e9e45da9c2343f229b08d0364e670c10aa6638ecc024588963a7f4aa33d69",
       "before_sha256": "4a25862b4442fae0257ef3dd715bca638b621c981d9ee22eff9735b62a047edd",
-      "bytes": 22902
+      "bytes": 22905
     },
     {
       "id": "TD-QP03",
@@ -2595,7 +2595,7 @@
       "nodeCount": 7,
       "edgeCount": 8,
       "sha256": "69b2305e12bc7939ac179fc0e359bc9d87f280ec3fde0c2aab35b24d188d4abf",
-      "spec_sha256": "63eb95b5c26844cb6b2e93a7cd0b6545f0fb4b6d899cde9c0bde5b5c6d1f98fa",
+      "spec_sha256": "cf40233a8492f32125e2bd6991b8355d29ed138472583bc880c5af95e02ed845",
       "before_sha256": "51cc258d3ec5ae3ab836f17b112423d4e9bdcd09a7becb7a5f1feb2a10c08489",
       "bytes": 22255
     },
@@ -2846,10 +2846,10 @@
       "supplementalSources": [],
       "nodeCount": 7,
       "edgeCount": 9,
-      "sha256": "d3217afc4400e11d3a0438d54c4935e29a3db91acbcbdf27af0e33230b4cd324",
-      "spec_sha256": "f22f372e1bc3e341412f723926f2242c4a7e4c15110a4981d5a7db033e907fd1",
+      "sha256": "f336d105f9362e5c89b3d5d96147f3a040748453991f0778679d7bc975313eb1",
+      "spec_sha256": "e81bbeaa20f002f29f3686143f394bdfe6afb431b712a70a46b117f7ae944e75",
       "before_sha256": "e34f5bc0192cf6092ebbf05f28dccdb8e36d24efe2842cceb45506bad8a26d66",
-      "bytes": 23976
+      "bytes": 24078
     },
     {
       "id": "TD-AP08",
@@ -2921,8 +2921,8 @@
       "supplementalSources": [],
       "nodeCount": 12,
       "edgeCount": 25,
-      "sha256": "ee8eeabbad75a8400f46863a2acd70dd53cc12d67e27978dbf5cc27333f1deff",
-      "spec_sha256": "58d2385a40fb1adf37090498e21a954c17905174c909b48450b781b0e72822da",
+      "sha256": "f9f046f4f1625b5c0ee52bbd19fcb4ca3dba4675b6417382dcd844e26519683c",
+      "spec_sha256": "cba14cfe2589af2b2066539881c792e5f37e2b0e24d48d9a66c3cefcb49fb85c",
       "before_sha256": "b142af5bc510376aab60f8c27d91457ea102572d4c1417b36cf9b6825672136a",
       "bytes": 48176
     },
@@ -2957,8 +2957,8 @@
       "supplementalSources": [],
       "nodeCount": 8,
       "edgeCount": 11,
-      "sha256": "49e2392071403df6237be86a487a5d112534d3a3a909f3900328e02de8c70a83",
-      "spec_sha256": "9fa0c0e37d9dc3a57efaeaf69151fe26b9eadff2061ac3a2e76bb6c174956ce7",
+      "sha256": "01d0e652301621a171b3697d074e96b8cc98c580ebe3bc6f0aa888f1a8d2b5ce",
+      "spec_sha256": "149ced5e4cbd586cd6df24082d56b4d92163938959596372791230062d0641af",
       "before_sha256": "4a559ad9f1bfa69faff9080b1f1590dca1f409898d10f3b403d962b660596c76",
       "bytes": 23089
     },
@@ -2993,8 +2993,8 @@
       "supplementalSources": [],
       "nodeCount": 8,
       "edgeCount": 12,
-      "sha256": "d5094c1d9bd27b7f6f2804fa43567dac5ee9608ab4c614259c50cb2356030628",
-      "spec_sha256": "c8037d9045a20b98164266d9b6ba429e6d7c6f92ff49f1fa5ffa6364f39b1bd5",
+      "sha256": "fc08a5d39ebcb4f09daca24edc29cfe6ec3caae7cc893ef5051a0ae0337bdb8c",
+      "spec_sha256": "f5c7518aa1623f57b175a82aa2d29b21cff6ff4b7a8cf93749f0d757a7484527",
       "before_sha256": "ac9c37b1d0623b3583a51a2f9bdd06d6e3b2d46bfe4d02a545109fdfed13968e",
       "bytes": 23452
     },
@@ -3029,8 +3029,8 @@
       "supplementalSources": [],
       "nodeCount": 8,
       "edgeCount": 11,
-      "sha256": "7dfae662af28f141ba8c30d308fec56f3d8d45001b9e3395944b76bc8f199c9b",
-      "spec_sha256": "45af264c4f2f8d84e6b8bb5b6119ac4449754055d6a12518766e485ed3ab7d4d",
+      "sha256": "af093c79bcbb3703c2b7dbc2488645ea2a63984cded8577fbe63ff3f749c6145",
+      "spec_sha256": "6f497da827bb6145975c51f78a7c2981912d3abaaa9c76921643d5c46f328220",
       "before_sha256": "64683001d001a14d4aeff96b7724e5bd46ef61bd2552275cfb436977e20ae96b",
       "bytes": 26767
     },
@@ -3065,8 +3065,8 @@
       "supplementalSources": [],
       "nodeCount": 8,
       "edgeCount": 11,
-      "sha256": "9b0677dd483e7caf70325f882ec1d7d8878b16ef9cc98a6c0a1e6eecd1695698",
-      "spec_sha256": "52d2b3db4ec788da871a77b8c64ba861494bc4cc5f6846282bf843f8c617d2e4",
+      "sha256": "0b2dd106ea24d7c8f32a62fbf4591ba398d13b45f3d4e86237d45e2092dd3c90",
+      "spec_sha256": "c9307dc29cee5131afed9a3750fc51d059fca13793d7a697b0aca6e65eaf2b2b",
       "before_sha256": "663c999e50498518097ba18dc9598c83e9a0c117a197e5b3559d9f940dde237c",
       "bytes": 23268
     },
@@ -3101,10 +3101,10 @@
       "supplementalSources": [],
       "nodeCount": 8,
       "edgeCount": 10,
-      "sha256": "4229304fd195e8b743b76431b64ace893990dc61e19bc66bb50f0bac9eccfb21",
-      "spec_sha256": "d5d34556dcbcd94f08878c44b6aa3e04ae82a3b5fafc500210730eb29a9c835f",
+      "sha256": "efe7d8cc37e062460d7f6208244b59881b7c0597af97fe6a7d0f5c772cc9b253",
+      "spec_sha256": "7e355ec6c984fbe24a1a426d2f422fc67850e6c43715958e43f0320f7a72df24",
       "before_sha256": "bf79c9de81a36aaabf240e37679f0c3d4112c57a4bc007d3535a4ac578ee4430",
-      "bytes": 21775
+      "bytes": 21781
     },
     {
       "id": "TD-AG-06",
@@ -3137,8 +3137,8 @@
       "supplementalSources": [],
       "nodeCount": 9,
       "edgeCount": 11,
-      "sha256": "63b7a380bc28ebb3482b58550d4a47986a70e3f9f7a46d9561b13597447562cc",
-      "spec_sha256": "6b7f77074b2de78bca21766d201ca6bceea60feee577af353ea4af609e7281b7",
+      "sha256": "526e4c1c8d6f7057fab33d0594c045f3349c3701a44feb061bfd5cb6d3799bca",
+      "spec_sha256": "4060e6fe25e825bc485dcf949d2ec6989ca94d818882b846a37b566390d484e8",
       "before_sha256": "1ce378a5c15e24a1b3ab1fe20d006a94fb6bc28cd7ab3c90c8ac955a58e5b890",
       "bytes": 23852
     },
@@ -3173,8 +3173,8 @@
       "supplementalSources": [],
       "nodeCount": 8,
       "edgeCount": 12,
-      "sha256": "10f2bb32a320013ce000292acbc0c9f050b545493d6b58a65405b5a9a681bf29",
-      "spec_sha256": "49cfc1f52c2fc93a1490eb1bfd2bdea2c2e12dde93fb46da6f6f31fbd414aec1",
+      "sha256": "529a5ec7ad54685e958d7d662f89d80e8e3d0b3d911b1aed8d681140034b744b",
+      "spec_sha256": "53e5c84b117254195eceb1ced2ad3605f391ce4b1200fd85abf3a461fc02b408",
       "before_sha256": "3f84077d26bd324d96fa6be3c95ca85ef6647e473e2ec5e57516e52b07e85d2f",
       "bytes": 28001
     },
@@ -3209,8 +3209,8 @@
       "supplementalSources": [],
       "nodeCount": 8,
       "edgeCount": 11,
-      "sha256": "dbdf96d0fbabc5c96e55f734b76d6ec93807c2eed6d656192fdd92b889c397a3",
-      "spec_sha256": "707a729e2c7d8c0010245a5c12139a844b4a994c934583da7c14cfd524766ed9",
+      "sha256": "c87b28f6135aad99c7ebe0dbd9ab9f988b56b1f000efae7f3eddb33005468556",
+      "spec_sha256": "045ab36bc7281cc2f37cd559f1149fdc123611d8a68810bd2aaae4536eff2c04",
       "before_sha256": "94b6bd60d13b90705e2d0772fd2c1017c9711b8ec47c981fc27216553110573c",
       "bytes": 26950
     },
@@ -3248,8 +3248,8 @@
       "supplementalSources": [],
       "nodeCount": 8,
       "edgeCount": 12,
-      "sha256": "49415044ae6612298ef57cccc608e65f71a71cc0697fb6729e5d6d521824db98",
-      "spec_sha256": "076b36b2bafef3c2120531ca43c107b0a269aef7978c08cb161f2a3c3779078d",
+      "sha256": "76ce48e234770ef79cf0014868d225222df9de995a1d29db638a55279acc753a",
+      "spec_sha256": "51108ffbce4a4d24521ce2682fcc663f7658cfe6beaf50068a39d3d3eebc34f4",
       "before_sha256": "ba5ca8fb2b15b5141ad04f49323ed57491d66bd5aff78a598179501cebe95046",
       "bytes": 29357
     },
@@ -3284,8 +3284,8 @@
       "supplementalSources": [],
       "nodeCount": 8,
       "edgeCount": 10,
-      "sha256": "453f64d8e7f996fdabb9b961d3d5332fb02e7c2bcfb8ec6ccf6b81693be7282a",
-      "spec_sha256": "bd091660b42574f28f2c51a24116bb8b0fdc2c537864c7f81634ab9145108f71",
+      "sha256": "b98fe974b348cdf95ebf595152ded6d52eb2c187994d9e90e23909aa2136ed44",
+      "spec_sha256": "ce0154f417a389d4f265877c06beba2f6fe450259445b7deefb9ec02a82db1b3",
       "before_sha256": "2f6b3c9fa82054b8dc655227d4ad0034d7e62f847f31bd6983a86b42be6e0bf4",
       "bytes": 25533
     },
@@ -3335,10 +3335,10 @@
       "supplementalSources": [],
       "nodeCount": 10,
       "edgeCount": 22,
-      "sha256": "8816c2511554538ea65c243bee14620bcc9f4ee90d369d6730fba8daa41dde19",
-      "spec_sha256": "a132f32ddaf216cd1290d7e4e2a3f0b086435443a957fa864baaa03657199f5d",
+      "sha256": "2875ddcf60934e51f27fd38ec5fc62262654b89c179aa49c4896960da646598d",
+      "spec_sha256": "a7e6405cf9857ecc5c64dbfbebe8b63e076d7c5cae7a08351647d0ecd31fb62e",
       "before_sha256": "b7a45aaeab07e1d5142fe9ea60806c095f3249af7818539ed4554a08590a0c7b",
-      "bytes": 39287
+      "bytes": 39293
     },
     {
       "id": "AG-DIM-FOUR-RINGS",
@@ -3371,8 +3371,8 @@
       "supplementalSources": [],
       "nodeCount": 8,
       "edgeCount": 11,
-      "sha256": "5ebf242846b8e5a8ca2fb5a70de62c379c2016061041ca88867ec9329374d9ef",
-      "spec_sha256": "5b1a514eb201c2efecbc85798ff733d0e51d1d44c0618ef3104a1fceca3e6668",
+      "sha256": "f4d23a09229de5780e6addc1d671c16a10bb99ca2c115346436ae804c9d6f974",
+      "spec_sha256": "0a6d886e6bc25d4805f2cd71ead17c704125c3df3bbd4a5cbb6b067d9d36578a",
       "before_sha256": "35014e6add4e5ede43f7c195579c926c11c150f497e019fe3d955895087ab90b",
       "bytes": 17102
     },
@@ -3410,8 +3410,8 @@
       "supplementalSources": [],
       "nodeCount": 9,
       "edgeCount": 15,
-      "sha256": "5ff7d24dfe5accd82e54802832a04887cae0bfb8a337462f93d8ff324ed1de46",
-      "spec_sha256": "cc009d7da1c02eb2ed65a246115547c24129d3360397847600d25709b8ee082a",
+      "sha256": "f11a27cf0736cdf763d807059355dd7f18337f6dceec297306dd38b371a5ec09",
+      "spec_sha256": "23325cac3f1870635af3d099b82978a30e2d4420658bd13aa6280a26c272a126",
       "before_sha256": "70c76b6a88857e1d125f01e28b5df5acce630a5101d0d7516f4c41af6cca6a76",
       "bytes": 34172
     },
@@ -3454,10 +3454,10 @@
       "supplementalSources": [],
       "nodeCount": 11,
       "edgeCount": 25,
-      "sha256": "439e037aee1713a5d03533798118e26dc4052d8006c9b46c20ad46214932c63a",
-      "spec_sha256": "55b763b0a522325796e88753e1aadd8e58c0a909a49abd9d5d97caee68f3d964",
+      "sha256": "583150a3517af5b1050c929f227ee7a49897591c0f15a3774aafe171e355612b",
+      "spec_sha256": "b581d59d642154e8789f989972a33798e68893d1019b3400d378625d25207487",
       "before_sha256": "e3e6fd2413b050d09ce0cad09a05d9097c68da6bbda79645dd3bee4b7c427dbe",
-      "bytes": 22636
+      "bytes": 22666
     },
     {
       "id": "AG-DIM-RELIABILITY",
@@ -3488,8 +3488,8 @@
       "supplementalSources": [],
       "nodeCount": 8,
       "edgeCount": 10,
-      "sha256": "a3dda4216b1fef770c5d7575987671e0d4d89099e129250fd1b25f209a92e3a1",
-      "spec_sha256": "1bce04a52fdceaab50ecac87a51c63685d7dd7cd892eaa6e29df37479ff20174",
+      "sha256": "ef0502f223ae5b39c24abd7a37e3c430e0564eb201e58b238f0aac49b3e5fcb0",
+      "spec_sha256": "94e5632c8bfdfa437321d484815042a6a1e9fdfab1799a01ae804b42e8206ec2",
       "before_sha256": "d1140cd2eb83b11b9b11c3b143b72fb0689d9c5a7c560a81892f8da16944d0d9",
       "bytes": 22188
     },
@@ -3605,7 +3605,7 @@
       "nodeCount": 6,
       "edgeCount": 6,
       "sha256": "21a754095414ad73c33e2e0ec76051630ef3e48dca963c760f703fba58dc0e94",
-      "spec_sha256": "14bcf6e9b2fc8528cb9b69fdd75bc5d23695339a26da6eb39ddd4f5efb348f58",
+      "spec_sha256": "34b7bcc52cb6e7573074db36befc1ff972d9c446f78396a7bb8980e141970d80",
       "before_sha256": "5c2b77ef6c67b102f6528fcdaa310104b735f0de05f77a1b635e74fd40aa9401",
       "bytes": 12906
     },
@@ -3755,7 +3755,7 @@
       "nodeCount": 7,
       "edgeCount": 6,
       "sha256": "22ac1043b8230268319d927a7ce851eefc2d6461fa56db427669bea6d9110a6e",
-      "spec_sha256": "ddf1480d95b48058c345ff16e3a1b39bcecc2ba6a7a003e50343b9ffe85fc9b9",
+      "spec_sha256": "70ff83b4e96fae9a2656be7bfcb2386d5334cdcc714c60dff5d68a4077a0406b",
       "before_sha256": "421d73338f405f99e3f98c4c8234ae56199765fda80da8c97517c480a6952d01",
       "bytes": 17565
     },
@@ -3875,16 +3875,16 @@
         {
           "path": "content/module-overviews.ts",
           "locator": "TD-M00 / stages + logic + boundary",
-          "quote": "需求到发布是一条链，每一站交出一个下游程序能直接消费的工件。"
+          "quote": "从定位职责到发布判断，每一站都交付可核查的工件。"
         }
       ],
       "supplementalSources": [],
       "nodeCount": 8,
       "edgeCount": 7,
-      "sha256": "69be178fd1b6442d8d8af1758809d394992a71568ed16ae1e21cc56c23298ad0",
-      "spec_sha256": "01fac1e3d2362219b42142705fd77692f93617248612b0153a7fa2e7421bc75d",
+      "sha256": "741a0cec1d8cad926ccad84def9fd7fb16a37622c2d8987e8f24beb47bf99cda",
+      "spec_sha256": "8a3bf85fca47ac9c2b78868048332ca3cff5112da8c10c84849477ae50d9d0bc",
       "before_sha256": "645579aeb8a7b30d77e767386b1d636afb36adfd0a58f7a35a7441ae8ed77042",
-      "bytes": 21094
+      "bytes": 21654
     },
     {
       "id": "TD-M08",
@@ -3911,16 +3911,16 @@
         {
           "path": "content/module-overviews.ts",
           "locator": "TD-M08 / stages + logic + boundary",
-          "quote": "传统专项没有过时，过时的是它们原来的判据。"
+          "quote": "AI 系统仍需接口、UI、数据、性能和安全测试；通过标准要随被测对象调整。"
         }
       ],
       "supplementalSources": [],
       "nodeCount": 6,
       "edgeCount": 5,
-      "sha256": "9e3548edd8a4dfbefec0da91503a1e6abe2e0ea736cc10bf1a1d9e37ae9eaa9c",
-      "spec_sha256": "5cc229aebd90b3dcaf18bbdc6f74c36067b86f4624dcbf993ddd0edeed8c9fe5",
+      "sha256": "c2e8667c0d429b1791fa125eb632ef3c075b8cbc220348368aed31368bfaace4",
+      "spec_sha256": "67742c2c23bcfebe12aa01daf1c08a5bdf3790dc9b8cf6b26d698e4f503c5871",
       "before_sha256": "fc95f8070758e29d16799d92339115eceac0c8af825d724e33ab898cde3df9da",
-      "bytes": 19052
+      "bytes": 19035
     },
     {
       "id": "TD-M01",
@@ -3948,10 +3948,10 @@
       "supplementalSources": [],
       "nodeCount": 6,
       "edgeCount": 5,
-      "sha256": "b494ebdf821eb0203aaa055bd215148f70897e4d28f017a5fa93158caa4ba143",
-      "spec_sha256": "f87a2765983252b020ef63b91970eb30d2410930f7193375b2ccb9654262ecdd",
+      "sha256": "fe52727805813ea27058adee9239d58d186ca9811f624491d620d0134b25f71b",
+      "spec_sha256": "8543323ef153a14c4787abb02e79eef4e7eabe13238fb68ff410c9819eb4e778",
       "before_sha256": "c4eb9d4fb9c6731b5e5965439d99389fe008dd8c0596955529a1c9b35689d2f4",
-      "bytes": 18530
+      "bytes": 18521
     },
     {
       "id": "TD-M02",
@@ -3975,10 +3975,10 @@
       "supplementalSources": [],
       "nodeCount": 4,
       "edgeCount": 3,
-      "sha256": "f119df271a5c5941a681624639db1a0573447c309dcde95e8426d1cd2989c224",
-      "spec_sha256": "31443236a1b5c6de5978376cd83f159248895070b8d2bc0b488d113de476a490",
+      "sha256": "fc4ecb1cfe26115d04d1535a2bc487a86ab6ac0052c514ad979bd3ba7de55028",
+      "spec_sha256": "5d368142ccc20b9a16415284b1de558ce541dfa16206b8cef8e15b372a997348",
       "before_sha256": "c3fdba27d4da7f488b4477113dfe00d127961ca4e4610bf6fb20a1eb7f43f335",
-      "bytes": 14990
+      "bytes": 14478
     },
     {
       "id": "TD-M09",
@@ -3998,16 +3998,16 @@
         {
           "path": "content/module-overviews.ts",
           "locator": "TD-M09 / stages + logic + boundary",
-          "quote": "AI 接口的性能问题，一半出在协议状态机上，不在模型上。"
+          "quote": "排查 AI 接口的性能与可靠性问题，要区分协议状态、模型服务与下游依赖。"
         }
       ],
       "supplementalSources": [],
       "nodeCount": 6,
       "edgeCount": 5,
-      "sha256": "e6955254792d273d3bd2bb7fa0988913275638e519125ba77937611d1ed81642",
-      "spec_sha256": "0a9397094337ebc19383012c96eddb518781a023b94703bb6c50320c93c09350",
+      "sha256": "70df4265d32b0601cb813e58a51d32f261a540f10c98947eb0350bb601347c00",
+      "spec_sha256": "c76bb1975069ab310dd2ba2e4ec3f9fdbad944e9f5598e80982611d74e590adb",
       "before_sha256": "1e878a355072855f185327f6416f145e520ff23022c0555c7ec0b5eb7cccee59",
-      "bytes": 17731
+      "bytes": 17840
     },
     {
       "id": "TD-M03",
@@ -4029,16 +4029,16 @@
         {
           "path": "content/module-overviews.ts",
           "locator": "TD-M03 / stages + logic + boundary",
-          "quote": "RAG 的答案对不对，要拆成检索到了没有和有没有照着说两件事。"
+          "quote": "RAG 评测要分别检查是否召回所需证据，以及回答中的断言能否由这些证据支持。"
         }
       ],
       "supplementalSources": [],
       "nodeCount": 7,
       "edgeCount": 6,
-      "sha256": "7ed3ee9b28fd55c65af696a8d8bc153209dc71e19950adb351d7fa6186b9ca8b",
-      "spec_sha256": "4a3c29765699e33f92a2a4da506b481dcf5d0f230ccd36ecde9f092b1389ce75",
+      "sha256": "2b613829bfb35792fd578c5f0c61d0a6c13d79d7c565a77c0833738603f17225",
+      "spec_sha256": "944f0b612a07864c29953156ca845d246e50215b6742fbfe9f7177e47eaf11ce",
       "before_sha256": "f241b97c72f08568b3a700376551944ec2062522d5e9cc4c785854334a188b72",
-      "bytes": 19748
+      "bytes": 19942
     },
     {
       "id": "TD-M04",
@@ -4062,16 +4062,16 @@
         {
           "path": "content/module-overviews.ts",
           "locator": "TD-M04 / stages + logic + boundary",
-          "quote": "Agent 的正确不在最终答案里，在它走过的每一步里。"
+          "quote": "最终答案不足以证明 Agent 运行正确，执行中的每一步都需要检查。"
         }
       ],
       "supplementalSources": [],
       "nodeCount": 7,
       "edgeCount": 6,
-      "sha256": "895b24a0d0d981610db25a2fa74698e5867207b8fca00cab97702c86fd6c152e",
-      "spec_sha256": "4dda54f1684a52ff4a94b49e4984ed0154e2d66980c9959cc276926d4b3f95f3",
+      "sha256": "16938e144f3a8fd1139d51cfb928b241ccbc5ddf46545e7c0108dbbcb66f74f2",
+      "spec_sha256": "3488bf26d2f1417b55f81939593fd1a174f1e5cc42c8442d78b8ed512a6adeb2",
       "before_sha256": "7cb8a5776258a15795aa0099e5a64e2a245f6402564d729dd4b209bd50bafb68",
-      "bytes": 23119
+      "bytes": 23157
     },
     {
       "id": "TD-M05",
@@ -4122,16 +4122,16 @@
         {
           "path": "content/module-overviews.ts",
           "locator": "TD-M06 / stages + logic + boundary",
-          "quote": "榜单分数是七个可变组件共同产生的，换任何一个都会变。"
+          "quote": "榜单分数取决于评测流水线。组件改动是否影响分数，需要用单变量对照实测。"
         }
       ],
       "supplementalSources": [],
       "nodeCount": 6,
       "edgeCount": 5,
-      "sha256": "d6e7c48ee2c34c8abc5bcaf72e6d526b5fae8b15b00a424d7c3230fafc5d148a",
-      "spec_sha256": "d20664fb04cc69dbe7fefe19b344f5dcfcc0f535484ee033d4369fc19d844ec5",
+      "sha256": "75235eea2eaa3368386a83ae32a83b39a33689daba5de36e3d956101719fc110",
+      "spec_sha256": "455013f43f0b950e22e614b223df1c5e2069a854f193ea8ef18c54070d76bde4",
       "before_sha256": "45e7cd3f671db54708caef5b27d1969585be60c055f15a2ebb8e2dfd4a37ba23",
-      "bytes": 18259
+      "bytes": 18334
     },
     {
       "id": "TD-M07",
@@ -4150,16 +4150,16 @@
         {
           "path": "content/module-overviews.ts",
           "locator": "TD-M07 / stages + logic + boundary",
-          "quote": "把前面所有模块的工件接进真实工程系统，交出一条能审计的完整链路。"
+          "quote": "用本地夹具演练工程集成，将上游工件串联成可审计的发布候选证据链。"
         }
       ],
       "supplementalSources": [],
       "nodeCount": 5,
       "edgeCount": 4,
-      "sha256": "530a95aa4a7f058c2dc0faf82b8875d435ed7f4ca2eded574d86c4ea3fa3f5e1",
-      "spec_sha256": "27c0f886b83690cec7f2f83243e23cefa3bea2668246e6867ddde0e062efa990",
+      "sha256": "ec73d67dc79db413b2c5463976ac23426b801565333f997d1324637932687a5f",
+      "spec_sha256": "ba5ae8c2fe8b38d79c84f5fab599839e0e97e984355cd7ee9c8dcd742908f2c4",
       "before_sha256": "c42150eba5cb4d5d8802a709b8276f07f82005d6795eb28a7b118ce542f69fd6",
-      "bytes": 17503
+      "bytes": 17241
     },
     {
       "id": "TD-M10",
@@ -4180,16 +4180,16 @@
         {
           "path": "content/module-overviews.ts",
           "locator": "TD-M10 / stages + logic + boundary",
-          "quote": "职业能力用交付过的工件和承担过的责任衡量，不用年限衡量。"
+          "quote": "职业能力要看交付过的工件和承担过的责任，年限不能作为衡量依据。"
         }
       ],
       "supplementalSources": [],
       "nodeCount": 7,
       "edgeCount": 6,
-      "sha256": "8ecfec9fb44d9c4167bd95753e467805b81ef66c953c5d8ff7a966bfe0e129af",
-      "spec_sha256": "7da1c118b3900b70d54a17d102529a675040a0f9418e2a89af6e644b07ba8c9c",
+      "sha256": "0a60d8afd7a43531dbebbb56012617e839740a1d8043fd7df5044848f2e0a89d",
+      "spec_sha256": "64f5681676f44712e15589e543006c539bd4f6413ffcd60a9a38bfee1ca1d73e",
       "before_sha256": "87cbafcd130562b7441a6e0b1747c2d7d0427ac56442659f8c48d40aebb46f6c",
-      "bytes": 19557
+      "bytes": 19587
     },
     {
       "id": "TD-M11",
@@ -4245,16 +4245,16 @@
         {
           "path": "content/module-overviews.ts",
           "locator": "TD-M12 / stages + logic + boundary",
-          "quote": "Agent 的验证面有八个域，任何一个域缺证据都不构成可发布。"
+          "quote": "按 D0–D7 核对 Agent 的风险和证据，再依次检查硬红线、统计结果和风险由谁接受。"
         }
       ],
       "supplementalSources": [],
       "nodeCount": 7,
       "edgeCount": 6,
-      "sha256": "94b0a97d9258b3d116f58c0f880f45693e804dfd781b598c785a4d25221ec167",
-      "spec_sha256": "d141610255489f38470f00bdb7a542731fc5445b2041704465c856f1368915f1",
+      "sha256": "9594e5567d589afa09eeab922614ad2ce6cf1648524bcb5492bbfda45a4171a0",
+      "spec_sha256": "e67f1f85f07d0dca09102fd86ecd54afe5586a1fa50225b93ed54a95b4ad3375",
       "before_sha256": "3bdd84184abf219fe7239fc07b589708637533ecac68b36090cec46a30de4774",
-      "bytes": 20619
+      "bytes": 20791
     },
     {
       "id": "TD-M13",
@@ -4273,21 +4273,21 @@
         {
           "path": "content/module-overviews.ts",
           "locator": "TD-M13 / stages + logic + boundary",
-          "quote": "先能开测，再进架构专章：五页只交付立场、边界、分层判定、首错入口和可发分叉。"
+          "quote": "五页先让读者能够开测，交付范围仅含立场、边界、分层判定、首错入口和可发分叉，之后再进入架构专章。"
         }
       ],
       "supplementalSources": [],
       "nodeCount": 5,
       "edgeCount": 4,
-      "sha256": "f45b9a40e6f8469a57269340a856c47dfc9ac623b3ade6725b1b90273efe3a5b",
-      "spec_sha256": "b0e578b3d62d5107ec0e320743c1522b4d8819795b62a385a1cf4eb8e389a138",
+      "sha256": "88cc5b9388682d156c1a95154466761b4dbffabd3d1465da7a49ebad28f2f5c1",
+      "spec_sha256": "995728549724b69226f3be5f7b699ddda4f1c0496bd8f6d81af5410da17a21a8",
       "before_sha256": "0c11766fbf804146f8276fafa4e07cf910a591f59ec1d1588e8a72de40266d0b",
-      "bytes": 16997
+      "bytes": 17200
     }
   ],
   "validation": {
     "rendered": "batch-verification.json",
     "integrity": "integrity-verification.json",
-    "review": "PENDING_INDEPENDENT_REVIEW"
+    "review": "PASS"
   }
 }

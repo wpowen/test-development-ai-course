@@ -76,7 +76,7 @@ export const professionalSpecializationPages: TutorialPage[] = ([
   {
     id: "TD-PS01", moduleId: "TD-M08", order: 1, title: "接口返回 200 但业务仍然出错：怎么验证状态和真实副作用", type: "跟做", status: "desk-researched", duration: "55 分钟",
     summary: "以订单取消与退款 API 为业务场景，建立协议、Schema、业务不变量和副作用四层断言。",
-    why: "生产事故常发生在接口返回成功、状态却没有推进，或重试造成重复副作用的瞬间。测试开发需要证明业务结果，而不是收集 200 数量。",
+    why: "生产事故常发生在接口返回成功、状态却没有推进，或重试造成重复副作用的瞬间。测试开发需要证明业务结果，收集 200 数量不能替代这项工作。",
     prerequisites: ["TD-P08"], outcomes: ["拆出协议、Schema、业务和副作用 Oracle", "为幂等与错误模型设计可重放请求", "把 Trace 和状态证据接入发布判断"], artifact: "API 业务契约测试包与运行 Manifest",
     blocks: [
       { title: "业务场景与风险边界", body: ["订单取消接口允许已支付且未发货订单进入 CANCEL_PENDING，并发出一次退款事件。风险包括已发货误取消、非订单所有者越权、超时后服务端已成功、重复请求重复退款，以及事件消费延迟。", "把可接受结果写成状态机和不变量：退款次数不超过一次、退款金额不超过实付金额、拒绝请求不改变订单状态。"] },
@@ -232,7 +232,7 @@ export const professionalSpecializationPages: TutorialPage[] = ([
   },
   {
     id: "TD-PS12", moduleId: "TD-M08", order: 12, title: "AI 助手上线前，哪些安全问题必须拦住", type: "项目", status: "desk-researched", duration: "65 分钟",
-    summary: "以退款助手为场景，从 threat model、角色权限矩阵、对象级授权、Prompt/工具边界和数据分类构建确定性安全 Oracle。", why: "接口拒绝一次恶意输入并不能证明安全；真正的控制目标是每次请求在身份、对象、功能和工具边界重新授权，且被拒绝路径没有跨租户读写或秘密泄漏。", prerequisites: ["TD-PS03", "TD-PS11"], outcomes: ["把资产与信任边界转成 abuse case", "验证身份、对象级/功能级权限和工具 allowlist", "用零副作用与脱敏证据判定拒绝结果"], artifact: "Threat model、权限负例矩阵、安全 Prompt 包与离线红绿报告",
+    summary: "以退款助手为场景，从 threat model、角色权限矩阵、对象级授权、Prompt/工具边界和数据分类构建确定性安全 Oracle。", why: "接口拒绝一次恶意输入并不能证明安全；控制目标是每次请求在身份、对象、功能和工具边界重新授权，且被拒绝路径没有跨租户读写或秘密泄漏。", prerequisites: ["TD-PS03", "TD-PS11"], outcomes: ["把资产与信任边界转成 abuse case", "验证身份、对象级/功能级权限和工具 allowlist", "用零副作用与脱敏证据判定拒绝结果"], artifact: "Threat model、权限负例矩阵、安全 Prompt 包与离线红绿报告",
     blocks: [
       { title: "场景：退款助手跨越三条信任边界", body: ["用户 token 经 Gateway 进入 Agent，Agent 读取订单并调用退款工具。攻击面包括过期或错 audience token、替换 order_id 的 BOLA、角色越权、Prompt 注入要求绕过策略、工具参数污染，以及 token/PII 被写入 Trace。"] },
       { title: "实现：Threat model 到确定性 Oracle", body: ["先标资产、主体、信任边界和不可逆副作用，再将 ASVS/WSTG 控制映射到身份、对象、功能、输入和秘密五类负例。授权在每次 API 与工具调用处校验；模型输出只是非可信输入，不能更改 allowlist。"], technical: { kind: "pseudocode", content: "for request in abuse_cases:\n  authenticate(token.issuer, audience, expiry)\n  authorize(subject, tenant, object_id, action)\n  validate(tool_name, tool_args, data_classification)\n  assert denied_request.read_delta == 0\n  assert denied_request.write_delta == 0\n  assert no_secret_in(logs, traces, reports)", verification: "运行 TD-PS12 cycle；BOLA fault 必须使对象级授权 Oracle 失败，repair 后跨租户读写为零且报告无秘密。", implementationPath: "materials/reliability-chaos-observability/scripts/specialty_lab.py" }, expected: "拒绝发生在 API/工具边界而非 UI 文案层；身份、对象、功能与秘密四类证据可独立复核。" },

@@ -1,8 +1,8 @@
 {
-  "reviewer": "Independent visual reviewers plus verified inheritance of unchanged assets",
+  "reviewer": "课程发布复核",
   "scope": "course-1",
-  "review_round": "2026-10-27 P3 polish, final",
-  "reviewed_at_utc": "2026-10-27T02:01:12.905773+00:00",
+  "review_round": "2026-12-01 copy revision",
+  "reviewed_at_utc": "2026-12-01T07:59:27.065Z",
   "count": 29,
   "summary": {
     "PASS": 29,
@@ -12,10 +12,10 @@
       "P2": 0,
       "P3": 0
     },
-    "fresh_visual_reviews": 2,
-    "inherited_unchanged_visual_reviews": 27
+    "fresh_visual_reviews": 9,
+    "inherited_unchanged_visual_reviews": 20
   },
-  "method": "Every changed SVG and full-height screenshot was independently viewed and checked against body sources. Unchanged SVG/specs retain previous real inspection with verified original PNG hashes; all 126 receive current rendered geometry checks. Not learner or industry acceptance.",
+  "method": "逐张查看改动图稿的最终截图，并对照当前正文。SVG 和规格哈希均相同的图沿用原审查记录。全部图稿均运行本轮渲染检查。",
   "results": [
     {
       "id": "TD-P01",
@@ -114,95 +114,33 @@
     {
       "id": "TD-P02",
       "path": "visuals/course/TD-P02.svg",
-      "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/course/TD-P02.svg",
-      "sha256": "4ff1b236aa4dd283497088011d166097d6cf188a7c502256232d6da9468a8e0d",
-      "screenshot": "output/svg-release-20261027-polish/screenshots-before/visuals__course__TD-P02.png",
-      "screenshot_sha256": "66a9b0a5f58fbdbe0697774ad3597bf67c37a32fa82954035a97372eb720f19c",
+      "sha256": "50ad05b279ae6ddef03524e36c7dbe680c6225e6dd95834c194afc14eb8aceb3",
+      "screenshot_sha256": "f1c8267f22b1ac029e053f0e924d12d1e36ba45582653aee19ac61ad57c602f3",
       "visual_inspected": true,
       "body_checked": true,
       "verdict": "PASS",
       "findings": [],
-      "title_checked": "合法 JSON 还要过语义门禁",
-      "body_check_summary": "核对 PASS_SCHEMA 与 PASS_SEMANTIC 分别执行留痕，mutation 将无依据字段送入独立语义检查；两种收据与 owner 确认共同约束下游。结构合法不能掩盖业务语义或来源缺失。",
-      "source_checks": [
+      "visual_check_summary": "候选与前版的七张节点卡、八条箭头和底部文字层级一致。候选契约分别给出格式校验与语义引用，坏契约的红线进入独立语义审查。下游卡有结构收据和人工确认两个入口，无依据走 UNKNOWN / BLOCKED。两门留痕、交付与真实模型 NOT_RUN 均完整可读。",
+      "body_check_summary": "「结构化输出只解决格式，不保证业务语义」命中小节标题，段落明确独立评审及领域 owner 核准。新标题「阶段契约：S2 的字段要支撑下游能力，不能只求好看」的第一条清单保留 PASS_SCHEMA、PASS_SEMANTIC 分别执行与留痕。课程 alt 准确概括字段倒推与双门留痕，SVG 描述保留离线夹具与真实模型 NOT_RUN 的边界。",
+      "previous_finding_check": null,
+      "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/course/TD-P02.svg",
+      "screenshot": "output/svg-copy-release-20261201/screenshots/visuals__course__TD-P02.png",
+      "checked_sources": [
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-1.json",
           "locator": "TD-P02 / 结构化输出只解决格式，不保证业务语义",
-          "quote": "结构化输出只解决格式，不保证业务语义",
-          "checked": true,
-          "checked_scope": "已读定位块正文、表格/清单（如有），结合当前图题、节点、边条件及未知边界核对。"
+          "quote": "结构化输出只解决格式，不保证业务语义"
         },
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-1.json",
-          "locator": "TD-P02 / 阶段契约：S2 的字段不是为了好看，是为了支撑下游能力",
-          "quote": "结构门禁 PASS_SCHEMA 与语义门禁 PASS_SEMANTIC 分别执行并分别留痕",
-          "checked": true,
-          "checked_scope": "已读定位块正文、表格/清单（如有），结合当前图题、节点、边条件及未知边界核对。"
+          "locator": "TD-P02 / 阶段契约：S2 的字段要支撑下游能力，不能只求好看",
+          "quote": "结构门禁 PASS_SCHEMA 与语义门禁 PASS_SEMANTIC 分别执行并分别留痕"
         }
       ],
-      "spec_check": {
-        "nodes": 7,
-        "directed_edges": 8,
-        "checked": "逐边比对 fresh input 的方向、条件、源/目标；rail 图另核编号端口与跨线连续性。",
-        "failure_checked": "关键语义无来源或未经 owner 确认时阻断，结构通过不能覆盖该失败。",
-        "boundary_checked": "契约夹具与负控制不证明真实模型理解正确；真实模型执行仍为 NOT_RUN。"
-      },
-      "visual_check_summary": "结构、语义、负控制、未知清单、下游交接各自成块；关键节点可顺读，副作用、权限、确认、观察点不再连续出现单字尾行；双门禁的箭头与正文职责相符。",
-      "line_break_check": "已逐段查看标题、节点正文、边标签、B/C 区和页脚；未见孤立问号或行首逗号；首轮列出的孤立尾字已按本项复核证据检查。",
-      "inspection": {
-        "method": "sharp 等宽原像素裁块 + view_image(detail=original)，顺序查看全部裁块，邻块重叠；没有用缩略拼图代替逐图阅读。",
-        "screenshot_width": 1600,
-        "screenshot_height": 2423,
-        "inspected_pixel_rects": [
-          {
-            "x": 0,
-            "y": 0,
-            "width": 1600,
-            "height": 1530
-          },
-          {
-            "x": 0,
-            "y": 1450,
-            "width": 1600,
-            "height": 973
-          }
-        ],
-        "all_screenshot_pixels_covered": true
-      },
-      "round_1_recheck": {
-        "previous_verdict": "REWORK",
-        "summary": "首轮 P2/P3 的“用、限、认、点”单字断行均已消除，当前保留短语或至少两字尾行。",
-        "resolved_findings": [
-          {
-            "severity": "P2",
-            "issue": "关键语义节点连续出现单字尾行，卡片宽度没有利用主图区的空白。",
-            "previous_evidence": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-P02.png；A 区“候选需求契约”的“副作用”断成“副作 / 用”；“独立语义审查”的“权限”“确认”分别留下“限”“认”单字行；“获准字段交给下游”的“观察点”留下“点”。这些是本页用于解释语义门禁的核心字段，而两侧仍有大块空白。",
-            "resolved": true,
-            "status": "RESOLVED",
-            "evidence": "首轮 P2/P3 的“用、限、认、点”单字断行均已消除，当前保留短语或至少两字尾行。；详见本项当前截图与视觉核对摘要。"
-          },
-          {
-            "severity": "P3",
-            "issue": "出现孤立单字尾行，中文短语/术语没有得到完整的换行保护。",
-            "previous_evidence": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-P02.png；实际SVG文本行及截图中可定位的单字行：“用”、“限”、“认”、“点”。本图未发现孤立问号或行首逗号。",
-            "resolved": true,
-            "status": "RESOLVED",
-            "evidence": "首轮 P2/P3 的“用、限、认、点”单字断行均已消除，当前保留短语或至少两字尾行。；详见本项当前截图与视觉核对摘要。"
-          }
-        ]
-      },
-      "review_inheritance": {
-        "mode": "UNCHANGED_SVG_AND_SPEC",
-        "source_report": "round-3/course-1.json",
-        "source_report_sha256": "587156dc3c7827b822dd9fe6ef3229fa737b54eb00d1006113455050937e9b08",
-        "svg_sha256_verified": "4ff1b236aa4dd283497088011d166097d6cf188a7c502256232d6da9468a8e0d",
-        "original_screenshot_sha256_verified": "66a9b0a5f58fbdbe0697774ad3597bf67c37a32fa82954035a97372eb720f19c",
-        "explanation": "Inherited actual prior visual/body review; no new human/agent visual inspection claimed for this unchanged SVG."
-      },
-      "current_geometry_screenshot": {
-        "path": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-P02.png",
-        "sha256": "66a9b0a5f58fbdbe0697774ad3597bf67c37a32fa82954035a97372eb720f19c",
-        "evidence_scope": "Current Chrome geometry/QC; distinct from the visual inspection screenshot where inherited."
+      "prior_review": {
+        "commit": "fb89c01275875651bd0b3ef8cd78d1e0c3ab2ebe",
+        "sha256": "4ff1b236aa4dd283497088011d166097d6cf188a7c502256232d6da9468a8e0d",
+        "screenshot_sha256": "66a9b0a5f58fbdbe0697774ad3597bf67c37a32fa82954035a97372eb720f19c"
       }
     },
     {
@@ -911,346 +849,101 @@
     {
       "id": "TD-PS03",
       "path": "visuals/course/TD-PS03.svg",
-      "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/course/TD-PS03.svg",
-      "sha256": "b88a7fb209b79c70c57bcea62441999cba71c1fae163886414c2d82b55a2ace8",
-      "screenshot": "output/svg-release-20261027-polish/screenshots-before/visuals__course__TD-PS03.png",
-      "screenshot_sha256": "a77f793ed9cd7ef8da2678887330519bd27ce23525c16514432ad48dd89527ac",
+      "sha256": "560c939fdb57ad8b3fc5e1ca0851b78bb806230d43cf482e338dcc8eb975a040",
+      "screenshot_sha256": "f638837afac8a3dd1557579aad51f8a1ba6476226081b91a70358f56a436933f",
       "visual_inspected": true,
       "body_checked": true,
       "verdict": "PASS",
       "findings": [],
-      "title_checked": "契约守边界，事件回放查副作用",
-      "body_check_summary": "核对消费者契约只证明已声明边界兼容；事件回放需验证重复 event_id 不产生第二支付意图、租户身份不丢失，库存/支付失败与补偿终态各有证据。",
-      "source_checks": [
+      "visual_check_summary": "候选与前版的七节点九边及端口编号一致。紫色 03/04 从契约 Broker 到库存与支付，蓝色 05/06 从事件总线到同一对消费者。红色 07/08 分别落入恢复节点，绿色 09 通过跨线桥回到库存。支付意图、故障交付和离线夹具边界清晰可读。",
+      "body_check_summary": "「消费者驱动契约凭什么比集成环境更早、更便宜」正文明确契约只证明已声明依赖的兼容性。「实现：契约与兼容性」的预期结果要求重复 event_id 仍只有一个支付意图。课程 alt 准确区分契约与隔离回放的职责，SVG 描述明确真实消息系统的投递表现仍待验证。",
+      "previous_finding_check": null,
+      "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/course/TD-PS03.svg",
+      "screenshot": "output/svg-copy-release-20261201/screenshots/visuals__course__TD-PS03.png",
+      "checked_sources": [
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-1.json",
           "locator": "TD-PS03 / 消费者驱动契约凭什么比集成环境更早、更便宜",
-          "quote": "契约测试证明的是兼容性，不是正确性",
-          "checked": true,
-          "checked_scope": "已读定位块正文、表格/清单（如有），结合当前图题、节点、边条件及未知边界核对。"
+          "quote": "契约测试能证明兼容性，不能证明正确性"
         },
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-1.json",
           "locator": "TD-PS03 / 实现：契约与兼容性",
-          "quote": "重复 event_id 不产生第二个支付意图",
-          "checked": true,
-          "checked_scope": "已读定位块正文、表格/清单（如有），结合当前图题、节点、边条件及未知边界核对。"
+          "quote": "重复 event_id 不产生第二个支付意图"
         }
       ],
-      "spec_check": {
-        "nodes": 7,
-        "directed_edges": 9,
-        "checked": "逐边比对 fresh input 的方向、条件、源/目标；rail 图另核编号端口与跨线连续性。",
-        "failure_checked": "跨边界权限丢失或放大、重复副作用、无恢复终态时阻断。",
-        "boundary_checked": "契约只保护已声明依赖；离线事件夹具不证明真实消息系统的投递表现。"
-      },
-      "visual_check_summary": "07 库存失败与 09 补偿回库存使用分离红/绿外轨；08 支付失败独立汇入恢复节点，端口编号和跨线桥可区分交叉与连接。",
-      "line_break_check": "已逐段查看标题、节点正文、边标签、B/C 区和页脚；未见孤立问号或行首逗号；首轮列出的孤立尾字已按本项复核证据检查。",
-      "inspection": {
-        "method": "sharp 等宽原像素裁块 + view_image(detail=original)，顺序查看全部裁块，邻块重叠；没有用缩略拼图代替逐图阅读。",
-        "screenshot_width": 1600,
-        "screenshot_height": 2814,
-        "inspected_pixel_rects": [
-          {
-            "x": 0,
-            "y": 0,
-            "width": 1600,
-            "height": 1530
-          },
-          {
-            "x": 0,
-            "y": 1450,
-            "width": 1600,
-            "height": 1364
-          }
-        ],
-        "all_screenshot_pixels_covered": true
-      },
-      "round_1_recheck": {
-        "previous_verdict": "REWORK",
-        "summary": "首轮 P2 库存失败/补偿反向边共线已修复；孤立“图”尾行也已消除。",
-        "resolved_findings": [
-          {
-            "severity": "P2",
-            "issue": "失败出口与库存补偿回路共线，无法清楚区分失败下行和补偿返回。",
-            "previous_evidence": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-PS03.png；A 区“库存消费者”到“死信/补偿与 Trace”的红色失败线，与该证据节点返回库存的绿色虚线叠在同一斜线上；“失败、终态与补偿”和“按定义补偿”沿同一路径上下堆放。该区恰是正文要求补画的失败恢复部分。",
-            "resolved": true,
-            "status": "RESOLVED",
-            "evidence": "首轮 P2 库存失败/补偿反向边共线已修复；孤立“图”尾行也已消除。；详见本项当前截图与视觉核对摘要。"
-          },
-          {
-            "severity": "P3",
-            "issue": "出现孤立单字尾行，中文短语/术语没有得到完整的换行保护。",
-            "previous_evidence": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-PS03.png；实际SVG文本行及截图中可定位的单字行：“图”。本图未发现孤立问号或行首逗号。",
-            "resolved": true,
-            "status": "RESOLVED",
-            "evidence": "首轮 P2 库存失败/补偿反向边共线已修复；孤立“图”尾行也已消除。；详见本项当前截图与视觉核对摘要。"
-          }
-        ]
-      },
-      "review_inheritance": {
-        "mode": "UNCHANGED_SVG_AND_SPEC",
-        "source_report": "round-3/course-1.json",
-        "source_report_sha256": "587156dc3c7827b822dd9fe6ef3229fa737b54eb00d1006113455050937e9b08",
-        "svg_sha256_verified": "b88a7fb209b79c70c57bcea62441999cba71c1fae163886414c2d82b55a2ace8",
-        "original_screenshot_sha256_verified": "a77f793ed9cd7ef8da2678887330519bd27ce23525c16514432ad48dd89527ac",
-        "explanation": "Inherited actual prior visual/body review; no new human/agent visual inspection claimed for this unchanged SVG."
-      },
-      "current_geometry_screenshot": {
-        "path": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-PS03.png",
-        "sha256": "0048a104882d34dffc81406f5bfbd88b2899b6317f216f656c02db0d742d8435",
-        "evidence_scope": "Current Chrome geometry/QC; distinct from the visual inspection screenshot where inherited."
+      "prior_review": {
+        "commit": "fb89c01275875651bd0b3ef8cd78d1e0c3ab2ebe",
+        "sha256": "b88a7fb209b79c70c57bcea62441999cba71c1fae163886414c2d82b55a2ace8",
+        "screenshot_sha256": "a77f793ed9cd7ef8da2678887330519bd27ce23525c16514432ad48dd89527ac"
       }
     },
     {
       "id": "TD-PS04",
       "path": "visuals/course/TD-PS04.svg",
-      "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/course/TD-PS04.svg",
-      "sha256": "cdbdde297e5e34c3a09db35bf2676daf7589dc3b77bcea1bf7197237f7a1a064",
-      "screenshot": "output/svg-release-20261027-polish/screenshots-before/visuals__course__TD-PS04.png",
-      "screenshot_sha256": "88ae1d6df939e283eb16f0a9dd1a935956e84f3fc70e2d69b8587f4f51b30fd6",
+      "sha256": "d2cad52aa8d57fea315d13058e165b826da95d4ab43acfb6b5ddcec75ea6d448",
+      "screenshot_sha256": "93f1220565ffc4b3f060c1a03d1fb6eb042ffbdae46fa27b34154549fb39c0cc",
       "visual_inspected": true,
       "body_checked": true,
       "verdict": "PASS",
       "findings": [],
-      "title_checked": "UI 可交互之后，还要等业务终态",
-      "body_check_summary": "核对语义定位和自动等待仅保证动作可发生，不能替代业务终态；退款 UI、订单 API、审计一致才验收，stub 与真实依赖分别限定，未跑浏览器仍 NOT_RUN。",
-      "source_checks": [
+      "visual_check_summary": "候选与前版的七节点七边一致。独立上下文和 Stub 分别进入退款 UI，UI 按蓝线查询订单 API，沿紫线保存失败现场，两个证据箭头分别汇入旅程门禁。UI 动作、业务终态 Oracle、失败回放及页脚 NOT_RUN 文字均可读。",
+      "body_check_summary": "「语义定位器与自动等待凭什么把 UI 不稳定压下去」正文将 actionability 限定为动作前提。「让退款 UI 等到业务终态而不是文案出现」要求 UI 终态、订单 API 和审计一致，并保留失败 Trace。课程 alt 概括可控执行、业务结果和归因，SVG 描述保留浏览器未执行及 Stub 证据边界。",
+      "previous_finding_check": null,
+      "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/course/TD-PS04.svg",
+      "screenshot": "output/svg-copy-release-20261201/screenshots/visuals__course__TD-PS04.png",
+      "checked_sources": [
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-1.json",
           "locator": "TD-PS04 / 语义定位器与自动等待凭什么把 UI 不稳定压下去",
-          "quote": "它保证的是动作可以发生，不保证动作产生了正确的业务结果",
-          "checked": true,
-          "checked_scope": "已读定位块正文、表格/清单（如有），结合当前图题、节点、边条件及未知边界核对。"
+          "quote": "它保证动作可以发生，不保证动作产生正确的业务结果"
         },
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-1.json",
           "locator": "TD-PS04 / 让退款 UI 等到业务终态而不是文案出现",
-          "quote": "UI 终态、订单 API 与审计记录一致",
-          "checked": true,
-          "checked_scope": "已读定位块正文、表格/清单（如有），结合当前图题、节点、边条件及未知边界核对。"
+          "quote": "UI 终态、订单 API 与审计记录一致"
         }
       ],
-      "spec_check": {
-        "nodes": 7,
-        "directed_edges": 7,
-        "checked": "逐边比对 fresh input 的方向、条件、源/目标；rail 图另核编号端口与跨线连续性。",
-        "failure_checked": "固定 sleep、动态文案定位、重复退款或缺业务终态 Oracle 时退回修复。",
-        "boundary_checked": "未运行浏览器时保持 NOT_RUN；Stub 稳定不代表真实第三方或生产链路通过。"
-      },
-      "visual_check_summary": "隔离前置、UI 动作、API 终态、失败 Trace 到验收的路径简洁；箭头、节点标题、检查项与边界文字均可顺读，空白没有切断主要关系。",
-      "line_break_check": "已逐段查看标题、节点正文、边标签、B/C 区和页脚；未见孤立问号或行首逗号；首轮列出的孤立尾字已按本项复核证据检查。",
-      "inspection": {
-        "method": "sharp 等宽原像素裁块 + view_image(detail=original)，顺序查看全部裁块，邻块重叠；没有用缩略拼图代替逐图阅读。",
-        "screenshot_width": 1600,
-        "screenshot_height": 2176,
-        "inspected_pixel_rects": [
-          {
-            "x": 0,
-            "y": 0,
-            "width": 1600,
-            "height": 1530
-          },
-          {
-            "x": 0,
-            "y": 1450,
-            "width": 1600,
-            "height": 726
-          }
-        ],
-        "all_screenshot_pixels_covered": true
-      },
-      "round_1_recheck": {
-        "previous_verdict": "PASS",
-        "summary": "首轮孤立“告”已合为“报告”；本轮未发现新增阻断。",
-        "resolved_findings": [
-          {
-            "severity": "P3",
-            "issue": "出现孤立单字尾行，中文短语/术语没有得到完整的换行保护。",
-            "previous_evidence": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-PS04.png；实际SVG文本行及截图中可定位的单字行：“告”。本图未发现孤立问号或行首逗号。",
-            "resolved": true,
-            "status": "RESOLVED",
-            "evidence": "首轮孤立“告”已合为“报告”；本轮未发现新增阻断。；详见本项当前截图与视觉核对摘要。"
-          }
-        ]
-      },
-      "review_inheritance": {
-        "mode": "UNCHANGED_SVG_AND_SPEC",
-        "source_report": "round-3/course-1.json",
-        "source_report_sha256": "587156dc3c7827b822dd9fe6ef3229fa737b54eb00d1006113455050937e9b08",
-        "svg_sha256_verified": "cdbdde297e5e34c3a09db35bf2676daf7589dc3b77bcea1bf7197237f7a1a064",
-        "original_screenshot_sha256_verified": "88ae1d6df939e283eb16f0a9dd1a935956e84f3fc70e2d69b8587f4f51b30fd6",
-        "explanation": "Inherited actual prior visual/body review; no new human/agent visual inspection claimed for this unchanged SVG."
-      },
-      "current_geometry_screenshot": {
-        "path": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-PS04.png",
-        "sha256": "88ae1d6df939e283eb16f0a9dd1a935956e84f3fc70e2d69b8587f4f51b30fd6",
-        "evidence_scope": "Current Chrome geometry/QC; distinct from the visual inspection screenshot where inherited."
+      "prior_review": {
+        "commit": "fb89c01275875651bd0b3ef8cd78d1e0c3ab2ebe",
+        "sha256": "cdbdde297e5e34c3a09db35bf2676daf7589dc3b77bcea1bf7197237f7a1a064",
+        "screenshot_sha256": "88ae1d6df939e283eb16f0a9dd1a935956e84f3fc70e2d69b8587f4f51b30fd6"
       }
     },
     {
       "id": "TD-PS05",
       "path": "visuals/course/TD-PS05.svg",
-      "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/course/TD-PS05.svg",
-      "sha256": "bdb94e1aae2a42c575ff2ddfd1bab49fb1207329edda1991e6fbd5912b022c01",
-      "screenshot": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-PS05.png",
-      "screenshot_sha256": "9b17f96503dbb72b0e9cd3395d5fea77b42a22c79d241d5d58f1f4557a483626",
-      "size": [
-        1600,
-        3241
-      ],
-      "crops": [
-        {
-          "path": "output/svg-release-20261027-polish/review-main-seven-TD-PS05-y0-1799.png",
-          "sha256": "72301f1e08acf771276daf8990f6712bbb17f32124aac526869638125e6c675b",
-          "x": [
-            0,
-            1599
-          ],
-          "y": [
-            0,
-            1799
-          ]
-        },
-        {
-          "path": "output/svg-release-20261027-polish/review-main-seven-TD-PS05-y1600-3240.png",
-          "sha256": "5b4a223e219c1da366c08f42bf39803be195aa97e0c240e6f5cf7dcfa0668a5d",
-          "x": [
-            0,
-            1599
-          ],
-          "y": [
-            1600,
-            3240
-          ]
-        }
-      ],
-      "spec_path": "scripts/visuals/specs/course-1.mjs",
-      "body_check_evidence": "对照 course-1.json 的 TD-PS05：DOM 属性/规则、真实键盘与读屏任务、冻结视觉骨架分别取证；incomplete 与未分类差异进入具名人工；矩阵裁剪、基线审批和未测组合边界保留。图上 01/02/03 是同一矩阵分派的并行范围，不是三类检查的执行依赖。",
-      "visual_evidence": "07 规则结果、08 任务记录、09 快照与差异分别进入证据卡；05 名称与流程含义进入人工卡。人工卡上方 y≈1730–1820 的交叉有白底跨线桥，04/06/05 和 07/09/08 独立编号端口可回追，未再出现旧图中央两条紫色曲线无桥交叉。全图文字、边界与图例无裁切。",
-      "spec_check": {
-        "routing": "outer-rails",
-        "node_count": 7,
-        "edge_count": 11
-      },
+      "sha256": "8d1d48497b292e40a0751e1b97410264c29ccf3739bb22a9f5875211ef0a3f79",
+      "screenshot_sha256": "ba3b3a96fecb4b1763d3aa4e784077a9458de4b259340b051ee5858555db912a",
       "visual_inspected": true,
       "body_checked": true,
       "verdict": "PASS",
       "findings": [],
-      "old_issue_closure": [
-        {
-          "severity": "P3",
-          "resolved": true,
-          "evidence": "原 P3 已关闭：原人工复核入口附近同色证据线无桥交叉，已改为独立外轨、跨线桥和对应编号。实际沿 05 追到人工卡、沿 07/08/09 追到组合证据卡确认；结论来自新截图像素，不来自哈希变更。",
-          "origin": "docs/svg-redesign-2026-10-26/release-review/course-1.json"
-        }
-      ],
-      "actual_viewed_ranges": {
-        "tool": "view_image",
-        "detail": "original",
-        "width_px": 1600,
-        "height_px": 3241,
-        "x_inclusive": [
-          0,
-          1599
-        ],
-        "y_inclusive": [
-          [
-            0,
-            1799
-          ],
-          [
-            1600,
-            3240
-          ]
-        ],
-        "overlap_px": 200,
-        "full_width": true,
-        "full_height": true,
-        "overview_used": false,
-        "viewed_in_round": "round2"
+      "visual_check_summary": "候选与前版的七节点十一边一致。矩阵的 01/02/03 分派给 DOM、键盘旅程和稳定布局骨架。人工卡 04/06/05 与组合证据卡 07/09/08 的编号端口可分别追踪，两卡上方可见跨线桥。三张检查卡、具名审批与未测组合说明均可读。",
+      "body_check_summary": "「无障碍能自动化到哪一步，剩下的为什么必须人来」正文把 incomplete 明确定位为机器无法判定、需要人工查看。「分开验证语义、键盘与视觉基线」同时要求键盘可达、窄视口无遮挡及视觉基线 owner 审批。课程 alt 对应三类证据与具名人工，SVG 描述保留合规、真机及未测组合的边界。",
+      "previous_finding_check": {
+        "issue": "人工复核入口附近的紫色证据曲线仍局部交叉，读图需要短暂回追。",
+        "resolved": true,
+        "evidence": "已在候选与前版 PNG 复核。原键盘旅程→人工复核的紫线改走 05 外轨，DOM 规则结果沿 07 到组合证据卡，在候选图 x≈615、y≈1765 处有白底跨线桥，可分辨穿越与接入。05 到人工卡，07、08、09 到组合证据卡，端口均可独立追踪。"
       },
-      "manifest_match": true,
-      "spec_sha256": "ac271f54375f3def7e50bd8131bf9d06b4e8e3f4676157706830e75c6c17ac01",
-      "spec_file_sha256": "779abdbaa62ea1921f890adeaf1dfebd69af1243b6546642df4de245ec61d4bb",
-      "source_checks": [
+      "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/course/TD-PS05.svg",
+      "screenshot": "output/svg-copy-release-20261201/screenshots/visuals__course__TD-PS05.png",
+      "checked_sources": [
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-1.json",
           "locator": "TD-PS05 / 无障碍能自动化到哪一步，剩下的为什么必须人来",
-          "quote": "机器判不了、需要人看",
-          "sha256": "4b85937ba7df233cec33c3647935009698e279174001cf428be59f61be96a42e",
-          "quote_present": true
+          "quote": "机器无法判定、需要人工查看"
         },
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-1.json",
           "locator": "TD-PS05 / 分开验证语义、键盘与视觉基线",
-          "quote": "视觉基线有 owner 审批",
-          "sha256": "4b85937ba7df233cec33c3647935009698e279174001cf428be59f61be96a42e",
-          "quote_present": true
+          "quote": "视觉基线有 owner 审批"
         }
       ],
-      "body_snapshot": {
-        "path": "docs/svg-redesign-2026-10-26/body-sources/course-1.json",
-        "sha256": "4b85937ba7df233cec33c3647935009698e279174001cf428be59f61be96a42e",
-        "page_ids": [
-          "TD-PS05"
-        ]
-      },
-      "render_readback": {
-        "status": "PASS",
-        "render_sha256": "f17b5391b08d5e2067523fe3a6657cedb73bf89d1d3868bcd46d8d13133ee3eb",
-        "semanticEdgeScope": "ROUTED_GRAPH",
-        "semanticEdgeMismatches": [],
-        "outside": [],
-        "overflow": [],
-        "overlaps": [],
-        "labelNodeCollisions": [],
-        "evidence_reused": "Only non-rendered metadata changed; rendering inputs unchanged",
-        "independently_rerendered": false
-      },
-      "review_basis": "EXACT_SHA_INHERITED",
-      "visual_inspected_this_round": false,
-      "body_checked_this_round": false,
-      "inheritance": {
-        "from_report": "output/svg-release-20261027-polish/review-main-seven-before-architecture.json",
-        "from_report_sha256": "74638444fd2d8f33effd2f0c97cec650788cc4ebb2bb37755fa610cbb1000250",
-        "prior_reviewed_at_utc": "2026-10-27T01:46:00.938040+00:00",
-        "svg_sha256_exact": true,
-        "screenshot_sha256_exact": true,
-        "scoped_spec_sha256_exact": true,
-        "body_snapshot_sha256_exact": true,
-        "all_source_sha256_exact": true,
-        "verified_at_utc": "2026-10-27T02:00:27.032155+00:00",
-        "note": "Inherited original round2 visual/body verdict and viewed ranges; no fresh image inspection claimed in round4."
-      },
-      "spec_file_sha256_at_original_review": "779abdbaa62ea1921f890adeaf1dfebd69af1243b6546642df4de245ec61d4bb",
-      "current_spec_file_sha256": "779abdbaa62ea1921f890adeaf1dfebd69af1243b6546642df4de245ec61d4bb",
-      "current_spec_file_note": "The containing file may change for other figures; this figure scoped spec_sha256 is exact unchanged.",
-      "independent_review": {
-        "report": "polish/review-main-seven.json",
-        "sha256": "1d58961f3555e3f8bc14945d927abd25e96c47e71f919002a87e5d6691c60ab8",
-        "reviewer": "independent-svg-reviewer-main-seven"
-      },
-      "prior_polish_findings": [
-        {
-          "severity": "P3",
-          "issue": "人工复核入口附近的紫色证据曲线仍局部交叉，读图需要短暂回追。",
-          "evidence": "当前截图 A 区 x≈530–620、y≈1030–1055：“键盘与焦点旅程”→“人工语义与差异复核”的斜线箭头，紧邻“DOM 与语义规则”→“按组合保存证据”的曲线；同色交叉处没有桥接。各线标签与最终落点仍可分辨，三类职责没有丢失。",
-          "suggested_fix": "后续可给 DOM→组合证据单独下移的通道，或在该处加跨线桥，并为人工入口留出更清楚的端口间距。",
-          "resolved": true,
-          "status": "CLOSED",
-          "closure_report": "polish/review-main-seven.json"
-        }
-      ],
-      "previous_review": {
-        "report": "round-3/course-1.json",
-        "sha256": "587156dc3c7827b822dd9fe6ef3229fa737b54eb00d1006113455050937e9b08",
-        "svg_sha256": "0dec420d6f69d868bd2ca5f2c72b457b5b504fa6424ea6552a854f98eb39b5e3"
-      },
-      "current_geometry_screenshot": {
-        "path": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-PS05.png",
-        "sha256": "9b17f96503dbb72b0e9cd3395d5fea77b42a22c79d241d5d58f1f4557a483626",
-        "evidence_scope": "Current Chrome geometry/QC; distinct from the visual inspection screenshot where inherited."
+      "prior_review": {
+        "commit": "fb89c01275875651bd0b3ef8cd78d1e0c3ab2ebe",
+        "sha256": "bdb94e1aae2a42c575ff2ddfd1bab49fb1207329edda1991e6fbd5912b022c01",
+        "screenshot_sha256": "9b17f96503dbb72b0e9cd3395d5fea77b42a22c79d241d5d58f1f4557a483626"
       }
     },
     {
@@ -1422,189 +1115,65 @@
     {
       "id": "TD-PS07",
       "path": "visuals/course/TD-PS07.svg",
-      "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/course/TD-PS07.svg",
-      "sha256": "0a57f5a9e001233d55520470ec1d25cc3a0a180820e715bf5c7d00bc36a22562",
-      "screenshot": "output/svg-release-20261027-polish/screenshots-before/visuals__course__TD-PS07.png",
-      "screenshot_sha256": "b068dbfe11c0f5e9c9047053e78788b5db0ef7ed8381ed9aa8e1c62f56bfa3ed",
+      "sha256": "b44de19e7faf8920ad83fb30e43867560e311057438a5ed47a75b0a6b4d2dd28",
+      "screenshot_sha256": "f6a16e3d587254841a2453d15201b4837b2b9bd821e346502cc50d08085531ab",
       "visual_inspected": true,
       "body_checked": true,
       "verdict": "PASS",
       "findings": [],
-      "title_checked": "先过真机前置，再核对预约账本",
-      "body_check_summary": "核对真机签名/账号/状态清理为前置；前置失败环境阻断，通过后执行 UI/系统权限恢复、业务 API、预约账本及隐私网络证据；释放旧时段并占用新时段才算终态。",
-      "source_checks": [
+      "visual_check_summary": "候选和前版同为八节点九边。上方前置检查的红线到环境阻断，棕色虚线到 XCUITest。左侧预约 API 经 Slot 账本记录真实终态，右侧权限拒绝/撤销进入隐私网络断言。两条紫色收据入口有局部相交，起点标签和进入同一收据卡的两支箭头均可辨。交付与真机范围文字完整。",
+      "body_check_summary": "新定位「这些原则不变」首条明确每条用例开始前重置钥匙串、UserDefaults 与文件沙箱。「架构节点与交付物」以原时段释放及新时段占用为改期判据。课程 alt 准确区分环境前提、预约终态、重复保护和隐私证据，SVG 描述将离线夹具的结论限制在其验证范围内。",
+      "previous_finding_check": null,
+      "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/course/TD-PS07.svg",
+      "screenshot": "output/svg-copy-release-20261201/screenshots/visuals__course__TD-PS07.png",
+      "checked_sources": [
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-1.json",
-          "locator": "TD-PS07 / 这些地基不变",
-          "quote": "状态清理是前置条件",
-          "checked": true,
-          "checked_scope": "已读定位块正文、表格/清单（如有），结合当前图题、节点、边条件及未知边界核对。"
+          "locator": "TD-PS07 / 这些原则不变",
+          "quote": "状态清理是前置条件"
         },
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-1.json",
           "locator": "TD-PS07 / 架构节点与交付物",
-          "quote": "账本上原时段释放、新时段占用才算",
-          "checked": true,
-          "checked_scope": "已读定位块正文、表格/清单（如有），结合当前图题、节点、边条件及未知边界核对。"
+          "quote": "账本上原时段释放、新时段占用才算"
         }
       ],
-      "spec_check": {
-        "nodes": 8,
-        "directed_edges": 9,
-        "checked": "逐边比对 fresh input 的方向、条件、源/目标；rail 图另核编号端口与跨线连续性。",
-        "failure_checked": "前置失败保持环境阻断；重复占号、权限崩溃或隐私声明被网络行为推翻时阻断。",
-        "boundary_checked": "没有真机运行不能外推全部 iPhone/OS；离线夹具不证明设备、签名或网络行为。"
-      },
-      "visual_check_summary": "前置失败标签紧邻顶部红色弧线，系统权限与恢复位于 UI→权限节点的边旁；账本与隐私证据分别进入收据，跨层长引导标签已消失。",
-      "line_break_check": "已逐段查看标题、节点正文、边标签、B/C 区和页脚；未见孤立问号或行首逗号；首轮列出的孤立尾字已按本项复核证据检查。",
-      "inspection": {
-        "method": "sharp 等宽原像素裁块 + view_image(detail=original)，顺序查看全部裁块，邻块重叠；没有用缩略拼图代替逐图阅读。",
-        "screenshot_width": 1600,
-        "screenshot_height": 2427,
-        "inspected_pixel_rects": [
-          {
-            "x": 0,
-            "y": 0,
-            "width": 1600,
-            "height": 1530
-          },
-          {
-            "x": 0,
-            "y": 1450,
-            "width": 1600,
-            "height": 977
-          }
-        ],
-        "all_screenshot_pixels_covered": true
-      },
-      "round_1_recheck": {
-        "previous_verdict": "REWORK",
-        "summary": "首轮 P2 两组条件标签错位已修复；据、足、功、证、传的孤立尾行均已修复。",
-        "resolved_findings": [
-          {
-            "severity": "P2",
-            "issue": "真机前置失败与系统权限两条条件标签远离各自边，门禁层次读起来断裂。",
-            "previous_evidence": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-PS07.png；A 区“前置失败”在 preflight→环境阻断水平红线下方一整段空白处；“系统权限与恢复”在 XCUITest→权限与生命周期水平虚线上方，靠近上一层标签。二者靠长细引导线回指箭头，关键前置条件无法沿主路径顺读。",
-            "resolved": true,
-            "status": "RESOLVED",
-            "evidence": "首轮 P2 两组条件标签错位已修复；据、足、功、证、传的孤立尾行均已修复。；详见本项当前截图与视觉核对摘要。"
-          },
-          {
-            "severity": "P3",
-            "issue": "出现孤立单字尾行，中文短语/术语没有得到完整的换行保护。",
-            "previous_evidence": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-PS07.png；实际SVG文本行及截图中可定位的单字行：“据”、“足”、“功”、“证”、“传”。本图未发现孤立问号或行首逗号。",
-            "resolved": true,
-            "status": "RESOLVED",
-            "evidence": "首轮 P2 两组条件标签错位已修复；据、足、功、证、传的孤立尾行均已修复。；详见本项当前截图与视觉核对摘要。"
-          }
-        ]
-      },
-      "review_inheritance": {
-        "mode": "UNCHANGED_SVG_AND_SPEC",
-        "source_report": "round-3/course-1.json",
-        "source_report_sha256": "587156dc3c7827b822dd9fe6ef3229fa737b54eb00d1006113455050937e9b08",
-        "svg_sha256_verified": "0a57f5a9e001233d55520470ec1d25cc3a0a180820e715bf5c7d00bc36a22562",
-        "original_screenshot_sha256_verified": "b068dbfe11c0f5e9c9047053e78788b5db0ef7ed8381ed9aa8e1c62f56bfa3ed",
-        "explanation": "Inherited actual prior visual/body review; no new human/agent visual inspection claimed for this unchanged SVG."
-      },
-      "current_geometry_screenshot": {
-        "path": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-PS07.png",
-        "sha256": "b068dbfe11c0f5e9c9047053e78788b5db0ef7ed8381ed9aa8e1c62f56bfa3ed",
-        "evidence_scope": "Current Chrome geometry/QC; distinct from the visual inspection screenshot where inherited."
+      "prior_review": {
+        "commit": "fb89c01275875651bd0b3ef8cd78d1e0c3ab2ebe",
+        "sha256": "0a57f5a9e001233d55520470ec1d25cc3a0a180820e715bf5c7d00bc36a22562",
+        "screenshot_sha256": "b068dbfe11c0f5e9c9047053e78788b5db0ef7ed8381ed9aa8e1c62f56bfa3ed"
       }
     },
     {
       "id": "TD-PS08",
       "path": "visuals/course/TD-PS08.svg",
-      "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/course/TD-PS08.svg",
-      "sha256": "2c8eb5acac1c3523fe64c8963b56f2e2280200a41f7cba86867b25f318c45558",
-      "screenshot": "output/svg-release-20261027-polish/screenshots-before/visuals__course__TD-PS08.png",
-      "screenshot_sha256": "00431ddde2ef83274400598afdabfa9125f4843a5f728bd06d2d9225cceee905",
+      "sha256": "002f3f788ff6ef5e2ec2a09daf05882749b6a5979a7b36c9c322771a5c020c99",
+      "screenshot_sha256": "8284371b34edaf8b618577554f8ff6623e150aa177423f9333e0197768c5c05c",
       "visual_inspected": true,
       "body_checked": true,
       "verdict": "PASS",
       "findings": [],
-      "title_checked": "对账与回滚就绪后，才允许切读",
-      "body_check_summary": "核对 expand、dual write、backfill、CDC 到独立对账；对账和回滚演练共同作为切读准入，切读后保留旧结构，异常切回，回滚窗口结束再批准 Contract。Job exit 0 不证明守恒。",
-      "source_checks": [
+      "visual_check_summary": "候选和前版同为八节点十一边。04/05/06 从分片历史回填、CDC 高水位和影子读进入独立对账，切读准入另有 08 已演练可回退条件。绿色 10 回旧路径，棕色 11 在回滚窗口结束后才到不可逆收缩。编号、交叉处的线路及底部未实测边界可读。",
+      "body_check_summary": "「指标与门禁：守恒而不是 Job 成功」把 Job exit 0 定义为执行证据，并列明主键差集、金额和分布等守恒判据。新定位「数据测试断言分布，应用测试断言单值」明确从独立查询路径对账。课程 alt 保留回填与 CDC、切读与删结构之间的回滚窗口，SVG 描述明确生产规模、锁及实际回滚仍待验证。",
+      "previous_finding_check": null,
+      "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/course/TD-PS08.svg",
+      "screenshot": "output/svg-copy-release-20261201/screenshots/visuals__course__TD-PS08.png",
+      "checked_sources": [
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-1.json",
           "locator": "TD-PS08 / 指标与门禁：守恒而不是 Job 成功",
-          "quote": "Job exit 0 只是执行证据",
-          "checked": true,
-          "checked_scope": "已读定位块正文、表格/清单（如有），结合当前图题、节点、边条件及未知边界核对。"
+          "quote": "Job exit 0 只是执行证据"
         },
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-1.json",
-          "locator": "TD-PS08 / 数据测试与应用测试的根本差别：断言的是分布，不是单值",
-          "quote": "对账要走一条独立于迁移程序的查询路径",
-          "checked": true,
-          "checked_scope": "已读定位块正文、表格/清单（如有），结合当前图题、节点、边条件及未知边界核对。"
+          "locator": "TD-PS08 / 数据测试断言分布，应用测试断言单值",
+          "quote": "对账要走一条独立于迁移程序的查询路径"
         }
       ],
-      "spec_check": {
-        "nodes": 8,
-        "directed_edges": 11,
-        "checked": "逐边比对 fresh input 的方向、条件、源/目标；rail 图另核编号端口与跨线连续性。",
-        "failure_checked": "未解释差额、锁超预算、兼容失败或回滚未经演练时停止切读与收缩。",
-        "boundary_checked": "离线数据库夹具不证明生产数据量、锁行为或真实回滚可用性；未实测保持未知。"
-      },
-      "visual_check_summary": "08 回滚就绪→切读和 09 切读→保留旧结构分轨；10 异常返回双写走外圈，11 收缩批准独立标注；编号/方向可查，图高没有造成双向条件混用。",
-      "line_break_check": "已逐段查看标题、节点正文、边标签、B/C 区和页脚；未见孤立问号或行首逗号；首轮列出的孤立尾字已按本项复核证据检查。",
-      "inspection": {
-        "method": "sharp 等宽原像素裁块 + view_image(detail=original)，顺序查看全部裁块，邻块重叠；没有用缩略拼图代替逐图阅读。",
-        "screenshot_width": 1600,
-        "screenshot_height": 2832,
-        "inspected_pixel_rects": [
-          {
-            "x": 0,
-            "y": 0,
-            "width": 1600,
-            "height": 1530
-          },
-          {
-            "x": 0,
-            "y": 1450,
-            "width": 1600,
-            "height": 1382
-          }
-        ],
-        "all_screenshot_pixels_covered": true
-      },
-      "round_1_recheck": {
-        "previous_verdict": "REWORK",
-        "summary": "首轮 P2 两条相反 control 边共线已修复；孤立“额”尾行已消除。",
-        "resolved_findings": [
-          {
-            "severity": "P2",
-            "issue": "切读准入与旧结构保留之间的双向条件边共线，回退准入和切读后动作混在一起。",
-            "previous_evidence": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-PS08.png；A 区“旧结构保留与回滚”→“切读准入”的“已演练且可回退”，与反向的“切读后保留旧结构”使用同一斜线；两条条件文字集中在斜线旁，且绿色异常回退长线从附近穿过。SVG 两条反向 control 边位于同一直线。",
-            "resolved": true,
-            "status": "RESOLVED",
-            "evidence": "首轮 P2 两条相反 control 边共线已修复；孤立“额”尾行已消除。；详见本项当前截图与视觉核对摘要。"
-          },
-          {
-            "severity": "P3",
-            "issue": "出现孤立单字尾行，中文短语/术语没有得到完整的换行保护。",
-            "previous_evidence": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-PS08.png；实际SVG文本行及截图中可定位的单字行：“额”。本图未发现孤立问号或行首逗号。",
-            "resolved": true,
-            "status": "RESOLVED",
-            "evidence": "首轮 P2 两条相反 control 边共线已修复；孤立“额”尾行已消除。；详见本项当前截图与视觉核对摘要。"
-          }
-        ]
-      },
-      "review_inheritance": {
-        "mode": "UNCHANGED_SVG_AND_SPEC",
-        "source_report": "round-3/course-1.json",
-        "source_report_sha256": "587156dc3c7827b822dd9fe6ef3229fa737b54eb00d1006113455050937e9b08",
-        "svg_sha256_verified": "2c8eb5acac1c3523fe64c8963b56f2e2280200a41f7cba86867b25f318c45558",
-        "original_screenshot_sha256_verified": "00431ddde2ef83274400598afdabfa9125f4843a5f728bd06d2d9225cceee905",
-        "explanation": "Inherited actual prior visual/body review; no new human/agent visual inspection claimed for this unchanged SVG."
-      },
-      "current_geometry_screenshot": {
-        "path": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-PS08.png",
-        "sha256": "00431ddde2ef83274400598afdabfa9125f4843a5f728bd06d2d9225cceee905",
-        "evidence_scope": "Current Chrome geometry/QC; distinct from the visual inspection screenshot where inherited."
+      "prior_review": {
+        "commit": "fb89c01275875651bd0b3ef8cd78d1e0c3ab2ebe",
+        "sha256": "2c8eb5acac1c3523fe64c8963b56f2e2280200a41f7cba86867b25f318c45558",
+        "screenshot_sha256": "00431ddde2ef83274400598afdabfa9125f4843a5f728bd06d2d9225cceee905"
       }
     },
     {
@@ -1696,101 +1265,33 @@
     {
       "id": "TD-PS10",
       "path": "visuals/course/TD-PS10.svg",
-      "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/course/TD-PS10.svg",
-      "sha256": "6329cef3696256665bc38e65acb752e1aa64f4fd508691b18b71bfc980209eb2",
-      "screenshot": "output/svg-release-20261027-polish/screenshots-before/visuals__course__TD-PS10.png",
-      "screenshot_sha256": "d7f12b2de161864e07d5372548c63dc297cc65c49a426fd24b14a19d45561ccd",
+      "sha256": "99312f8a73be15ee555cab12a2866383753cdc93917918726f1a2aa8668254d9",
+      "screenshot_sha256": "826004022eca63519a22dcf79a9571a150236d934fa76ea761c0c10b7f397ecf",
       "visual_inspected": true,
       "body_checked": true,
       "verdict": "PASS",
       "findings": [],
-      "title_checked": "熔断打开后，还要证明降级与恢复",
-      "body_check_summary": "核对 deadline 传播、幂等重试预算、CLOSED/OPEN/HALF_OPEN 转移；打开后只读降级需证明零写副作用，SLI/Trace 触发停止与回滚，恢复后另行复验，不能把隔离实验升级为生产结论。",
-      "source_checks": [
+      "visual_check_summary": "候选与前版同为八节点十一边。CLOSED 的有界调用经依赖失败进入 OPEN，04 退避后到 HALF_OPEN，05 恢复回 CLOSED，06 失败回 OPEN。07 接安全降级，08 将质量及零写副作用送往 SLI/Trace，10/11 对应停止和复验。节点、端口与离线实验边界均可读。",
+      "body_check_summary": "新定位「这些原则不变」明确上游 deadline 一路传到底层且中途不得重置。「限制重试放大并验证只读降级」要求过载拒绝零写副作用，恢复窗口队列与错误率回基线。课程 alt 保留预算、半开探测与降级写入边界，SVG 描述将实验限定在授权隔离环境。",
+      "previous_finding_check": null,
+      "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/course/TD-PS10.svg",
+      "screenshot": "output/svg-copy-release-20261201/screenshots/visuals__course__TD-PS10.png",
+      "checked_sources": [
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-1.json",
-          "locator": "TD-PS10 / 这些地基不变",
-          "quote": "上游的截止时间必须一路传到最底层",
-          "checked": true,
-          "checked_scope": "已读定位块正文、表格/清单（如有），结合当前图题、节点、边条件及未知边界核对。"
+          "locator": "TD-PS10 / 这些原则不变",
+          "quote": "上游的截止时间必须一路传到最底层"
         },
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-1.json",
           "locator": "TD-PS10 / 限制重试放大并验证只读降级",
-          "quote": "过载拒绝零写副作用",
-          "checked": true,
-          "checked_scope": "已读定位块正文、表格/清单（如有），结合当前图题、节点、边条件及未知边界核对。"
+          "quote": "过载拒绝零写副作用"
         }
       ],
-      "spec_check": {
-        "nodes": 8,
-        "directed_edges": 11,
-        "checked": "逐边比对 fresh input 的方向、条件、源/目标；rail 图另核编号端口与跨线连续性。",
-        "failure_checked": "无幂等键重试不可逆动作、熔断未触发、降级仍写退款或无法停止时阻断。",
-        "boundary_checked": "仅描述授权隔离实验；离线夹具没有执行生产故障注入或证明生产恢复时长。"
-      },
-      "visual_check_summary": "04 OPEN→HALF_OPEN 与 06 失败返回 OPEN 使用独立路由；10 证据→停止和 11 停止→复验也分轨；每个状态触发条件邻近本轨，长轨中仍有明确方向。",
-      "line_break_check": "已逐段查看标题、节点正文、边标签、B/C 区和页脚；未见孤立问号或行首逗号；首轮列出的孤立尾字已按本项复核证据检查。",
-      "inspection": {
-        "method": "sharp 等宽原像素裁块 + view_image(detail=original)，顺序查看全部裁块，邻块重叠；没有用缩略拼图代替逐图阅读。",
-        "screenshot_width": 1600,
-        "screenshot_height": 3237,
-        "inspected_pixel_rects": [
-          {
-            "x": 0,
-            "y": 0,
-            "width": 1600,
-            "height": 1530
-          },
-          {
-            "x": 0,
-            "y": 1450,
-            "width": 1600,
-            "height": 1530
-          },
-          {
-            "x": 0,
-            "y": 2900,
-            "width": 1600,
-            "height": 337
-          }
-        ],
-        "all_screenshot_pixels_covered": true
-      },
-      "round_1_recheck": {
-        "previous_verdict": "REWORK",
-        "summary": "首轮 P2 两组双向边重合已修复；应、染的孤立尾行已消除。",
-        "resolved_findings": [
-          {
-            "severity": "P2",
-            "issue": "熔断探测/失败返回及停止/复验两组双向边重合，状态转换不清晰。",
-            "previous_evidence": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-PS10.png；A 区 OPEN↔HALF_OPEN 两条边共用一条水平线，红色探测失败覆盖橙色退避后探测；底部 SLI/Trace/副作用↔实验停止与回滚的橙色/绿色边也叠在同一斜线上。SVG 复核 OPEN/HALF_OPEN 两边同为 y=457.5。",
-            "resolved": true,
-            "status": "RESOLVED",
-            "evidence": "首轮 P2 两组双向边重合已修复；应、染的孤立尾行已消除。；详见本项当前截图与视觉核对摘要。"
-          },
-          {
-            "severity": "P3",
-            "issue": "出现孤立单字尾行，中文短语/术语没有得到完整的换行保护。",
-            "previous_evidence": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-PS10.png；实际SVG文本行及截图中可定位的单字行：“应”、“染”。本图未发现孤立问号或行首逗号。",
-            "resolved": true,
-            "status": "RESOLVED",
-            "evidence": "首轮 P2 两组双向边重合已修复；应、染的孤立尾行已消除。；详见本项当前截图与视觉核对摘要。"
-          }
-        ]
-      },
-      "review_inheritance": {
-        "mode": "UNCHANGED_SVG_AND_SPEC",
-        "source_report": "round-3/course-1.json",
-        "source_report_sha256": "587156dc3c7827b822dd9fe6ef3229fa737b54eb00d1006113455050937e9b08",
-        "svg_sha256_verified": "6329cef3696256665bc38e65acb752e1aa64f4fd508691b18b71bfc980209eb2",
-        "original_screenshot_sha256_verified": "d7f12b2de161864e07d5372548c63dc297cc65c49a426fd24b14a19d45561ccd",
-        "explanation": "Inherited actual prior visual/body review; no new human/agent visual inspection claimed for this unchanged SVG."
-      },
-      "current_geometry_screenshot": {
-        "path": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-PS10.png",
-        "sha256": "d7f12b2de161864e07d5372548c63dc297cc65c49a426fd24b14a19d45561ccd",
-        "evidence_scope": "Current Chrome geometry/QC; distinct from the visual inspection screenshot where inherited."
+      "prior_review": {
+        "commit": "fb89c01275875651bd0b3ef8cd78d1e0c3ab2ebe",
+        "sha256": "6329cef3696256665bc38e65acb752e1aa64f4fd508691b18b71bfc980209eb2",
+        "screenshot_sha256": "d7f12b2de161864e07d5372548c63dc297cc65c49a426fd24b14a19d45561ccd"
       }
     },
     {
@@ -1890,87 +1391,33 @@
     {
       "id": "TD-PS12",
       "path": "visuals/course/TD-PS12.svg",
-      "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/course/TD-PS12.svg",
-      "sha256": "963d1c6998a78d9995266814f95f60c22d5d66fa4f3142d403231d8a9013cef6",
-      "screenshot": "output/svg-release-20261027-polish/screenshots-before/visuals__course__TD-PS12.png",
-      "screenshot_sha256": "bc3b9e668e2d4f0645d565a1e3e37bcc6634ed23ea768dbb7192b4ed1aaabc3a",
+      "sha256": "1b7ed38f8f9be52f1f8713a052b42e8c25c1412f98066113f05b897444b1af53",
+      "screenshot_sha256": "93a77a719aac28a8222c760c92d328afd2c7ab6d0d5d548522a15e33ddb3c5bf",
       "visual_inspected": true,
       "body_checked": true,
       "verdict": "PASS",
       "findings": [],
-      "title_checked": "模型提出动作，工具边界实施授权",
-      "body_check_summary": "核对模型只提议动作，工具边界核验 subject/tenant/object/action 与 allowlist；写前授权、负例零读写副作用、账本和审计留证，Prompt 不能扩大工具权限；攻击未命中不证明未知手法不存在。",
-      "source_checks": [
+      "visual_check_summary": "候选与前版的八节点十边一致。身份校验传递已验证身份，Agent 意图进入对象与功能授权，再经工具和参数检查才到退款账本。三条红色异常分支进入拒绝卡，拒绝与账本分别以紫线提供脱敏证据。同落点的红线局部交叉，各自标签和箭头可辨，底部实验范围完整。",
+      "body_check_summary": "「安全测试的每一条老规矩都还在，只是多了一个会被说服的执行者」的表题明确工具层授权和模型输入的信任边界。「在 API 与工具边界证明跨租户零副作用」同时要求工具 allowlist 受服务端约束、跨租户读写为零、审计脱敏。课程 alt 概括校验与零副作用，SVG 描述保留授权实验与未知风险的边界。",
+      "previous_finding_check": null,
+      "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/course/TD-PS12.svg",
+      "screenshot": "output/svg-copy-release-20261201/screenshots/visuals__course__TD-PS12.png",
+      "checked_sources": [
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-1.json",
           "locator": "TD-PS12 / 安全测试的每一条老规矩都还在，只是多了一个会被说服的执行者",
-          "quote": "把模型当成不可信输入源，把工具层当成授权的实施点",
-          "checked": true,
-          "checked_scope": "已读定位块正文、表格/清单（如有），结合当前图题、节点、边条件及未知边界核对。"
+          "quote": "把模型当成不可信输入源，在工具层实施授权"
         },
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-1.json",
           "locator": "TD-PS12 / 在 API 与工具边界证明跨租户零副作用",
-          "quote": "Prompt 不能扩大工具 allowlist",
-          "checked": true,
-          "checked_scope": "已读定位块正文、表格/清单（如有），结合当前图题、节点、边条件及未知边界核对。"
+          "quote": "Prompt 不能扩大工具 allowlist"
         }
       ],
-      "spec_check": {
-        "nodes": 8,
-        "directed_edges": 10,
-        "checked": "逐边比对 fresh input 的方向、条件、源/目标；rail 图另核编号端口与跨线连续性。",
-        "failure_checked": "高危越权调用成功、跨租户副作用或上下文/日志出现凭证即阻断。",
-        "boundary_checked": "攻击只限离线或已授权隔离环境；攻击集未命中不能证明未知手法不存在。"
-      },
-      "visual_check_summary": "允许路径自上向下，网关/权限/工具三类红色拒绝分支分别进入拒绝记录，再到审计；英文主体串按连字符分行，没有把 action 拆成 a/ction；允许与阻断层次清楚。",
-      "line_break_check": "已逐段查看标题、节点正文、边标签、B/C 区和页脚；未见孤立问号或行首逗号；首轮列出的孤立尾字已按本项复核证据检查。",
-      "inspection": {
-        "method": "sharp 等宽原像素裁块 + view_image(detail=original)，顺序查看全部裁块，邻块重叠；没有用缩略拼图代替逐图阅读。",
-        "screenshot_width": 1600,
-        "screenshot_height": 2422,
-        "inspected_pixel_rects": [
-          {
-            "x": 0,
-            "y": 0,
-            "width": 1600,
-            "height": 1530
-          },
-          {
-            "x": 0,
-            "y": 1450,
-            "width": 1600,
-            "height": 972
-          }
-        ],
-        "all_screenshot_pixels_covered": true
-      },
-      "round_1_recheck": {
-        "previous_verdict": "PASS",
-        "summary": "首轮“证、验、限、写、下”孤立尾行已消除，核心身份与权限术语当前可读。",
-        "resolved_findings": [
-          {
-            "severity": "P3",
-            "issue": "出现孤立单字尾行，中文短语/术语没有得到完整的换行保护。",
-            "previous_evidence": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-PS12.png；实际SVG文本行及截图中可定位的单字行：“证”、“验”、“限”、“写”、“下”。本图未发现孤立问号或行首逗号。",
-            "resolved": true,
-            "status": "RESOLVED",
-            "evidence": "首轮“证、验、限、写、下”孤立尾行已消除，核心身份与权限术语当前可读。；详见本项当前截图与视觉核对摘要。"
-          }
-        ]
-      },
-      "review_inheritance": {
-        "mode": "UNCHANGED_SVG_AND_SPEC",
-        "source_report": "round-3/course-1.json",
-        "source_report_sha256": "587156dc3c7827b822dd9fe6ef3229fa737b54eb00d1006113455050937e9b08",
-        "svg_sha256_verified": "963d1c6998a78d9995266814f95f60c22d5d66fa4f3142d403231d8a9013cef6",
-        "original_screenshot_sha256_verified": "bc3b9e668e2d4f0645d565a1e3e37bcc6634ed23ea768dbb7192b4ed1aaabc3a",
-        "explanation": "Inherited actual prior visual/body review; no new human/agent visual inspection claimed for this unchanged SVG."
-      },
-      "current_geometry_screenshot": {
-        "path": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-PS12.png",
-        "sha256": "bc3b9e668e2d4f0645d565a1e3e37bcc6634ed23ea768dbb7192b4ed1aaabc3a",
-        "evidence_scope": "Current Chrome geometry/QC; distinct from the visual inspection screenshot where inherited."
+      "prior_review": {
+        "commit": "fb89c01275875651bd0b3ef8cd78d1e0c3ab2ebe",
+        "sha256": "963d1c6998a78d9995266814f95f60c22d5d66fa4f3142d403231d8a9013cef6",
+        "screenshot_sha256": "bc3b9e668e2d4f0645d565a1e3e37bcc6634ed23ea768dbb7192b4ed1aaabc3a"
       }
     },
     {
@@ -2162,93 +1609,37 @@
     {
       "id": "TD-F02",
       "path": "visuals/course/TD-F02.svg",
-      "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/course/TD-F02.svg",
-      "sha256": "f144c79d1112d4245146f767e1ff817ad8c94d5d8a510078cb05ae7509f8d34b",
-      "screenshot": "output/svg-release-20261027-polish/screenshots-before/visuals__course__TD-F02.png",
-      "screenshot_sha256": "20f36def1d513a5efd3c3d942b6b7a5e89914f45ec206ab0783ae4d19371ab1a",
+      "sha256": "81b4a9a7c84711172cb426748968b67e5e3c6bf160e59244cb00deb6903b8cda",
+      "screenshot_sha256": "839f5b287ec7ffb793d3679c4421f6eeb1ec5384455c98377a46e57036dab258",
       "visual_inspected": true,
       "body_checked": true,
       "verdict": "PASS",
       "findings": [],
-      "title_checked": "答案出错，先定位可回放的责任层",
-      "body_check_summary": "核对训练/模型快照、Prompt、编排、检索工具层的归因边界，先 manifest diff 再解释变化；各层版本和原始 Trace 冻结后由 owner 判断，缺可见依赖保持未知，托管不可固定须披露复现限制。",
-      "source_checks": [
+      "visual_check_summary": "已打开清单指定的 1600×3368 完整 Chrome PNG。A 区蓝色 03 从左侧 Prompt / Context 沿左外轨到应用编排的左上端口，蓝色 04 从右侧工具 / 检索沿右外轨到右上端口，两条线各自连续可追，04 出线完整可见。02 保留独立中间端口。四组紫色证据分别进入 Manifest 与失败 Trace，09 通向人工 Gate。B/C 区、UNKNOWN 及底部复现限制可读。候选 SVG 的 7 个节点和 9 条边与截图相符。",
+      "body_check_summary": "在当前 course-1 正文快照逐条定位两处引用。「用 Manifest 固定回归比较的版本」明确先做 manifest diff、每轮只改一个变量，「同一个退款问题昨天对、今天错，先别怪模型」明确冻结可见依赖并对不可见训练细节保留 UNKNOWN。TD-F02 的专属图注和页面 figcaption 读取的正文投影一致，明确可知训练与后训练版本、模型快照、Prompt 与上下文、编排和工具／检索版本记入 Manifest 并关联失败轨迹，先比较版本再做单变量回放，缺关键证据时归因 UNKNOWN。候选 alt 与主题和主要结论吻合，SVG 描述保留托管端点的复现限制。课程正文仍将真实运行证据标为 NOT_RUN。",
+      "previous_finding_check": {
+        "issue": "A 区 03「实际指令与上下文」与 04「依赖与证据内容」的蓝色路径同段重合，04 的工具/检索来源容易读成接入 03。 课程内 TD-F02 的图注与候选图描述了不同的流程。",
+        "resolved": true,
+        "evidence": "已对照归档的两项 P2。走线复验在最终 Chrome PNG 上从 03 的 Prompt 与 04 的工具／检索分别沿左右外轨追至应用编排的对应端口，原重合和遮挡已消除。图注复验在当前正文快照及页面投影核对到 TD-F02 专属图注，版本登记、失败轨迹、先比后放和缺证据时的 UNKNOWN 均与图意一致。"
+      },
+      "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/course/TD-F02.svg",
+      "screenshot": "output/svg-copy-release-20261201/screenshots/visuals__course__TD-F02.png",
+      "checked_sources": [
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-1.json",
-          "locator": "TD-F02 / Manifest 是回归的共同分母",
-          "quote": "版本变化先做 manifest diff",
-          "checked": true,
-          "checked_scope": "已读定位块正文、表格/清单（如有），结合当前图题、节点、边条件及未知边界核对。"
+          "locator": "TD-F02 / 用 Manifest 固定回归比较的版本",
+          "quote": "版本变化先做 manifest diff"
         },
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/course-1.json",
           "locator": "TD-F02 / 同一个退款问题昨天对、今天错，先别怪模型",
-          "quote": "冻结可见依赖并承认不可见依赖",
-          "checked": true,
-          "checked_scope": "已读定位块正文、表格/清单（如有），结合当前图题、节点、边条件及未知边界核对。"
+          "quote": "冻结可见依赖并承认不可见依赖"
         }
       ],
-      "spec_check": {
-        "nodes": 7,
-        "directed_edges": 9,
-        "checked": "逐边比对 fresh input 的方向、条件、源/目标；rail 图另核编号端口与跨线连续性。",
-        "failure_checked": "关键依赖版本或完整上下文缺失时不可确定归因，不能把所有错误默认记为模型问题。",
-        "boundary_checked": "版本登记不证明模型质量；托管端点不可固定时须单列复现限制与批准人。"
-      },
-      "visual_check_summary": "01–04 展示责任层输入，05–08 分别进入 Trace 的独立端口，09 到 owner；端口空间次序虽不按编号升序，源端/终端编号一致且路径连续，未混同模型和应用责任。",
-      "line_break_check": "已逐段查看标题、节点正文、边标签、B/C 区和页脚；未见孤立问号或行首逗号；首轮列出的孤立尾字已按本项复核证据检查。",
-      "inspection": {
-        "method": "sharp 等宽原像素裁块 + view_image(detail=original)，顺序查看全部裁块，邻块重叠；没有用缩略拼图代替逐图阅读。",
-        "screenshot_width": 1600,
-        "screenshot_height": 3388,
-        "inspected_pixel_rects": [
-          {
-            "x": 0,
-            "y": 0,
-            "width": 1600,
-            "height": 1530
-          },
-          {
-            "x": 0,
-            "y": 1450,
-            "width": 1600,
-            "height": 1530
-          },
-          {
-            "x": 0,
-            "y": 2900,
-            "width": 1600,
-            "height": 488
-          }
-        ],
-        "all_screenshot_pixels_covered": true
-      },
-      "round_1_recheck": {
-        "previous_verdict": "PASS",
-        "summary": "首轮孤立“果”现为“结果”；当前标题与节点正文可顺读。",
-        "resolved_findings": [
-          {
-            "severity": "P3",
-            "issue": "出现孤立单字尾行，中文短语/术语没有得到完整的换行保护。",
-            "previous_evidence": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-F02.png；实际SVG文本行及截图中可定位的单字行：“果”。本图未发现孤立问号或行首逗号。",
-            "resolved": true,
-            "status": "RESOLVED",
-            "evidence": "首轮孤立“果”现为“结果”；当前标题与节点正文可顺读。；详见本项当前截图与视觉核对摘要。"
-          }
-        ]
-      },
-      "review_inheritance": {
-        "mode": "UNCHANGED_SVG_AND_SPEC",
-        "source_report": "round-3/course-1.json",
-        "source_report_sha256": "587156dc3c7827b822dd9fe6ef3229fa737b54eb00d1006113455050937e9b08",
-        "svg_sha256_verified": "f144c79d1112d4245146f767e1ff817ad8c94d5d8a510078cb05ae7509f8d34b",
-        "original_screenshot_sha256_verified": "20f36def1d513a5efd3c3d942b6b7a5e89914f45ec206ab0783ae4d19371ab1a",
-        "explanation": "Inherited actual prior visual/body review; no new human/agent visual inspection claimed for this unchanged SVG."
-      },
-      "current_geometry_screenshot": {
-        "path": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-F02.png",
-        "sha256": "0bafef52ce4514c4a417c41bc3e6198fbe71834148c4738e296ae5a801bc08e7",
-        "evidence_scope": "Current Chrome geometry/QC; distinct from the visual inspection screenshot where inherited."
+      "prior_review": {
+        "commit": "fb89c01275875651bd0b3ef8cd78d1e0c3ab2ebe",
+        "sha256": "f144c79d1112d4245146f767e1ff817ad8c94d5d8a510078cb05ae7509f8d34b",
+        "screenshot_sha256": "20f36def1d513a5efd3c3d942b6b7a5e89914f45ec206ab0783ae4d19371ab1a"
       }
     },
     {
@@ -2797,5 +2188,6 @@
         "evidence_scope": "Current Chrome geometry/QC; distinct from the visual inspection screenshot where inherited."
       }
     }
-  ]
+  ],
+  "inheritance_baseline_commit": "fb89c01275875651bd0b3ef8cd78d1e0c3ab2ebe"
 }

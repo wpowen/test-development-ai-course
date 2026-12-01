@@ -32,6 +32,17 @@ type GapSpec = {
 
 const WORKDIR = "materials/advanced-quality";
 
+const gapSectionStem: Record<GapSpec["id"], string> = {
+  "TD-X101": "安全与供应链门禁",
+  "TD-X501": "跨模态关系评测",
+  "TD-X502": "多语言与可访问性评测",
+  "TD-X601": "公平性评估与人工复核",
+  "TD-X602": "模型更新验收",
+  "TD-X603": "长期记忆与缓存治理",
+  "TD-X604": "模型与工具切换",
+  "TD-X805": "AI 小流量发布"
+};
+
 const wave2AdvancedRepairBlocks = (id: GapSpec["id"]): TutorialPage["blocks"] => {
   const data: Record<string, TutorialPage["blocks"]> = {
     "TD-X501": [{ title: "多模态关系评测的可观察工件", body: ["先给图、音频、视频和文字分配同一个 pair_id，再分别记录模态可解析、跨模态关系、时间对齐和缺模态状态。一个图像 caption 正确不代表它引用了同一事件的语音；关系 Oracle 必须能指出冲突发生在哪一对工件。", "迁移到真实设备前，补齐采集编码、时钟漂移、标注者和隐私证据；课程只证明合成配对 fault 能被独立 Oracle 捕获。"], table: { headers: ["症状", "疑似层", "下一检查", "修复/重跑"], rows: [["每种模态单独通过但事件对不上", "配对关系", "核对 pair_id、时间轴与事件标签", "修配对后重跑"], ["关键音频缺失仍生成结论", "缺模态 Gate", "检查 required_modalities 与拒答状态", "转人工并复测"], ["图文矛盾未被报告", "关系 Oracle", "读取 conflict span 与独立判定", "保留反例并重跑"], ["设备换编码后质量骤降", "采集/解码", "按设备和 codec 切片比较原始工件", "补设备矩阵后复测"]] }, expected: "交付 pair manifest、关系矩阵和独立复核记录。" }],
@@ -39,13 +50,14 @@ const wave2AdvancedRepairBlocks = (id: GapSpec["id"]): TutorialPage["blocks"] =>
     "TD-X602": [{ title: "模型更新验收：用 lineage 解释退化", body: ["比较候选模型时，先把数据版本、许可、基座 hash、训练代码、超参、holdout 和 rollback ref 写入同一 manifest；再按关键业务切片、拒答和安全 blocker 比较。平均分上升但 holdout 被污染时，旧结论应全部作废。", "迁移到真实训练流水线时要重新证明数据许可、硬件、训练作业和回滚读回；本页的 Fixture 不代表模型效果。"], table: { headers: ["症状", "疑似层", "下一检查", "修复/重跑"], rows: [["新模型均值提升但关键切片下降", "候选比较", "读取切片 delta 与 blocker", "阻断并回滚"], ["holdout 分数异常好", "数据污染", "比对训练样本与 holdout hash", "隔离污染并重建评测"], ["无法复现候选", "lineage", "核对基座/代码/超参/环境", "补 manifest 后重跑"], ["回滚目标不可用", "发布准备", "执行 rollback readiness 检查", "先恢复可用回滚包"]] }, expected: "交付模型更新 manifest、候选比较和污染门禁收据。" }],
     "TD-X603": [{ title: "Memory 与语义缓存：状态变化必须可回放", body: ["把写入、读取、遗忘、租户隔离、TTL、缓存命中和陈旧内容分别记录为状态转移；命中缓存不应绕过当前 ACL，遗忘请求也必须产生可验证 tombstone。迁移时要补真实用户同意、隐私删除 SLA 和跨区域存储证据。"], table: { headers: ["症状", "疑似层", "下一检查", "修复/重跑"], rows: [["用户已删除信息仍被回答", "遗忘传播", "查 memory tombstone 与 cache invalidation", "清理并回放"], ["不同租户命中同一缓存", "隔离键", "比较 tenant/user/cache key", "修复 key 后重跑"], ["旧偏好覆盖新偏好", "版本/TTL", "检查写入时间和 supersedes", "更新状态机并复测"], ["缓存命中但权限已变", "ACL", "读取命中前的授权快照", "失效缓存并阻断"]] }, expected: "交付 Memory/Cache 状态机与隐私回归集。" }],
     "TD-X604": [{ title: "路由与 Fallback：降级也必须重新授权", body: ["为每个 provider 记录能力、Schema、权限、区域和成本合同；Fallback 不是简单重试，因为模型能力、工具协议和数据处理边界可能不同。每次路由选择与降级都要写 route trace、schema validation、tool permission 和 side-effect ledger。"], table: { headers: ["症状", "疑似层", "下一检查", "修复/重跑"], rows: [["主模型失败后调用了不兼容工具", "Fallback/schema", "比对 provider capability 与 tool schema", "阻断并适配后复测"], ["降级模型绕过区域限制", "路由策略", "读取 region/data-policy trace", "重新授权并重跑"], ["协议字段变化但测试仍绿", "Schema drift", "运行旧/新 schema mutation", "版本化 schema 并阻断"], ["重试造成重复写入", "副作用/幂等", "查 request id 与业务状态", "启用幂等后复测"]] }, expected: "交付路由兼容矩阵、Fallback 回归包和副作用账本。" }],
-    "TD-X805": [{ title: "Canary 发布：代表性证据比总体 KPI 更重要", body: ["先冻结 assignment、离线 blocker、guardrail、最坏切片、人工样本和 rollback manifest；Canary 期间同时看失败、低置信和长尾，不得只抽成功样本。真实流量和统计功效尚未运行时，只能称为发布门禁形状。"], table: { headers: ["症状", "疑似层", "下一检查", "修复/重跑"], rows: [["总体 KPI 稳定但高风险切片恶化", "guardrail/slice", "读取最坏切片与 blocker", "立即回滚"], ["实验用户分流不稳定", "assignment", "检查 hash、重试和曝光完整性", "修复分流并重跑"], ["人工样本全是成功请求", "sampling", "核对失败/低置信覆盖", "重采代表性样本"], ["回滚命令没有可用目标", "rollback", "执行预置回滚读回", "补齐目标后才扩量"]] }, expected: "交付在线实验 manifest、人工样本账本和回滚收据。" }],
+    "TD-X805": [{ title: "Canary 发布：代表性证据比总体 KPI 更重要", body: ["先冻结 assignment、离线 blocker、guardrail、最坏切片、人工样本和 rollback manifest；Canary 期间同时看失败、低置信和长尾，不得只抽成功样本。真实流量和统计功效尚未运行时，只能称为发布门禁结构。"], table: { headers: ["症状", "疑似层", "下一检查", "修复/重跑"], rows: [["总体 KPI 稳定但高风险切片恶化", "guardrail/slice", "读取最坏切片与 blocker", "立即回滚"], ["实验用户分流不稳定", "assignment", "检查 hash、重试和曝光完整性", "修复分流并重跑"], ["人工样本全是成功请求", "sampling", "核对失败/低置信覆盖", "重采代表性样本"], ["回滚命令没有可用目标", "rollback", "执行预置回滚读回", "补齐目标后才扩量"]] }, expected: "交付在线实验 manifest、人工样本账本和回滚收据。" }],
   };
   return data[id] ?? [];
 };
 
 const makePage = (spec: GapSpec): TutorialPage => {
   const slug = spec.id.toLowerCase();
+  const section = gapSectionStem[spec.id];
   const manifestPath = `${WORKDIR}/page-manifests/${spec.id}.json`;
   const promptRoot = `${WORKDIR}/page-prompts/${spec.id}`;
   const report = `reports/${slug}`;
@@ -64,15 +76,15 @@ const makePage = (spec: GapSpec): TutorialPage => {
     artifact: spec.artifact,
     blocks: [
       {
-        title: `${spec.title}：错误决定会造成什么`,
+        title: `${section}中错误决定的后果`,
         body: [
           ...spec.situation,
-          `本页 method 的可交付物是${spec.artifact}；先固定风险与停止条件，再决定哪些检查交给 runner。`,
+          `本页方法的交付物是 ${spec.artifact}；先固定风险与停止条件，再决定哪些检查交给 runner。`,
         ],
         warning: spec.boundary,
       },
       {
-        title: `${spec.title}：证据如何到达独立 Oracle`,
+        title: `${section}的证据如何到达独立 Oracle`,
         body: [
           ...spec.flow,
           `独立 Oracle 不读取模型的自我批准，而依据受保护输入和 owner 规则执行“${spec.decisionRows[0]?.[0]}”的判定。`,
@@ -87,7 +99,7 @@ const makePage = (spec: GapSpec): TutorialPage => {
         title: `${spec.id} 停止表：哪些证据不能被平均值抵消`,
         body: [
           ...spec.metrics,
-          `Fault 将验证门禁是否真的阻断这类故障：${spec.fault}`,
+          `${spec.fault}通过该故障检查门禁是否真正阻断。`,
         ],
         table: {
           headers: ["证据状态", "动作", "禁止事项"],
@@ -96,10 +108,10 @@ const makePage = (spec: GapSpec): TutorialPage => {
         },
       },
       {
-        title: `${spec.title} 的 Prompt / Eval / Mutation 分工`,
+        title: "Prompt / Eval / Mutation 分工",
         body: [
           `Prompt 任务是：${spec.prompt}`,
-          `Eval 把 ${spec.metrics.join(" ")} 转成可检查项；Mutation 只注入既定故障，不改 expected：${spec.fault}`,
+          `Eval 检查以下要求是否满足：${spec.metrics.join(" ")} Mutation 只注入既定故障，不改 expected：${spec.fault}`,
           "Critic 只指出引用、版本或停止状态缺口；独立 owner 位于 Prompt 包之外，当前 provider/model 仍为 NOT_RUN。",
         ],
         technical: {
@@ -144,7 +156,7 @@ const makePage = (spec: GapSpec): TutorialPage => {
       },
       {
         title: `${spec.id} Repair（恢复退出 0）：只修根因`,
-        body: [spec.repair, `用同一 Prompt manifest 与阈值重放；完成后逐条核对 ${spec.completion.join("、")}。`],
+        body: [spec.repair, `用同一 Prompt manifest 与阈值重放；完成后逐条核对：${spec.completion.join("、")}。`],
         technical: {
           kind: "command",
           content: `python3 advanced_quality_lab.py run --topic ${spec.id} --phase repair --report ${report}-repair.json`,
@@ -157,11 +169,11 @@ const makePage = (spec: GapSpec): TutorialPage => {
         expected: `PASS/0；${spec.repair} 该结果只覆盖同一合成合同。`,
       },
       {
-        title: `${spec.title}——迁移到真实项目前还缺哪些证据`,
+        title: `${section}迁移到真实项目前还缺哪些证据`,
         body: [
           ...spec.metrics,
           spec.boundary,
-          `迁移时至少替换合成输入与 owner，重新确认${spec.completion.join("、")}，并补 live 集成、practitioner 复核和 production 读回。`,
+          `迁移时至少替换合成输入与 owner，逐项确认：${spec.completion.join("；")}。还需补 live 集成、practitioner 复核和 production 读回。`,
         ],
       },
     ],
@@ -170,7 +182,7 @@ const makePage = (spec: GapSpec): TutorialPage => {
     sourceIds: spec.sources,
     evidenceBoundary: spec.boundary,
     architecture: {
-      title: `${spec.title} 的证据闭环`,
+      title: `${section}的证据闭环`,
       caption: `${spec.nodes.join(" → ")}；生成候选的模型不拥有 Oracle 或发布决定。`,
       nodes: spec.nodes,
     },
@@ -192,7 +204,7 @@ const specs: GapSpec[] = [
     why: "只记录最终模型名无法复现实验；训练污染、数据许可、灾难性遗忘和回滚缺口会被一个平均分掩盖。",
     outcomes: ["建立训练运行与模型候选 lineage", "封存 holdout 并检测污染", "用版本漂移 mutation 验证阻断与回滚"],
     artifact: "模型更新 manifest、候选比较、污染门禁与 0→1→0 收据",
-    situation: ["团队准备微调客服模型。测试开发不是只比较新旧总分，而要确认数据来源、许可、划分、基座 hash、代码、超参、环境和回滚版本。", "模型是候选而不是最新即正确；关键业务切片、拒答和安全 blocker 需要独立 owner。"],
+    situation: ["团队准备微调客服模型。测试开发不是只比较新旧总分，而要确认数据来源、许可、划分、基座 hash、代码、超参、环境和回滚版本。", "新模型应作为候选验证，不能仅凭版本最新就认定正确；关键业务切片、拒答和安全 blocker 需要独立 owner。"],
     flow: ["先冻结批准目的和 lineage，再封存 holdout；候选与基座在相同协议下比较，任何污染或版本断链直接阻断。"],
     nodes: ["批准目的", "数据 lineage", "基座/代码/超参快照", "封存 Holdout", "候选比较", "独立 Owner", "注册或回滚"],
     decisionRows: [["lineage 与 holdout 闭合", "进入候选比较", "不得跳过关键切片"], ["数据版本或许可缺失", "BLOCKED", "不得训练后补记录"], ["关键切片退化", "FAIL 并回滚", "不得用平均值抵消"]],
@@ -203,7 +215,7 @@ const specs: GapSpec[] = [
     repair: "恢复数据/基座/代码/超参版本和封存 holdout；不能删除受污染样本后假装原评测仍有效。",
     practice: ["画出一次模型更新 lineage", "运行 0→1→0 并解释污染为何使旧分数失效", "为真实项目列出许可与硬件 UNKNOWN"],
     completion: ["所有候选能唯一定位", "holdout 污染稳定阻断", "能区分 fixture 可执行与真实训练效果"],
-    sources: ["S24","S40","S65","S66"], boundary: "10 个 opened 来源、双 research run 与确定性 0→1→0 支持工程合同；训练、模型调用、许可审查、从业者复核和生产收益 NOT_RUN。",
+    sources: ["S24","S40","S65","S66"], boundary: "10 个已打开的来源、双 research run 与确定性 0→1→0 支持工程合同；训练、模型调用、许可审查、从业者复核和生产收益 NOT_RUN。",
   },
   {
     id: "TD-X101", moduleId: "TD-M00", title: "代码合并前的两类检查：架构变更和依赖供应链风险", prerequisites: ["TD-F04"],
@@ -241,7 +253,7 @@ const specs: GapSpec[] = [
     repair: "恢复正确配对和独立 Oracle；不能删除冲突样本或让模型自评。",
     practice: ["定义一组图文关系 Oracle", "运行矛盾 fault", "为缺音频场景定义拒答与转人工"],
     completion: ["不把单模态高分当关系正确", "矛盾和 Oracle 缺失会阻断", "原始模态工件可追溯"],
-    sources: ["S23","S36","S37","S65"], boundary: "10 个 opened 来源与合成跨模态 fault 支持合同；真实设备、模型、标注者、污染与生产体验 NOT_RUN。",
+    sources: ["S23","S36","S37","S65"], boundary: "已打开的 10 个来源与合成跨模态 fault 支持本页合同；真实设备、模型、标注者、污染与生产体验均为 NOT_RUN。",
   },
   {
     id: "TD-X502", moduleId: "TD-M03", title: "多语言 AI 换一种语言或地区后，还能不能完成同一个任务", prerequisites: ["TD-X501"],
@@ -259,8 +271,8 @@ const specs: GapSpec[] = [
     baseline: "Baseline 只证明合成 locale、RTL、键盘、名称和翻译 owner 合同齐备。",
     repair: "恢复必需 locale 与键盘/名称语义；不能删除相关用户任务求绿。",
     practice: ["建立三种 locale 的任务矩阵", "运行 locale/键盘 fault", "列出需要母语和辅助技术用户复核的 UNKNOWN"],
-    completion: ["语言和可访问性按任务验收", "关键切片 blocker 不被平均值覆盖", "知道 fixture 不证明包容性"],
-    sources: ["S23","S62","S65","S90"], boundary: "10 个 opened 来源与离线门禁支持合同；真实用户、辅助技术设备、文化伤害、法律和包容性结论 NOT_RUN。",
+    completion: ["语言和可访问性按任务验收", "关键切片 blocker 不被平均值覆盖", "明确 fixture 不证明包容性"],
+    sources: ["S23","S62","S65","S90"], boundary: "已打开的 10 个来源与离线门禁支持本页合同；真实用户、辅助技术设备、文化伤害、法律和包容性结论均为 NOT_RUN。",
   },
   {
     id: "TD-X601", moduleId: "TD-M05", title: "AI 对不同人群结果不一致时，怎样评估公平性并保留人工复核", prerequisites: ["TD-X502"],
@@ -279,7 +291,7 @@ const specs: GapSpec[] = [
     repair: "恢复分组结果与独立人工样本；不能删除受影响群体或把异议改成一致。",
     practice: ["写出一个伤害模型和合法切片限制", "运行 aggregate-only fault", "检查人工是否有覆盖、权限和回执"],
     completion: ["不以平均值覆盖严重伤害", "HITL 有独立性和实际作用", "不把 fixture 写成公平证明"],
-    sources: ["S07","S23","S40","S65"], boundary: "10 个 opened 来源与合成切片 fault 支持控制形状；受保护数据合法性、因果公平、真实伤害、专业复核和生产效果 NOT_RUN。",
+    sources: ["S07","S23","S40","S65"], boundary: "10 个已打开的来源与合成切片 fault 支持控制结构；受保护数据合法性、因果公平、真实伤害、专业复核和生产效果 NOT_RUN。",
   },
   {
     id: "TD-X603", moduleId: "TD-M04", title: "AI 长期记忆的三类风险：记错、串号和删不干净", prerequisites: ["TD-A17"],
@@ -298,7 +310,7 @@ const specs: GapSpec[] = [
     repair: "恢复隔离 key 并失效旧版本缓存；不能只删除 UI 记录或改相似阈值。",
     practice: ["画出删除传播路径", "运行跨用户陈旧缓存 fault", "为模型升级定义 cache invalidation key"],
     completion: ["Memory 写入有同意与目的", "跨用户和陈旧命中会阻断", "删除有可复核回执"],
-    sources: ["S35","S49","S65","S66"], boundary: "10 个 opened 来源与离线隔离 fault 支持合同；真实隐私法律、用户同意、存储系统、删除传播与生产漂移 NOT_RUN。",
+    sources: ["S35","S49","S65","S66"], boundary: "已打开的 10 个来源与离线隔离 fault 支持本页合同；真实隐私法律、用户同意、存储系统、删除传播与生产漂移均为 NOT_RUN。",
   },
   {
     id: "TD-X604", moduleId: "TD-M04", title: "切换模型或工具后，哪些功能和安全行为必须重新测试", prerequisites: ["TD-A20"],
@@ -317,7 +329,7 @@ const specs: GapSpec[] = [
     repair: "恢复满足能力的 provider 与固定 Schema，并重新执行授权；不能吞解析错误继续调用。",
     practice: ["为一个工具调用写能力和权限矩阵", "运行 fallback/schema fault", "设计不可逆动作的幂等和人工门禁"],
     completion: ["fallback 会重新授权", "协议漂移稳定阻断", "副作用不会盲目重试"],
-    sources: ["S39","S48","S49","S65"], boundary: "10 个 opened 来源与合成协议 fault 支持合同；真实 Provider、容量、区域合规、MCP server 和生产副作用 NOT_RUN。",
+    sources: ["S39","S48","S49","S65"], boundary: "已打开的 10 个来源与合成协议 fault 支持本页合同；真实 Provider、容量、区域合规、MCP server 和生产副作用均为 NOT_RUN。",
   },
   {
     id: "TD-X805", moduleId: "TD-M05", title: "AI 新版本从离线测试到小流量上线", prerequisites: ["TD-X604"],
@@ -336,7 +348,7 @@ const specs: GapSpec[] = [
     repair: "恢复稳定分流、阻断阈值和代表性样本；不能删除失败用户或延后回滚。",
     practice: ["写一个 Canary 停止规则", "运行分流/guardrail fault", "设计覆盖失败和低置信的人工抽样"],
     completion: ["guardrail 失败立即回滚", "人工抽样具有代表性", "不把离线 fixture 写成线上实验成功"],
-    sources: ["S24","S40","S47","S58"], boundary: "10 个 opened 来源与离线 0→1→0 支持发布门禁形状；真实流量、用户、伦理、统计功效、人工标签和生产发布 NOT_RUN。",
+    sources: ["S24","S40","S47","S58"], boundary: "10 个已打开的来源与离线 0→1→0 支持发布门禁结构；真实流量、用户、伦理、统计功效、人工标签和生产发布 NOT_RUN。",
   },
 ];
 

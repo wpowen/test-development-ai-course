@@ -56,7 +56,7 @@ export default [
     failure: '关键语义无来源或未经 owner 确认时阻断，结构通过不能覆盖该失败。',
     outcome: '交付 requirement-contract.json、消费者矩阵与两份门禁收据。',
     boundary: '契约夹具与负控制不证明真实模型理解正确；真实模型执行仍为 NOT_RUN。',
-    sourceRefs: [R('TD-P02', '结构化输出只解决格式，不保证业务语义', '结构化输出只解决格式，不保证业务语义'), R('TD-P02', '阶段契约：S2 的字段不是为了好看，是为了支撑下游能力', '结构门禁 PASS_SCHEMA 与语义门禁 PASS_SEMANTIC 分别执行并分别留痕')],
+    sourceRefs: [R('TD-P02', '结构化输出只解决格式，不保证业务语义', '结构化输出只解决格式，不保证业务语义'), R('TD-P02', '阶段契约：S2 的字段要支撑下游能力，不能只求好看', '结构门禁 PASS_SCHEMA 与语义门禁 PASS_SEMANTIC 分别执行并分别留痕')],
   }),
   page('TD-P03', {
     layout: 'sequence', title: 'ACK 丢失后，退款只能发生一次',
@@ -221,7 +221,7 @@ export default [
     failure: '跨边界权限丢失或放大、重复副作用、无恢复终态时阻断。',
     outcome: '交付双侧契约、隔离回放记录、租户测试和补偿 Trace。',
     boundary: '契约只保护已声明依赖；离线事件夹具不证明真实消息系统的投递表现。',
-    sourceRefs: [R('TD-PS03', '消费者驱动契约凭什么比集成环境更早、更便宜', '契约测试证明的是兼容性，不是正确性'), R('TD-PS03', '实现：契约与兼容性', '重复 event_id 不产生第二个支付意图')],
+    sourceRefs: [R('TD-PS03', '消费者驱动契约凭什么比集成环境更早、更便宜', '契约测试能证明兼容性，不能证明正确性'), R('TD-PS03', '实现：契约与兼容性', '重复 event_id 不产生第二个支付意图')],
   }),
   page('TD-PS04', {
     layout: 'layers', title: 'UI 可交互之后，还要等业务终态',
@@ -234,7 +234,7 @@ export default [
     failure: '固定 sleep、动态文案定位、重复退款或缺业务终态 Oracle 时退回修复。',
     outcome: '交付稳定旅程、隔离与等待配置、业务断言和可回放失败包。',
     boundary: '未运行浏览器时保持 NOT_RUN；Stub 稳定不代表真实第三方或生产链路通过。',
-    sourceRefs: [R('TD-PS04', '语义定位器与自动等待凭什么把 UI 不稳定压下去', '它保证的是动作可以发生，不保证动作产生了正确的业务结果'), R('TD-PS04', '让退款 UI 等到业务终态而不是文案出现', 'UI 终态、订单 API 与审计记录一致')],
+    sourceRefs: [R('TD-PS04', '语义定位器与自动等待凭什么把 UI 不稳定压下去', '它保证动作可以发生，不保证动作产生正确的业务结果'), R('TD-PS04', '让退款 UI 等到业务终态而不是文案出现', 'UI 终态、订单 API 与审计记录一致')],
   }),
   page('TD-PS05', {
     routing: 'outer-rails',
@@ -248,7 +248,7 @@ export default [
     failure: '关键任务键盘不可达、焦点丢失、名称不一致或控件被遮挡时阻断。',
     outcome: '交付三类分层检查、矩阵声明、人工复核与基线审批记录。',
     boundary: '自动扫描不等于完整无障碍合规；引擎覆盖不等于真机覆盖，未测组合保留未验证。',
-    sourceRefs: [R('TD-PS05', '无障碍能自动化到哪一步，剩下的为什么必须人来', '机器判不了、需要人看'), R('TD-PS05', '分开验证语义、键盘与视觉基线', '视觉基线有 owner 审批')],
+    sourceRefs: [R('TD-PS05', '无障碍能自动化到哪一步，剩下的为什么必须人来', '机器无法判定、需要人工查看'), R('TD-PS05', '分开验证语义、键盘与视觉基线', '视觉基线有 owner 审批')],
   }),
   page('TD-PS06', {
     routing: 'outer-rails',
@@ -275,7 +275,7 @@ export default [
     failure: '前置失败保持环境阻断；重复占号、权限崩溃或隐私声明被网络行为推翻时阻断。',
     outcome: '交付 iOS 前置清单、权限与清理记录、Slot Oracle 和分环境证据。',
     boundary: '没有真机运行不能外推全部 iPhone/OS；离线夹具不证明设备、签名或网络行为。',
-    sourceRefs: [R('TD-PS07', '这些地基不变', '状态清理是前置条件'), R('TD-PS07', '架构节点与交付物', '账本上原时段释放、新时段占用才算')],
+    sourceRefs: [R('TD-PS07', '这些原则不变', '状态清理是前置条件'), R('TD-PS07', '架构节点与交付物', '账本上原时段释放、新时段占用才算')],
   }),
   page('TD-PS08', {
     layout: 'flow', title: '对账与回滚就绪后，才允许切读',
@@ -288,7 +288,7 @@ export default [
     failure: '未解释差额、锁超预算、兼容失败或回滚未经演练时停止切读与收缩。',
     outcome: '交付分片 manifest、高水位台账、影子读分类、对账与回滚演练记录。',
     boundary: '离线数据库夹具不证明生产数据量、锁行为或真实回滚可用性；未实测保持未知。',
-    sourceRefs: [R('TD-PS08', '指标与门禁：守恒而不是 Job 成功', 'Job exit 0 只是执行证据'), R('TD-PS08', '数据测试与应用测试的根本差别：断言的是分布，不是单值', '对账要走一条独立于迁移程序的查询路径')],
+    sourceRefs: [R('TD-PS08', '指标与门禁：守恒而不是 Job 成功', 'Job exit 0 只是执行证据'), R('TD-PS08', '数据测试断言分布，应用测试断言单值', '对账要走一条独立于迁移程序的查询路径')],
   }),
   page('TD-PS09', {
     layout: 'metric', title: '同一次压测，联合判定 Goodput',
@@ -314,7 +314,7 @@ export default [
     failure: '无幂等键重试不可逆动作、熔断未触发、降级仍写退款或无法停止时阻断。',
     outcome: '交付请求级预算、隔离实验卡、熔断状态证据与降级恢复记录。',
     boundary: '仅描述授权隔离实验；离线夹具没有执行生产故障注入或证明生产恢复时长。',
-    sourceRefs: [R('TD-PS10', '这些地基不变', '上游的截止时间必须一路传到最底层'), R('TD-PS10', '限制重试放大并验证只读降级', '过载拒绝零写副作用')],
+    sourceRefs: [R('TD-PS10', '这些原则不变', '上游的截止时间必须一路传到最底层'), R('TD-PS10', '限制重试放大并验证只读降级', '过载拒绝零写副作用')],
   }),
   page('TD-PS11', {
     layout: 'evidence', title: 'Trace 完整后，质量退化才可归因',
@@ -340,7 +340,7 @@ export default [
     failure: '高危越权调用成功、跨租户副作用或上下文/日志出现凭证即阻断。',
     outcome: '交付信任边界威胁模型、权限负例矩阵、工具拦截和账本审计。',
     boundary: '攻击只限离线或已授权隔离环境；攻击集未命中不能证明未知手法不存在。',
-    sourceRefs: [R('TD-PS12', '安全测试的每一条老规矩都还在，只是多了一个会被说服的执行者', '把模型当成不可信输入源，把工具层当成授权的实施点'), R('TD-PS12', '在 API 与工具边界证明跨租户零副作用', 'Prompt 不能扩大工具 allowlist')],
+    sourceRefs: [R('TD-PS12', '安全测试的每一条老规矩都还在，只是多了一个会被说服的执行者', '把模型当成不可信输入源，在工具层实施授权'), R('TD-PS12', '在 API 与工具边界证明跨租户零副作用', 'Prompt 不能扩大工具 allowlist')],
   }),
   page('TD-X101', {
     layout: 'comparison', title: '架构约束与供应链证据共同守合并',
@@ -369,17 +369,17 @@ export default [
     sourceRefs: [R('TD-FP01', '先看完整包：七个组成面怎样共同阻止幻觉进入下游', '一个包可复制，不等于业务结论可复制'), R('TD-FP01', '完整 worked walkthrough：从空白材料组装一个可验证 Prompt Package', '每次只改一个字段，不能在 fault 阶段同步改变 expected')],
   }),
   page('TD-F02', {
-    layout: 'layers', title: '答案出错，先定位可回放的责任层',
-    thesis: '训练边界、模型快照、上下文、编排和工具检索分别留版本，控制变量才能把一次失败交给正确责任人。',
+    layout: 'layers', title: '答案出错，先查哪一层发生了变化', altTitle: '回答失败的版本归因图',
+    thesis: '记下可查的训练信息，以及模型、上下文、编排、工具和检索的版本。排查时先比较版本，每次只改变一个条件。',
     focus: '多层行为来源如何绑定到同一版本 Manifest 与失败 Trace',
     nodes: [N('training', '来源与训练边界', 'input', '训练与后训练只记可知快照', '供应商不公开细节标 UNKNOWN'), N('model', '模型快照', 'data', 'model / endpoint / tokenizer', 'temperature、seed 与可见版本'), N('prompt', 'Prompt / Context', 'data', '完整 system 与上下文装配规则', '保存实际输入及截断条件'), N('orchestration', '应用编排与部署', 'process', '重试、超时、截断与后处理', '固定运行配置和应用版本'), N('retrieval', '工具 / 检索版本', 'data', '工具描述 hash 与索引版本', '缺最新政策先查实际检索结果'), N('trace', 'Manifest 与失败 Trace', 'evidence', '版本、参数、上下文和原始输出', '先比 manifest diff，再单变量重放'), N('owner', '阶段归属与人工 Gate', 'control', '可控层修复，不可控层上报或绕开', '无法指向唯一阶段保持 UNKNOWN')],
     edges: [E('training', 'model', '能力与可知版本边界'), E('model', 'orchestration', '部署的模型条件'), E('prompt', 'orchestration', '实际指令与上下文'), E('retrieval', 'orchestration', '依赖与证据内容'), E('model', 'trace', '快照与解码参数', 'evidence'), E('prompt', 'trace', '实际输入版本', 'evidence'), E('orchestration', 'trace', '运行与后处理记录', 'evidence'), E('retrieval', 'trace', '工具及索引 hash', 'evidence'), E('trace', 'owner', '可证伪的阶段归属', 'control')],
-    ranks: [['training', 'model'], ['prompt', 'orchestration', 'retrieval'], ['trace'], ['owner']],
+    ranks: [['training', 'model'], ['prompt', 'retrieval'], ['orchestration'], ['trace'], ['owner']],
     sections: [S('从最可控处排查', 'process', '长输入先查 token 上限与截断', '缺政策先看检索，不急着换模型'), S('坏快照怎样验证', 'risk', 'model_version_pinned=false 应失败', '浮动别名不能冒充可重复回归'), S('责任与证据对齐', 'evidence', '一轮只改变一个主要变量', '未知训练细节不能用故事补齐')],
     failure: '关键依赖版本或完整上下文缺失时不可确定归因，不能把所有错误默认记为模型问题。',
     outcome: '交付责任图、版本 Manifest、可回放 Trace 和不可控因素清单。',
     boundary: '版本登记不证明模型质量；托管端点不可固定时须单列复现限制与批准人。',
-    sourceRefs: [R('TD-F02', 'Manifest 是回归的共同分母', '版本变化先做 manifest diff'), R('TD-F02', '同一个退款问题昨天对、今天错，先别怪模型', '冻结可见依赖并承认不可见依赖')],
+    sourceRefs: [R('TD-F02', '用 Manifest 固定回归比较的版本', '版本变化先做 manifest diff'), R('TD-F02', '同一个退款问题昨天对、今天错，先别怪模型', '冻结可见依赖并承认不可见依赖')],
   }),
   page('TD-F03', {
     layout: 'metric', title: '同义输入重复运行，观察结论分布',

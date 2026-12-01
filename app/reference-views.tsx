@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { glossary, glossaryCategories, type GlossaryEntry } from "../content/glossary.ts";
+import { hasSpecificGlossaryDetails, sharedPageGlossarySources, specificGlossarySources } from "../content/glossary-presentation.ts";
 
 /** 术语表不是课程页面，而是每页底部可回跳的学习参考。 */
 
@@ -34,10 +35,16 @@ export function GlossaryView({ onOpenPage }: { onOpenPage: (pageId: string) => v
         <div className="breadcrumb"><span>参考</span><span>›</span><span>术语表</span></div>
         <h1>术语表</h1>
         <p className="lead">
-          共 {glossary.length} 条。其中 {coreCount} 条是贯穿全站的核心词；每条都展开为
-          「是什么、怎么工作、测试开发看什么、例子、误区、关联词和来源」。点条目末尾的页号
-          可以跳回它第一次出现的地方。
+          共 {glossary.length} 条，其中 {coreCount} 条是核心术语，附有机制、例子和常见误区。
+          逐页术语解释词在课里的用法。点条目末尾的页号，可以回到相关课页。
         </p>
+
+        {sharedPageGlossarySources.length > 0 && <div className="glossary-sources">
+          <b>逐页术语的通用参考</b>
+          <ul>{sharedPageGlossarySources.map((source) => <li key={source.id}>
+            <a href={source.url} target="_blank" rel="noreferrer">{source.title}</a>
+          </li>)}</ul>
+        </div>}
 
         <section className="glossary-controls">
           <label className="search-box">
@@ -66,8 +73,9 @@ export function GlossaryView({ onOpenPage }: { onOpenPage: (pageId: string) => v
         <p className="glossary-count">{filtered.length} 条匹配</p>
 
         <div className="glossary-list">
-          {filtered.map((entry) => (
-            <article key={entry.term} className={`glossary-entry ${entry.kind}`}>
+          {filtered.map((entry) => {
+            const sources = specificGlossarySources(entry);
+            return <article key={entry.term} className={`glossary-entry ${entry.kind}`}>
               <div className="glossary-category-label">
                 <span>{entry.category}</span>
                 <small>{entry.kind === "core" ? "核心术语" : "页面术语"}</small>
@@ -83,14 +91,14 @@ export function GlossaryView({ onOpenPage }: { onOpenPage: (pageId: string) => v
                   {entry.why}
                 </p>
               )}
-              <div className="glossary-detail-grid">
+              {hasSpecificGlossaryDetails(entry) && <div className="glossary-detail-grid">
                 <section><b>它怎么工作</b><p>{entry.mechanism}</p></section>
                 <section><b>测试开发看什么</b><ul>{entry.testFocus.map((item) => <li key={item}>{item}</li>)}</ul></section>
                 <section><b>可复用例子</b><p>{entry.example}</p></section>
                 <section><b>常见误区</b><ul>{entry.pitfalls.map((item) => <li key={item}>{item}</li>)}</ul></section>
-              </div>
+              </div>}
               {entry.related.length > 0 && <p className="glossary-related"><b>关联词：</b>{entry.related.map((term) => <button key={term} onClick={() => setQuery(term)}>{term}</button>)}</p>}
-              {entry.sources.length > 0 && <div className="glossary-sources"><b>延伸来源</b><ul>{entry.sources.map((source) => <li key={source.id}><a href={source.url} target="_blank" rel="noreferrer">{source.title}</a><small>{source.kind} · {source.accessed}</small></li>)}</ul></div>}
+              {sources.length > 0 && <div className="glossary-sources"><b>延伸来源</b><ul>{sources.map((source) => <li key={source.id}><a href={source.url} target="_blank" rel="noreferrer">{source.title}</a><small>{source.kind} · {source.accessed}</small></li>)}</ul></div>}
               {entry.pages.length > 0 && (
                 <p className="glossary-pages">
                   出现在：
@@ -100,8 +108,8 @@ export function GlossaryView({ onOpenPage }: { onOpenPage: (pageId: string) => v
                   {entry.pages.length > 6 && <span>等 {entry.pages.length} 页</span>}
                 </p>
               )}
-            </article>
-          ))}
+            </article>;
+          })}
           {filtered.length === 0 && <p className="glossary-empty">没有匹配的术语。换个关键词，或把分类切回「全部」。</p>}
         </div>
       </div>
@@ -128,7 +136,7 @@ const LAYERS = [
   {
     name: "第 4 层 · 交付面",
     what: "站点页面与维度文档",
-    detail: "由内容源投影生成。直接改这一层会在下次生成时被覆盖——这是设计意图，不是缺陷。",
+    detail: "由内容源生成。直接修改交付面会在下次生成时被覆盖，因此应回到内容源修改。",
   },
 ];
 
@@ -137,7 +145,7 @@ const PAGE_SECTIONS = [
   ["术语前置", "本页判断真正依赖的几个词，先说清楚再往下走。"],
   ["能力演进", "只有传统专项模块有：这项能力原来怎么做、在 AI 系统上为什么不够用、融合之后怎么做，以及哪些地基不变。"],
   ["架构索引", "架构图上的每个节点由正文哪一段负责、产出什么工件。节点名必须与图逐字一致，由门禁双向校验。"],
-  ["方法判断表", "本页的核心方法，写成可以照着做判断的表而不是段落。"],
+  ["方法判断表", "用表格列出本页的方法和判断条件，便于逐项检查。"],
   ["指标卡", "测什么、硬阈值是多少、多久复测一次。阈值必须是可比较的数字，写「良好」会被门禁拒绝。"],
   ["反例", "两种看起来对但不成立的做法，并说明它为什么看起来是对的。建议先遮住第三列自己判断。"],
   ["诊断树", "出现某个症状时，按什么顺序往下查。"],
@@ -158,10 +166,10 @@ export function DesignView() {
         </p>
 
         <section className="design-section">
-          <h2>一、被替换掉的那个默认做法</h2>
+          <h2>一、怎样判断是否学会</h2>
           <p>
-            大多数技术课程的默认做法是「把知道的东西讲清楚」。它的问题不在于讲得对不对，
-            而在于读者读完之后，仍然不知道<b>做到什么程度算做到了</b>。
+            课程需要讲清知识，也需要让读者知道<b>做到什么程度算做到了</b>。
+            只有原理说明，读者仍可能无法判断自己的练习结果。
           </p>
           <p>
             本站在改造前实测过一次：102 页里有 60 页的正文<b>没有任何可判定阈值</b>，全站中位数为 0。
@@ -169,13 +177,14 @@ export function DesignView() {
             前者读起来没有错，但它不能被执行、不能被检查、也不能用来判断该不该发版。
           </p>
           <p>
-            所以这套课程的设计目标不是「讲得更全」，而是<b>让「正确的废话」在机器层面无法通过</b>。
+            课程的设计目标是把可检查的验收条件写进正文，<b>让只有原则说明的内容无法通过检查</b>；
+            增加知识点不能替代这项要求。
           </p>
         </section>
 
         <section className="design-section">
           <h2>二、四层结构，单向依赖</h2>
-          <p>内容不是写在页面上的，页面是最后一层投影。四层之间是单向的：上层约束下层，下层不能反向修改上层。</p>
+          <p>正文保存在内容源中，页面是最后一层生成结果。四层单向依赖：上层约束下层，下层不能反向修改上层。</p>
           <ol className="design-layers">
             {LAYERS.map((layer) => (
               <li key={layer.name}>
@@ -190,7 +199,7 @@ export function DesignView() {
         <section className="design-section">
           <h2>三、每一页固定的十一段</h2>
           <p>
-            页面结构是强制的，不是模板偏好。固定结构的作用是让「缺了什么」可以被机器发现——
+            固定结构让程序能够检查页面缺少哪些内容，因此属于必需的校验约定：
             少了指标卡、判断表不足三张、架构图节点没有解释，构建都会失败。
           </p>
           <dl className="design-sections">
@@ -219,7 +228,7 @@ export function DesignView() {
         <section className="design-section">
           <h2>五、当前的证据边界</h2>
           <p>
-            这是本站最重要的一条诚实性声明：<b>内容完整不等于结论已被验证</b>。
+            <b>内容完整不等于结论已被验证</b>。下面说明本站已经检查了什么，以及哪些验证尚未进行。
           </p>
           <p>
             当前全站处于<b>离线夹具可复现</b>这一级。它证明的是内容结构与深度达标、命令逐字可执行、

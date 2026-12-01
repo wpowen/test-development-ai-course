@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1747" viewBox="0 0 1600 1747" role="img" aria-labelledby="title desc" data-redraw-version="2">
-<title id="title">AI 帮你做传统测试｜模块全景</title><desc id="desc">AI 生成的测试要先证明它能发现缺陷，再谈提效。 本模块学习路径 · 箭头表示学习先后与交付承接 不覆盖 AI 系统本身的测试，这里 AI 是工具不是被测对象；不承诺提效数字，提效必须用 baseline 对照实验证明（见 TD-T26）；Mutation 用的是注入夹具，不是生产代码库。教学路线不证明真实模型或生产效果，未执行环节保持 NOT_RUN。</desc><metadata data-source-ref="content/module-overviews.ts#TD-M02 / stages + logic + boundary">{&quot;version&quot;:&quot;2.0.0&quot;,&quot;id&quot;:&quot;TD-M02&quot;,&quot;pageIds&quot;:[&quot;TD-T05&quot;,&quot;TD-T06&quot;,&quot;TD-T07&quot;,&quot;TD-T08&quot;],&quot;primaryPageIds&quot;:[],&quot;layout&quot;:&quot;flow&quot;,&quot;sourceRefs&quot;:[{&quot;path&quot;:&quot;content/module-overviews.ts&quot;,&quot;locator&quot;:&quot;TD-M02 / stages + logic + boundary&quot;,&quot;quote&quot;:&quot;AI 生成的测试要先证明它能发现缺陷，再谈提效。&quot;}],&quot;supplementalSources&quot;:[],&quot;nodes&quot;:[{&quot;id&quot;:&quot;s1&quot;,&quot;title&quot;:&quot;提取变更风险&quot;},{&quot;id&quot;:&quot;s2&quot;,&quot;title&quot;:&quot;生成并验证检测力&quot;},{&quot;id&quot;:&quot;s3&quot;,&quot;title&quot;:&quot;选择测试方法&quot;},{&quot;id&quot;:&quot;s4&quot;,&quot;title&quot;:&quot;归类失败&quot;}],&quot;edges&quot;:[{&quot;from&quot;:&quot;s1&quot;,&quot;to&quot;:&quot;s2&quot;,&quot;label&quot;:&quot;学习次序&quot;,&quot;kind&quot;:&quot;data&quot;},{&quot;from&quot;:&quot;s2&quot;,&quot;to&quot;:&quot;s3&quot;,&quot;label&quot;:&quot;学习次序&quot;,&quot;kind&quot;:&quot;data&quot;},{&quot;from&quot;:&quot;s3&quot;,&quot;to&quot;:&quot;s4&quot;,&quot;label&quot;:&quot;学习次序&quot;,&quot;kind&quot;:&quot;data&quot;}]}</metadata>
+<title id="title">AI 帮你做传统测试｜模块全景</title><desc id="desc">AI 生成的测试要先证明它能发现缺陷，再谈提效。 本模块学习路径 · 箭头表示学习先后与交付承接 不覆盖 AI 系统本身的测试，这里 AI 是工具不是被测对象；不承诺提效数字，提效必须用 baseline 对照实验证明（见 TD-T26）；Mutation 用的是注入夹具，不是生产代码库。教学路线不证明真实模型或生产效果，未执行环节保持 NOT_RUN。</desc><metadata data-source-ref="content/module-overviews.ts#TD-M02 / stages + logic + boundary">{&quot;version&quot;:&quot;2.0.0&quot;,&quot;id&quot;:&quot;TD-M02&quot;,&quot;pageIds&quot;:[&quot;TD-T05&quot;,&quot;TD-T06&quot;,&quot;TD-T07&quot;,&quot;TD-T08&quot;],&quot;primaryPageIds&quot;:[],&quot;layout&quot;:&quot;flow&quot;,&quot;sourceRefs&quot;:[{&quot;path&quot;:&quot;content/module-overviews.ts&quot;,&quot;locator&quot;:&quot;TD-M02 / stages + logic + boundary&quot;,&quot;quote&quot;:&quot;AI 生成的测试要先证明它能发现缺陷，再谈提效。&quot;}],&quot;supplementalSources&quot;:[],&quot;nodes&quot;:[{&quot;id&quot;:&quot;s1&quot;,&quot;title&quot;:&quot;提取变更风险&quot;},{&quot;id&quot;:&quot;s2&quot;,&quot;title&quot;:&quot;生成并验证检测力&quot;},{&quot;id&quot;:&quot;s3&quot;,&quot;title&quot;:&quot;选择测试方法&quot;},{&quot;id&quot;:&quot;s4&quot;,&quot;title&quot;:&quot;归类失败&quot;}],&quot;edges&quot;:[{&quot;from&quot;:&quot;s1&quot;,&quot;to&quot;:&quot;s2&quot;,&quot;label&quot;:&quot;学习次序&quot;,&quot;kind&quot;:&quot;data&quot;},{&quot;from&quot;:&quot;s2&quot;,&quot;to&quot;:&quot;s3&quot;,&quot;label&quot;:&quot;下一步&quot;,&quot;kind&quot;:&quot;data&quot;},{&quot;from&quot;:&quot;s3&quot;,&quot;to&quot;:&quot;s4&quot;,&quot;label&quot;:&quot;学习次序&quot;,&quot;kind&quot;:&quot;data&quot;}]}</metadata>
 <style>text{font-family:'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',system-ui,sans-serif}.mono{font-family:'SFMono-Regular',Consolas,monospace;letter-spacing:.25px}</style><defs><marker id="arr-data" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#215cbb"/></marker><marker id="arr-control" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#945c0b"/></marker><marker id="arr-evidence" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#7045a4"/></marker><marker id="arr-feedback" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#087b76"/></marker><marker id="arr-risk" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#ad3e4c"/></marker></defs>
 <rect width="1600" height="1747" fill="#f4f7fb"/><rect width="10" height="174" fill="#215cbb"/>
 <text x="64" y="53" font-size="18" fill="#215cbb" font-weight="750" class="mono">QUALITY ENGINEERING  /  TD-M02</text>
@@ -58,11 +58,10 @@
 <path d="M421.1 136.5 L420.26 284.5" stroke="#9aabc0" stroke-width="1.2" stroke-dasharray="3 4" fill="none"/>
 <rect x="364.58" y="263.5" width="111.36" height="42" rx="6" fill="#fff" stroke="none" />
 <text x="420.26" y="291.5" font-size="21" fill="#215cbb" font-weight="600" text-anchor="middle" class="edge-label">学习次序</text>
-<path d="M948.15932 136.5 L948.15932 320.5" stroke="#9aabc0" stroke-width="1.2" stroke-dasharray="3 4" fill="none"/>
-<rect x="892.47932" y="299.5" width="111.36" height="42" rx="6" fill="#fff" stroke="none" />
-<text x="948.15932" y="327.5" font-size="21" fill="#215cbb" font-weight="600" text-anchor="middle" class="edge-label">学习次序</text>
-<rect x="815.6837099999999" y="353.28633999999994" width="111.36" height="42" rx="6" fill="#fff" stroke="none" />
-<text x="871.3637099999999" y="381.28633999999994" font-size="21" fill="#215cbb" font-weight="600" text-anchor="middle" class="edge-label">学习次序</text>
+<rect x="873.39932" y="115.5" width="89.52" height="42" rx="6" fill="#fff" stroke="none" />
+<text x="918.15932" y="143.5" font-size="21" fill="#215cbb" font-weight="600" text-anchor="middle" class="edge-label">下一步</text>
+<rect x="827.5250400000001" y="333.41256000000004" width="111.36" height="42" rx="6" fill="#fff" stroke="none" />
+<text x="883.20504" y="361.41256000000004" font-size="21" fill="#215cbb" font-weight="600" text-anchor="middle" class="edge-label">学习次序</text>
 </g>
 </g>
 <text x="64" y="1130.3212045169385" font-size="21" fill="#215cbb" font-weight="800" class="mono">B</text>
@@ -71,17 +70,14 @@
 <rect x="64" y="1160.3212045169385" width="470" height="209" rx="14" fill="#fff" stroke="#d9e2ed" />
 <rect x="84" y="1182.3212045169385" width="7" height="30" rx="3" fill="#215cbb" stroke="none" />
 <text x="106" y="1207.3212045169385" font-size="25" fill="#215cbb" font-weight="700" >为什么先学这一步</text>
-<text x="88" y="1262.3212045169385" font-size="23" fill="#172b45" font-weight="450" >让模型生成一百条用例是容易的，难</text>
-<text x="88" y="1297.3212045169385" font-size="23" fill="#172b45" font-weight="450" >的是证明这一百条里有几条真的会在</text>
-<text x="88" y="1332.3212045169385" font-size="23" fill="#172b45" font-weight="450" >代码坏掉的时候变红。</text>
+<text x="88" y="1262.3212045169385" font-size="23" fill="#172b45" font-weight="450" >用例生成后，挑几个能代表实际风险的</text>
+<text x="88" y="1297.3212045169385" font-size="23" fill="#172b45" font-weight="450" >缺陷，检查哪些用例会报错。</text>
 </g>
 <g id="detail-1" data-region="565,1160.3212045169385,470,209">
 <rect x="565" y="1160.3212045169385" width="470" height="209" rx="14" fill="#fff" stroke="#d9e2ed" />
 <rect x="585" y="1182.3212045169385" width="7" height="30" rx="3" fill="#7045a4" stroke="none" />
 <text x="607" y="1207.3212045169385" font-size="25" fill="#7045a4" font-weight="700" >怎样承接下一步</text>
-<text x="589" y="1262.3212045169385" font-size="23" fill="#172b45" font-weight="450" >Mutation 是这里的判据来源：往被</text>
-<text x="589" y="1297.3212045169385" font-size="23" fill="#172b45" font-weight="450" >测代码里注入已知缺陷，看这批用例</text>
-<text x="589" y="1332.3212045169385" font-size="23" fill="#172b45" font-weight="450" >杀掉几个。</text>
+<text x="589" y="1262.3212045169385" font-size="23" fill="#172b45" font-weight="450" >Mutation 为这里的判据提供依据。</text>
 </g>
 <g id="detail-2" data-region="1066,1160.3212045169385,470,209">
 <rect x="1066" y="1160.3212045169385" width="470" height="209" rx="14" fill="#fff" stroke="#d9e2ed" />

@@ -73,7 +73,7 @@ export function PathOverview({ modules, pages, onOpenModule, onOpenPage, onOpenL
         </div>
 
         <p className="footer-note">
-          这里只展示已通过本地内容、结构和离线夹具门禁的页面。
+          这里只展示已通过本地内容、结构和离线夹具检查的页面；真实项目效果仍需另行验证。
           {firstPage && <button type="button" onClick={() => onOpenPage(firstPage.id)}>打开首课 {firstPage.id}</button>}
         </p>
       </div>

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1881" viewBox="0 0 1600 1881" role="img" aria-labelledby="title desc" data-redraw-version="2">
-<title id="title">Benchmark 与分数工程｜模块全景</title><desc id="desc">榜单分数是七个可变组件共同产生的，换任何一个都会变。 本模块学习路径 · 箭头表示学习先后与交付承接 不覆盖模型训练与预训练数据构建；不对任何公开榜单的具体分数做评价；污染检测用的是可复现的重叠度方法，不是训练数据审计。教学路线不证明真实模型或生产效果，未执行环节保持 NOT_RUN。</desc><metadata data-source-ref="content/module-overviews.ts#TD-M06 / stages + logic + boundary">{&quot;version&quot;:&quot;2.0.0&quot;,&quot;id&quot;:&quot;TD-M06&quot;,&quot;pageIds&quot;:[&quot;TD-B01&quot;,&quot;TD-B02&quot;,&quot;TD-B03&quot;,&quot;TD-B04&quot;,&quot;TD-B05&quot;,&quot;TD-B06&quot;],&quot;primaryPageIds&quot;:[],&quot;layout&quot;:&quot;flow&quot;,&quot;sourceRefs&quot;:[{&quot;path&quot;:&quot;content/module-overviews.ts&quot;,&quot;locator&quot;:&quot;TD-M06 / stages + logic + boundary&quot;,&quot;quote&quot;:&quot;榜单分数是七个可变组件共同产生的，换任何一个都会变。&quot;}],&quot;supplementalSources&quot;:[],&quot;nodes&quot;:[{&quot;id&quot;:&quot;s1&quot;,&quot;title&quot;:&quot;拆开流水线&quot;},{&quot;id&quot;:&quot;s2&quot;,&quot;title&quot;:&quot;数据与划分&quot;},{&quot;id&quot;:&quot;s3&quot;,&quot;title&quot;:&quot;指标与区间&quot;},{&quot;id&quot;:&quot;s4&quot;,&quot;title&quot;:&quot;Harness 敏感性&quot;},{&quot;id&quot;:&quot;s5&quot;,&quot;title&quot;:&quot;污染与不确定性&quot;},{&quot;id&quot;:&quot;s6&quot;,&quot;title&quot;:&quot;企业化迁移&quot;}],&quot;edges&quot;:[{&quot;from&quot;:&quot;s1&quot;,&quot;to&quot;:&quot;s2&quot;,&quot;label&quot;:&quot;学习次序&quot;,&quot;kind&quot;:&quot;data&quot;},{&quot;from&quot;:&quot;s2&quot;,&quot;to&quot;:&quot;s3&quot;,&quot;label&quot;:&quot;学习次序&quot;,&quot;kind&quot;:&quot;data&quot;},{&quot;from&quot;:&quot;s3&quot;,&quot;to&quot;:&quot;s4&quot;,&quot;label&quot;:&quot;学习次序&quot;,&quot;kind&quot;:&quot;data&quot;},{&quot;from&quot;:&quot;s4&quot;,&quot;to&quot;:&quot;s5&quot;,&quot;label&quot;:&quot;学习次序&quot;,&quot;kind&quot;:&quot;data&quot;},{&quot;from&quot;:&quot;s5&quot;,&quot;to&quot;:&quot;s6&quot;,&quot;label&quot;:&quot;学习次序&quot;,&quot;kind&quot;:&quot;data&quot;}]}</metadata>
+<title id="title">Benchmark 与分数工程｜模块全景</title><desc id="desc">榜单分数取决于评测流水线。组件改动是否影响分数，需要用单变量对照实测。 本模块学习路径 · 箭头表示学习先后与交付承接 不覆盖模型训练与预训练数据构建；不对任何公开榜单的具体分数做评价；污染检测用的是可复现的重叠度方法，不是训练数据审计。教学路线不证明真实模型或生产效果，未执行环节保持 NOT_RUN。</desc><metadata data-source-ref="content/module-overviews.ts#TD-M06 / stages + logic + boundary">{&quot;version&quot;:&quot;2.0.0&quot;,&quot;id&quot;:&quot;TD-M06&quot;,&quot;pageIds&quot;:[&quot;TD-B01&quot;,&quot;TD-B02&quot;,&quot;TD-B03&quot;,&quot;TD-B04&quot;,&quot;TD-B05&quot;,&quot;TD-B06&quot;],&quot;primaryPageIds&quot;:[],&quot;layout&quot;:&quot;flow&quot;,&quot;sourceRefs&quot;:[{&quot;path&quot;:&quot;content/module-overviews.ts&quot;,&quot;locator&quot;:&quot;TD-M06 / stages + logic + boundary&quot;,&quot;quote&quot;:&quot;榜单分数取决于评测流水线。组件改动是否影响分数，需要用单变量对照实测。&quot;}],&quot;supplementalSources&quot;:[],&quot;nodes&quot;:[{&quot;id&quot;:&quot;s1&quot;,&quot;title&quot;:&quot;拆开流水线&quot;},{&quot;id&quot;:&quot;s2&quot;,&quot;title&quot;:&quot;数据与划分&quot;},{&quot;id&quot;:&quot;s3&quot;,&quot;title&quot;:&quot;指标与区间&quot;},{&quot;id&quot;:&quot;s4&quot;,&quot;title&quot;:&quot;Harness 敏感性&quot;},{&quot;id&quot;:&quot;s5&quot;,&quot;title&quot;:&quot;污染与不确定性&quot;},{&quot;id&quot;:&quot;s6&quot;,&quot;title&quot;:&quot;企业化迁移&quot;}],&quot;edges&quot;:[{&quot;from&quot;:&quot;s1&quot;,&quot;to&quot;:&quot;s2&quot;,&quot;label&quot;:&quot;学习次序&quot;,&quot;kind&quot;:&quot;data&quot;},{&quot;from&quot;:&quot;s2&quot;,&quot;to&quot;:&quot;s3&quot;,&quot;label&quot;:&quot;学习次序&quot;,&quot;kind&quot;:&quot;data&quot;},{&quot;from&quot;:&quot;s3&quot;,&quot;to&quot;:&quot;s4&quot;,&quot;label&quot;:&quot;学习次序&quot;,&quot;kind&quot;:&quot;data&quot;},{&quot;from&quot;:&quot;s4&quot;,&quot;to&quot;:&quot;s5&quot;,&quot;label&quot;:&quot;学习次序&quot;,&quot;kind&quot;:&quot;data&quot;},{&quot;from&quot;:&quot;s5&quot;,&quot;to&quot;:&quot;s6&quot;,&quot;label&quot;:&quot;学习次序&quot;,&quot;kind&quot;:&quot;data&quot;}]}</metadata>
 <style>text{font-family:'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',system-ui,sans-serif}.mono{font-family:'SFMono-Regular',Consolas,monospace;letter-spacing:.25px}</style><defs><marker id="arr-data" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#215cbb"/></marker><marker id="arr-control" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#945c0b"/></marker><marker id="arr-evidence" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#7045a4"/></marker><marker id="arr-feedback" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#087b76"/></marker><marker id="arr-risk" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#ad3e4c"/></marker></defs>
 <rect width="1600" height="1881" fill="#f4f7fb"/><rect width="10" height="174" fill="#215cbb"/>
 <text x="64" y="53" font-size="18" fill="#215cbb" font-weight="750" class="mono">QUALITY ENGINEERING  /  TD-M06</text>
 <text x="64" y="112" font-size="40" fill="#172b45" font-weight="750" >Benchmark 与分数工程｜模块全景</text>
-<text x="64" y="170" font-size="24" fill="#50647c" font-weight="450" >榜单分数是七个可变组件共同产生的，换任何一个都会变。</text>
+<text x="64" y="170" font-size="24" fill="#50647c" font-weight="450" >榜单分数取决于评测流水线。组件改动是否影响分数，需要用单变量对照实测。</text>
 <g id="system-graph" data-region="64,234,1472,871.3299874529486">
 <rect x="64" y="234" width="1472" height="871.3299874529486" rx="14" fill="#fff" stroke="#d9e2ed" />
 <text x="88" y="276" font-size="20" fill="#215cbb" font-weight="800" class="mono">A</text>
@@ -22,8 +22,8 @@
 <rect x="18" y="17" width="36" height="25" rx="7" fill="#fff" stroke="none" />
 <text x="25" y="35" font-size="15" fill="#215cbb" font-weight="750" class="mono">01</text>
 <text x="22" y="76" font-size="28" fill="#215cbb" font-weight="700" >拆开流水线</text>
-<text x="22" y="119" font-size="23" fill="#172b45" font-weight="450" >这个分数由哪七个组件</text>
-<text x="22" y="153" font-size="23" fill="#172b45" font-weight="450" >决定？</text>
+<text x="22" y="119" font-size="23" fill="#172b45" font-weight="450" >这份榜单报告能追溯到哪</text>
+<text x="22" y="153" font-size="23" fill="#172b45" font-weight="450" >七段？</text>
 <text x="22" y="187" font-size="23" fill="#172b45" font-weight="450" >产物：七段流水线与审计</text>
 <text x="22" y="221" font-size="23" fill="#172b45" font-weight="450" >清单</text>
 <text x="22" y="255" font-size="23" fill="#172b45" font-weight="450" >TD-B01</text>
@@ -99,18 +99,18 @@
 <rect x="84" y="1211.3299874529484" width="7" height="30" rx="3" fill="#215cbb" stroke="none" />
 <text x="106" y="1236.3299874529484" font-size="25" fill="#215cbb" font-weight="700" >为什么先学这一步</text>
 <text x="88" y="1291.3299874529484" font-size="23" fill="#172b45" font-weight="450" >同一个模型在同一个 Benchmark 上，</text>
-<text x="88" y="1326.3299874529484" font-size="23" fill="#172b45" font-weight="450" >不同团队跑出来的分数可以差好几个</text>
-<text x="88" y="1361.3299874529484" font-size="23" fill="#172b45" font-weight="450" >点，而且双方都没有作弊。</text>
+<text x="88" y="1326.3299874529484" font-size="23" fill="#172b45" font-weight="450" >数据划分、提示词模板、评分器和运行</text>
+<text x="88" y="1361.3299874529484" font-size="23" fill="#172b45" font-weight="450" >环境的差异都可能影响分数。</text>
 </g>
 <g id="detail-1" data-region="565,1189.3299874529484,470,279">
 <rect x="565" y="1189.3299874529484" width="470" height="279" rx="14" fill="#fff" stroke="#d9e2ed" />
 <rect x="585" y="1211.3299874529484" width="7" height="30" rx="3" fill="#7045a4" stroke="none" />
 <text x="607" y="1236.3299874529484" font-size="25" fill="#7045a4" font-weight="700" >怎样承接下一步</text>
-<text x="589" y="1291.3299874529484" font-size="23" fill="#172b45" font-weight="450" >这个模块的作用是让你在看到一个分数</text>
-<text x="589" y="1326.3299874529484" font-size="23" fill="#172b45" font-weight="450" >时能问出正确的问题：这是 pass@1</text>
-<text x="589" y="1361.3299874529484" font-size="23" fill="#172b45" font-weight="450" >还是 pass@10、holdout 有没有被模</text>
-<text x="589" y="1396.3299874529484" font-size="23" fill="#172b45" font-weight="450" >型见过、置信区间多宽、评分器是精</text>
-<text x="589" y="1431.3299874529484" font-size="23" fill="#172b45" font-weight="450" >确匹配还是模型判分。</text>
+<text x="589" y="1291.3299874529484" font-size="23" fill="#172b45" font-weight="450" >这个模块帮助你在看到一个分数时</text>
+<text x="589" y="1326.3299874529484" font-size="23" fill="#172b45" font-weight="450" >核对几个问题：这是 pass@1 还是</text>
+<text x="589" y="1361.3299874529484" font-size="23" fill="#172b45" font-weight="450" >pass@10、holdout 有没有被模型见</text>
+<text x="589" y="1396.3299874529484" font-size="23" fill="#172b45" font-weight="450" >过、置信区间多宽、评分器是精确匹</text>
+<text x="589" y="1431.3299874529484" font-size="23" fill="#172b45" font-weight="450" >配还是模型判分。</text>
 </g>
 <g id="detail-2" data-region="1066,1189.3299874529484,470,279">
 <rect x="1066" y="1189.3299874529484" width="470" height="279" rx="14" fill="#fff" stroke="#d9e2ed" />

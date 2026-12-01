@@ -1,8 +1,10 @@
-/** Native panels for the six course-2 polish diagrams.
+import {bridgedPath} from '../routing.mjs';
+
+/** Native panels for selected course-2 diagrams.
  * Semantic nodes/edges remain in the spec. Copies have distinct DOM ids and
  * retain the original node number. Every semantic edge is emitted exactly once.
  */
-const handled = new Set(['TD-T06', 'TD-A02', 'TD-T10', 'TD-T12', 'TD-T15', 'TD-W03']);
+const handled = new Set(['TD-T06', 'TD-A02', 'TD-T10', 'TD-T12', 'TD-T13', 'TD-T15', 'TD-W03']);
 
 export function render(c, s, y, tools) {
   if (!handled.has(s.id)) return null;
@@ -123,6 +125,37 @@ export function render(c, s, y, tools) {
     panel('A2  证据、写入与交接分别交给发布 Gate', top - 60, end);
   }
 
+  if (s.id === 'TD-T13') {
+    const frozen = card('frozen', 'frozen', 104, 132, 432);
+    const manifest = card('manifest', 'manifest', 584, 132, 432);
+    const runY = Math.max(bottom(frozen), bottom(manifest)) + 185;
+    const a = card('a', 'a', 104, runY, 432), b = card('b', 'b', 584, runY, 432);
+    const invalid = card('invalid', 'invalid', 1064, runY, 432);
+    const resultY = Math.max(bottom(a), bottom(b), bottom(invalid)) + 185;
+    const delta = card('delta', 'delta', 104, resultY, 432);
+    const ledger = card('ledger', 'ledger', 584, resultY, 432);
+    const owner = card('owner', 'owner', 104, Math.max(bottom(delta), bottom(ledger)) + 160, 912);
+    const elbow = (i, from, to, offset, label, atA, atB) => {
+      const laneY = to.y - offset;
+      edge(i, from, to, 's', 'n', [[port(from, 's', atA)[0], laneY], [port(to, 'n', atB)[0], laneY]], label, atA, atB);
+    };
+
+    edge(0, frozen, a, 's', 'n', [], [320, runY - 82], .28, .28);
+    edge(3, manifest, b, 's', 'n', [], [770, runY - 145], .65, .65);
+    elbow(4, manifest, invalid, 90, [1120, runY - 123], .875, .5);
+    elbow(2, manifest, a, 62, [578, runY - 33], .125, .875);
+    elbow(1, frozen, b, 112, [530, runY - 145], .75, .25);
+    edge(5, a, delta, 's', 'n', [], [320, resultY - 82], .28, .28);
+    edge(8, b, ledger, 's', 'n', [], [770, resultY - 145], .65, .65);
+    // Draw the upper crossing last so its bridge clears the other line.
+    elbow(6, b, delta, 62, [578, resultY - 33], .125, .875);
+    elbow(7, a, ledger, 112, [530, resultY - 145], .75, .25);
+    edge(9, delta, owner, 's', 'n', [], [320, owner.y - 78], .5, 216 / owner.w);
+    edge(10, ledger, owner, 's', 'n', [], [800, owner.y - 78], .5, 696 / owner.w);
+    end = bottom(owner) + 20;
+    panel(s.focus, 82, end);
+  }
+
   if (s.id === 'TD-T15') {
     const state = card('state-outcome', 'state', 104, 132, 432);
     const ledger = card('ledger-step', 'ledger', 584, 132, 432);
@@ -134,7 +167,7 @@ export function render(c, s, y, tools) {
     const trajectory = card('trajectory', 'trajectory', 1064, top, 432);
     down(0, state, outcome, 320, 320); down(1, ledger, step, 800, 800);
     edge(2, ts, trajectory, 'w', 'n', [[1040, ts.y + ts.h / 2], [1040, top - 85], [1180, top - 85]], [1160, top - 112], .5, .27, 225);
-    edge(3, tl, trajectory, 's', 'n', [[1280, top - 55], [1380, top - 55]], [1370, top - 15], .5, .73, 225);
+    edge(3, tl, trajectory, 's', 'n', [[1280, top - 55], [1380, top - 55]], [1398, top - 86], .5, .73, 225);
     const human = card('human', 'human', 250, Math.max(bottom(outcome), bottom(step), bottom(trajectory)) + 170, 1100);
     [outcome, step, trajectory].forEach((m, i) => edge([6, 5, 7][i], m, human, 's', 'n', [], [m.x + m.w / 2, human.y - 80], .5, [.064, .5, .936][i], 400));
     panel('A1  三层独立、并列出结论', 82, bottom(human) + 20);
@@ -225,15 +258,17 @@ export function render(c, s, y, tools) {
   if (routes.length !== s.edges.length || full.size !== s.nodes.length) throw Error(`${s.id}: incomplete panels (${routes.length}/${s.edges.length} edges, ${full.size}/${s.nodes.length} nodes)`);
   const height = end + 66;
   c.region('system-graph', 64, y, 1472, height);
-  c.text(88, y + 37, 'A  分区关系图 · 同号卡片为同一节点的复用', 25, colors.ink, 700);
-  c.text(88, y + 69, '箭头条件沿用原始合同；重复卡片只缩短查线距离，不表示新增步骤或再次执行。', 20, colors.muted);
+  const showBridges = s.id === 'TD-T13';
+  c.text(88, y + 37, showBridges ? 'A  实验与指标' : 'A  分区关系图 · 同号卡片为同一节点的复用', 25, colors.ink, 700);
+  c.text(88, y + 69, showBridges ? '跨线桥表示穿越，不表示连接' : '箭头条件沿用原始合同；重复卡片只缩短查线距离，不表示新增步骤或再次执行。', 20, colors.muted);
   c.add(`<g transform="translate(0 ${y})" data-graph-scale="1" data-routing="course-2-panels">`);
   for (const p of panels) {
     c.rect(82, p.y, 1436, p.h, '#fff', colors.line, 12);
     c.text(104, p.y + 31, p.title, 23, colors.input, 700);
   }
   for (const route of routes) {
-    const d = route.points.map(([x, yy], i) => `${i ? 'L' : 'M'}${x} ${yy}`).join(' ');
+    const d = showBridges ? bridgedPath(route, routes) : route.points.map(([x, yy], i) => `${i ? 'L' : 'M'}${x} ${yy}`).join(' ');
+    if (showBridges && d.includes(' Q')) c.add(`<path d="${d}" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>`);
     const e = route.semantic;
     c.path(d, e.kind || 'data', `data-edge-id="e${route.index}" data-from="${esc(e.from)}" data-to="${esc(e.to)}"`);
   }

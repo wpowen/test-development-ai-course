@@ -35,7 +35,7 @@ const reusableArtifactMaterials: Partial<Record<CareerPageId, Array<{ title: str
   ],
   "TD-R01": [
     { title: "资源索引已填写示例", description: "四条仓库内可复核资源，包含版本、适用层级、用途、限制、fallback 与出口工件。", href: `${bundle}/artifacts/TD-R01-resource-index.json`, kind: "fixture" },
-    { title: "资源索引空白模板", description: "复制后只录入能说明版本、检查日期、限制和退出产物的资源；未知项保持 Unknown。", href: `${bundle}/artifacts/templates/TD-R01-resource-index.blank.json`, kind: "fixture" },
+    { title: "资源索引空白模板", description: "复制后只录入能说明版本、检查日期、限制和出口工件的资源；未知项保持 Unknown。", href: `${bundle}/artifacts/templates/TD-R01-resource-index.blank.json`, kind: "fixture" },
   ],
 };
 
@@ -178,7 +178,7 @@ const contracts: CareerContract[] = [
     artifact: "Productivity Experiment Manifest、Prompt/Eval/Mutation 包、baseline-vs-AI 报告",
     control: "相对于人工或规则 baseline，AI 生成测试是否在相同任务、风险和完成定义下提高了可接受检测力，而不是只增加候选数量？",
     definitions: ["Baseline：在没有 AI 候选的条件下，用同一任务和完成定义得到的对照结果。", "Mutation：人为注入一个已知缺陷，检查测试是否能把它打红。", "Accepted test：经过编译、运行、Oracle 审查且被具名 reviewer 接受的测试，不是生成出来的文本。"],
-    workedExample: "同一份退款需求和风险集分别让人工 baseline 与 AI 生成候选；两边都必须通过 schema、运行和相同 mutation，报告 accepted-test 时间和 mutation kill，而不是报告“AI 生成了 200 条”。",
+    workedExample: "同一份退款需求和风险集分别让人工 baseline 与 AI 生成候选；两边都必须通过 schema、运行和相同 mutation，报告 accepted-test 时间和 mutation kill，不能只报告“AI 生成了 200 条”。",
     counterexample: "AI 生成 500 条重复用例、删除弱断言后全部通过，再称效率提升 10 倍；没有检测力和质量分母，结论无效。",
     action: "运行 productivity experiment manifest，保存 baseline、AI candidate、critic、accepted、mutation 和 reviewer receipt。",
     expected: "报告能分开候选数量、可接受数量、mutation kill、重复率、人工修复时间、成本和 unique defect yield。",
@@ -220,20 +220,20 @@ const contracts: CareerContract[] = [
 
 const careerWave4Expansion: Record<string, string[]> = {
   "TD-C02": [
-    "责任判定案例：小李接到支付退款需求，第一次只按既有脚本执行并把失败交给导师，属于 guided-execution；第二次他自己补充高风险权限切片、定义禁止副作用 Oracle、注入越权 mutation，并能在 reviewer 质疑时解释停止条件，才形成 independent-scoped-ownership。学习者要把每个状态写成可观察动作，而不是给自己贴标签。",
+    "责任判定案例：小李接到支付退款需求，第一次只按既有脚本执行并把失败交给导师，属于 guided-execution；第二次他自己补充高风险权限切片、定义禁止副作用 Oracle、注入越权 mutation，并能在 reviewer 质疑时解释停止条件，才形成 independent-scoped-ownership。学习者要用可观察动作说明每个状态，不能只给自己贴标签。",
     "证据包必须分层：输入需求与风险登记是起点，责任地图记录可决定/必须升级的事项，baseline/fault/repair receipt 证明检测力，reviewer 记录证明解释和交接，复评日期证明不是一次性演示。若只有截图、课程完成数或工具清单，状态不得升级，字段写 UNKNOWN 并路由到下一件工件。",
-    "反例演练：一个人能独立修改 Playwright 脚本，却把数据库写入、阈值调整和生产回滚都直接决定；这不是更高责任，而是权限越界。学员要在责任地图标出决策 owner、失败成本、撤销路径和通知对象，再设计一个最小实验让越权动作在 Oracle 中变红，修复后重新复评。",
+    "反例演练：一个人能独立修改 Playwright 脚本，却把数据库写入、阈值调整和生产回滚都直接决定；这些决定超出了其权限，不能当作承担了更高责任。学员要在责任地图标出决策 owner、失败成本、撤销路径和通知对象，再设计一个最小实验让越权动作在 Oracle 中变红，修复后重新复评。",
     "组织适配：将公共四状态交给两个不同团队时，测试平台团队可能要求先审查框架变更，支付团队则要求先审查资金风险；同一工件不能自动映射同一 band。迁移时重新填写 policy source_ref、effective_from、审批人、风险阈值和复评周期；没有内部证据就保持 INTERNAL-UNKNOWN。",
     "小白复盘卡：先用一句话回答“我现在替谁承担什么结果”，再列三项可独立决定和三项必须升级；为每项决定附 evidence_ref、failure_cost 与 reviewer。最后运行一次命名 fault，记录哪里变红、如何修复、下一次何时复评。若无法回答，停止写职级结论，交付一张缺口清单。",
     "迁移验收：新项目只可复用 responsibility-map 的字段和四状态逻辑，不可复制原退款结论。验收者随机抽一项主张，必须从输入、Oracle、raw receipt 走到决定和责任人；任何一环打不开即 BLOCKED。当前 provider/model/integration/practitioner/learner/live/production/publication 仍 NOT_RUN。",
   ],
   "TD-C03": [
     "自评案例：一名 UI 自动化工程师把“会写断言”拆成五条 claim：能解释需求风险、能构造 AI 任务数据、能选独立 Oracle、能运行 mutation、能向业务解释损失。30 天只交 Metric Card 和一条可运行 fixture，60 天交一次故障复盘，90 天由不同 reviewer 复评；每项都记录 evidence_ref、状态和下一步。",
-    "缺口路由不是推荐书单。若 claim 缺少原始证据，JSON 必须输出 UNKNOWN、gap_reason、route_page、next_artifact、owner 和 review_date；若证据只有模型生成文本，先路由到人工复核或确定性 runner。学习者要模拟一条过期链接和一条无法访问的材料，验证 fallback 会改变计划而不是静默标记完成。",
-    "计划对照：把同一能力在第 0、30、60、90 天保存快照，比较 accepted 工件、独立复评、失败成本解释和迁移范围，而不是比较学习时长。若 60 天的 mutation 未打红，90 天不能用新增页面数抵消，应回到 Oracle 或测试数据修复，并保留失败收据。",
+    "缺口路由不是推荐书单。若 claim 缺少原始证据，JSON 必须输出 UNKNOWN、gap_reason、route_page、next_artifact、owner 和 review_date；若证据只有模型生成文本，先路由到人工复核或确定性 runner。学习者要模拟一条过期链接和一条无法访问的材料，确认 fallback 会据此调整计划，不会静默标记完成。",
+    "计划对照：把同一能力在第 0、30、60、90 天保存快照，比较 accepted 工件、独立复评、失败成本解释和迁移范围；学习时长不能替代这些证据。若 60 天的 mutation 未打红，90 天不能用新增页面数抵消，应回到 Oracle 或测试数据修复，并保留失败收据。",
     "评审分歧：学习者认为自己达到 independent-scoped-ownership，reviewer 只认可 guided-execution。双方必须逐字段对照 decision_rights、failure_cost、evidence_ref 和复评结果；不能通过修改成熟度枚举解决争议。最终输出可以是 UNKNOWN 或待补工件，并明确下一次复评入口。",
     "职业实验：将 30/60/90 计划交给一个真实但低风险的测试任务，先锁定输入 hash、责任边界和停止条件，再做 baseline→fault→repair。报告分别列 Evidence、Inference、Unknown，并说明哪些结论只适用于 fixture。没有 provider/model/integration/practitioner/learner/live/production/publication 证据时全部保持 NOT_RUN。",
-    "小白可复用模板：复制 claim、evidence_refs、gap_route、next_artifact、reviewer、review_date、failure_action 七列，换成自己的业务名和错误成本；不要复制示例成熟度或就业承诺。完成标准是别人能按你的 JSON 找到工件、复现失败、知道谁复评，而不是你填满了所有格子。",
+    "小白可复用模板：复制 claim、evidence_refs、gap_route、next_artifact、reviewer、review_date、failure_action 七列，换成自己的业务名和错误成本；不要复制示例成熟度或就业承诺。完成标准是别人能按你的 JSON 找到工件、复现失败、知道谁复评，填满格子本身还不能证明完成。",
   ],
   "TD-T26": [
     "提效案例：同一退款需求与 12 条风险，人工 baseline 产出 8 条可运行用例，AI candidate 产出 40 条但含 15 条重复。双方都必须通过同一 Schema、编译、运行和六个 mutation；最终比较 accepted-test、mutation kill、人工修复分钟数、Token 成本和 unique defect yield，绝不比较候选总数。",
@@ -248,7 +248,7 @@ const careerWave4Expansion: Record<string, string[]> = {
 const careerWave5Expansion: Record<string, string[]> = {
   "TD-C03": [
     "工作示例：把“我会 AI 测试”拆成可检查的能力主张。输入基线记录传统 API/UI 能力、数据处理能力和风险沟通经验；决策表分别判断在指导下执行、在限定范围内独立负责、跨团队复用。每项主张必须有工件、证据引用、复评人和复评日期，没有证据就不能升级。",
-    "故障诊断：当自评 JSON 全部 PASS，却找不到原始运行记录，先检查 evidence_refs 是否可打开、是否包含版本 hash、是否由独立 Oracle 评判。若只有模型生成摘要，故障点是证据来源而非文字质量；repair 是补 receipt、重跑 mutation、更新 UNKNOWN，而不是修改 maturity 枚举。",
+    "故障诊断：当自评 JSON 全部 PASS，却找不到原始运行记录，先检查 evidence_refs 是否可打开、是否包含版本 hash、是否由独立 Oracle 评判。若只有模型生成摘要，故障点是证据来源而非文字质量；repair 应补 receipt、重跑 mutation 并更新 UNKNOWN，不能修改 maturity 枚举来掩盖缺口。",
     "计划迁移：30 天交 Metric Card 与数据集切片，60 天交 RAG 检索 fault 和证据支持报告，90 天交跨页面复评与 reviewer disagreement 处理。每阶段写继续/停止/回退条件，记录失败成本与 owner；不能把完成页面数、学习小时或证书换算成岗位等级。",
     "复评工件：交付 capability-self-assessment.json、gap-routing.json、30-60-90-evidence-plan.md 和 reviewer-diff.md。editable_fields 包括业务场景、风险人口、Oracle、reviewer、policy source_ref、复评日期和下一件工件；组织 policy 缺失时输出 INTERNAL-UNKNOWN。",
     "小白演练：同伴只读你的 JSON，必须能回答当前能决定什么、下一步做什么、坏版本如何变红、失败交给谁。若无法从字段找到命令、输入或原始结果，记录 BLOCKED 并补最小证据；不要用解释性段落替代可重放工件。",
@@ -258,7 +258,7 @@ const careerWave5Expansion: Record<string, string[]> = {
     "工作示例：用同一份需求和风险集建立人工基线与 AI 候选结果的对照。候选数量只作为输入，真正要比较的是可接受测试、编译和运行结果、缺陷注入检出率、重复率、人工修复时间、Token 成本和新增缺陷收益；分母与完成定义先冻结，才能判断是否提效。",
     "故障诊断：AI 用例编译通过却杀不死金额边界 mutation，沿 Input→Schema→Oracle→Assertion→Data 逐层定位。若弱断言被删除后变绿，判为 Oracle 篡改；repair 只能修断言、数据或生成约束并重放同一 mutation，不能删除缺陷或降低阈值。",
     "实验迁移：正向 mutation 覆盖权限、边界、重复提交，负向 mutation 覆盖错字段、无效 fixture、过期需求。baseline 与 AI 使用同一环境、风险人口、预算、reviewer 和版本；一次只改生成策略，避免模型、框架、数据集同时变化导致归因 UNKNOWN。",
-    "决策工件：交付 productivity-manifest.json、candidate-ledger.jsonl、mutation-report.md、reviewer-acceptance.json 和 cost-per-kill-card.md。每条结论回链 prompt/input/schema/eval/mutation hash；accepted 增长但 cost-per-kill 上升时必须给出 LIMITED-PILOT 或 BLOCKED，而不是写十倍提效。",
+    "决策工件：交付 productivity-manifest.json、candidate-ledger.jsonl、mutation-report.md、reviewer-acceptance.json 和 cost-per-kill-card.md。每条结论回链 prompt/input/schema/eval/mutation hash；accepted 增长但 cost-per-kill 上升时必须给出 LIMITED-PILOT 或 BLOCKED，不能写成十倍提效。",
     "小白复盘：让同伴只看 raw ledger 重算 accepted、kill、重复率和单位成本；分母不一致就保持 UNKNOWN。报告还要说明哪些用例需要人工修订、哪些缺陷是新增、哪些只是重复覆盖，以及失败后下一轮修改哪个 editable_field。",
     "迁移边界：复制实验包到 Playwright、Cypress、接口巡检或 Agent 流程时，重建需求 Basis、Oracle、mutation、baseline owner、预算和复评日期。真实模型、live 流量、practitioner 团队复核、learner 完成和 production ROI 均 NOT_RUN。",
   ],
@@ -268,9 +268,9 @@ const careerWave6Expansion: Record<string, string[]> = {
   "TD-C03": [
     "工作示例：将“我会做 RAG 测试”拆成任务、责任、输入、判断对错的依据、失败成本和复评人。若只能展示提示词或最终答案，仍然属于在指导下执行；只有能独立选择数据切片、注入检索故障、解释停止条件并交接报告，才可以申请项目级复评。",
     "故障诊断：自评表显示 PASS 但 reviewer 找不到原始数据，沿 claim→evidence_ref→manifest→receipt→reviewer 逐层检查。修复动作是补可打开路径、版本 hash、失败收据和复评日期；不能把“我记得做过”写成 Evidence。缺失字段传播为 UNKNOWN，并路由到下一件最小工件。",
-    "决策分叉：30 天若数据集切片未覆盖高风险语言，选择“停止并补样本”；60 天若 mutation 未打红，选择“回退到 Oracle 设计”；90 天若跨页面复评分歧仍大，选择“升级导师/业务 owner”。三种选择都要写触发证据、成本、负责人和截止日期，而不是继续堆学习材料。",
+    "决策分叉：30 天若数据集切片未覆盖高风险语言，选择“停止并补样本”；60 天若 mutation 未打红，选择“回退到 Oracle 设计”；90 天若跨页面复评分歧仍大，选择“升级导师/业务 owner”。三种选择都要写触发证据、成本、负责人和截止日期，继续增加学习材料不能替代这些决定。",
     "迁移工件：交付 claim-ledger.jsonl、evidence-gap-report.md、reviewer-replay.md 和 30-60-90-decision-log.md。字段包括 source_ref、input_hash、oracle_id、failure_action、reviewer、policy_version、next_review；迁移到 Agent、Serving 或传统自动化时重建这些值，不能复制成熟度结论。",
-    "小白复盘：同伴删掉一条 evidence_ref 后，你应能指出哪一个 claim 降级、哪个页面补课、何时重新运行。若一份计划没有停止条件、回退入口或责任 owner，它只是学习愿望清单，不是可以交给导师或团队执行的项目计划。",
+    "小白复盘：同伴删掉一条 evidence_ref 后，你应能指出哪一个 claim 降级、哪个页面补课、何时重新运行。若一份计划没有停止条件、回退入口或责任 owner，它还只是学习愿望清单，尚不足以交给导师或团队执行。",
   ],
   "TD-T26": [
     "工作示例：把“AI 生成 40 条用例”拆成候选、可运行、可接受、能检出已知缺陷和维护成本五层。人工基线与 AI 必须使用同一需求版本、风险样本、判断依据、缺陷注入、预算和复评人；只有可接受测试与新增缺陷收益同时改善，才可以提出有限试点。",
@@ -281,9 +281,9 @@ const careerWave6Expansion: Record<string, string[]> = {
   ],
 };
 
-const careerSectionStem: Record<string, string> = {
+const careerSectionStem: Record<CareerPageId, string> = {
   "TD-C02": "岗位责任与能力复评",
-  "TD-C03": "九十天能力证据计划",
+  "TD-C03": "90 天能力证据计划",
   "TD-C04": "公司职级标准映射",
   "TD-F05": "任务类型与评测指标",
   "TD-T26": "AI 测试提效对照实验",
@@ -291,13 +291,13 @@ const careerSectionStem: Record<string, string> = {
 };
 
 const technicalBlocks = (page: CareerContract): TutorialBlock[] => {
-  const section = careerSectionStem[page.id] ?? page.title;
+  const section = careerSectionStem[page.id];
   return [
   ...(careerWave6Expansion[page.id] ? [{ title: "从当前证据决定下一步怎么做", body: careerWave6Expansion[page.id] }] : []),
   ...(careerWave5Expansion[page.id] ? [{ title: "把职业或提效判断写成可复核的决定", body: careerWave5Expansion[page.id] }] : []),
   ...(careerWave4Expansion[page.id] ? [{ title: "用具体责任案例复评当前能力", body: careerWave4Expansion[page.id] }] : []),
-  { title: `${page.id} 作品集案例与迁移实验`, body: [
-    `${page.id} 不以“学过什么”作为完成标准，而以一件可展示作品证明责任：输入基线、风险假设、独立 Oracle、命名 fault、raw receipt、reviewer 和下一次复评。${page.workedExample} 是示例路径，不是就业、晋升或组织职级结论。`,
+  { title: `${section}：案例与迁移实验`, body: [
+    `${page.id} 不以“学过什么”作为完成标准，而以一件可展示作品证明责任：输入基线、风险假设、独立 Oracle、命名 fault、raw receipt、reviewer 和下一次复评。${page.workedExample}这是示例路径，不是就业、晋升或组织职级结论。`,
     `把 Evidence、Inference、Unknown 分三栏：Evidence 必须能打开；Inference 只描述当前样本支持的有限判断；Unknown 明确哪些模型、组织、live 或 production 条件未运行。没有 evidence_ref 的能力项保持 UNKNOWN。`,
     `迁移时用自己的业务重新填写错误成本、数据权限、owner、版本、回滚和可复用出口；先预测 ${page.id} 的 fault，再完成 0→1→0，并让 reviewer 独立检查结果。`,
     `小白的复盘顺序是：我能决定什么→哪个工件证明它→坏版本如何变红→失败后交给谁。页面完成数量、证书数量和工具清单都不能替代责任证据。`,
@@ -328,9 +328,9 @@ export const careerEvolutionPages = (contracts.map((page) => ({
   completion: page.completion,
   sourceIds: page.sourceIds,
   evidenceBoundary: page.boundary,
-  architecture: { title: `${page.title} 学习证据链`, caption: `${page.control} 任一关键证据缺失时保持 UNKNOWN/BLOCKED。`, nodes: page.nodes, visual: pageVisuals[page.id] },
+  architecture: { title: `${careerSectionStem[page.id]}学习证据链`, caption: `${page.control} 任一关键证据缺失时保持 UNKNOWN/BLOCKED。`, nodes: page.nodes, visual: pageVisuals[page.id] },
   materials: [
-    { title: `${page.id} 来源专属主图`, description: "保留用户材料中的独立视觉教学功能，并显式标注参数与证据边界。", href: pageVisuals[page.id].src, kind: "guide", validation: "static-reviewed" },
+    { title: `${page.id} 主图`, description: "保留用户材料中的独立视觉教学功能，并显式标注参数与证据边界。", href: pageVisuals[page.id].src, kind: "guide", validation: "static-reviewed" },
     ...(extraVisuals[page.id] ?? []).map((visual) => ({ ...visual, kind: "guide" as const, validation: "static-reviewed" as const })),
     { title: "职业视觉语义 Manifest", description: "九类专图的来源定位、节点关系、alt、caption、参数化边界与 SHA-256。", href: `${bundle}/source-visual-manifest.json`, kind: "config", validation: "static-reviewed" },
     ...(reusableArtifactMaterials[page.id] ?? []).map((material) => ({ ...material, validation: "static-reviewed" as const })),

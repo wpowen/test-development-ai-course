@@ -6,6 +6,7 @@ import { composeDeepPage } from "./deep-layer.ts";
 type AssistedSpec = {
   id: "TD-T05" | "TD-T06" | "TD-T07" | "TD-T08";
   title: string;
+  topicStem: string;
   type: "项目" | "诊断";
   duration: string;
   prerequisites: string[];
@@ -85,7 +86,7 @@ const makePage = (spec: AssistedSpec): TutorialPage => {
       },
       ...(spec.id === "TD-T06" ? [wave3T06Block()] : []),
       {
-        title: `${action}：证据如何流转与停止`,
+        title: "证据如何流转与停止",
         body: spec.mechanism,
         technical: {
           kind: "diagram",
@@ -94,7 +95,7 @@ const makePage = (spec: AssistedSpec): TutorialPage => {
         },
       },
       {
-        title: `${action}：选择方法而不补全未知`,
+        title: "选择方法而不补全未知",
         body: ["选择依据是失败模型、证据质量和可逆性。表中任一停止条件出现，都不得以模型置信度或流畅解释覆盖。"],
         table: {
           headers: ["输入/现象", "采用动作", "停止条件"],
@@ -103,7 +104,7 @@ const makePage = (spec: AssistedSpec): TutorialPage => {
         },
       },
       {
-        title: `${action}：Prompt 生成候选，Critic 查缺口`,
+        title: "Prompt 生成候选，Critic 查缺口",
         body: [
           "Manifest 将 Prompt、Input、Schema、Eval、Mutation、Critic 和 model-config 固定为 1.0.0。八类 eval 覆盖正常、边界、冲突、缺失、越权、拒答、截断与同义改写。",
           "独立 Oracle 位于生成器包之外；当前 model_evidence=NOT_RUN。复制 Prompt 只能复用合同，不能复用本页 fixture 的业务规则或通过结论。",
@@ -121,7 +122,7 @@ const makePage = (spec: AssistedSpec): TutorialPage => {
         expected: "Prompt 输出保持 CANDIDATE 或明确 stop state；不得自建 Oracle、自批根因或把缺失字段补成事实。",
       },
       {
-        title: `${action}：先锁定批准 Baseline`,
+        title: "先锁定批准 Baseline",
         body: [
           "从公开材料目录运行命令。报告同时保存 basis、Oracle 与 Prompt manifest 哈希，避免用更新后的规则解释旧结果。",
           "如果 baseline 失败，先修输入、fixture 或候选合同；不要继续故障注入，也不要放宽 expected。",
@@ -138,7 +139,7 @@ const makePage = (spec: AssistedSpec): TutorialPage => {
         expected: spec.baselineExpected,
       },
       {
-        title: `${action}：Fault 预期退出 ${spec.faultCode}`,
+        title: `Fault 预期退出 ${spec.faultCode}`,
         body: [
           spec.faultMeaning,
           "Fault 命令的非零退出码是预期证据，不得用 `|| true`、改 expected 或吞异常伪造绿色。若实际退出 0，说明检测链失效。",
@@ -155,7 +156,7 @@ const makePage = (spec: AssistedSpec): TutorialPage => {
         expected: spec.faultExpected,
       },
       {
-        title: `${action}：恢复权威输入后重放`,
+        title: "恢复权威输入后重放",
         body: [
           "修复必须针对故障来源：恢复引用、恢复批准实现、恢复幂等约束或恢复 Trace/版本一致性。不能修改 Oracle 来迎合错误。",
           "重放沿用相同 fixture 和版本合同；若结果仍不稳定，保留 UNKNOWN 并补充环境证据。",
@@ -172,7 +173,7 @@ const makePage = (spec: AssistedSpec): TutorialPage => {
         expected: spec.repairExpected,
       },
       {
-        title: `${action}：fixture 边界与项目迁移`,
+        title: "fixture 边界与项目迁移",
         body: [
           "本页命令运行标准库合成 fixture，不调用模型、不访问真实仓库/遥测/生产服务。它证明的是合同、故障注入与退出码传播可执行。",
           "迁移到团队项目时，必须重新冻结 basis/Oracle、补真实集成运行、独立评审、性能与安全证据；这些门禁未完成前不得提升为 live 或 practitioner。",
@@ -184,7 +185,7 @@ const makePage = (spec: AssistedSpec): TutorialPage => {
     sourceIds: spec.sources,
     evidenceBoundary: spec.boundary,
     architecture: {
-      title: `${spec.title} 的完整证据链`,
+      title: `${spec.topicStem}的证据链`,
       caption: "架构将候选生成、确定性校验、独立 Oracle、故障反证和人工决策分开，避免同一模型批准自己的输出。",
       nodes: spec.nodes,
     },
@@ -201,7 +202,7 @@ const makePage = (spec: AssistedSpec): TutorialPage => {
 
 const specs: AssistedSpec[] = [
   {
-    id: "TD-T05",
+    id: "TD-T05", topicStem: "变更风险分析",
     title: "需求和代码同时变更：这次最该测的风险在哪里",
     type: "项目",
     duration: "75 分钟",
@@ -223,10 +224,10 @@ const specs: AssistedSpec[] = [
     practice: ["为一个小变更建立四类冻结输入与哈希", "运行 0→2→0 并解释为何 fault 必须非零", "补一条来源冲突，验证输出保留双方而非自动合并"],
     completion: ["每条候选能回到 requirement/diff/oracle/owner", "缺证据与冲突不会被模型补成事实", "能区分直接 diff 与完整影响面"],
     sources: ["S14", "S32", "S41"],
-    boundary: "12 个打开来源与两次独立研究 run 支持方法边界；确定性 fixture 已通过 0→2→0。真实模型、企业仓库影响召回、从业者复核和生产发布均 NOT_RUN。",
+    boundary: "12 个已打开的来源与两次独立研究运行 支持方法边界；确定性 fixture 已通过 0→2→0。真实模型、企业仓库影响召回、从业者复核和生产发布均 NOT_RUN。",
   },
   {
-    id: "TD-T06",
+    id: "TD-T06", topicStem: "生成测试验收",
     title: "AI 生成测试的验收：先证明它真的能抓到缺陷",
     type: "项目",
     duration: "80 分钟",
@@ -248,10 +249,10 @@ const specs: AssistedSpec[] = [
     practice: ["检查候选 expected 是否独立于实现", "运行 0→1→0 并定位 killed 的具体 Oracle", "为一个 survived 情况写出 no coverage/弱断言/等价三种处置"],
     completion: ["不把生成代码或覆盖率等同检测力", "fault 非零且失败命中目标 Oracle", "不会通过更新 expected 迎合错误实现"],
     sources: ["S01", "S21", "S23", "S41"],
-    boundary: "12 个打开来源与双 run 支持 mutation 方法；fixture 杀死一个守卫反转并通过 0→1→0。真实模型生成、等价 mutant、CI 成本、从业者复核和生产效果均 NOT_RUN。",
+    boundary: "12 个已打开的来源与两次研究运行 支持 mutation 方法；fixture 杀死一个守卫反转并通过 0→1→0。真实模型生成、等价 mutant、CI 成本、从业者复核和生产效果均 NOT_RUN。",
   },
   {
-    id: "TD-T07",
+    id: "TD-T07", topicStem: "测试数据方法",
     title: "边界值、组合测试和随机测试，什么时候该用哪一种",
     type: "项目",
     duration: "85 分钟",
@@ -273,10 +274,10 @@ const specs: AssistedSpec[] = [
     practice: ["为四类 failure model 各写一条方法选择理由", "运行 0→1→0 并用最小反例复述缺陷", "列出 seed 之外必须冻结的时间、依赖和环境"],
     completion: ["方法由失败模型而非工具热度选择", "生成合同包含域、约束、Oracle、预算和权限", "失败输入可收缩、重放并转为固定回归"],
     sources: ["S01", "S23", "S32", "S41"],
-    boundary: "12 个打开来源与双 run 支持方法矩阵；fixture 重放并收缩幂等故障。真实 property/fuzz 工具、服务授权、生产数据代表性、模型和从业者复核均 NOT_RUN。",
+    boundary: "12 个已打开的来源与两次研究运行 支持方法矩阵；fixture 重放并收缩幂等故障。真实 property/fuzz 工具、服务授权、生产数据代表性、模型和从业者复核均 NOT_RUN。",
   },
   {
-    id: "TD-T08",
+    id: "TD-T08", topicStem: "失败聚类",
     title: "一批测试同时失败：先保留证据，再做失败聚类",
     type: "诊断",
     duration: "80 分钟",
@@ -298,7 +299,7 @@ const specs: AssistedSpec[] = [
     practice: ["为三条失败事件补 run/trace/commit/environment/raw refs", "运行 0→2→0 并解释为何相似症状不能越过 UNKNOWN", "设计一个只改变连接池参数的控制实验与回滚验证"],
     completion: ["派生 cluster 不覆盖原始事件", "缺 trace 或混合版本时保持 UNKNOWN", "只有独立实验与 owner 能升级 verified cause"],
     sources: ["S14", "S22", "S49", "S41"],
-    boundary: "12 个打开来源与双 run 支持证据保全和因果门禁；fixture 在缺 trace/混合版本时返回 UNKNOWN/2。真实遥测、AI 聚类准确率、生产 RCA、从业者和发布验证均 NOT_RUN。",
+    boundary: "12 个已打开的来源与两次研究运行 支持证据保全和因果门禁；fixture 在缺 trace/混合版本时返回 UNKNOWN/2。真实遥测、AI 聚类准确率、生产 RCA、从业者和发布验证均 NOT_RUN。",
   },
 ];
 

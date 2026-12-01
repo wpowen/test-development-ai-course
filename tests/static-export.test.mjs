@@ -47,7 +47,7 @@ test("static GitHub Pages export contains the professional curriculum", async ()
   assert.match(html, /class=references-card/);
   assert.match(html, /class=block-refs/);
   assert.match(html, /不能证明/);
-  assert.match(html, /逐命题 Deep Research、独立审阅和生产验证尚未完成/);
+  assert.match(html, /逐项深入研究、独立审阅与生产验证尚未完成/);
   assert.doesNotMatch(html, /已经完成逐题研究|已通过逐题研究/);
   assert.match(html, /https:\/\/github\.com\/wpowen\/test-development-ai-course/);
   assert.match(html, /GitHub 源码/);

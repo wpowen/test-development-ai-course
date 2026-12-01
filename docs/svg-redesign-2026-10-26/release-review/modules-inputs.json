@@ -15,7 +15,7 @@
     ],
     "layout": "flow",
     "title": "完整测试生命周期｜模块全景",
-    "thesis": "需求到发布是一条链，每一站交出一个下游程序能直接消费的工件。",
+    "thesis": "从定位职责到发布判断，每一站都交付可核查的工件。",
     "focus": "本模块学习路径 · 箭头表示学习先后与交付承接",
     "nodes": [
       {
@@ -42,8 +42,8 @@
         "id": "s3",
         "title": "建立契约",
         "body": [
-          "需求能不能被程序消费？",
-          "产物：requirement / technical-contract.json",
+          "程序能直接处理这些需求吗？",
+          "产物：requirement-contract.json 与 technical-contract.json",
           "TD-P02 / TD-P03"
         ],
         "tone": "ai"
@@ -163,39 +163,39 @@
       {
         "title": "为什么先学这一步",
         "body": [
-          "测试工作被拆成八个动作时，最容易出问题的不是某一个动作本身，而是两个动作之间的交接。"
+          "八个阶段各有出口工件，交接前要确认下游所需的输入、判据和证据。"
         ],
         "tone": "input"
       },
       {
         "title": "怎样承接下一步",
         "body": [
-          "顺序在这里是硬约束，不是建议。"
+          "先冻结依据，再建立契约，便于区分文档变更和提示词变更带来的差异。先固定独立 Oracle，再生成用例，避免同一个模型同时写用例和期望结果。"
         ],
         "tone": "evidence"
       },
       {
         "title": "如何判断学会了",
         "body": [
-          "AI 在这条链上承担的是生成候选和整理证据，不承担判据判定和发布决定。"
+          "AI 在这条链上承担生成候选和整理证据的工作，不承担判据判定和发布决定。"
         ],
         "tone": "control"
       }
     ],
     "failure": "阶段所需输入、判据或证据缺失时，先返回相应课页补齐；不能把练习执行成功直接当作生产能力证明。",
-    "outcome": "带走物：职业责任地图；Test Basis Pack（带 hash）；requirement / technical-contract.json；risk-test-plan.json；test-package.json 与 Oracle 清单；自动化骨架与追溯索引；run-manifest.json；端到端证据链。",
+    "outcome": "带走物：职业责任地图；Test Basis Pack（带 hash）；requirement-contract.json 与 technical-contract.json；risk-test-plan.json；test-package.json 与 Oracle 清单；自动化骨架与追溯索引；run-manifest.json；端到端证据链。",
     "boundary": "不覆盖 AI 系统特有的失败形态，那从 TD-M01 开始；不覆盖具体专项的测试手法（接口、UI、性能），那在 TD-M08；工件格式给的是最小必要字段，不是某一家工具链的规范。教学路线不证明真实模型或生产效果，未执行环节保持 NOT_RUN。",
     "sourceRefs": [
       {
         "path": "content/module-overviews.ts",
         "locator": "TD-M00 / stages + logic + boundary",
-        "quote": "需求到发布是一条链，每一站交出一个下游程序能直接消费的工件。"
+        "quote": "从定位职责到发布判断，每一站都交付可核查的工件。"
       }
     ],
     "supplementalSources": [],
     "primaryPageIds": [],
-    "sha256": "69be178fd1b6442d8d8af1758809d394992a71568ed16ae1e21cc56c23298ad0",
-    "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/modules/TD-M00.svg",
+    "sha256": "741a0cec1d8cad926ccad84def9fd7fb16a37622c2d8987e8f24beb47bf99cda",
+    "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/modules/TD-M00.svg",
     "screenshot": "output/svg-redesign-2026-10-26/screenshots/visuals__modules__TD-M00.png"
   },
   {
@@ -218,7 +218,7 @@
     ],
     "layout": "flow",
     "title": "传统测试专项｜模块全景",
-    "thesis": "传统专项没有过时，过时的是它们原来的判据。",
+    "thesis": "AI 系统仍需接口、UI、数据、性能和安全测试；通过标准要随被测对象调整。",
     "focus": "本模块学习路径 · 箭头表示学习先后与交付承接",
     "nodes": [
       {
@@ -337,14 +337,14 @@
       {
         "title": "怎样承接下一步",
         "body": [
-          "这个模块按被测对象组织，而不是按工具组织。"
+          "这个模块按被测对象组织，工具不作为组织依据。"
         ],
         "tone": "evidence"
       },
       {
         "title": "如何判断学会了",
         "body": [
-          "安全和供应链放在最后两页，因为它们检查的是前面所有层共有的假设——身份是不是真的被验证了，依赖是不是真的是你以为的那个版本。"
+          "安全和供应链放在最后两页，因为它们检查前面所有层共有的假设：身份是否被验证，依赖是否确为预期版本。"
         ],
         "tone": "control"
       }
@@ -356,13 +356,13 @@
       {
         "path": "content/module-overviews.ts",
         "locator": "TD-M08 / stages + logic + boundary",
-        "quote": "传统专项没有过时，过时的是它们原来的判据。"
+        "quote": "AI 系统仍需接口、UI、数据、性能和安全测试；通过标准要随被测对象调整。"
       }
     ],
     "supplementalSources": [],
     "primaryPageIds": [],
-    "sha256": "9e3548edd8a4dfbefec0da91503a1e6abe2e0ea736cc10bf1a1d9e37ae9eaa9c",
-    "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/modules/TD-M08.svg",
+    "sha256": "c2e8667c0d429b1791fa125eb632ef3c075b8cbc220348368aed31368bfaace4",
+    "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/modules/TD-M08.svg",
     "screenshot": "output/svg-redesign-2026-10-26/screenshots/visuals__modules__TD-M08.png"
   },
   {
@@ -499,7 +499,7 @@
       {
         "title": "怎样承接下一步",
         "body": [
-          "后半部分处理一个更根本的问题：概率性系统里「通过」是什么意思。"
+          "后半部分处理概率性系统中「通过」的含义，这个问题更根本。"
         ],
         "tone": "evidence"
       },
@@ -523,8 +523,8 @@
     ],
     "supplementalSources": [],
     "primaryPageIds": [],
-    "sha256": "b494ebdf821eb0203aaa055bd215148f70897e4d28f017a5fa93158caa4ba143",
-    "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/modules/TD-M01.svg",
+    "sha256": "fe52727805813ea27058adee9239d58d186ca9811f624491d620d0134b25f71b",
+    "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/modules/TD-M01.svg",
     "screenshot": "output/svg-redesign-2026-10-26/screenshots/visuals__modules__TD-M01.png"
   },
   {
@@ -592,7 +592,7 @@
       {
         "from": "s2",
         "to": "s3",
-        "label": "学习次序",
+        "label": "下一步",
         "kind": "data"
       },
       {
@@ -616,14 +616,14 @@
       {
         "title": "为什么先学这一步",
         "body": [
-          "让模型生成一百条用例是容易的，难的是证明这一百条里有几条真的会在代码坏掉的时候变红。"
+          "用例生成后，挑几个能代表实际风险的缺陷，检查哪些用例会报错。"
         ],
         "tone": "input"
       },
       {
         "title": "怎样承接下一步",
         "body": [
-          "Mutation 是这里的判据来源：往被测代码里注入已知缺陷，看这批用例杀掉几个。"
+          "Mutation 为这里的判据提供依据。"
         ],
         "tone": "evidence"
       },
@@ -647,8 +647,8 @@
     ],
     "supplementalSources": [],
     "primaryPageIds": [],
-    "sha256": "f119df271a5c5941a681624639db1a0573447c309dcde95e8426d1cd2989c224",
-    "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/modules/TD-M02.svg",
+    "sha256": "fc4ecb1cfe26115d04d1535a2bc487a86ab6ac0052c514ad979bd3ba7de55028",
+    "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/modules/TD-M02.svg",
     "screenshot": "output/svg-redesign-2026-10-26/screenshots/visuals__modules__TD-M02.png"
   },
   {
@@ -664,7 +664,7 @@
     ],
     "layout": "flow",
     "title": "AI 接口、性能与可靠性｜模块全景",
-    "thesis": "AI 接口的性能问题，一半出在协议状态机上，不在模型上。",
+    "thesis": "排查 AI 接口的性能与可靠性问题，要区分协议状态、模型服务与下游依赖。",
     "focus": "本模块学习路径 · 箭头表示学习先后与交付承接",
     "nodes": [
       {
@@ -776,7 +776,7 @@
       {
         "title": "为什么先学这一步",
         "body": [
-          "普通 API 请求进去响应出来，一次往返。"
+          "流式增量、结构化输出、工具调用回环和异步任务各有状态与终止条件。"
         ],
         "tone": "input"
       },
@@ -802,13 +802,13 @@
       {
         "path": "content/module-overviews.ts",
         "locator": "TD-M09 / stages + logic + boundary",
-        "quote": "AI 接口的性能问题，一半出在协议状态机上，不在模型上。"
+        "quote": "排查 AI 接口的性能与可靠性问题，要区分协议状态、模型服务与下游依赖。"
       }
     ],
     "supplementalSources": [],
     "primaryPageIds": [],
-    "sha256": "e6955254792d273d3bd2bb7fa0988913275638e519125ba77937611d1ed81642",
-    "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/modules/TD-M09.svg",
+    "sha256": "70df4265d32b0601cb813e58a51d32f261a540f10c98947eb0350bb601347c00",
+    "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/modules/TD-M09.svg",
     "screenshot": "output/svg-redesign-2026-10-26/screenshots/visuals__modules__TD-M09.png"
   },
   {
@@ -826,7 +826,7 @@
     ],
     "layout": "flow",
     "title": "测试 LLM 和 RAG｜模块全景",
-    "thesis": "RAG 的答案对不对，要拆成检索到了没有和有没有照着说两件事。",
+    "thesis": "RAG 评测要分别检查是否召回所需证据，以及回答中的断言能否由这些证据支持。",
     "focus": "本模块学习路径 · 箭头表示学习先后与交付承接",
     "nodes": [
       {
@@ -971,7 +971,7 @@
       {
         "title": "如何判断学会了",
         "body": [
-          "Judge 校准是这个模块的最后一页，也是所有语义评测的前提。"
+          "用 Judge 自动评估语义忠实度前，要在目标域用人工标注校准，高风险分歧交由人工裁决。"
         ],
         "tone": "control"
       }
@@ -983,18 +983,24 @@
       {
         "path": "content/module-overviews.ts",
         "locator": "TD-M03 / stages + logic + boundary",
-        "quote": "RAG 的答案对不对，要拆成检索到了没有和有没有照着说两件事。"
+        "quote": "RAG 评测要分别检查是否召回所需证据，以及回答中的断言能否由这些证据支持。"
       }
     ],
     "supplementalSources": [],
     "primaryPageIds": [],
-    "sha256": "7ed3ee9b28fd55c65af696a8d8bc153209dc71e19950adb351d7fa6186b9ca8b",
-    "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/modules/TD-M03.svg",
+    "sha256": "2b613829bfb35792fd578c5f0c61d0a6c13d79d7c565a77c0833738603f17225",
+    "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/modules/TD-M03.svg",
     "screenshot": "output/svg-redesign-2026-10-26/screenshots/visuals__modules__TD-M03.png"
   },
   {
     "id": "TD-M04",
     "approvedAsset": "docs/svg-redesign-2026-10-26/assets/TD-M04.review.svg",
+    "approvedAssetTextEdits": [
+      {
+        "from": "Agent 的正确不在最终答案里，在它走过的每一步里。",
+        "to": "最终答案不足以证明 Agent 运行正确，执行中的每一步都需要检查。"
+      }
+    ],
     "path": "visuals/modules/TD-M04.svg",
     "pageIds": [
       "TD-T15",
@@ -1010,7 +1016,7 @@
     ],
     "layout": "flow",
     "title": "测试 Agent、Worker 与 Workflow｜模块全景",
-    "thesis": "Agent 的正确不在最终答案里，在它走过的每一步里。",
+    "thesis": "最终答案不足以证明 Agent 运行正确，执行中的每一步都需要检查。",
     "focus": "本模块学习路径 · 箭头表示学习先后与交付承接",
     "nodes": [
       {
@@ -1141,7 +1147,7 @@
       {
         "title": "为什么先学这一步",
         "body": [
-          "一个 Agent 可以用完全错误的路径得到正确答案：调了不该调的工具、拿到了不该访问的数据、中间写坏了一条记录，但最后一句话看起来没问题。"
+          "一个 Agent 可以用完全错误的路径得到正确答案。"
         ],
         "tone": "input"
       },
@@ -1167,13 +1173,13 @@
       {
         "path": "content/module-overviews.ts",
         "locator": "TD-M04 / stages + logic + boundary",
-        "quote": "Agent 的正确不在最终答案里，在它走过的每一步里。"
+        "quote": "最终答案不足以证明 Agent 运行正确，执行中的每一步都需要检查。"
       }
     ],
     "supplementalSources": [],
     "primaryPageIds": [],
-    "sha256": "895b24a0d0d981610db25a2fa74698e5867207b8fca00cab97702c86fd6c152e",
-    "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/modules/TD-M04.svg",
+    "sha256": "16938e144f3a8fd1139d51cfb928b241ccbc5ddf46545e7c0108dbbcb66f74f2",
+    "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/modules/TD-M04.svg",
     "screenshot": "output/svg-redesign-2026-10-26/screenshots/visuals__modules__TD-M04.png"
   },
   {
@@ -1354,7 +1360,7 @@
     "supplementalSources": [],
     "primaryPageIds": [],
     "sha256": "2a77789fec2010609caf1fb89ae2f7285802bb2ec9b2376e052f7601f875ff47",
-    "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/modules/TD-M05.svg",
+    "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/modules/TD-M05.svg",
     "screenshot": "output/svg-redesign-2026-10-26/screenshots/visuals__modules__TD-M05.png"
   },
   {
@@ -1370,14 +1376,14 @@
     ],
     "layout": "flow",
     "title": "Benchmark 与分数工程｜模块全景",
-    "thesis": "榜单分数是七个可变组件共同产生的，换任何一个都会变。",
+    "thesis": "榜单分数取决于评测流水线。组件改动是否影响分数，需要用单变量对照实测。",
     "focus": "本模块学习路径 · 箭头表示学习先后与交付承接",
     "nodes": [
       {
         "id": "s1",
         "title": "拆开流水线",
         "body": [
-          "这个分数由哪七个组件决定？",
+          "这份榜单报告能追溯到哪七段？",
           "产物：七段流水线与审计清单",
           "TD-B01"
         ],
@@ -1482,14 +1488,14 @@
       {
         "title": "为什么先学这一步",
         "body": [
-          "同一个模型在同一个 Benchmark 上，不同团队跑出来的分数可以差好几个点，而且双方都没有作弊。"
+          "同一个模型在同一个 Benchmark 上，数据划分、提示词模板、评分器和运行环境的差异都可能影响分数。"
         ],
         "tone": "input"
       },
       {
         "title": "怎样承接下一步",
         "body": [
-          "这个模块的作用是让你在看到一个分数时能问出正确的问题：这是 pass@1 还是 pass@10、holdout 有没有被模型见过、置信区间多宽、评分器是精确匹配还是模型判分。"
+          "这个模块帮助你在看到一个分数时核对几个问题：这是 pass@1 还是 pass@10、holdout 有没有被模型见过、置信区间多宽、评分器是精确匹配还是模型判分。"
         ],
         "tone": "evidence"
       },
@@ -1508,13 +1514,13 @@
       {
         "path": "content/module-overviews.ts",
         "locator": "TD-M06 / stages + logic + boundary",
-        "quote": "榜单分数是七个可变组件共同产生的，换任何一个都会变。"
+        "quote": "榜单分数取决于评测流水线。组件改动是否影响分数，需要用单变量对照实测。"
       }
     ],
     "supplementalSources": [],
     "primaryPageIds": [],
-    "sha256": "d6e7c48ee2c34c8abc5bcaf72e6d526b5fae8b15b00a424d7c3230fafc5d148a",
-    "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/modules/TD-M06.svg",
+    "sha256": "75235eea2eaa3368386a83ae32a83b39a33689daba5de36e3d956101719fc110",
+    "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/modules/TD-M06.svg",
     "screenshot": "output/svg-redesign-2026-10-26/screenshots/visuals__modules__TD-M06.png"
   },
   {
@@ -1529,7 +1535,7 @@
     ],
     "layout": "flow",
     "title": "专业专题与 Capstone｜模块全景",
-    "thesis": "把前面所有模块的工件接进真实工程系统，交出一条能审计的完整链路。",
+    "thesis": "用本地夹具演练工程集成，将上游工件串联成可审计的发布候选证据链。",
     "focus": "本模块学习路径 · 箭头表示学习先后与交付承接",
     "nodes": [
       {
@@ -1624,39 +1630,39 @@
       {
         "title": "为什么先学这一步",
         "body": [
-          "前面每个模块交付的都是单点工件——一份契约、一个评测集、一份运行收据。"
+          "前序课页留下契约、评测集和运行收据等工件，Capstone 按追溯矩阵选取并串联。"
         ],
         "tone": "input"
       },
       {
         "title": "怎样承接下一步",
         "body": [
-          "接进真实系统会暴露一类在单点演示里看不到的问题：事件重复投递导致重复执行、异步回写晚于发布判断、临时环境没回收导致数据串号、通知里带出了敏感字段。"
+          "在本地夹具中演练事件重复投递、异步回写迟到、临时环境未回收及通知字段泄露，验证幂等、隔离和脱敏。"
         ],
         "tone": "evidence"
       },
       {
         "title": "如何判断学会了",
         "body": [
-          "Capstone 是一次完整的交付演练：从需求进来到发布候选出去，中间每一步的产物都可追溯，最后能回答「这个版本凭什么可以发」这个问题，并且答案是一条链而不是一句话。"
+          "本地演练依次处理需求变更、当前 SHA 门禁、环境隔离和跨系统事件，最终交付 Fixture Release Candidate。具名责任人核对工件链，再决定是否进入下一阶段。"
         ],
         "tone": "control"
       }
     ],
     "failure": "阶段所需输入、判据或证据缺失时，先返回相应课页补齐；不能把练习执行成功直接当作生产能力证明。",
     "outcome": "带走物：requirement event 与 Basis Gate 报告；MR 门禁 Manifest 与 SHA status；Ephemeral Environment Manifest；事件包与 Inbox/Outbox/DLQ 记录；Fixture Release Candidate。",
-    "boundary": "不覆盖 Jira / GitLab / K8s 的运维与安装；所有集成基于夹具与本地模拟，未接入生产实例；Capstone 产出的是 Release Candidate，不是已发布版本。教学路线不证明真实模型或生产效果，未执行环节保持 NOT_RUN。",
+    "boundary": "不覆盖 Jira / GitLab / K8s 的运维与安装；课程使用本地夹具模拟接入，真实企业集成与生产发布保持 NOT_RUN；Capstone 的交付范围止于 Fixture Release Candidate。教学路线不证明真实模型或生产效果，未执行环节保持 NOT_RUN。",
     "sourceRefs": [
       {
         "path": "content/module-overviews.ts",
         "locator": "TD-M07 / stages + logic + boundary",
-        "quote": "把前面所有模块的工件接进真实工程系统，交出一条能审计的完整链路。"
+        "quote": "用本地夹具演练工程集成，将上游工件串联成可审计的发布候选证据链。"
       }
     ],
     "supplementalSources": [],
     "primaryPageIds": [],
-    "sha256": "530a95aa4a7f058c2dc0faf82b8875d435ed7f4ca2eded574d86c4ea3fa3f5e1",
-    "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/modules/TD-M07.svg",
+    "sha256": "ec73d67dc79db413b2c5463976ac23426b801565333f997d1324637932687a5f",
+    "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/modules/TD-M07.svg",
     "screenshot": "output/svg-redesign-2026-10-26/screenshots/visuals__modules__TD-M07.png"
   },
   {
@@ -1673,7 +1679,7 @@
     ],
     "layout": "flow",
     "title": "职业演进｜模块全景",
-    "thesis": "职业能力用交付过的工件和承担过的责任衡量，不用年限衡量。",
+    "thesis": "职业能力要看交付过的工件和承担过的责任，年限不能作为衡量依据。",
     "focus": "本模块学习路径 · 箭头表示学习先后与交付承接",
     "nodes": [
       {
@@ -1818,7 +1824,7 @@
       {
         "title": "如何判断学会了",
         "body": [
-          "自评和计划部分要求把差距变成有期限的证据产出，而不是学习清单。"
+          "自评和计划部分要求把差距转成有期限的证据产出，不能只列学习清单。"
         ],
         "tone": "control"
       }
@@ -1830,13 +1836,13 @@
       {
         "path": "content/module-overviews.ts",
         "locator": "TD-M10 / stages + logic + boundary",
-        "quote": "职业能力用交付过的工件和承担过的责任衡量，不用年限衡量。"
+        "quote": "职业能力要看交付过的工件和承担过的责任，年限不能作为衡量依据。"
       }
     ],
     "supplementalSources": [],
     "primaryPageIds": [],
-    "sha256": "8ecfec9fb44d9c4167bd95753e467805b81ef66c953c5d8ff7a966bfe0e129af",
-    "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/modules/TD-M10.svg",
+    "sha256": "0a60d8afd7a43531dbebbb56012617e839740a1d8043fd7df5044848f2e0a89d",
+    "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/modules/TD-M10.svg",
     "screenshot": "output/svg-redesign-2026-10-26/screenshots/visuals__modules__TD-M10.png"
   },
   {
@@ -2034,7 +2040,7 @@
     "supplementalSources": [],
     "primaryPageIds": [],
     "sha256": "3d944481eeecd51db586ef9048438c0329783c9cda94c7b76a1f54a855d8d77e",
-    "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/modules/TD-M11.svg",
+    "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/modules/TD-M11.svg",
     "screenshot": "output/svg-redesign-2026-10-26/screenshots/visuals__modules__TD-M11.png"
   },
   {
@@ -2055,7 +2061,7 @@
     ],
     "layout": "flow",
     "title": "Agent 测试架构｜模块全景",
-    "thesis": "Agent 的验证面有八个域，任何一个域缺证据都不构成可发布。",
+    "thesis": "按 D0–D7 核对 Agent 的风险和证据，再依次检查硬红线、统计结果和风险由谁接受。",
     "focus": "本模块学习路径 · 箭头表示学习先后与交付承接",
     "nodes": [
       {
@@ -2193,32 +2199,32 @@
       {
         "title": "怎样承接下一步",
         "body": [
-          "D0 排在最前面是有原因的：如果评判标准本身不可信，后面七个域的所有结论都不成立。"
+          "架构总览后，先校准 D0 的评判，再验证 D1–D7，缺少可信判据时后续结论无法采信。"
         ],
         "tone": "evidence"
       },
       {
         "title": "如何判断学会了",
         "body": [
-          "四证据环把八个域的产出收拢成发布决定：能力环证明它能做对、可靠性环证明它稳定地做对、安全环证明它不会做不该做的、经济环证明这件事划算。"
+          "四证据环依次是离线 CI、沙箱回放、影子/灰度和在线持续评估。三段式门禁依次检查硬红线和统计证据，再由具名责任人决定是否接受风险。"
         ],
         "tone": "control"
       }
     ],
     "failure": "阶段所需输入、判据或证据缺失时，先返回相应课页补齐；不能把练习执行成功直接当作生产能力证明。",
     "outcome": "带走物：D0–D7 架构图与边界登记册；Judge Card 与金标集；轨迹 ledger 与 handoff 契约；接管 Trace 与 pass^k 曲线；安全套件与红队报告；成本卡与 lineage 卡；四证据环与三段门禁。",
-    "boundary": "不覆盖 Agent 框架的选型与实现；高风险适配器以交易/金融为例，其他行业需自行映射；全部门禁基于夹具运行，未接入真实交易系统。教学路线不证明真实模型或生产效果，未执行环节保持 NOT_RUN。",
+    "boundary": "不覆盖 Agent 框架的选型与实现；高风险适配器以交易/金融为例，其他行业需自行映射；已执行门禁只提供本地夹具证据，影子/灰度、在线持续评估和真实交易接入均为 NOT_RUN。教学路线不证明真实模型或生产效果，未执行环节保持 NOT_RUN。",
     "sourceRefs": [
       {
         "path": "content/module-overviews.ts",
         "locator": "TD-M12 / stages + logic + boundary",
-        "quote": "Agent 的验证面有八个域，任何一个域缺证据都不构成可发布。"
+        "quote": "按 D0–D7 核对 Agent 的风险和证据，再依次检查硬红线、统计结果和风险由谁接受。"
       }
     ],
     "supplementalSources": [],
     "primaryPageIds": [],
-    "sha256": "94b0a97d9258b3d116f58c0f880f45693e804dfd781b598c785a4d25221ec167",
-    "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/modules/TD-M12.svg",
+    "sha256": "9594e5567d589afa09eeab922614ad2ce6cf1648524bcb5492bbfda45a4171a0",
+    "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/modules/TD-M12.svg",
     "screenshot": "output/svg-redesign-2026-10-26/screenshots/visuals__modules__TD-M12.png"
   },
   {
@@ -2233,7 +2239,7 @@
     ],
     "layout": "flow",
     "title": "补充研究与待验证主题｜模块全景",
-    "thesis": "先能开测，再进架构专章：五页只交付立场、边界、分层判定、首错入口和可发分叉。",
+    "thesis": "五页先让读者能够开测，交付范围仅含立场、边界、分层判定、首错入口和可发分叉，之后再进入架构专章。",
     "focus": "本模块学习路径 · 箭头表示学习先后与交付承接",
     "nodes": [
       {
@@ -2342,7 +2348,7 @@
       {
         "title": "如何判断学会了",
         "body": [
-          "本模块的出口是一张最小门禁清单和一条下一步分叉，不是生产可发结论，也不是 D0–D7 架构专章。"
+          "本模块交付一张最小门禁清单，并给出一条下一步分叉，不提供生产可发结论，也不承担 D0–D7 架构专章的内容。"
         ],
         "tone": "control"
       }
@@ -2354,13 +2360,13 @@
       {
         "path": "content/module-overviews.ts",
         "locator": "TD-M13 / stages + logic + boundary",
-        "quote": "先能开测，再进架构专章：五页只交付立场、边界、分层判定、首错入口和可发分叉。"
+        "quote": "五页先让读者能够开测，交付范围仅含立场、边界、分层判定、首错入口和可发分叉，之后再进入架构专章。"
       }
     ],
     "supplementalSources": [],
     "primaryPageIds": [],
-    "sha256": "f45b9a40e6f8469a57269340a856c47dfc9ac623b3ade6725b1b90273efe3a5b",
-    "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/modules/TD-M13.svg",
+    "sha256": "88cc5b9388682d156c1a95154466761b4dbffabd3d1465da7a49ebad28f2f5c1",
+    "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/modules/TD-M13.svg",
     "screenshot": "output/svg-redesign-2026-10-26/screenshots/visuals__modules__TD-M13.png"
   }
 ]

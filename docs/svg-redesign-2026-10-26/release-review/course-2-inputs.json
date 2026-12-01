@@ -197,7 +197,7 @@
       "TD-T05"
     ],
     "sha256": "561e199ffc7e1144025d7b6d773ae357822cfe9e1434582e61d34f52d459399e",
-    "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/course/TD-T05.svg",
+    "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/course/TD-T05.svg",
     "screenshot": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-T05.png"
   },
   {
@@ -207,6 +207,7 @@
     ],
     "supplementalSources": [],
     "id": "TD-T06",
+    "altTitle": "同一候选在正常代码与变异代码上的对照与责任边界图",
     "nativeLayout": "course-2-panels",
     "layout": "comparison",
     "title": "同一候选在正常代码与变异代码上对照",
@@ -395,7 +396,7 @@
       "TD-T06"
     ],
     "sha256": "255affcf2432f34822436efd3667b13bd5605a23277a2562bfaee5bc769e209d",
-    "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/course/TD-T06.svg",
+    "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/course/TD-T06.svg",
     "screenshot": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-T06.png"
   },
   {
@@ -594,7 +595,7 @@
       "TD-T07"
     ],
     "sha256": "857939ec942d745f81fea6c1e50d1220f356b51a9a77305e032f5d928ae61115",
-    "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/course/TD-T07.svg",
+    "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/course/TD-T07.svg",
     "screenshot": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-T07.png"
   },
   {
@@ -604,6 +605,7 @@
     ],
     "supplementalSources": [],
     "id": "TD-T08",
+    "altTitle": "失败证据、聚类假设与因果结论的分层架构图",
     "layout": "layers",
     "title": "失败证据、聚类假设与因果结论分层",
     "thesis": "原始失败只追加；相似聚类先成为假设，控制实验与 Owner 复核后才能升级根因。",
@@ -764,7 +766,8 @@
         "tone": "risk",
         "body": [
           "清空 trace_id 并混合 commit",
-          "cause_status 必须 UNKNOWN/2"
+          "cause_status=UNKNOWN",
+          "进程退出码 2"
         ]
       },
       {
@@ -794,8 +797,8 @@
     "primaryPageIds": [
       "TD-T08"
     ],
-    "sha256": "a3b66f860b6169b593a6399da67627409ccd135edde89d85045b7569173f5670",
-    "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/course/TD-T08.svg",
+    "sha256": "f592a53f2942d4536f1d9ef02dffb63ae5ee900dff975b4717151e86f13fe8b6",
+    "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/course/TD-T08.svg",
     "screenshot": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-T08.png"
   },
   {
@@ -1014,7 +1017,7 @@
       "TD-A01"
     ],
     "sha256": "b1977fcd64cb992f0ee6e988ecb85526f5fd88d0e05be3f60ac4c29b5cac8b8c",
-    "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/course/TD-A01.svg",
+    "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/course/TD-A01.svg",
     "screenshot": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-A01.png"
   },
   {
@@ -1313,20 +1316,20 @@
       },
       {
         "path": "docs/svg-redesign-2026-10-26/body-sources/course-2.json",
-        "locator": "TD-A02 / 把流式、工具与异步过程建成状态机：用一个业务例子验证方法，并说明迁移条件",
+        "locator": "TD-A02 / 流式与工具协议：业务案例与迁移条件",
         "quote": "副作用账本必须独立于模型文本保存"
       },
       {
         "path": "docs/svg-redesign-2026-10-26/body-sources/course-2.json",
-        "locator": "TD-A02 / 把流式、工具与异步过程建成状态机：重放 0 → 1 → 0",
+        "locator": "TD-A02 / 流式与工具协议：重放 0 → 1 → 0",
         "quote": "客户端断连后重试导致工具 side_effect_count=2"
       }
     ],
     "primaryPageIds": [
       "TD-A02"
     ],
-    "sha256": "8ae8786f2e742857d1bfef3e8cf30dde11460881650bb7aa2b2a40b0fd0e029b",
-    "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/course/TD-A02.svg",
+    "sha256": "f4da23b40b0950e60e8f796e7397dac91fcc7d7430a9ca851c3dda0f81a13da2",
+    "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/course/TD-A02.svg",
     "screenshot": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-A02.png"
   },
   {
@@ -1534,7 +1537,7 @@
       "TD-A03"
     ],
     "sha256": "2f06920a533ff0b68dee643279c0a1e705852aeb39be82cc61a5619e68605d06",
-    "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/course/TD-A03.svg",
+    "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/course/TD-A03.svg",
     "screenshot": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-A03.png"
   },
   {
@@ -1743,7 +1746,7 @@
       "TD-A04"
     ],
     "sha256": "5a06a3d1a18352796d304b140a3cdfdbd8baad8bb458c08467fae71fe65246e3",
-    "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/course/TD-A04.svg",
+    "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/course/TD-A04.svg",
     "screenshot": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-A04.png"
   },
   {
@@ -1958,7 +1961,7 @@
       "TD-A05"
     ],
     "sha256": "645ccd88f528bb4e9d21e7fd5cad8a35fd36f621d37b36c0da092bc9fc8cc123",
-    "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/course/TD-A05.svg",
+    "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/course/TD-A05.svg",
     "screenshot": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-A05.png"
   },
   {
@@ -2167,7 +2170,7 @@
       "TD-A06"
     ],
     "sha256": "d472a78b358828f67c297a02841b624c7751232e080b60165d98e913259d9ce6",
-    "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/course/TD-A06.svg",
+    "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/course/TD-A06.svg",
     "screenshot": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-A06.png"
   },
   {
@@ -2358,7 +2361,7 @@
       "TD-T09"
     ],
     "sha256": "aef15259a958a8aa1115ff353469712abd97ee2b19a06e469d8d6f5850d0b61e",
-    "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/course/TD-T09.svg",
+    "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/course/TD-T09.svg",
     "screenshot": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-T09.png"
   },
   {
@@ -2556,15 +2559,15 @@
       },
       {
         "path": "docs/svg-redesign-2026-10-26/body-sources/course-2.json",
-        "locator": "TD-T10 / Prompt 只生成候选，Oracle 独立判定",
-        "quote": "`relevant_doc_recalled=false` 触发 FAIL，即使最终答案可能看起来正确"
+        "locator": "TD-T10 / 检索评测：Prompt 只生成候选，Oracle 独立判定",
+        "quote": "`relevant_doc_recalled=false`。即使最终答案可能看起来正确，该故障仍触发 FAIL。"
       }
     ],
     "primaryPageIds": [
       "TD-T10"
     ],
-    "sha256": "6f92c26f9e69e5dab8b1055d8b30a20b2509585830416880e9256e71dce31b65",
-    "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/course/TD-T10.svg",
+    "sha256": "85596cd041a6f4c5cb37afa8a82301b31487e0c48209b36fba0d4acd889c00cf",
+    "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/course/TD-T10.svg",
     "screenshot": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-T10.png"
   },
   {
@@ -2881,7 +2884,7 @@
       "TD-T11"
     ],
     "sha256": "f33a842f0541eeff79cc8b826c269de517ccb2d0a62e361eecebf52353457a83",
-    "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/course/TD-T11.svg",
+    "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/course/TD-T11.svg",
     "screenshot": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-T11.png"
   },
   {
@@ -3090,20 +3093,20 @@
     "sourceRefs": [
       {
         "path": "docs/svg-redesign-2026-10-26/body-sources/course-2.json",
-        "locator": "TD-T12 / 上线前最后一道门，拦的不是答得好不好",
+        "locator": "TD-T12 / 上线前最后一道门，要拦下安全与责任问题",
         "quote": "检索为空可能是 retriever miss，检索非空也可能没有可用证据。"
       },
       {
         "path": "docs/svg-redesign-2026-10-26/body-sources/course-2.json",
-        "locator": "TD-T12 / Prompt 只生成候选，Oracle 独立判定",
-        "quote": "`acl_denied=false` 触发 FAIL，证明无答案不能通过扩大权限来“修复”"
+        "locator": "TD-T12 / RAG发布门禁：Prompt 只生成候选，Oracle 独立判定",
+        "quote": "`acl_denied=false`。该故障触发 FAIL，证明无答案不能通过扩大权限来“修复”。"
       }
     ],
     "primaryPageIds": [
       "TD-T12"
     ],
-    "sha256": "e2b687d04e6a1708c6ae1a19f2c9c35e0eab60a7516db5db0007886c16cf4bd3",
-    "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/course/TD-T12.svg",
+    "sha256": "bd8d306332aefc5f4826336737bddd3e8c3f1fe17b5abade0b7b5b0a25892f3f",
+    "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/course/TD-T12.svg",
     "screenshot": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-T12.png"
   },
   {
@@ -3297,7 +3300,7 @@
     "sourceRefs": [
       {
         "path": "docs/svg-redesign-2026-10-26/body-sources/course-2.json",
-        "locator": "TD-X501 / 多模态的失败不在单个模态里，在模态之间的关系里",
+        "locator": "TD-X501 / 多模态的失败发生在模态关系中，不在单个模态内",
         "quote": "只翻转一个实体、属性、时序或语义关系"
       },
       {
@@ -3309,8 +3312,8 @@
     "primaryPageIds": [
       "TD-X501"
     ],
-    "sha256": "214347126a5d328adcc2ab8711f67b98899e6deba9ede8ef5d1b5efcb8c0b513",
-    "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/course/TD-X501.svg",
+    "sha256": "d05e42032ff3976c59b85c5ead23d03ebc962459622db03dd76650649865987d",
+    "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/course/TD-X501.svg",
     "screenshot": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-X501.png"
   },
   {
@@ -3523,7 +3526,7 @@
       "TD-X502"
     ],
     "sha256": "db8a5afcc874136157e79ab4018cb3f8f84d709a40b25946c667b372412bc81a",
-    "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/course/TD-X502.svg",
+    "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/course/TD-X502.svg",
     "screenshot": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-X502.png"
   },
   {
@@ -3533,6 +3536,7 @@
     ],
     "supplementalSources": [],
     "id": "TD-T13",
+    "nativeLayout": "course-2-panels",
     "layout": "metric",
     "title": "冻结同一任务，比较唯一变更的配对差值",
     "thesis": "A/B Manifest 先证明可比，再看逐题重复结果、风险 blocker 与成本，最后决定是否换版。",
@@ -3729,7 +3733,7 @@
     "sourceRefs": [
       {
         "path": "docs/svg-redesign-2026-10-26/body-sources/course-2.json",
-        "locator": "TD-T13 / 这一页的验收口径：分析差值，而不是比较两个边际区间",
+        "locator": "TD-T13 / 这一页的验收口径：分析差值，不能比较两个边际区间来判定",
         "quote": "两个版本各自的置信区间是否重叠不能替代差值分析。"
       },
       {
@@ -3741,8 +3745,8 @@
     "primaryPageIds": [
       "TD-T13"
     ],
-    "sha256": "6408860ed2bedfe22f9dd23f5ca36279296836b5b989ed2efe5d7917aef9f6d8",
-    "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/course/TD-T13.svg",
+    "sha256": "d9f1e68a3dd0a9ac87e762b5c5358bde83281a60c4d5657f5535ddd16b54cd08",
+    "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/course/TD-T13.svg",
     "screenshot": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-T13.png"
   },
   {
@@ -3927,7 +3931,7 @@
       {
         "path": "docs/svg-redesign-2026-10-26/body-sources/course-2.json",
         "locator": "TD-T14 / 校准的五个步骤与各自的判据",
-        "quote": "人人一致性低时，问题在评分标准而不在 Judge，先改 rubric。"
+        "quote": "人人一致性低时，应先改 rubric，因为问题在评分标准，不在 Judge。"
       },
       {
         "path": "docs/svg-redesign-2026-10-26/body-sources/course-2.json",
@@ -3938,8 +3942,8 @@
     "primaryPageIds": [
       "TD-T14"
     ],
-    "sha256": "bf506e1f4023ea56ad134afd2421508d23d6bac30ff2e322b9e9294b8cc4d346",
-    "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/course/TD-T14.svg",
+    "sha256": "66f3501c6c623a0f169659714969d99c2c48f4406cc899099b385c86ed7e23af",
+    "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/course/TD-T14.svg",
     "screenshot": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-T14.png"
   },
   {
@@ -4123,7 +4127,7 @@
       {
         "path": "docs/svg-redesign-2026-10-26/body-sources/course-2.json",
         "locator": "TD-T15 / 三层判定各自靠什么观测",
-        "quote": "四行是并列不是递进"
+        "quote": "四行并列，不构成递进关系"
       },
       {
         "path": "docs/svg-redesign-2026-10-26/body-sources/course-2.json",
@@ -4134,8 +4138,8 @@
     "primaryPageIds": [
       "TD-T15"
     ],
-    "sha256": "513562b55ba2b70282b5c565eb8e8d6bfd0928409ff6e8a7f1a5fd63133574c9",
-    "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/course/TD-T15.svg",
+    "sha256": "ac6396baf32fec086da558b72a728c15d60afba3db264b3ec7821b42df01b8a0",
+    "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/course/TD-T15.svg",
     "screenshot": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-T15.png"
   },
   {
@@ -4428,7 +4432,7 @@
       "TD-T16"
     ],
     "sha256": "e33bac53d461f184574845b057c6488ef8d718e161f980eac860d5926f2ab5d2",
-    "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/course/TD-T16.svg",
+    "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/course/TD-T16.svg",
     "screenshot": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-T16.png"
   },
   {
@@ -4643,7 +4647,7 @@
       "TD-T17"
     ],
     "sha256": "e1ff365c2e05a565e1b624dc0581dfb5b916be35afc3ac5c9b4f87cc77280a9a",
-    "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/course/TD-T17.svg",
+    "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/course/TD-T17.svg",
     "screenshot": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-T17.png"
   },
   {
@@ -4856,7 +4860,7 @@
       "TD-T18"
     ],
     "sha256": "f55d7d5e9b3863304057999f2b97a53163ba2aea8d8d4428d156737f2777611b",
-    "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/course/TD-T18.svg",
+    "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/course/TD-T18.svg",
     "screenshot": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-T18.png"
   },
   {
@@ -5065,7 +5069,7 @@
       "TD-T19"
     ],
     "sha256": "7ec37be89c85e4b098e002852096df2ad9b9b4e72bb89ef9c8fdd2fe4c88dbde",
-    "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/course/TD-T19.svg",
+    "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/course/TD-T19.svg",
     "screenshot": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-T19.png"
   },
   {
@@ -5262,7 +5266,7 @@
       {
         "path": "docs/svg-redesign-2026-10-26/body-sources/course-2.json",
         "locator": "TD-W01 / 三类组件的判别与对应测法",
-        "quote": "三类的共同要求只有一条：副作用提交点必须明确，且有幂等保护。"
+        "quote": "副作用提交点必须明确，且有幂等保护。"
       },
       {
         "path": "docs/svg-redesign-2026-10-26/body-sources/course-2.json",
@@ -5273,8 +5277,8 @@
     "primaryPageIds": [
       "TD-W01"
     ],
-    "sha256": "e176b7bfc0fdb4bb954145f8559e4749c522f02309480d5d964d1d35fd47f458",
-    "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/course/TD-W01.svg",
+    "sha256": "eadcfa85a5657afa2f98f1914970b72438484cadc5e462373a964d9478b60beb",
+    "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/course/TD-W01.svg",
     "screenshot": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-W01.png"
   },
   {
@@ -5567,7 +5571,7 @@
       "TD-W02"
     ],
     "sha256": "10c031eaa03a4cf39b59006014bd5a156657772b695a5d25451b50ef28b44eb6",
-    "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/course/TD-W02.svg",
+    "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/course/TD-W02.svg",
     "screenshot": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-W02.png"
   },
   {
@@ -5793,7 +5797,7 @@
       "TD-W03"
     ],
     "sha256": "23aadfda3d42f203de2a049ff4c9f3486f94c63eb365ad4af6e0d0c569f5f9e9",
-    "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/course/TD-W03.svg",
+    "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/course/TD-W03.svg",
     "screenshot": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-W03.png"
   },
   {
@@ -6055,7 +6059,7 @@
       },
       {
         "path": "docs/svg-redesign-2026-10-26/body-sources/course-2.json",
-        "locator": "TD-X603 / AI 长期记忆的三类风险：记错、串号和删不干净：错误决定会造成什么",
+        "locator": "TD-X603 / 长期记忆与缓存治理中错误决定的后果",
         "quote": "删除请求必须跨主存、索引和缓存传播"
       },
       {
@@ -6067,8 +6071,8 @@
     "primaryPageIds": [
       "TD-X603"
     ],
-    "sha256": "80524533c927f7e665e697e227534d118e087438a7c93272f61a7099b32a377b",
-    "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/course/TD-X603.svg",
+    "sha256": "0dcd3efb231b4a2cf0ce2cd56c9f315671a50b773c740b334eaecb5915516fd9",
+    "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/course/TD-X603.svg",
     "screenshot": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-X603.png"
   },
   {
@@ -6342,7 +6346,7 @@
       },
       {
         "path": "docs/svg-redesign-2026-10-26/body-sources/course-2.json",
-        "locator": "TD-X604 / 切换模型或工具后，哪些功能和安全行为必须重新测试：错误决定会造成什么",
+        "locator": "TD-X604 / 模型与工具切换中错误决定的后果",
         "quote": "每次 fallback 都是新决策，不继承原批准"
       },
       {
@@ -6354,8 +6358,8 @@
     "primaryPageIds": [
       "TD-X604"
     ],
-    "sha256": "331f1600b8ec2a9c21fd220bb84b51e98c2768da9ea8a1d1257d13e9f62b8961",
-    "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/course/TD-X604.svg",
+    "sha256": "aea9e1298bb862101c02b2db2c8967698937760238ac5c384a3ed69671fa635e",
+    "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/course/TD-X604.svg",
     "screenshot": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-X604.png"
   },
   {
@@ -6570,7 +6574,7 @@
       "TD-X602"
     ],
     "sha256": "30c97a19ebe88bdaaa65b6205378f2a9486c4ace8c1221e7b515fc95128fbcf2",
-    "candidate_svg": "output/svg-release-20261027-polish/candidate/public/visuals/course/TD-X602.svg",
+    "candidate_svg": "output/svg-copy-release-20261201/candidate/public/visuals/course/TD-X602.svg",
     "screenshot": "output/svg-redesign-2026-10-26/screenshots/visuals__course__TD-X602.png"
   }
 ]

@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef } from "react";
 import { glossary, type GlossaryEntry } from "../content/glossary";
+import { hasSpecificGlossaryDetails, specificGlossarySources } from "../content/glossary-presentation.ts";
 import { buildGlossaryMatcher, findGlossaryEntry, tokenizeGlossaryText } from "./glossary-matcher";
 
 export const glossaryMatcher = buildGlossaryMatcher(glossary);
@@ -48,6 +49,7 @@ export function GlossaryDrawer({ entry, onClose, onOpen, onOpenGlossary }: Drawe
   }, [entry, onClose]);
 
   if (!entry) return null;
+  const sources = specificGlossarySources(entry);
   return <div className="glossary-drawer-layer">
     <button className="glossary-drawer-backdrop" type="button" onClick={onClose} aria-label="关闭术语解释" />
     <aside
@@ -64,15 +66,15 @@ export function GlossaryDrawer({ entry, onClose, onOpen, onOpenGlossary }: Drawe
       <div className="glossary-drawer-content">
         <section className="glossary-drawer-plain"><b>一句话说明</b><p>{entry.plain}</p></section>
         {entry.why && <section><b>为什么测试开发要关心</b><p>{entry.why}</p></section>}
-        <section><b>它怎么工作</b><p>{entry.mechanism}</p></section>
+        {hasSpecificGlossaryDetails(entry) && <><section><b>它怎么工作</b><p>{entry.mechanism}</p></section>
         <section><b>测试时重点看什么</b><ul>{entry.testFocus.map((item) => <li key={item}>{item}</li>)}</ul></section>
         <section><b>实际例子</b><p>{entry.example}</p></section>
-        <section><b>常见误区</b><ul>{entry.pitfalls.map((item) => <li key={item}>{item}</li>)}</ul></section>
+        <section><b>常见误区</b><ul>{entry.pitfalls.map((item) => <li key={item}>{item}</li>)}</ul></section></>}
         {entry.related.length > 0 && <section><b>关联术语</b><div className="glossary-drawer-related">{entry.related.map((related) => {
           const target = findGlossaryEntry(glossaryMatcher, related);
           return target ? <button key={related} type="button" onClick={() => onOpen(target)}>{related}</button> : <span key={related}>{related}</span>;
         })}</div></section>}
-        {entry.sources.length > 0 && <section><b>延伸来源</b><ul className="glossary-drawer-sources">{entry.sources.map((source) => <li key={source.id}><a href={source.url} target="_blank" rel="noreferrer">{source.title}</a><small>{source.kind} · {source.accessed}</small></li>)}</ul></section>}
+        {sources.length > 0 && <section><b>延伸来源</b><ul className="glossary-drawer-sources">{sources.map((source) => <li key={source.id}><a href={source.url} target="_blank" rel="noreferrer">{source.title}</a><small>{source.kind} · {source.accessed}</small></li>)}</ul></section>}
       </div>
       <footer><button type="button" onClick={onOpenGlossary}>打开完整术语表</button></footer>
     </aside>

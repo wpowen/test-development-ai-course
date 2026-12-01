@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="2049" viewBox="0 0 1600 2049" role="img" aria-labelledby="title desc" data-redraw-version="2">
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="2084" viewBox="0 0 1600 2084" role="img" aria-labelledby="title desc" data-redraw-version="2">
 <title id="title">失败证据、聚类假设与因果结论分层</title><desc id="desc">原始失败只追加；相似聚类先成为假设，控制实验与 Owner 复核后才能升级根因。 证据层不可被摘要覆盖，缺 Trace 或混合版本显式进入 UNKNOWN 合成 Trace 门禁不证明真实遥测、AI 聚类准确率或生产 RCA。</desc><metadata data-source-ref="docs/svg-redesign-2026-10-26/body-sources/course-2.json#TD-T08 / 架构节点与交付物;docs/svg-redesign-2026-10-26/body-sources/course-2.json#TD-T08 / 证据如何流转与停止">{&quot;version&quot;:&quot;2.0.0&quot;,&quot;id&quot;:&quot;TD-T08&quot;,&quot;pageIds&quot;:[&quot;TD-T08&quot;],&quot;primaryPageIds&quot;:[&quot;TD-T08&quot;],&quot;layout&quot;:&quot;layers&quot;,&quot;sourceRefs&quot;:[{&quot;path&quot;:&quot;docs/svg-redesign-2026-10-26/body-sources/course-2.json&quot;,&quot;locator&quot;:&quot;TD-T08 / 架构节点与交付物&quot;,&quot;quote&quot;:&quot;任何把结论写回证据层的动作都会破坏这个结构&quot;},{&quot;path&quot;:&quot;docs/svg-redesign-2026-10-26/body-sources/course-2.json&quot;,&quot;locator&quot;:&quot;TD-T08 / 证据如何流转与停止&quot;,&quot;quote&quot;:&quot;trace 缺失、采样洞或版本混合时 cause gate 锁定 UNKNOWN。&quot;}],&quot;supplementalSources&quot;:[],&quot;nodes&quot;:[{&quot;id&quot;:&quot;raw&quot;,&quot;title&quot;:&quot;只追加原始事件&quot;},{&quot;id&quot;:&quot;view&quot;,&quot;title&quot;:&quot;Trace 与版本只读视图&quot;},{&quot;id&quot;:&quot;cluster&quot;,&quot;title&quot;:&quot;候选 Failure Cluster&quot;},{&quot;id&quot;:&quot;hypothesis&quot;,&quot;title&quot;:&quot;诊断 Hypothesis&quot;},{&quot;id&quot;:&quot;experiment&quot;,&quot;title&quot;:&quot;控制变量实验&quot;},{&quot;id&quot;:&quot;gate&quot;,&quot;title&quot;:&quot;Cause Gate&quot;},{&quot;id&quot;:&quot;unknown&quot;,&quot;title&quot;:&quot;UNKNOWN&quot;},{&quot;id&quot;:&quot;replay&quot;,&quot;title&quot;:&quot;修复与原样回放&quot;}],&quot;edges&quot;:[{&quot;from&quot;:&quot;raw&quot;,&quot;to&quot;:&quot;view&quot;,&quot;label&quot;:&quot;只读引用&quot;,&quot;kind&quot;:&quot;evidence&quot;},{&quot;from&quot;:&quot;view&quot;,&quot;to&quot;:&quot;cluster&quot;,&quot;label&quot;:&quot;标准字段&quot;,&quot;kind&quot;:&quot;data&quot;},{&quot;from&quot;:&quot;cluster&quot;,&quot;to&quot;:&quot;hypothesis&quot;,&quot;label&quot;:&quot;提出解释&quot;,&quot;kind&quot;:&quot;data&quot;},{&quot;from&quot;:&quot;hypothesis&quot;,&quot;to&quot;:&quot;experiment&quot;,&quot;label&quot;:&quot;可证伪预测&quot;,&quot;kind&quot;:&quot;data&quot;},{&quot;from&quot;:&quot;experiment&quot;,&quot;to&quot;:&quot;gate&quot;,&quot;label&quot;:&quot;干预与重放证据&quot;,&quot;kind&quot;:&quot;evidence&quot;},{&quot;from&quot;:&quot;view&quot;,&quot;to&quot;:&quot;gate&quot;,&quot;label&quot;:&quot;版本与 trace 核验&quot;,&quot;kind&quot;:&quot;evidence&quot;},{&quot;from&quot;:&quot;gate&quot;,&quot;to&quot;:&quot;unknown&quot;,&quot;label&quot;:&quot;缺口 / 未证实&quot;,&quot;kind&quot;:&quot;risk&quot;},{&quot;from&quot;:&quot;gate&quot;,&quot;to&quot;:&quot;replay&quot;,&quot;label&quot;:&quot;独立确认后&quot;,&quot;kind&quot;:&quot;control&quot;}]}</metadata>
 <style>text{font-family:'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',system-ui,sans-serif}.mono{font-family:'SFMono-Regular',Consolas,monospace;letter-spacing:.25px}</style><defs><marker id="arr-data" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#215cbb"/></marker><marker id="arr-control" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#945c0b"/></marker><marker id="arr-evidence" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#7045a4"/></marker><marker id="arr-feedback" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#087b76"/></marker><marker id="arr-risk" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#ad3e4c"/></marker></defs>
-<rect width="1600" height="2049" fill="#f4f7fb"/><rect width="10" height="174" fill="#215cbb"/>
+<rect width="1600" height="2084" fill="#f4f7fb"/><rect width="10" height="174" fill="#215cbb"/>
 <text x="64" y="53" font-size="18" fill="#215cbb" font-weight="750" class="mono">QUALITY ENGINEERING  /  TD-T08</text>
 <text x="64" y="112" font-size="40" fill="#172b45" font-weight="750" >失败证据、聚类假设与因果结论分层</text>
 <text x="64" y="170" font-size="24" fill="#50647c" font-weight="450" >原始失败只追加；相似聚类先成为假设，控制实验与 Owner 复核后才能升级根因。</text>
@@ -107,43 +107,44 @@
 </g>
 <text x="64" y="1498.3769295201625" font-size="21" fill="#215cbb" font-weight="800" class="mono">B</text>
 <text x="98" y="1498.3769295201625" font-size="27" fill="#172b45" font-weight="700" >把图中的关系落到可执行检查</text>
-<g id="detail-0" data-region="64,1528.3769295201625,470,174">
-<rect x="64" y="1528.3769295201625" width="470" height="174" rx="14" fill="#fff" stroke="#d9e2ed" />
+<g id="detail-0" data-region="64,1528.3769295201625,470,209">
+<rect x="64" y="1528.3769295201625" width="470" height="209" rx="14" fill="#fff" stroke="#d9e2ed" />
 <rect x="84" y="1550.3769295201625" width="7" height="30" rx="3" fill="#087b76" stroke="none" />
 <text x="106" y="1575.3769295201625" font-size="25" fill="#087b76" font-weight="700" >证据层只增不改</text>
 <text x="88" y="1630.3769295201625" font-size="23" fill="#172b45" font-weight="450" >摘要不能覆盖原始日志</text>
 <text x="88" y="1665.3769295201625" font-size="23" fill="#172b45" font-weight="450" >Trace 与工件可重新聚类</text>
 </g>
-<g id="detail-1" data-region="565,1528.3769295201625,470,174">
-<rect x="565" y="1528.3769295201625" width="470" height="174" rx="14" fill="#fff" stroke="#d9e2ed" />
+<g id="detail-1" data-region="565,1528.3769295201625,470,209">
+<rect x="565" y="1528.3769295201625" width="470" height="209" rx="14" fill="#fff" stroke="#d9e2ed" />
 <rect x="585" y="1550.3769295201625" width="7" height="30" rx="3" fill="#ad3e4c" stroke="none" />
 <text x="607" y="1575.3769295201625" font-size="25" fill="#ad3e4c" font-weight="700" >本页故障注入</text>
 <text x="589" y="1630.3769295201625" font-size="23" fill="#172b45" font-weight="450" >清空 trace_id 并混合 commit</text>
-<text x="589" y="1665.3769295201625" font-size="23" fill="#172b45" font-weight="450" >cause_status 必须 UNKNOWN/2</text>
+<text x="589" y="1665.3769295201625" font-size="23" fill="#172b45" font-weight="450" >cause_status=UNKNOWN</text>
+<text x="589" y="1700.3769295201625" font-size="23" fill="#172b45" font-weight="450" >进程退出码 2</text>
 </g>
-<g id="detail-2" data-region="1066,1528.3769295201625,470,174">
-<rect x="1066" y="1528.3769295201625" width="470" height="174" rx="14" fill="#fff" stroke="#d9e2ed" />
+<g id="detail-2" data-region="1066,1528.3769295201625,470,209">
+<rect x="1066" y="1528.3769295201625" width="470" height="209" rx="14" fill="#fff" stroke="#d9e2ed" />
 <rect x="1086" y="1550.3769295201625" width="7" height="30" rx="3" fill="#945c0b" stroke="none" />
 <text x="1108" y="1575.3769295201625" font-size="25" fill="#945c0b" font-weight="700" >怎样升级根因</text>
 <text x="1090" y="1630.3769295201625" font-size="23" fill="#172b45" font-weight="450" >改一个变量检验症状翻转</text>
 <text x="1090" y="1665.3769295201625" font-size="23" fill="#172b45" font-weight="450" >原始失败回放后由 Owner 确认</text>
 </g>
-<g id="failure-and-output" data-region="64,1734.3769295201625,1472,148">
-<rect x="64" y="1734.3769295201625" width="1472" height="148" rx="14" fill="#172e4c" stroke="none" />
-<text x="88" y="1773.3769295201625" font-size="25" fill="#fff" font-weight="700" >C  故障后的动作与本页交付</text>
-<text x="88" y="1818.3769295201625" font-size="23" fill="#ffdce2" font-weight="450" >没有控制实验不得写根因；UNKNOWN 不应为报表好看而被强行清空。</text>
-<text x="88" y="1861.3769295201625" font-size="23" fill="#dce9fa" font-weight="450" >交付原始事件索引、候选簇、假设、控制实验与回放记录。</text>
+<g id="failure-and-output" data-region="64,1769.3769295201625,1472,148">
+<rect x="64" y="1769.3769295201625" width="1472" height="148" rx="14" fill="#172e4c" stroke="none" />
+<text x="88" y="1808.3769295201625" font-size="25" fill="#fff" font-weight="700" >C  故障后的动作与本页交付</text>
+<text x="88" y="1853.3769295201625" font-size="23" fill="#ffdce2" font-weight="450" >没有控制实验不得写根因；UNKNOWN 不应为报表好看而被强行清空。</text>
+<text x="88" y="1896.3769295201625" font-size="23" fill="#dce9fa" font-weight="450" >交付原始事件索引、候选簇、假设、控制实验与回放记录。</text>
 </g>
-<text x="64" y="1930.3769295201625" font-size="20" fill="#50647c" font-weight="450" >合成 Trace 门禁不证明真实遥测、AI 聚类准确率或生产 RCA。</text>
-<text x="64" y="1969.3769295201625" font-size="18" fill="#50647c" font-weight="450" >对应课程：TD-T08 · 失败证据、聚类假设与因果结论分层</text>
-<path class="edge edge-data" d="M64 2009.3769295201625 L101 2009.3769295201625" fill="none" stroke="#215cbb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-data)" />
-<text x="120" y="2015.3769295201625" font-size="18" fill="#50647c" font-weight="550" >数据</text>
-<path class="edge edge-control" d="M360 2009.3769295201625 L397 2009.3769295201625" fill="none" stroke="#945c0b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#arr-control)" />
-<text x="416" y="2015.3769295201625" font-size="18" fill="#50647c" font-weight="550" >控制 / 授权</text>
-<path class="edge edge-evidence" d="M656 2009.3769295201625 L693 2009.3769295201625" fill="none" stroke="#7045a4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-evidence)" />
-<text x="712" y="2015.3769295201625" font-size="18" fill="#50647c" font-weight="550" >证据</text>
-<path class="edge edge-feedback" d="M952 2009.3769295201625 L989 2009.3769295201625" fill="none" stroke="#087b76" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="12 5" marker-end="url(#arr-feedback)" />
-<text x="1008" y="2015.3769295201625" font-size="18" fill="#50647c" font-weight="550" >反馈</text>
-<path class="edge edge-risk" d="M1248 2009.3769295201625 L1285 2009.3769295201625" fill="none" stroke="#ad3e4c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-risk)" />
-<text x="1304" y="2015.3769295201625" font-size="18" fill="#50647c" font-weight="550" >风险 / 阻断</text>
+<text x="64" y="1965.3769295201625" font-size="20" fill="#50647c" font-weight="450" >合成 Trace 门禁不证明真实遥测、AI 聚类准确率或生产 RCA。</text>
+<text x="64" y="2004.3769295201625" font-size="18" fill="#50647c" font-weight="450" >对应课程：TD-T08 · 失败证据、聚类假设与因果结论分层</text>
+<path class="edge edge-data" d="M64 2044.3769295201625 L101 2044.3769295201625" fill="none" stroke="#215cbb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-data)" />
+<text x="120" y="2050.376929520163" font-size="18" fill="#50647c" font-weight="550" >数据</text>
+<path class="edge edge-control" d="M360 2044.3769295201625 L397 2044.3769295201625" fill="none" stroke="#945c0b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#arr-control)" />
+<text x="416" y="2050.376929520163" font-size="18" fill="#50647c" font-weight="550" >控制 / 授权</text>
+<path class="edge edge-evidence" d="M656 2044.3769295201625 L693 2044.3769295201625" fill="none" stroke="#7045a4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-evidence)" />
+<text x="712" y="2050.376929520163" font-size="18" fill="#50647c" font-weight="550" >证据</text>
+<path class="edge edge-feedback" d="M952 2044.3769295201625 L989 2044.3769295201625" fill="none" stroke="#087b76" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="12 5" marker-end="url(#arr-feedback)" />
+<text x="1008" y="2050.376929520163" font-size="18" fill="#50647c" font-weight="550" >反馈</text>
+<path class="edge edge-risk" d="M1248 2044.3769295201625 L1285 2044.3769295201625" fill="none" stroke="#ad3e4c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-risk)" />
+<text x="1304" y="2050.376929520163" font-size="18" fill="#50647c" font-weight="550" >风险 / 阻断</text>
 </svg>

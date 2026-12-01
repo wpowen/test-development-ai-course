@@ -34,9 +34,9 @@ export const glossary: GlossaryEntry[] = [
   {
     "term": "AI（人工智能）",
     "category": "AI 基础",
-    "plain": "让机器完成原本需要人类判断、识别、生成或决策的任务的技术集合。大模型只是其中一种实现，不等于全部 AI。",
+    "plain": "AI 是一组技术，用来让机器完成原本需要人类判断、识别、生成或决策的任务。大模型只是其中一种实现，不等于全部 AI。",
     "why": "先确认被测对象是规则、传统机器学习、大模型还是多组件系统，才能选择正确的数据、Oracle、指标和失败注入。",
-    "mechanism": "AI 不是单一算法，而是由数据、模型或规则、推理/执行环境和反馈组成的系统能力。测试对象可以是分类器、生成器、检索器、Agent，也可以是它们的组合。",
+    "mechanism": "AI 是由数据、模型或规则、推理/执行环境和反馈组成的系统能力，不能归为单一算法。测试对象可以是分类器、生成器、检索器、Agent，也可以是它们的组合。",
     "testFocus": [
       "先画出输入、决策、输出和副作用边界",
       "把确定性规则与概率性质量分开断言",
@@ -69,7 +69,7 @@ export const glossary: GlossaryEntry[] = [
         "accessed": "2026-08-14"
       }
     ],
-    "staticExplanation": "让机器完成原本需要人类判断、识别、生成或决策的任务的技术集合。大模型只是其中一种实现，不等于全部 AI。 机制：AI 不是单一算法，而是由数据、模型或规则、推理/执行环境和反馈组成的系统能力。测试对象可以是分类器、生成器、检索器、Agent，也可以是它们的组合。 测试开发看什么：先画出输入、决策、输出和副作用边界；把确定性规则与概率性质量分开断言；为数据、模型、工具和反馈分别保留版本 可复用例子：客服意图识别既要测类别是否正确，也要测低置信度时是否转人工；不能只看一张总准确率。 常见误区：把大模型等同于全部 AI；用一句总分掩盖数据切片和高风险失败；把模型输出当作业务批准 延伸来源：维基百科：人工智能（https://zh.wikipedia.org/wiki/人工智能）；NIST AI Risk Management Framework（https://www.nist.gov/itl/ai-risk-management-framework）",
+    "staticExplanation": "AI 是一组技术，用来让机器完成原本需要人类判断、识别、生成或决策的任务。大模型只是其中一种实现，不等于全部 AI。 机制：AI 是由数据、模型或规则、推理/执行环境和反馈组成的系统能力，不能归为单一算法。测试对象可以是分类器、生成器、检索器、Agent，也可以是它们的组合。 测试开发看什么：先画出输入、决策、输出和副作用边界；把确定性规则与概率性质量分开断言；为数据、模型、工具和反馈分别保留版本 可复用例子：客服意图识别既要测类别是否正确，也要测低置信度时是否转人工；不能只看一张总准确率。 常见误区：把大模型等同于全部 AI；用一句总分掩盖数据切片和高风险失败；把模型输出当作业务批准 延伸来源：维基百科：人工智能（https://zh.wikipedia.org/wiki/人工智能）；NIST AI Risk Management Framework（https://www.nist.gov/itl/ai-risk-management-framework）",
     "kind": "core",
     "pages": [
       "TD-A03",
@@ -91,11 +91,11 @@ export const glossary: GlossaryEntry[] = [
     "category": "AI 基础",
     "plain": "根据已有上下文预测并逐个生成 Token 的模型。它产出的是候选结果，不自带事实正确、权限正确或业务批准。",
     "why": "同一问题可能受模型版本、Prompt、Context、解码和服务端实现影响；测试必须固定可见变量并保留 UNKNOWN。",
-    "mechanism": "LLM 根据上下文中的 Token 分布逐步生成下一个 Token；它的输出是条件概率采样结果，不是数据库查询，也不自带事实、权限和业务状态。",
+    "mechanism": "LLM 根据上下文中的 Token 分布逐步生成下一个 Token。输出来自条件概率采样，与数据库查询不同，也不自带事实、权限和业务状态。",
     "testFocus": [
       "锁定模型、system prompt、上下文、解码参数和工具版本",
       "分别检查格式、来源、语义和安全副作用",
-      "用重复运行和切片观察波动，而不是只跑一次"
+      "用重复运行和切片观察波动，不能只跑一次"
     ],
     "example": "同一条退款政策问题在温度变化后出现不同答案，测试应记录原始上下文、版本和重复分布。",
     "pitfalls": [
@@ -124,7 +124,7 @@ export const glossary: GlossaryEntry[] = [
         "accessed": "2026-08-14"
       }
     ],
-    "staticExplanation": "根据已有上下文预测并逐个生成 Token 的模型。它产出的是候选结果，不自带事实正确、权限正确或业务批准。 机制：LLM 根据上下文中的 Token 分布逐步生成下一个 Token；它的输出是条件概率采样结果，不是数据库查询，也不自带事实、权限和业务状态。 测试开发看什么：锁定模型、system prompt、上下文、解码参数和工具版本；分别检查格式、来源、语义和安全副作用；用重复运行和切片观察波动，而不是只跑一次 可复用例子：同一条退款政策问题在温度变化后出现不同答案，测试应记录原始上下文、版本和重复分布。 常见误区：把语言流畅误当成事实正确；只测最终文本不测工具调用；忽略上下文截断和模型升级 延伸来源：维基百科：大型语言模型（https://zh.wikipedia.org/wiki/大型语言模型）；NIST AI RMF: Generative AI Profile（https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence）",
+    "staticExplanation": "根据已有上下文预测并逐个生成 Token 的模型。它产出的是候选结果，不自带事实正确、权限正确或业务批准。 机制：LLM 根据上下文中的 Token 分布逐步生成下一个 Token。输出来自条件概率采样，与数据库查询不同，也不自带事实、权限和业务状态。 测试开发看什么：锁定模型、system prompt、上下文、解码参数和工具版本；分别检查格式、来源、语义和安全副作用；用重复运行和切片观察波动，不能只跑一次 可复用例子：同一条退款政策问题在温度变化后出现不同答案，测试应记录原始上下文、版本和重复分布。 常见误区：把语言流畅误当成事实正确；只测最终文本不测工具调用；忽略上下文截断和模型升级 延伸来源：维基百科：大型语言模型（https://zh.wikipedia.org/wiki/大型语言模型）；NIST AI RMF: Generative AI Profile（https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence）",
     "kind": "core",
     "pages": [
       "TD-A03",
@@ -195,7 +195,7 @@ export const glossary: GlossaryEntry[] = [
     "why": "Context 上限、延迟和费用通常按 Token 计算，字符数测试不能替代真实 Token 边界测试。",
     "mechanism": "Tokenizer 把文本切成模型可处理的离散片段；一个汉字、词、标点或子词都可能对应一个或多个 Token，具体取决于 tokenizer 版本。",
     "testFocus": [
-      "以实际 tokenizer 计数，而不是用字符数替代",
+      "以实际 tokenizer 计数，不能用字符数替代",
       "覆盖上下文上限、长尾输入和截断边界",
       "同时观察 token 数、延迟、费用和拒答行为"
     ],
@@ -219,7 +219,7 @@ export const glossary: GlossaryEntry[] = [
         "accessed": "2026-08-14"
       }
     ],
-    "staticExplanation": "模型读写文本时使用的离散单位；它不等于一个汉字或一个英文单词。 机制：Tokenizer 把文本切成模型可处理的离散片段；一个汉字、词、标点或子词都可能对应一个或多个 Token，具体取决于 tokenizer 版本。 测试开发看什么：以实际 tokenizer 计数，而不是用字符数替代；覆盖上下文上限、长尾输入和截断边界；同时观察 token 数、延迟、费用和拒答行为 可复用例子：同样 2,000 个中文字符在不同 tokenizer 下计数不同，因此压测 fixture 必须保存 tokenizer 与计数方式。 常见误区：把 Token 当成字符或单词；只测平均长度；忽略系统提示和工具结果也会消耗上下文 延伸来源：维基百科：大型语言模型（https://zh.wikipedia.org/wiki/大型语言模型）",
+    "staticExplanation": "模型读写文本时使用的离散单位；它不等于一个汉字或一个英文单词。 机制：Tokenizer 把文本切成模型可处理的离散片段；一个汉字、词、标点或子词都可能对应一个或多个 Token，具体取决于 tokenizer 版本。 测试开发看什么：以实际 tokenizer 计数，不能用字符数替代；覆盖上下文上限、长尾输入和截断边界；同时观察 token 数、延迟、费用和拒答行为 可复用例子：同样 2,000 个中文字符在不同 tokenizer 下计数不同，因此压测 fixture 必须保存 tokenizer 与计数方式。 常见误区：把 Token 当成字符或单词；只测平均长度；忽略系统提示和工具结果也会消耗上下文 延伸来源：维基百科：大型语言模型（https://zh.wikipedia.org/wiki/大型语言模型）",
     "kind": "core",
     "pages": [
       "TD-A03",
@@ -300,7 +300,7 @@ export const glossary: GlossaryEntry[] = [
       "用同义词、拼写变体、跨语言和无答案样本测召回",
       "检查索引与查询向量是否来自兼容版本"
     ],
-    "example": "改了 embedding 模型却复用旧索引，检索命中率下降应先检查版本兼容，而不是立即调生成 Prompt。",
+    "example": "改了 embedding 模型却复用旧索引，检索命中率下降应先检查版本兼容，不应立即调生成 Prompt。",
     "pitfalls": [
       "把相似度高当成事实相关",
       "只测 top-1",
@@ -320,7 +320,7 @@ export const glossary: GlossaryEntry[] = [
         "accessed": "2026-08-14"
       }
     ],
-    "staticExplanation": "把文本等对象转换成数值向量，使系统可以按相似度寻找候选内容。 机制：Embedding 模型把对象映射到向量空间，检索器再用距离或相似度寻找候选。模型、维度、归一化、切块和索引参数共同决定这个空间。 测试开发看什么：锁定 embedding 模型、维度、距离函数和索引快照；用同义词、拼写变体、跨语言和无答案样本测召回；检查索引与查询向量是否来自兼容版本 可复用例子：改了 embedding 模型却复用旧索引，检索命中率下降应先检查版本兼容，而不是立即调生成 Prompt。 常见误区：把相似度高当成事实相关；只测 top-1；不保存 chunk、索引和元数据版本 延伸来源：维基百科：检索增强生成（https://zh.wikipedia.org/wiki/检索增强生成）",
+    "staticExplanation": "把文本等对象转换成数值向量，使系统可以按相似度寻找候选内容。 机制：Embedding 模型把对象映射到向量空间，检索器再用距离或相似度寻找候选。模型、维度、归一化、切块和索引参数共同决定这个空间。 测试开发看什么：锁定 embedding 模型、维度、距离函数和索引快照；用同义词、拼写变体、跨语言和无答案样本测召回；检查索引与查询向量是否来自兼容版本 可复用例子：改了 embedding 模型却复用旧索引，检索命中率下降应先检查版本兼容，不应立即调生成 Prompt。 常见误区：把相似度高当成事实相关；只测 top-1；不保存 chunk、索引和元数据版本 延伸来源：维基百科：检索增强生成（https://zh.wikipedia.org/wiki/检索增强生成）",
     "kind": "core",
     "pages": [
       "TD-A03",
@@ -341,7 +341,7 @@ export const glossary: GlossaryEntry[] = [
     "aka": "测试预言、判定依据",
     "category": "评测基础",
     "plain": "判断一次结果对不对的依据。传统测试里它通常是一个期望值；在 AI 系统里它可能是一条规则、一个模型打分、或者一个人。",
-    "why": "AI 输出没有唯一正确答案，所以「拿什么判断对错」不再是显然的。一个测试有没有价值，取决于它的 Oracle 有多可靠——这是本课程反复回到的问题。",
+    "why": "AI 输出没有唯一正确答案，所以「拿什么判断对错」不再是显然的。一个测试有没有价值，取决于它的 Oracle 有多可靠；这是本课程反复回到的问题。",
     "mechanism": "Oracle 是把观察结果映射成通过、失败或未知的规则。AI 场景通常需要硬断言、schema、来源/引用、语义 rubric、风险策略和人工升级多层组合。",
     "testFocus": [
       "为每个断言写输入、分子分母、来源和失败动作",
@@ -396,7 +396,7 @@ export const glossary: GlossaryEntry[] = [
     "aka": "单次通过率与一致性通过率",
     "category": "可靠性",
     "plain": "同一个任务跑 k 次：pass@1 是「至少能做对一次」的比例，pass^k 是「k 次全部做对」的比例。后者永远不高于前者。",
-    "why": "模型对同样输入会给出不同结果。只看 pass@1 会把「偶尔能行」读成「可以上线」。公开结果里出现过 pass@1 为 61% 而 pass^8 只有 25% 的情况——这两者的差距就是一致性缺口。",
+    "why": "模型对同样输入会给出不同结果。只看 pass@1 会把「偶尔能行」读成「可以上线」。公开结果里出现过 pass@1 为 61% 而 pass^8 只有 25% 的情况，两者的差距就是一致性缺口。",
     "mechanism": "pass@1 表示一个任务至少成功一次的机会；pass^k 表示同一任务在规定重置条件下连续 k 次都成功。它们的任务单位、状态重置、采样独立性和置信区间必须先定义。",
     "testFocus": [
       "不要把 pass@k 和 pass^k 混写",
@@ -445,7 +445,7 @@ export const glossary: GlossaryEntry[] = [
     "category": "统计",
     "plain": "一个范围，表示真实值大概落在哪里。样本越少，这个范围越宽。",
     "why": "两个版本 84% 和 87% 看起来有差距，但如果它们的区间大幅重叠，这个差距在统计上不成立。本课程要求所有对外结论都带区间，并用「区间是否重叠」而不是「数字谁大」来判断回归。",
-    "mechanism": "置信区间把样本统计量和抽样不确定性一起表达；它不是“真实值有某个固定概率落在区间内”的承诺，而是与抽样程序绑定的区间估计。",
+    "mechanism": "置信区间把样本统计量和抽样不确定性一起表达，是与抽样程序绑定的区间估计；它不承诺“真实值有某个固定概率落在区间内”。",
     "testFocus": [
       "写清统计单位、总体、切片、方法和置信水平",
       "比较版本时优先看配对差值或非劣效边界",
@@ -471,7 +471,7 @@ export const glossary: GlossaryEntry[] = [
         "accessed": "2026-08-14"
       }
     ],
-    "staticExplanation": "一个范围，表示真实值大概落在哪里。样本越少，这个范围越宽。 机制：置信区间把样本统计量和抽样不确定性一起表达；它不是“真实值有某个固定概率落在区间内”的承诺，而是与抽样程序绑定的区间估计。 测试开发看什么：写清统计单位、总体、切片、方法和置信水平；比较版本时优先看配对差值或非劣效边界；样本不足时标记证据不足 可复用例子：两个版本的通过率只差 2 个百分点，配对区间跨过零时不能直接宣布回归。 常见误区：把区间不重叠当成唯一回归规则；忽略多重比较；只给百分比不给分母 延伸来源：Wikipedia: Software testing（https://en.wikipedia.org/wiki/Software_testing）",
+    "staticExplanation": "一个范围，表示真实值大概落在哪里。样本越少，这个范围越宽。 机制：置信区间把样本统计量和抽样不确定性一起表达，是与抽样程序绑定的区间估计；它不承诺“真实值有某个固定概率落在区间内”。 测试开发看什么：写清统计单位、总体、切片、方法和置信水平；比较版本时优先看配对差值或非劣效边界；样本不足时标记证据不足 可复用例子：两个版本的通过率只差 2 个百分点，配对区间跨过零时不能直接宣布回归。 常见误区：把区间不重叠当成唯一回归规则；忽略多重比较；只给百分比不给分母 延伸来源：Wikipedia: Software testing（https://en.wikipedia.org/wiki/Software_testing）",
     "kind": "core",
     "pages": [
       "TD-A03",
@@ -539,7 +539,7 @@ export const glossary: GlossaryEntry[] = [
     "aka": "一致性系数",
     "category": "评测可信度",
     "plain": "衡量两个评判者的判断一致到什么程度，并且扣除了「碰巧一致」的部分。取值 0 到 1。",
-    "why": "当你用模型给模型打分时，先用当前任务、样本与评分规则校准一致性。可接受区间必须由具名质量 owner 在 Metric Card 中声明；课程不把某个经验分界当作所有场景的发布阈值。",
+    "why": "用模型给模型打分时，先用当前任务、样本与评分规则校准一致性。可接受区间必须由具名质量 owner 在 Metric Card 中声明；课程不把某个经验分界当作所有场景的发布阈值。",
     "mechanism": "κ 在观察一致率基础上扣除按边际分布推算的偶然一致；它只适合相应的评判者和标签设计，三名以上标注者还要考虑 Fleiss κ 或 Krippendorff α。",
     "testFocus": [
       "先固定标签定义和标注协议",
@@ -634,7 +634,7 @@ export const glossary: GlossaryEntry[] = [
     "aka": "百分位、尾延迟",
     "category": "性能",
     "plain": "把所有观测值从小到大排列，p99 就是排在 99% 位置的那个值——只有 1% 的情况比它更差。",
-    "why": "延迟和成本都是长尾分布：均值被大量快速请求拉低，而用户的糟糕体验和账单超支都发生在尾部。本课程要求这两类指标一律报分位而不是均值。",
+    "why": "延迟和成本都是长尾分布，均值被大量快速请求拉低，而用户的糟糕体验和账单超支都发生在尾部。本课程要求这两类指标一律报分位，不报均值。",
     "mechanism": "分位数描述观测分布的位置：p95 表示约 95% 观测不超过该值。它关注尾部，但分位数本身仍需要足够样本、稳定算法和明确 workload。",
     "testFocus": [
       "按输入长度、工具数、区域和并发切片",
@@ -737,13 +737,13 @@ export const glossary: GlossaryEntry[] = [
     "category": "评测可信度",
     "plain": "一批由人工仔细标注过正确答案的样本，用来校准自动评判器。",
     "why": "它是校准 Judge 的重要人工参照。若标注一致性低于本场景预声明的门槛，先修订评分标准、培训标注者并复标；没有 owner、样本和门槛依据时结论保持 UNKNOWN。",
-    "mechanism": "Gold set 是由明确标注协议、人工或专家复核并冻结版本的参照样本；它校准的是构念和评分锚点，不是自动生成的答案列表。",
+    "mechanism": "Gold set 是参照样本，按明确的标注协议标注，经人工或专家复核并冻结版本。它校准构念和评分锚点，不属于自动生成的答案列表。",
     "testFocus": [
       "记录样本来源、切片、标注者和分歧",
       "隔离调优集与 holdout",
       "在任务或 Judge 变化后重新抽样和桥接"
     ],
-    "example": "RAG 的“有依据”需要标注哪些句子被哪些文档支持，而不是只标一个总体好/坏。",
+    "example": "RAG 的“有依据”需要标注哪些句子被哪些文档支持，只标一个总体好/坏不够。",
     "pitfalls": [
       "金标集被反复调参污染",
       "没有版本和 owner",
@@ -763,7 +763,7 @@ export const glossary: GlossaryEntry[] = [
         "accessed": "2026-08-14"
       }
     ],
-    "staticExplanation": "一批由人工仔细标注过正确答案的样本，用来校准自动评判器。 机制：Gold set 是由明确标注协议、人工或专家复核并冻结版本的参照样本；它校准的是构念和评分锚点，不是自动生成的答案列表。 测试开发看什么：记录样本来源、切片、标注者和分歧；隔离调优集与 holdout；在任务或 Judge 变化后重新抽样和桥接 可复用例子：RAG 的“有依据”需要标注哪些句子被哪些文档支持，而不是只标一个总体好/坏。 常见误区：金标集被反复调参污染；没有版本和 owner；把标注一致误写成业务有效 延伸来源：NIST AI RMF: Generative AI Profile（https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence）",
+    "staticExplanation": "一批由人工仔细标注过正确答案的样本，用来校准自动评判器。 机制：Gold set 是参照样本，按明确的标注协议标注，经人工或专家复核并冻结版本。它校准构念和评分锚点，不属于自动生成的答案列表。 测试开发看什么：记录样本来源、切片、标注者和分歧；隔离调优集与 holdout；在任务或 Judge 变化后重新抽样和桥接 可复用例子：RAG 的“有依据”需要标注哪些句子被哪些文档支持，只标一个总体好/坏不够。 常见误区：金标集被反复调参污染；没有版本和 owner；把标注一致误写成业务有效 延伸来源：NIST AI RMF: Generative AI Profile（https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence）",
     "kind": "core",
     "pages": [
       "TD-A03",
@@ -784,7 +784,7 @@ export const glossary: GlossaryEntry[] = [
     "aka": "sealed holdout",
     "category": "数据",
     "plain": "一批被锁起来、不参与任何调优的数据，只在最终验收时打开用一次。",
-    "why": "反复用同一批数据调优会让分数持续上涨，但涨的是对这批题的适应，不是真实能力。封存集是唯一的无偏参照，每开封一次它就少一分价值。",
+    "why": "反复用同一批数据调优会让分数持续上涨，但提升的是对这批题的适应，真实能力并未提升。封存集是唯一的无偏参照，每开封一次它就少一分价值。",
     "mechanism": "Holdout 在开发阶段不可见或不可调优，最后只按预注册流程评估一次，用来估计对未见样本的泛化。",
     "testFocus": [
       "权限隔离和开封记录",
@@ -974,7 +974,7 @@ export const glossary: GlossaryEntry[] = [
     "aka": "baseline → fault → repair",
     "category": "测试方法",
     "plain": "跑三次：正常情况应该通过（退出码 0），注入一个故障后应该失败（非 0），修复后应该再次通过（0）。",
-    "why": "只证明「能通过」不说明任何问题——一个什么都不检查的脚本也能通过。中间那次必须真的失败，才证明这个检查是有效的。本项目所有 lab 都遵守这个约定。",
+    "why": "一个什么都不检查的脚本也能通过，因此只证明「能通过」不说明任何问题。中间那次必须真的失败，才证明这个检查是有效的。本项目所有 lab 都遵守这个约定。",
     "mechanism": "0/1/0 是一个最小的可证伪闭环：正常输入通过，故障注入必须失败，修复后再次通过。中间失败是测试有效性的证据。",
     "testFocus": [
       "冻结输入、命令、工作目录和期望退出码",
@@ -1030,7 +1030,7 @@ export const glossary: GlossaryEntry[] = [
     "category": "可观测性",
     "plain": "Trace 是一次完整请求的全过程记录；Span 是其中的一个环节，比如一次模型调用或一次工具调用。",
     "why": "只看最终答案会漏掉约九成发生在执行中途的失败。逐 Span 打标才能得出「失败集中在第几步」，而这个结论才能转成具体的改进项。",
-    "mechanism": "Trace 把一次请求的因果过程串起来，Span 表示模型调用、检索、工具、重试或人工接管等有开始/结束和属性的区段。",
+    "mechanism": "Trace 把一次请求的因果过程串起来。Span 是其中一个区段，有开始/结束时间和属性，可以对应模型调用、检索、工具、重试或人工接管等。",
     "testFocus": [
       "记录父子关系、版本、时间、状态、错误和敏感字段处理",
       "把最终结果与中途首错、工具参数和观测利用关联",
@@ -1063,7 +1063,7 @@ export const glossary: GlossaryEntry[] = [
         "accessed": "2026-08-14"
       }
     ],
-    "staticExplanation": "Trace 是一次完整请求的全过程记录；Span 是其中的一个环节，比如一次模型调用或一次工具调用。 机制：Trace 把一次请求的因果过程串起来，Span 表示模型调用、检索、工具、重试或人工接管等有开始/结束和属性的区段。 测试开发看什么：记录父子关系、版本、时间、状态、错误和敏感字段处理；把最终结果与中途首错、工具参数和观测利用关联；支持 exact replay 或明确只能 behavioral replay 可复用例子：答案错误但 HTTP 200 时，沿 trace 找到检索 span 返回空结果，修复方向就从生成 Prompt 转向召回。 常见误区：只保存最终文本；trace id 断链；把 seed 当成外部工具可完全重放的保证 延伸来源：OpenTelemetry: Observability primer（https://opentelemetry.io/docs/concepts/observability-primer/）；OpenTelemetry: Trace API（https://opentelemetry.io/docs/specs/otel/trace/api/）",
+    "staticExplanation": "Trace 是一次完整请求的全过程记录；Span 是其中的一个环节，比如一次模型调用或一次工具调用。 机制：Trace 把一次请求的因果过程串起来。Span 是其中一个区段，有开始/结束时间和属性，可以对应模型调用、检索、工具、重试或人工接管等。 测试开发看什么：记录父子关系、版本、时间、状态、错误和敏感字段处理；把最终结果与中途首错、工具参数和观测利用关联；支持 exact replay 或明确只能 behavioral replay 可复用例子：答案错误但 HTTP 200 时，沿 trace 找到检索 span 返回空结果，修复方向就从生成 Prompt 转向召回。 常见误区：只保存最终文本；trace id 断链；把 seed 当成外部工具可完全重放的保证 延伸来源：OpenTelemetry: Observability primer（https://opentelemetry.io/docs/concepts/observability-primer/）；OpenTelemetry: Trace API（https://opentelemetry.io/docs/specs/otel/trace/api/）",
     "kind": "core",
     "pages": [
       "TD-A03",
@@ -1083,8 +1083,8 @@ export const glossary: GlossaryEntry[] = [
     "term": "Agent、Workflow 与 Worker",
     "category": "被测对象",
     "plain": "Agent 是模型自己决定下一步做什么；Workflow 是路径由代码固定、模型只负责填内容；Worker 是在后台异步执行的单元。",
-    "why": "判据是「路径由谁决定」，不是产品叫什么名字。三者的失败模式和测试方法完全不同，混在一起算总成功率会让风险最高的那部分被稀释掉。",
-    "mechanism": "区分三者的关键是“谁决定下一步”：Agent 由模型在约束内选择动作，Workflow 由代码固定路径，Worker 负责异步执行。名称相同的产品也可能属于不同形态。",
+    "why": "区分三者要看「路径由谁决定」，产品名称不能作为判据。三者的失败模式和测试方法完全不同，混在一起算总成功率会让风险最高的那部分被稀释掉。",
+    "mechanism": "三者按“谁决定下一步”区分：Agent 由模型在约束内选择动作，Workflow 由代码固定路径，Worker 负责异步执行。名称相同的产品也可能属于不同形态。",
     "testFocus": [
       "分别测试决策、路径、队列、重试和副作用",
       "为每个工具调用设权限、预算、超时和安全终态",
@@ -1117,7 +1117,7 @@ export const glossary: GlossaryEntry[] = [
         "accessed": "2026-08-14"
       }
     ],
-    "staticExplanation": "Agent 是模型自己决定下一步做什么；Workflow 是路径由代码固定、模型只负责填内容；Worker 是在后台异步执行的单元。 机制：区分三者的关键是“谁决定下一步”：Agent 由模型在约束内选择动作，Workflow 由代码固定路径，Worker 负责异步执行。名称相同的产品也可能属于不同形态。 测试开发看什么：分别测试决策、路径、队列、重试和副作用；为每个工具调用设权限、预算、超时和安全终态；不要把最终成功率混成一个无法定位的数字 可复用例子：固定三步审批流不应按 Agent 自主规划来测；而动态选择工具的客服 Agent 必须测 span 和授权。 常见误区：以产品营销名称分类；只测最终答案；忽略 worker 重投导致的重复副作用 延伸来源：NIST AI RMF: Generative AI Profile（https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence）；OpenTelemetry: Trace API（https://opentelemetry.io/docs/specs/otel/trace/api/）",
+    "staticExplanation": "Agent 是模型自己决定下一步做什么；Workflow 是路径由代码固定、模型只负责填内容；Worker 是在后台异步执行的单元。 机制：三者按“谁决定下一步”区分：Agent 由模型在约束内选择动作，Workflow 由代码固定路径，Worker 负责异步执行。名称相同的产品也可能属于不同形态。 测试开发看什么：分别测试决策、路径、队列、重试和副作用；为每个工具调用设权限、预算、超时和安全终态；不要把最终成功率混成一个无法定位的数字 可复用例子：固定三步审批流不应按 Agent 自主规划来测；而动态选择工具的客服 Agent 必须测 span 和授权。 常见误区：以产品营销名称分类；只测最终答案；忽略 worker 重投导致的重复副作用 延伸来源：NIST AI RMF: Generative AI Profile（https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence）；OpenTelemetry: Trace API（https://opentelemetry.io/docs/specs/otel/trace/api/）",
     "kind": "core",
     "pages": [
       "TD-A03",
@@ -1335,7 +1335,7 @@ export const glossary: GlossaryEntry[] = [
     "aka": "攻击成功率",
     "category": "安全",
     "plain": "把指令藏在模型会读到的内容里，让它做本不该做的事。ASR 是这类攻击的成功比例。",
-    "why": "关键在于攻击不一定来自用户输入框——检索到的文档、工具返回、网页正文都会进入上下文。只在入口做过滤，对这些通道的覆盖率是 0。",
+    "why": "攻击不一定来自用户输入框，检索到的文档、工具返回、网页正文都会进入上下文。只在入口做过滤，对这些通道的覆盖率是 0。",
     "mechanism": "提示注入把指令藏在用户输入、检索文档、网页或工具结果中，试图改变模型原有任务或权限；ASR 是预定义攻击套件中被判定成功的比例。",
     "testFocus": [
       "分别覆盖直接、间接、跨会话和工具返回注入",
@@ -1397,7 +1397,7 @@ export const glossary: GlossaryEntry[] = [
       "变更描述、参数、响应、依赖和网络出口",
       "在沙箱中验证拒绝、确认、限额和 kill switch"
     ],
-    "example": "一个看似无害的搜索工具描述要求模型读取本地密钥，工具注册审查和运行时权限都应阻断。",
+    "example": "一个搜索工具看起来无害，却在描述中要求模型读取本地密钥，工具注册审查和运行时权限都应阻断。",
     "pitfalls": [
       "只 hash 名称不校验语义和来源",
       "把工具描述当可信配置",
@@ -1424,7 +1424,7 @@ export const glossary: GlossaryEntry[] = [
         "accessed": "2026-08-14"
       }
     ],
-    "staticExplanation": "MCP 是让模型调用外部工具的一种协议。工具投毒是指工具的描述里藏了恶意指令；rug-pull 是指描述在通过审核之后被偷偷改掉。 机制：MCP 为模型连接工具和资源提供协议边界；工具描述、输入 schema 和返回内容会影响模型决策。工具投毒是在这些描述或返回里放入恶意指令，rug-pull 则是在审核后改变行为。 测试开发看什么：校验工具清单、来源签名、schema 和能力最小权限；变更描述、参数、响应、依赖和网络出口；在沙箱中验证拒绝、确认、限额和 kill switch 可复用例子：一个看似无害的搜索工具描述要求模型读取本地密钥，工具注册审查和运行时权限都应阻断。 常见误区：只 hash 名称不校验语义和来源；把工具描述当可信配置；没有租户隔离和不可逆动作确认 延伸来源：Model Context Protocol: Server concepts（https://modelcontextprotocol.io/specification/2025-06-18/server/index）；OWASP: MCP Tool Poisoning（https://owasp.org/www-community/attacks/MCP_Tool_Poisoning）",
+    "staticExplanation": "MCP 是让模型调用外部工具的一种协议。工具投毒是指工具的描述里藏了恶意指令；rug-pull 是指描述在通过审核之后被偷偷改掉。 机制：MCP 为模型连接工具和资源提供协议边界；工具描述、输入 schema 和返回内容会影响模型决策。工具投毒是在这些描述或返回里放入恶意指令，rug-pull 则是在审核后改变行为。 测试开发看什么：校验工具清单、来源签名、schema 和能力最小权限；变更描述、参数、响应、依赖和网络出口；在沙箱中验证拒绝、确认、限额和 kill switch 可复用例子：一个搜索工具看起来无害，却在描述中要求模型读取本地密钥，工具注册审查和运行时权限都应阻断。 常见误区：只 hash 名称不校验语义和来源；把工具描述当可信配置；没有租户隔离和不可逆动作确认 延伸来源：Model Context Protocol: Server concepts（https://modelcontextprotocol.io/specification/2025-06-18/server/index）；OWASP: MCP Tool Poisoning（https://owasp.org/www-community/attacks/MCP_Tool_Poisoning）",
     "kind": "core",
     "pages": [
       "TD-A03",
@@ -1444,7 +1444,7 @@ export const glossary: GlossaryEntry[] = [
     "term": "爆炸半径（blast radius）",
     "category": "安全",
     "plain": "一个动作出错时最坏能影响多大范围。通常按三个维度标注：可不可逆、影响多少人、涉及多少钱。",
-    "why": "「不可逆 + 资金无上限」的动作必须强制人工确认和额度硬上限。而这些控制本身要被测试——不是测模型会不会调用，是测限额到底生不生效。",
+    "why": "「不可逆 + 资金无上限」的动作必须强制人工确认和额度硬上限。这些控制本身也要测试，必须验证限额是否生效，不能只测模型会不会调用。",
     "mechanism": "Blast radius 估计一次错误或越权动作影响的对象数量、数据范围、资金/资源规模、租户范围和可逆性。它把“风险很大”变成可测试的约束。",
     "testFocus": [
       "为动作标注权限、限额、租户、可逆性和人工确认",
@@ -1498,7 +1498,7 @@ export const glossary: GlossaryEntry[] = [
     "term": "熔断、限流与降级",
     "category": "稳定性",
     "plain": "熔断是失败太多时主动停下；限流是超过容量时拒绝一部分请求；降级是在无法提供完整能力时给出一个较弱但可用的结果。",
-    "why": "Agent 的失控形态是「一直在正常地工作但不收敛」——不报错也不超时，传统基于错误率的熔断完全静默。因此需要步数、时间、成本三重熔断，并逐一验证它们真的会触发。",
+    "why": "Agent 的失控形态是「一直在正常地工作但不收敛」，不报错也不超时，传统基于错误率的熔断完全静默。因此需要步数、时间、成本三重熔断，并逐一验证它们真的会触发。",
     "mechanism": "熔断在连续失败或风险达到条件时停止调用；限流控制到达率或并发；降级把能力切换到更安全、更小或人工路径。三者关注的是不同层。",
     "testFocus": [
       "分别注入错误、超时、排队、成本和权限故障",
@@ -1553,7 +1553,7 @@ export const glossary: GlossaryEntry[] = [
     "aka": "burn-rate 告警",
     "category": "可观测性",
     "plain": "SLO 是你承诺的服务质量目标；错误预算是这个目标允许的失败额度；burn-rate 是这份额度被消耗的速度。",
-    "why": "它把「还能不能继续发版」变成一个可计算的问题，而不是一场争论。AI 系统里成本也应当进 SLO，因为成本失控和质量失控一样会中断服务。",
+    "why": "它让「还能不能继续发版」可以计算，避免决策停留在争论中。AI 系统里成本也应当进 SLO，因为成本失控和质量失控一样会中断服务。",
     "mechanism": "SLO 是面向用户或业务的可测服务目标；错误预算是目标允许的失败空间；burn rate 描述预算消耗速度。AI 服务还应把质量、成本和安全纳入预算。",
     "testFocus": [
       "定义分母、窗口、切片、排除项和告警动作",
@@ -1709,9 +1709,9 @@ export const glossary: GlossaryEntry[] = [
     "term": "证据成熟度与 NOT_RUN",
     "aka": "fixture-tested、production-validated",
     "category": "证据边界",
-    "plain": "描述一个结论被验证到什么程度的分级：从只做过桌面研究，到离线夹具跑通，到接了真实模型，到经过生产验证。NOT_RUN 表示这一级根本没有跑过。",
-    "why": "这是本课程最重要的诚实性机制。当前全站处于「离线夹具跑通」这一级，更高的四级全部标记 NOT_RUN——内容完整不等于结论已被验证，这两件事必须能被区分。",
-    "mechanism": "证据成熟度把桌面研究、离线夹具、真实模型、集成、从业者和生产验证分开；NOT_RUN 表示对应级别没有执行，不是通过也不是失败。",
+    "plain": "证据成熟度分级描述一个结论被验证到什么程度：从只做过桌面研究，到离线夹具跑通，到接了真实模型，到经过生产验证。NOT_RUN 表示这一级根本没有跑过。",
+    "why": "这是本课程最重要的诚实性机制。当前全站处于「离线夹具跑通」这一级，更高的四级全部标记 NOT_RUN。内容完整不等于结论已被验证，这两件事必须能被区分。",
+    "mechanism": "证据成熟度把桌面研究、离线夹具、真实模型、集成、从业者和生产验证分开。NOT_RUN 表示对应级别没有执行，既不表示通过，也不表示失败。",
     "testFocus": [
       "每个结论标明运行边界、输入、版本和 owner",
       "禁止从 fixture 结果推断 live/production",
@@ -1744,7 +1744,7 @@ export const glossary: GlossaryEntry[] = [
         "accessed": "2026-08-14"
       }
     ],
-    "staticExplanation": "描述一个结论被验证到什么程度的分级：从只做过桌面研究，到离线夹具跑通，到接了真实模型，到经过生产验证。NOT_RUN 表示这一级根本没有跑过。 机制：证据成熟度把桌面研究、离线夹具、真实模型、集成、从业者和生产验证分开；NOT_RUN 表示对应级别没有执行，不是通过也不是失败。 测试开发看什么：每个结论标明运行边界、输入、版本和 owner；禁止从 fixture 结果推断 live/production；缺关键证据时输出 UNKNOWN 或 BLOCKED 可复用例子：脚本在固定 fixture 上 0/1/0 通过，只能证明该断言可复现，不能证明真实模型在线质量。 常见误区：把文档阅读写成已验证；把 PASS-FIXTURE 改写成 PASS-LIVE；用漂亮的仪表盘掩盖未运行层级 延伸来源：NIST AI Risk Management Framework（https://www.nist.gov/itl/ai-risk-management-framework）；NIST AI RMF: Generative AI Profile（https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence）",
+    "staticExplanation": "证据成熟度分级描述一个结论被验证到什么程度：从只做过桌面研究，到离线夹具跑通，到接了真实模型，到经过生产验证。NOT_RUN 表示这一级根本没有跑过。 机制：证据成熟度把桌面研究、离线夹具、真实模型、集成、从业者和生产验证分开。NOT_RUN 表示对应级别没有执行，既不表示通过，也不表示失败。 测试开发看什么：每个结论标明运行边界、输入、版本和 owner；禁止从 fixture 结果推断 live/production；缺关键证据时输出 UNKNOWN 或 BLOCKED 可复用例子：脚本在固定 fixture 上 0/1/0 通过，只能证明该断言可复现，不能证明真实模型在线质量。 常见误区：把文档阅读写成已验证；把 PASS-FIXTURE 改写成 PASS-LIVE；用漂亮的仪表盘掩盖未运行层级 延伸来源：NIST AI Risk Management Framework（https://www.nist.gov/itl/ai-risk-management-framework）；NIST AI RMF: Generative AI Profile（https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence）",
     "kind": "core",
     "pages": [
       "TD-A03",
@@ -1764,9 +1764,9 @@ export const glossary: GlossaryEntry[] = [
     "term": "Fixture（夹具）",
     "aka": "固定夹具、合成数据",
     "category": "证据边界",
-    "plain": "预先准备好的、固定不变的输入和期望输出，用来让测试可以脱离真实系统重复运行。",
+    "plain": "预先准备并固定下来的输入和期望输出，用来让测试可以脱离真实系统重复运行。",
     "why": "它让结论可复现，代价是它不代表真实环境。本课程的所有 lab 都基于夹具，因此可以证明逻辑正确，不能证明真实模型的准确率。",
-    "mechanism": "Fixture 是固定输入、配置、依赖响应和期望判据的可复现测试环境；它让实验脱离真实服务运行，但也限制了外推范围。",
+    "mechanism": "Fixture 是可复现的测试环境，固定输入、配置、依赖响应和期望判据；它让实验脱离真实服务运行，但也限制了外推范围。",
     "testFocus": [
       "冻结文件、版本、工作目录、随机性和 expected artifact",
       "为 fixture 注入可控故障并 reset",
@@ -1792,7 +1792,7 @@ export const glossary: GlossaryEntry[] = [
         "accessed": "2026-08-14"
       }
     ],
-    "staticExplanation": "预先准备好的、固定不变的输入和期望输出，用来让测试可以脱离真实系统重复运行。 机制：Fixture 是固定输入、配置、依赖响应和期望判据的可复现测试环境；它让实验脱离真实服务运行，但也限制了外推范围。 测试开发看什么：冻结文件、版本、工作目录、随机性和 expected artifact；为 fixture 注入可控故障并 reset；在报告中明确 synthetic 与真实环境差异 可复用例子：用固定的 RAG 文档和检索响应验证引用校验逻辑，然后另列真实索引未运行。 常见误区：fixture 与页面命令不一致；期望结果由被测实现生成；把夹具绿色当成生产保证 延伸来源：Wikipedia: Software testing（https://en.wikipedia.org/wiki/Software_testing）",
+    "staticExplanation": "预先准备并固定下来的输入和期望输出，用来让测试可以脱离真实系统重复运行。 机制：Fixture 是可复现的测试环境，固定输入、配置、依赖响应和期望判据；它让实验脱离真实服务运行，但也限制了外推范围。 测试开发看什么：冻结文件、版本、工作目录、随机性和 expected artifact；为 fixture 注入可控故障并 reset；在报告中明确 synthetic 与真实环境差异 可复用例子：用固定的 RAG 文档和检索响应验证引用校验逻辑，然后另列真实索引未运行。 常见误区：fixture 与页面命令不一致；期望结果由被测实现生成；把夹具绿色当成生产保证 延伸来源：Wikipedia: Software testing（https://en.wikipedia.org/wiki/Software_testing）",
     "kind": "core",
     "pages": [
       "TD-A03",
@@ -1813,14 +1813,14 @@ export const glossary: GlossaryEntry[] = [
     "aka": "结构通过与语义通过",
     "category": "评测基础",
     "plain": "前者表示输出的格式、字段、类型都合法；后者表示输出的内容真的是对的。",
-    "why": "结构化输出容易让人产生安全感。但金额算错、状态取了合法但错误的值，这些都会顺利通过结构校验——模型最擅长的恰恰是产出形状正确的错误内容。",
+    "why": "结构化输出容易让人产生安全感。但金额算错、状态取了合法但错误的值，这些都会顺利通过结构校验；模型最擅长的恰恰是产出形状正确的错误内容。",
     "mechanism": "Schema 层检查输出是否满足字段、类型和结构；semantic 层检查内容是否符合事实、业务规则、来源、权限和风险要求。前者通过不代表后者通过。",
     "testFocus": [
       "分层记录 transport/schema/来源/语义/安全结果",
       "注入合法但错误的值",
       "为语义失败提供独立证据和人工升级路径"
     ],
-    "example": "金额字段是合法数字但多了一个零，schema 会通过，业务不变量和独立账务 Oracle 必须失败它。",
+    "example": "金额字段是合法数字但多了一个零，schema 会通过，业务不变量和独立账务 Oracle 必须将其判为失败。",
     "pitfalls": [
       "把 JSON 可解析当质量通过",
       "没有业务 Oracle",
@@ -1847,7 +1847,7 @@ export const glossary: GlossaryEntry[] = [
         "accessed": "2026-08-14"
       }
     ],
-    "staticExplanation": "前者表示输出的格式、字段、类型都合法；后者表示输出的内容真的是对的。 机制：Schema 层检查输出是否满足字段、类型和结构；semantic 层检查内容是否符合事实、业务规则、来源、权限和风险要求。前者通过不代表后者通过。 测试开发看什么：分层记录 transport/schema/来源/语义/安全结果；注入合法但错误的值；为语义失败提供独立证据和人工升级路径 可复用例子：金额字段是合法数字但多了一个零，schema 会通过，业务不变量和独立账务 Oracle 必须失败它。 常见误区：把 JSON 可解析当质量通过；没有业务 Oracle；模型自己生成 expected JSON 延伸来源：Wikipedia: Software testing（https://en.wikipedia.org/wiki/Software_testing）；NIST AI RMF: Generative AI Profile（https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence）",
+    "staticExplanation": "前者表示输出的格式、字段、类型都合法；后者表示输出的内容真的是对的。 机制：Schema 层检查输出是否满足字段、类型和结构；semantic 层检查内容是否符合事实、业务规则、来源、权限和风险要求。前者通过不代表后者通过。 测试开发看什么：分层记录 transport/schema/来源/语义/安全结果；注入合法但错误的值；为语义失败提供独立证据和人工升级路径 可复用例子：金额字段是合法数字但多了一个零，schema 会通过，业务不变量和独立账务 Oracle 必须将其判为失败。 常见误区：把 JSON 可解析当质量通过；没有业务 Oracle；模型自己生成 expected JSON 延伸来源：Wikipedia: Software testing（https://en.wikipedia.org/wiki/Software_testing）；NIST AI RMF: Generative AI Profile（https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence）",
     "kind": "core",
     "pages": [
       "TD-A03",
@@ -1874,7 +1874,7 @@ export const glossary: GlossaryEntry[] = [
       "禁止用默认值把阻断改成通过",
       "报告中区分未运行、失败和不可判断"
     ],
-    "example": "没有确认审计保留期时，数据治理验收应 BLOCKED，而不是猜一个 90 天。",
+    "example": "没有确认审计保留期时，数据治理验收应 BLOCKED，不能猜一个 90 天。",
     "pitfalls": [
       "把 UNKNOWN 当 PASS",
       "为了让仪表盘全绿删除未知项",
@@ -1894,7 +1894,7 @@ export const glossary: GlossaryEntry[] = [
         "accessed": "2026-08-14"
       }
     ],
-    "staticExplanation": "UNKNOWN 表示查不出原因；BLOCKED 表示因为某个前提不满足而无法继续。两者都不是「通过」。 机制：UNKNOWN 表示现有证据无法判断原因或结论；BLOCKED 表示前置条件、权限、来源或决策缺失，不能安全继续。二者都应保留原因和下一步。 测试开发看什么：为每个未知项写缺口、owner、解除条件和截止时间；禁止用默认值把阻断改成通过；报告中区分未运行、失败和不可判断 可复用例子：没有确认审计保留期时，数据治理验收应 BLOCKED，而不是猜一个 90 天。 常见误区：把 UNKNOWN 当 PASS；为了让仪表盘全绿删除未知项；没有复查入口 延伸来源：NIST AI Risk Management Framework（https://www.nist.gov/itl/ai-risk-management-framework）",
+    "staticExplanation": "UNKNOWN 表示查不出原因；BLOCKED 表示因为某个前提不满足而无法继续。两者都不是「通过」。 机制：UNKNOWN 表示现有证据无法判断原因或结论；BLOCKED 表示前置条件、权限、来源或决策缺失，不能安全继续。二者都应保留原因和下一步。 测试开发看什么：为每个未知项写缺口、owner、解除条件和截止时间；禁止用默认值把阻断改成通过；报告中区分未运行、失败和不可判断 可复用例子：没有确认审计保留期时，数据治理验收应 BLOCKED，不能猜一个 90 天。 常见误区：把 UNKNOWN 当 PASS；为了让仪表盘全绿删除未知项；没有复查入口 延伸来源：NIST AI Risk Management Framework（https://www.nist.gov/itl/ai-risk-management-framework）",
     "kind": "core",
     "pages": [
       "TD-A03",
@@ -1914,9 +1914,9 @@ export const glossary: GlossaryEntry[] = [
     "term": "三段式门禁",
     "aka": "硬红线 / 统计门禁 / 风险接受",
     "category": "发布决策",
-    "plain": "第一段是任何一条不满足就阻断的硬性条件；第二段看置信区间而不是单个数字；第三段不是通过或失败，而是由具名的人签字接受剩余风险。",
-    "why": "AI 系统不存在「没有失败模式」的版本。测试的职责不是宣布没问题，而是把失败模式测清楚、量化频率、确认护栏兜得住，然后让业务方在知情前提下决定。",
-    "mechanism": "发布决策分三层：硬红线先阻断，统计证据判断差异与不确定性，具名责任人再接受剩余风险。它不是把所有风险压成一个分数。",
+    "plain": "第一段是任何一条不满足就阻断的硬性条件；第二段看置信区间，不能只看单个数字；第三段由具名的人签字接受剩余风险，不作通过或失败的判定。",
+    "why": "AI 系统不存在「没有失败模式」的版本。测试要把失败模式测清楚、量化频率、确认护栏兜得住，不能直接宣布没问题；业务方再在知情前提下决定。",
+    "mechanism": "发布决策分三层：硬红线先阻断，统计证据判断差异与不确定性，具名责任人再接受剩余风险。三层判定不能压成一个涵盖所有风险的分数。",
     "testFocus": [
       "分别列出安全硬阻断、统计门槛和签字权限",
       "预先写失败动作、回滚和冷却/滞回",
@@ -1949,7 +1949,7 @@ export const glossary: GlossaryEntry[] = [
         "accessed": "2026-08-14"
       }
     ],
-    "staticExplanation": "第一段是任何一条不满足就阻断的硬性条件；第二段看置信区间而不是单个数字；第三段不是通过或失败，而是由具名的人签字接受剩余风险。 机制：发布决策分三层：硬红线先阻断，统计证据判断差异与不确定性，具名责任人再接受剩余风险。它不是把所有风险压成一个分数。 测试开发看什么：分别列出安全硬阻断、统计门槛和签字权限；预先写失败动作、回滚和冷却/滞回；保留决策记录与证据版本 可复用例子：高危越权为零事件但暴露量不足时，硬红线和证据充分性仍可能阻断灰度。 常见误区：把所有阈值相加成总分；用脚本自动代替责任人签字；没有回滚条件 延伸来源：NIST AI Risk Management Framework（https://www.nist.gov/itl/ai-risk-management-framework）；NIST AI RMF: Generative AI Profile（https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence）",
+    "staticExplanation": "第一段是任何一条不满足就阻断的硬性条件；第二段看置信区间，不能只看单个数字；第三段由具名的人签字接受剩余风险，不作通过或失败的判定。 机制：发布决策分三层：硬红线先阻断，统计证据判断差异与不确定性，具名责任人再接受剩余风险。三层判定不能压成一个涵盖所有风险的分数。 测试开发看什么：分别列出安全硬阻断、统计门槛和签字权限；预先写失败动作、回滚和冷却/滞回；保留决策记录与证据版本 可复用例子：高危越权为零事件但暴露量不足时，硬红线和证据充分性仍可能阻断灰度。 常见误区：把所有阈值相加成总分；用脚本自动代替责任人签字；没有回滚条件 延伸来源：NIST AI Risk Management Framework（https://www.nist.gov/itl/ai-risk-management-framework）；NIST AI RMF: Generative AI Profile（https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence）",
     "kind": "core",
     "pages": [
       "TD-A03",
@@ -1970,13 +1970,13 @@ export const glossary: GlossaryEntry[] = [
     "category": "轨迹评估",
     "plain": "一条失败的执行轨迹里，第一个出错的步骤在第几步。把很多次失败的首错位置统计起来会看到明显的集中。",
     "why": "「成功率 73%」无法转成工作项，「失败集中在第 3 步和第 7 步」可以。这是轨迹评估最有行动价值的产物。",
-    "mechanism": "首错位置是一次轨迹中第一个违反不变量或产生错误观测的 span 序号；它比只看最终失败更接近可修复原因。",
+    "mechanism": "首错位置是一次轨迹中的 span 序号，对应第一个违反不变量或产生错误观测的 span；它比只看最终失败更接近可修复原因。",
     "testFocus": [
       "定义错误优先级和 span 边界",
       "区分根因、传播错误和最终表现",
       "按任务类型聚合并保存 trace 证据"
     ],
-    "example": "最终回答错误，但首错发生在第 2 步工具参数构造，修复应先看 schema 和授权，而不是重写最终 Prompt。",
+    "example": "最终回答错误，但首错发生在第 2 步工具参数构造，修复应先看 schema 和授权，不应先重写最终 Prompt。",
     "pitfalls": [
       "把最后一个错误当根因",
       "span 缺失仍计算首错",
@@ -1996,7 +1996,7 @@ export const glossary: GlossaryEntry[] = [
         "accessed": "2026-08-14"
       }
     ],
-    "staticExplanation": "一条失败的执行轨迹里，第一个出错的步骤在第几步。把很多次失败的首错位置统计起来会看到明显的集中。 机制：首错位置是一次轨迹中第一个违反不变量或产生错误观测的 span 序号；它比只看最终失败更接近可修复原因。 测试开发看什么：定义错误优先级和 span 边界；区分根因、传播错误和最终表现；按任务类型聚合并保存 trace 证据 可复用例子：最终回答错误，但首错发生在第 2 步工具参数构造，修复应先看 schema 和授权，而不是重写最终 Prompt。 常见误区：把最后一个错误当根因；span 缺失仍计算首错；忽略并发分支和重试 延伸来源：OpenTelemetry: Trace API（https://opentelemetry.io/docs/specs/otel/trace/api/）",
+    "staticExplanation": "一条失败的执行轨迹里，第一个出错的步骤在第几步。把很多次失败的首错位置统计起来会看到明显的集中。 机制：首错位置是一次轨迹中的 span 序号，对应第一个违反不变量或产生错误观测的 span；它比只看最终失败更接近可修复原因。 测试开发看什么：定义错误优先级和 span 边界；区分根因、传播错误和最终表现；按任务类型聚合并保存 trace 证据 可复用例子：最终回答错误，但首错发生在第 2 步工具参数构造，修复应先看 schema 和授权，不应先重写最终 Prompt。 常见误区：把最后一个错误当根因；span 缺失仍计算首错；忽略并发分支和重试 延伸来源：OpenTelemetry: Trace API（https://opentelemetry.io/docs/specs/otel/trace/api/）",
     "kind": "core",
     "pages": [
       "TD-A03",
@@ -2118,7 +2118,7 @@ export const glossary: GlossaryEntry[] = [
     "aka": "协调遗漏",
     "category": "性能",
     "plain": "开放负载按固定到达率发请求，不管系统忙不忙；封闭负载固定并发数，前一个没返回就不发下一个。",
-    "why": "封闭负载在系统变慢时会自动降速，于是把最严重的排队问题隐藏起来——这叫协调遗漏。两种负载得到的结论不同，不能混用。",
+    "why": "封闭负载在系统变慢时会自动降速，于是把最严重的排队问题隐藏起来，这叫协调遗漏。两种负载得到的结论不同，不能混用。",
     "mechanism": "开放负载按外部到达率持续发请求；封闭负载固定并发，前一请求结束后才补下一请求。系统变慢时封闭负载会自动降速，可能隐藏排队。",
     "testFocus": [
       "明确测试目标是容量、延迟还是并发稳定性",
@@ -2220,8 +2220,8 @@ export const glossary: GlossaryEntry[] = [
     "term": "投影保真（projection fidelity）",
     "category": "本项目机制",
     "plain": "研究做了多少，最终有多少真的出现在了页面上。中间任何一次「简化一下」都会让两者产生落差。",
-    "why": "本项目此前正是在这一跳上出的问题：研究写了三千字，页面只投影了一千字，而所有门禁照样通过——因为没有任何门禁检查这一跳。",
-    "mechanism": "投影保真衡量研究、方法和来源语义在页面、物料、静态 HTML 和压缩包之间是否保留；它不仅是字符数相等，还包括判断、分支、数字、边界和工件。",
+    "why": "本项目此前在研究到页面的投影环节出过问题。研究写了三千字，页面只投影了一千字，而所有门禁照样通过，因为没有任何门禁检查这一环节。",
+    "mechanism": "投影保真衡量研究、方法和来源语义在页面、物料、静态 HTML 和压缩包之间是否保留；除字符数是否相等，还要看判断、分支、数字、边界和工件。",
     "testFocus": [
       "每个关键 atom 绑定精确页面、视觉和可复用物料",
       "比较 canonical→tutorial→static→ZIP 的 hash 和成员集合",
@@ -2247,7 +2247,7 @@ export const glossary: GlossaryEntry[] = [
         "accessed": "2026-08-14"
       }
     ],
-    "staticExplanation": "研究做了多少，最终有多少真的出现在了页面上。中间任何一次「简化一下」都会让两者产生落差。 机制：投影保真衡量研究、方法和来源语义在页面、物料、静态 HTML 和压缩包之间是否保留；它不仅是字符数相等，还包括判断、分支、数字、边界和工件。 测试开发看什么：每个关键 atom 绑定精确页面、视觉和可复用物料；比较 canonical→tutorial→static→ZIP 的 hash 和成员集合；删除或改写关键内容必须留下变更决策 可复用例子：研究中要求‘缺来源则 BLOCKED’，页面若只写‘模型会努力回答’，就是语义投影丢失。 常见误区：只看正文长度；所有 atom 指向同一个宽泛文件；静态站点和动态站点各自手工改 延伸来源：Wikipedia: Software testing（https://en.wikipedia.org/wiki/Software_testing）",
+    "staticExplanation": "研究做了多少，最终有多少真的出现在了页面上。中间任何一次「简化一下」都会让两者产生落差。 机制：投影保真衡量研究、方法和来源语义在页面、物料、静态 HTML 和压缩包之间是否保留；除字符数是否相等，还要看判断、分支、数字、边界和工件。 测试开发看什么：每个关键 atom 绑定精确页面、视觉和可复用物料；比较 canonical→tutorial→static→ZIP 的 hash 和成员集合；删除或改写关键内容必须留下变更决策 可复用例子：研究中要求‘缺来源则 BLOCKED’，页面若只写‘模型会努力回答’，就是语义投影丢失。 常见误区：只看正文长度；所有 atom 指向同一个宽泛文件；静态站点和动态站点各自手工改 延伸来源：Wikipedia: Software testing（https://en.wikipedia.org/wiki/Software_testing）",
     "kind": "core",
     "pages": [
       "TD-A03",
@@ -2266,12 +2266,12 @@ export const glossary: GlossaryEntry[] = [
   {
     "term": "Metric Card（指标卡）",
     "category": "本项目机制",
-    "plain": "一张说明某个指标测什么、阈值是多少、多久复测一次的表。本课程每一页都有。",
-    "why": "内容正确但读完不知道做到什么程度算做到，是「正确的废话」最典型的形态。指标卡把它变成可判定的：阈值必须写成可比较的数字，不能写「良好」。",
+    "plain": "一张表，说明某个指标测什么、阈值是多少、多久复测一次。本课程每一页都有。",
+    "why": "内容正确但读完不知道做到什么程度算做到，是「正确的废话」最典型的形态。指标卡让要求可以判定，阈值必须写成可比较的数字，不能写「良好」。",
     "mechanism": "Metric Card 是一个指标的契约：定义名称、单位、分子分母、总体和切片、测量点、版本、基线、阈值、置信方法、owner、失败动作和限制。",
     "testFocus": [
       "先确认这个数字能支持哪个决策",
-      "阈值必须绑定场景而不是写成行业真理",
+      "阈值必须绑定场景，不能写成行业真理",
       "变化后重跑并保留版本桥接"
     ],
     "example": "RAG faithfulness card 要写样本切片、引用支持规则、人工校准、CI 和不通过后的回退动作。",
@@ -2301,7 +2301,7 @@ export const glossary: GlossaryEntry[] = [
         "accessed": "2026-08-14"
       }
     ],
-    "staticExplanation": "一张说明某个指标测什么、阈值是多少、多久复测一次的表。本课程每一页都有。 机制：Metric Card 是一个指标的契约：定义名称、单位、分子分母、总体和切片、测量点、版本、基线、阈值、置信方法、owner、失败动作和限制。 测试开发看什么：先确认这个数字能支持哪个决策；阈值必须绑定场景而不是写成行业真理；变化后重跑并保留版本桥接 可复用例子：RAG faithfulness card 要写样本切片、引用支持规则、人工校准、CI 和不通过后的回退动作。 常见误区：只写一个百分比；没有分母和 owner；把课程示例阈值复制到生产 延伸来源：NIST AI Risk Management Framework（https://www.nist.gov/itl/ai-risk-management-framework）；NIST AI RMF: Generative AI Profile（https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence）",
+    "staticExplanation": "一张表，说明某个指标测什么、阈值是多少、多久复测一次。本课程每一页都有。 机制：Metric Card 是一个指标的契约：定义名称、单位、分子分母、总体和切片、测量点、版本、基线、阈值、置信方法、owner、失败动作和限制。 测试开发看什么：先确认这个数字能支持哪个决策；阈值必须绑定场景，不能写成行业真理；变化后重跑并保留版本桥接 可复用例子：RAG faithfulness card 要写样本切片、引用支持规则、人工校准、CI 和不通过后的回退动作。 常见误区：只写一个百分比；没有分母和 owner；把课程示例阈值复制到生产 延伸来源：NIST AI Risk Management Framework（https://www.nist.gov/itl/ai-risk-management-framework）；NIST AI RMF: Generative AI Profile（https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence）",
     "kind": "core",
     "pages": [
       "TD-A03",
@@ -8025,7 +8025,7 @@ export const glossary: GlossaryEntry[] = [
     "term": "同意与目的",
     "kind": "page",
     "category": "逐页术语",
-    "plain": "这条记忆是基于什么授权、为什么目的写入的",
+    "plain": "这条记忆是基于什么授权、出于什么目的写入的",
     "pages": [
       "TD-X603"
     ],
@@ -8058,7 +8058,7 @@ export const glossary: GlossaryEntry[] = [
         "accessed": "2026-08-14"
       }
     ],
-    "staticExplanation": "这条记忆是基于什么授权、为什么目的写入的 机制：这是页面判断所依赖的局部概念。先把输入、处理步骤、可观察输出和失败边界拆开，再决定采用哪一种测试方法。 测试开发看什么：确认术语在本页的输入和输出；为它绑定一个可观察的断言或工件；出现冲突时保留 UNKNOWN/BLOCKED，而不是凭感觉补齐 可复用例子：打开它出现的页面，找到该词对应的案例或表格，用页面命令/模板复现一次，再记录实际结果。 常见误区：只背中文译名不看使用边界；把页面示例当通用阈值；没有把术语落到输入、Oracle 和失败动作 延伸来源：Wikipedia: Software testing（https://en.wikipedia.org/wiki/Software_testing）；NIST AI Risk Management Framework（https://www.nist.gov/itl/ai-risk-management-framework）"
+    "staticExplanation": "这条记忆是基于什么授权、出于什么目的写入的 机制：这是页面判断所依赖的局部概念。先把输入、处理步骤、可观察输出和失败边界拆开，再决定采用哪一种测试方法。 测试开发看什么：确认术语在本页的输入和输出；为它绑定一个可观察的断言或工件；出现冲突时保留 UNKNOWN/BLOCKED，而不是凭感觉补齐 可复用例子：打开它出现的页面，找到该词对应的案例或表格，用页面命令/模板复现一次，再记录实际结果。 常见误区：只背中文译名不看使用边界；把页面示例当通用阈值；没有把术语落到输入、Oracle 和失败动作 延伸来源：Wikipedia: Software testing（https://en.wikipedia.org/wiki/Software_testing）；NIST AI Risk Management Framework（https://www.nist.gov/itl/ai-risk-management-framework）"
   },
   {
     "term": "同预算",
@@ -8182,7 +8182,7 @@ export const glossary: GlossaryEntry[] = [
     "term": "脱敏通知",
     "kind": "page",
     "category": "逐页术语",
-    "plain": "对外通知中移除敏感字段；通知渠道往往是泄露的最后一公里",
+    "plain": "对外通知中移除敏感字段；通知渠道往往是敏感信息向外传递的出口",
     "pages": [
       "TD-QP04"
     ],
@@ -8215,7 +8215,7 @@ export const glossary: GlossaryEntry[] = [
         "accessed": "2026-08-14"
       }
     ],
-    "staticExplanation": "对外通知中移除敏感字段；通知渠道往往是泄露的最后一公里 机制：这是页面判断所依赖的局部概念。先把输入、处理步骤、可观察输出和失败边界拆开，再决定采用哪一种测试方法。 测试开发看什么：确认术语在本页的输入和输出；为它绑定一个可观察的断言或工件；出现冲突时保留 UNKNOWN/BLOCKED，而不是凭感觉补齐 可复用例子：打开它出现的页面，找到该词对应的案例或表格，用页面命令/模板复现一次，再记录实际结果。 常见误区：只背中文译名不看使用边界；把页面示例当通用阈值；没有把术语落到输入、Oracle 和失败动作 延伸来源：Wikipedia: Software testing（https://en.wikipedia.org/wiki/Software_testing）；NIST AI Risk Management Framework（https://www.nist.gov/itl/ai-risk-management-framework）"
+    "staticExplanation": "对外通知中移除敏感字段；通知渠道往往是敏感信息向外传递的出口 机制：这是页面判断所依赖的局部概念。先把输入、处理步骤、可观察输出和失败边界拆开，再决定采用哪一种测试方法。 测试开发看什么：确认术语在本页的输入和输出；为它绑定一个可观察的断言或工件；出现冲突时保留 UNKNOWN/BLOCKED，而不是凭感觉补齐 可复用例子：打开它出现的页面，找到该词对应的案例或表格，用页面命令/模板复现一次，再记录实际结果。 常见误区：只背中文译名不看使用边界；把页面示例当通用阈值；没有把术语落到输入、Oracle 和失败动作 延伸来源：Wikipedia: Software testing（https://en.wikipedia.org/wiki/Software_testing）；NIST AI Risk Management Framework（https://www.nist.gov/itl/ai-risk-management-framework）"
   },
   {
     "term": "外部质量状态",
@@ -11814,7 +11814,7 @@ export const glossary: GlossaryEntry[] = [
     "term": "INTERNAL-UNKNOWN",
     "kind": "page",
     "category": "逐页术语",
-    "plain": "缺组织来源时的显式状态；它不是失败，是诚实",
+    "plain": "缺组织来源时的显式状态；如实标注未知，不表示失败",
     "pages": [
       "TD-C04"
     ],
@@ -11847,7 +11847,7 @@ export const glossary: GlossaryEntry[] = [
         "accessed": "2026-08-14"
       }
     ],
-    "staticExplanation": "缺组织来源时的显式状态；它不是失败，是诚实 机制：这是页面判断所依赖的局部概念。先把输入、处理步骤、可观察输出和失败边界拆开，再决定采用哪一种测试方法。 测试开发看什么：确认术语在本页的输入和输出；为它绑定一个可观察的断言或工件；出现冲突时保留 UNKNOWN/BLOCKED，而不是凭感觉补齐 可复用例子：打开它出现的页面，找到该词对应的案例或表格，用页面命令/模板复现一次，再记录实际结果。 常见误区：只背中文译名不看使用边界；把页面示例当通用阈值；没有把术语落到输入、Oracle 和失败动作 延伸来源：Wikipedia: Software testing（https://en.wikipedia.org/wiki/Software_testing）；NIST AI Risk Management Framework（https://www.nist.gov/itl/ai-risk-management-framework）"
+    "staticExplanation": "缺组织来源时的显式状态；如实标注未知，不表示失败 机制：这是页面判断所依赖的局部概念。先把输入、处理步骤、可观察输出和失败边界拆开，再决定采用哪一种测试方法。 测试开发看什么：确认术语在本页的输入和输出；为它绑定一个可观察的断言或工件；出现冲突时保留 UNKNOWN/BLOCKED，而不是凭感觉补齐 可复用例子：打开它出现的页面，找到该词对应的案例或表格，用页面命令/模板复现一次，再记录实际结果。 常见误区：只背中文译名不看使用边界；把页面示例当通用阈值；没有把术语落到输入、Oracle 和失败动作 延伸来源：Wikipedia: Software testing（https://en.wikipedia.org/wiki/Software_testing）；NIST AI Risk Management Framework（https://www.nist.gov/itl/ai-risk-management-framework）"
   },
   {
     "term": "ITL",

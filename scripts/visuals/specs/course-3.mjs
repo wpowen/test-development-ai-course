@@ -18,7 +18,7 @@ export default [
       n('worst','最坏切片/Blocker','risk','对照预注册 blocker 界','硬红线不能由平均分折抵'),
       n('human','独立人工样本','evidence','独立于系统置信度抽样','保留复核意见与样本来源'),
       n('appeal','分歧/申诉','process','核对 override 是否生效','记录纠正结果并回流评测'),
-      n('decision','具名决定','control','先查 blocker 再接受残差','不足以排名时写证据不足'),
+      n('decision','具名决定','control','先查 blocker，再决定是否接受剩余差距','不足以排名时写证据不足'),
     ],
     edges: [e('harm','slice','依据伤害划分','control'),e('slice','groups','按组统计','data'),e('groups','worst','取最坏组','evidence'),e('slice','human','独立抽样范围','control'),e('human','appeal','复核与人机分歧','evidence'),e('worst','decision','红线约束','control'),e('appeal','decision','人工纠错效果','evidence'),e('appeal','groups','回流纠正样例','feedback')],
     ranks: [['harm','slice'],['groups','human'],['worst','appeal','decision']],
@@ -237,7 +237,7 @@ export default [
     failure: '模型与 harness 同时变化、样本未锁定或缺逐题配对时标注混杂，不归因给单一变量。',
     outcome: '交付锁定声明、协议变体、逐题配对结果、敏感度与有限归因报告。',
     boundary: '协议扰动可显示变量影响，不能单独解释机制；没有实测前不填波动幅度或模型名次。',
-    sourceRefs: [r('TD-B04','五个扰动变量怎么测、往哪个方向偏','每一行都是一次「固定模型、只改这一项」的实验。'),r('TD-B04','架构节点与交付物','单变量实验能告诉你哪个变量有影响，不能告诉你为什么'),r('TD-B04','先量出协议敏感度，再谈模型差异','harness 升级后必须重建基线，不能与旧分数直接连成曲线。')],
+    sourceRefs: [r('TD-B04','五个扰动变量怎么测、往哪个方向偏','每一行都是一次「固定模型、只改这一项」的实验。'),r('TD-B04','架构节点与交付物','它能告诉你哪个变量有影响，不能告诉你为什么'),r('TD-B04','先量出协议敏感度，再谈模型差异','harness 升级后必须重建基线，不能与旧分数直接连成曲线。')],
   }),
   spec({
     id: 'TD-B05', layout: 'evidence', title: '污染与版本审计限制榜单结论',
@@ -321,7 +321,7 @@ export default [
     failure: 'SHA 不符、作业或报告缺失、digest 不匹配或外部状态过期时禁止合并。',
     outcome: '交付 SHA 绑定规范、报告台账、确定性聚合、状态写回和保护分支验证记录。',
     boundary: '本地报告聚合不证明真实 GitLab 保护分支已生效；远端写回与实际合并约束需独立验收。',
-    sourceRefs: [r('TD-QP02','旧 SHA 的绿色 Pipeline 不能放行当前 MR','证据的 SHA 必须等于当前待发布的 SHA。'),r('TD-QP02','架构节点与交付物','报告缺失、格式异常、suite 数量对不上，一律判失败而不是跳过。'),r('TD-QP02','证据聚合必须回答的四个问题','状态带时间戳与目标 SHA，超期即失效')],
+    sourceRefs: [r('TD-QP02','旧 SHA 的绿色 Pipeline 不能放行当前 MR','证据的 SHA 必须等于当前待发布的 SHA。'),r('TD-QP02','架构节点与交付物','报告缺失、格式异常、suite 数量对不上时，一律判失败，不能跳过。'),r('TD-QP02','证据聚合必须回答的四个问题','状态带时间戳与目标 SHA，超期即失效')],
   }),
   spec({
     id: 'TD-QP03', layout: 'state', title: '临时环境从申请到回收都要有证据',
@@ -387,7 +387,7 @@ export default [
     sourceRefs: [r('TD-T25','一个可复核的 RC 必须包含的六类工件','引用的每个文件都在包内且哈希一致'),r('TD-T25','Capstone 复盘：用一条追踪链证明交付边界','最后在不改 expected 的情况下 repair 回 0。'),r('TD-T25','Capstone 复盘：用一条追踪链证明交付边界','当前最多是 PASS-FIXTURE release candidate')],
   }),
   spec({
-    id: 'TD-C01', layout: 'comparison', title: '岗位责任与现有工件对照出差距',
+    id: 'TD-C01', altTitle: '岗位责任与现有工件的对照与责任边界图', layout: 'comparison', title: '岗位责任与现有工件对照出差距',
     thesis: '用可独立复验的产出建立能力基线，把五维差距转成有日期的作品计划，再交他人复评。',
     focus: '目标责任和当前证据共同定位差距，学习时长或证书不能替代产出',
     nodes: [
@@ -548,7 +548,7 @@ export default [
     ],
     edges: [e('contract','trend','固定条件持续采样','control'),e('contract','snapshots','分窗口快照','control'),e('contract','cleanup','固定回收观察','control'),e('trend','plateau','观察到趋稳','evidence'),e('snapshots','plateau','检查有界性','evidence'),e('trend','leak','稳态持续正斜率','evidence'),e('snapshots','leak','增长对象证据','evidence'),e('cleanup','leak','回收失败线索','evidence'),e('contract','invalid','条件中途改变','risk')],
     ranks: [['contract'],['trend','snapshots','cleanup'],['plateau','leak','invalid']],
-    sections: [s('怎样设计有效窗口','control','负载按 SLO 拐点合同分数设置','热身后拟合斜率并保留区间'),s('怎样避免重启假绿','risk','不以周期重启掩盖资源累积','只重启恢复不算根因修复'),s('怎样交付复验','evidence','趋势、差分、cleanup 与停止记录','每个候选附复现和回归观测')],
+    sections: [s('怎样设计有效窗口','control','负载按合同约定的比例设置，以 SLO 拐点为基准','热身后拟合斜率并保留区间'),s('怎样避免重启假绿','risk','不以周期重启掩盖资源累积','只重启恢复不算根因修复'),s('怎样交付复验','evidence','趋势、差分、cleanup 与停止记录','每个候选附复现和回归观测')],
     failure: '观测窗口不足保持证据不足；区间跨零只能说明未测出增长，中途变更必须重跑。',
     outcome: '交付长稳趋势、快照排序、泄漏候选、停止记录与环境不变性声明。',
     boundary: '本地图示合成 slope，不宣称真实泄漏；新运行时重定 GC、缓存和斜率合同，production soak NOT_RUN。',

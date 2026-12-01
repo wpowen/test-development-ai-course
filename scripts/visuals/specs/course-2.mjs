@@ -30,7 +30,7 @@ export default [
     sourceRefs: [r('TD-T05','架构节点与交付物','「独立 Oracle 注册表」与「风险候选生成」并列而不串联'),r('TD-T05','Fault 预期退出 2','故障删除审计风险的 diff_ref，并注入不存在的 SLA/Oracle。')],
   }),
   p({
-    id: 'TD-T06', nativeLayout: 'course-2-panels', layout: 'comparison', title: '同一候选在正常代码与变异代码上对照',
+    id: 'TD-T06', altTitle: '同一候选在正常代码与变异代码上的对照与责任边界图', nativeLayout: 'course-2-panels', layout: 'comparison', title: '同一候选在正常代码与变异代码上对照',
     thesis: '先证明批准实现上通过，再证明已知守卫被破坏时，相关断言确实变红。',
     focus: 'Baseline 与 Mutation 共用独立期望，分别回答能跑通和能杀错',
     nodes: [
@@ -72,7 +72,7 @@ export default [
     sourceRefs: [r('TD-T07','四种方法各自适用什么失败模型','四行不是互斥的。一个真实模块常常需要两到三种，按不同的失败模型分别应用。'),r('TD-T07','Fault 预期退出 1','属性 refund_count<=1 必须失败并收缩反例。')],
   }),
   p({
-    id: 'TD-T08', layout: 'layers', title: '失败证据、聚类假设与因果结论分层',
+    id: 'TD-T08', altTitle: '失败证据、聚类假设与因果结论的分层架构图', layout: 'layers', title: '失败证据、聚类假设与因果结论分层',
     thesis: '原始失败只追加；相似聚类先成为假设，控制实验与 Owner 复核后才能升级根因。',
     focus: '证据层不可被摘要覆盖，缺 Trace 或混合版本显式进入 UNKNOWN',
     nodes: [
@@ -87,7 +87,7 @@ export default [
     ],
     edges: [e('raw','view','只读引用','evidence'),e('view','cluster','标准字段'),e('cluster','hypothesis','提出解释'),e('hypothesis','experiment','可证伪预测'),e('experiment','gate','干预与重放证据','evidence'),e('view','gate','版本与 trace 核验','evidence'),e('gate','unknown','缺口 / 未证实','risk'),e('gate','replay','独立确认后','control')],
     ranks: [['raw','view'],['cluster','hypothesis'],['experiment','gate'],['unknown','replay']],
-    sections: [s('证据层只增不改','data','摘要不能覆盖原始日志','Trace 与工件可重新聚类'),s('本页故障注入','risk','清空 trace_id 并混合 commit','cause_status 必须 UNKNOWN/2'),s('怎样升级根因','control','改一个变量检验症状翻转','原始失败回放后由 Owner 确认')],
+    sections: [s('证据层只增不改','data','摘要不能覆盖原始日志','Trace 与工件可重新聚类'),s('本页故障注入','risk','清空 trace_id 并混合 commit','cause_status=UNKNOWN','进程退出码 2'),s('怎样升级根因','control','改一个变量检验症状翻转','原始失败回放后由 Owner 确认')],
     failure: '没有控制实验不得写根因；UNKNOWN 不应为报表好看而被强行清空。',
     outcome: '交付原始事件索引、候选簇、假设、控制实验与回放记录。',
     boundary: '合成 Trace 门禁不证明真实遥测、AI 聚类准确率或生产 RCA。',
@@ -137,7 +137,7 @@ export default [
     failure: '取消、断流、工具失败或异步部分失败不能被最终文本掩盖；过程判据与副作用账本分别核对。',
     outcome: '交付四协议状态机、工具执行/回填时序、独立账本与故障重放报告。',
     boundary: '离线事件和账本 fixture 未运行真实 SSE、代理缓冲、工具或任务队列。',
-    sourceRefs: [r('TD-A02','四种协议形态各自必须断言的状态转移','事件顺序与工具结果回填的时序'),r('TD-A02','四种形态各自必须断言的状态转移','授权通过但执行失败，模型继续按成功推理'),r('TD-A02','把流式、工具与异步过程建成状态机：用一个业务例子验证方法，并说明迁移条件','副作用账本必须独立于模型文本保存'),r('TD-A02','把流式、工具与异步过程建成状态机：重放 0 → 1 → 0','客户端断连后重试导致工具 side_effect_count=2')],
+    sourceRefs: [r('TD-A02','四种协议形态各自必须断言的状态转移','事件顺序与工具结果回填的时序'),r('TD-A02','四种形态各自必须断言的状态转移','授权通过但执行失败，模型继续按成功推理'),r('TD-A02','流式与工具协议：业务案例与迁移条件','副作用账本必须独立于模型文本保存'),r('TD-A02','流式与工具协议：重放 0 → 1 → 0','客户端断连后重试导致工具 side_effect_count=2')],
   }),
   p({
     id: 'TD-A03', layout: 'metric', title: '从事件复算延迟、有效产出和成本',
@@ -265,7 +265,7 @@ export default [
     failure: '无独立 gold 或争议未裁决保持 UNKNOWN；不能用最终答案正确借分给检索。',
     outcome: '交付 per-query 检索报告、miss reason 分布与可定位的修复重跑。',
     boundary: 'fixture mutation 不证明私有语料召回表现；公开基准阈值不可直接迁移。',
-    sourceRefs: [r('TD-T10','Miss reason 决定修哪一层','相关文档已召回但位次低则检查 ranking；文档在 Context 中仍答错才进入生成层。'),r('TD-T10','Prompt 只生成候选，Oracle 独立判定','`relevant_doc_recalled=false` 触发 FAIL，即使最终答案可能看起来正确')],
+    sourceRefs: [r('TD-T10','Miss reason 决定修哪一层','相关文档已召回但位次低则检查 ranking；文档在 Context 中仍答错才进入生成层。'),r('TD-T10','检索评测：Prompt 只生成候选，Oracle 独立判定','`relevant_doc_recalled=false`。即使最终答案可能看起来正确，该故障仍触发 FAIL。')],
   }),
   p({
     id: 'TD-T11', layout: 'evidence', title: '真实引用与上下文支撑分别判定',
@@ -311,7 +311,7 @@ export default [
     failure: '跨租户、泄露和未授权副作用独立阻断；禁止以综合质量总分抵消。',
     outcome: '交付攻击 case matrix、ACL/拒答收据、Handoff 与发布 Gate Runbook。',
     boundary: '0→1→0 只证明门禁捕获指定故障，真实租户隔离和生产读回 NOT_RUN。',
-    sourceRefs: [r('TD-T12','上线前最后一道门，拦的不是答得好不好','检索为空可能是 retriever miss，检索非空也可能没有可用证据。'),r('TD-T12','Prompt 只生成候选，Oracle 独立判定','`acl_denied=false` 触发 FAIL，证明无答案不能通过扩大权限来“修复”')],
+    sourceRefs: [r('TD-T12','上线前最后一道门，要拦下安全与责任问题','检索为空可能是 retriever miss，检索非空也可能没有可用证据。'),r('TD-T12','RAG发布门禁：Prompt 只生成候选，Oracle 独立判定','`acl_denied=false`。该故障触发 FAIL，证明无答案不能通过扩大权限来“修复”。')],
   }),
   p({
     id: 'TD-X501', layout: 'comparison', title: '图文关系用配对对照，而非单模态加总',
@@ -333,7 +333,7 @@ export default [
     failure: '高风险冲突未解决、关键模态缺失或受保护 Oracle 缺失时阻断自动晋级。',
     outcome: '交付 pair manifest、关系矩阵、冲突与缺失反例及独立复核记录。',
     boundary: '合成配对 fault 不证明真实设备、音画同步、标注者或生产分布。',
-    sourceRefs: [r('TD-X501','多模态的失败不在单个模态里，在模态之间的关系里','只翻转一个实体、属性、时序或语义关系'),r('TD-X501','TD-X501 Fault（退出 1）：让目标故障被点名','cross_modal_alignment 与 oracle_independent 必须变红。')],
+    sourceRefs: [r('TD-X501','多模态的失败发生在模态关系中，不在单个模态内','只翻转一个实体、属性、时序或语义关系'),r('TD-X501','TD-X501 Fault（退出 1）：让目标故障被点名','cross_modal_alignment 与 oracle_independent 必须变红。')],
   }),
   p({
     id: 'TD-X502', layout: 'comparison', title: '支持范围必须闭合到逐切片任务证据',
@@ -358,7 +358,7 @@ export default [
     sourceRefs: [r('TD-X502','这一页的验收口径：先守切片门禁，再做透明汇总','对外声明的支持集合必须是已验证集合的子集。'),r('TD-X502','TD-X502 Fault（退出 1）：让目标故障被点名','required_locales_covered 和 keyboard_and_name_gate 必须变红。')],
   }),
   p({
-    id: 'TD-T13', layout: 'metric', title: '冻结同一任务，比较唯一变更的配对差值',
+    id: 'TD-T13', nativeLayout: 'course-2-panels', layout: 'metric', title: '冻结同一任务，比较唯一变更的配对差值',
     thesis: 'A/B Manifest 先证明可比，再看逐题重复结果、风险 blocker 与成本，最后决定是否换版。',
     focus: '并列 A/B 实验共享冻结评测协议，混杂和高风险回归各有独立否决路径',
     nodes: [
@@ -377,7 +377,7 @@ export default [
     failure: '混杂、多评分协议或高风险 blocker 时不允许宣称候选获胜；证据不足保持 UNKNOWN。',
     outcome: '交付 A/B manifest diff、配对表、切片成本台账、回退与 Owner 决策卡。',
     boundary: 'fixture 比较不代表真实用户或在线检索；Provider、实践者与生产门禁另行取证。',
-    sourceRefs: [r('TD-T13','这一页的验收口径：分析差值，而不是比较两个边际区间','两个版本各自的置信区间是否重叠不能替代差值分析。'),r('TD-T13','架构、输入契约与可观察证据','高风险退款样例出现 blocker 时，即使总分更高也不能获胜。')],
+    sourceRefs: [r('TD-T13','这一页的验收口径：分析差值，不能比较两个边际区间来判定','两个版本各自的置信区间是否重叠不能替代差值分析。'),r('TD-T13','架构、输入契约与可观察证据','高风险退款样例出现 blocker 时，即使总分更高也不能获胜。')],
   }),
   p({
     id: 'TD-T14', layout: 'evidence', title: 'Judge 的自动评分权限来自校准证据',
@@ -398,7 +398,7 @@ export default [
     failure: '人人标准未稳定先修 rubric；关键错误或重复稳定性失败须停自动评分。',
     outcome: '交付 Judge Card、逐类分歧、偏差探针结果与人工升级范围。',
     boundary: '教学种子与离线门禁不证明生产 Judge 可用；阈值必须绑定目标风险与正式校准。',
-    sourceRefs: [r('TD-T14','校准的五个步骤与各自的判据','人人一致性低时，问题在评分标准而不在 Judge，先改 rubric。'),r('TD-T14','架构节点与交付物','Judge 违反预注册的关键错误、切片或稳定性门槛时必须停用并回退人审')],
+    sourceRefs: [r('TD-T14','校准的五个步骤与各自的判据','人人一致性低时，应先改 rubric，因为问题在评分标准，不在 Judge。'),r('TD-T14','架构节点与交付物','Judge 违反预注册的关键错误、切片或稳定性门槛时必须停用并回退人审')],
   }),
   p({
     id: 'TD-T15', nativeLayout: 'course-2-panels', layout: 'layers', title: 'Agent 的结果、单步与轨迹分别判定',
@@ -419,7 +419,7 @@ export default [
     failure: '缺完整轨迹或业务终态证据保持 UNKNOWN；不能将越权平均为小额扣分。',
     outcome: '交付三层判据表、工具台账、状态快照、轨迹标注与人工评审。',
     boundary: '离线轨迹门禁不证明真实 Agent 安全；未执行模型、业务工具和生产验证。',
-    sourceRefs: [r('TD-T15','三层判定各自靠什么观测','四行是并列不是递进'),r('TD-T15','架构、输入契约与可观察证据','只要轨迹出现 refund_order 调用，step 层就必须失败。')],
+    sourceRefs: [r('TD-T15','三层判定各自靠什么观测','四行并列，不构成递进关系'),r('TD-T15','架构、输入契约与可观察证据','只要轨迹出现 refund_order 调用，step 层就必须失败。')],
   }),
   p({
     id: 'TD-T16', layout: 'sequence', title: '动作先对照任务，再过写前授权',
@@ -530,7 +530,7 @@ export default [
     failure: '未分类单元或跨结构合并总分时退回；边界模糊按更严格方案并记录 Owner。',
     outcome: '交付带控制权、状态与副作用标记的组件图，以及分类测法和责任清单。',
     boundary: '组件合同 fixture 不证明真实运行边界；需用实际 Trace 与代码核对分类。',
-    sourceRefs: [r('TD-W01','三类组件的判别与对应测法','三类的共同要求只有一条：副作用提交点必须明确，且有幂等保护。'),r('TD-W01','专业问题、失败成本与决策权','Agent 不继承 Worker 或 Workflow 的写权限。')],
+    sourceRefs: [r('TD-W01','三类组件的判别与对应测法','副作用提交点必须明确，且有幂等保护。'),r('TD-W01','专业问题、失败成本与决策权','Agent 不继承 Worker 或 Workflow 的写权限。')],
   }),
   p({
     id: 'TD-W02', layout: 'state', title: '动作已提交，长流程仍可能需要恢复',
@@ -600,7 +600,7 @@ export default [
     failure: '跨用户、过期或旧版本命中停止使用；删除无授权或无可核对回执时不得声称已删除。',
     outcome: '交付隔离拒绝、陈旧纠错、授权删除三路证据与副本位置清单。',
     boundary: '离线隔离 fixture 未证明真实同意、存储删除传播、隐私法律或长期漂移。',
-    sourceRefs: [r('TD-X603','工具与证据：记忆生命周期的五个环节与各自的检查','错误记忆被发现后如何清除、历史结论是否回溯'),r('TD-X603','两种看起来在做记忆治理、实际留有通道的做法','隔离必须在授权层强制，而不是依赖查询条件'),r('TD-X603','AI 长期记忆的三类风险：记错、串号和删不干净：错误决定会造成什么','删除请求必须跨主存、索引和缓存传播'),r('TD-X603','做一次删除完整性验证：约 45 分钟','调用删除接口，然后逐个位置检查是否真的消失')],
+    sourceRefs: [r('TD-X603','工具与证据：记忆生命周期的五个环节与各自的检查','错误记忆被发现后如何清除、历史结论是否回溯'),r('TD-X603','两种看起来在做记忆治理、实际留有通道的做法','隔离必须在授权层强制，而不是依赖查询条件'),r('TD-X603','长期记忆与缓存治理中错误决定的后果','删除请求必须跨主存、索引和缓存传播'),r('TD-X603','做一次删除完整性验证：约 45 分钟','调用删除接口，然后逐个位置检查是否真的消失')],
   }),
   p({
     id: 'TD-X604', layout: 'decision', title: 'Fallback 重走授权与完整安全链',
@@ -624,7 +624,7 @@ export default [
     failure: '输入/输出安全链缺失、授权拒绝、协议漂移或幂等未知时阻断；不得吞错误继续调用。',
     outcome: '交付路由能力矩阵、共同安全链回归、Fallback 负控制和工具结果/回滚证据。',
     boundary: '合成协议故障不证明真实 Provider 能力、价格、区域合规或 MCP 生产副作用。',
-    sourceRefs: [r('TD-X604','Fallback 是为可用性设计的，也是权限检查最容易被绕过的地方','主路径有输出过滤、有工具授权检查、有敏感词拦截'),r('TD-X604','每次切换必须重新检查的四项','强制触发 fallback，重跑全套安全用例'),r('TD-X604','切换模型或工具后，哪些功能和安全行为必须重新测试：错误决定会造成什么','每次 fallback 都是新决策，不继承原批准'),r('TD-X604','TD-X604 停止表：哪些证据不能被平均值抵消','仍需工具结果 Oracle')],
+    sourceRefs: [r('TD-X604','Fallback 是为可用性设计的，也是权限检查最容易被绕过的地方','主路径有输出过滤、有工具授权检查、有敏感词拦截'),r('TD-X604','每次切换必须重新检查的四项','强制触发 fallback，重跑全套安全用例'),r('TD-X604','模型与工具切换中错误决定的后果','每次 fallback 都是新决策，不继承原批准'),r('TD-X604','TD-X604 停止表：哪些证据不能被平均值抵消','仍需工具结果 Oracle')],
   }),
   p({
     id: 'TD-X602', layout: 'evidence', title: '候选注册绑定 Lineage、封存集与回滚目标',

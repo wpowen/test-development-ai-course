@@ -102,7 +102,7 @@ export const references: Record<string, ReferenceEntry> = {
     reuse: "quote-with-share-alike",
     reuseNote: "MPL-2.0：弱著佐权，可短引并署名，不整段搬入本仓库",
     lastPushedAt: "2026-08-13T13:51:56Z",
-    whatItProves: "一组可自动判定的无障碍规则（对比度、名称缺失、ARIA 误用、结构层级），并区分 violations / incomplete / passes 三类结果。incomplete 这一类是它诚实的地方：明确标出机器判不了、需要人工看的项。",
+    whatItProves: "一组可自动判定的无障碍规则（对比度、名称缺失、ARIA 误用、结构层级），并区分 violations / incomplete / passes 三类结果。incomplete 明确标出机器判不了、需要人工看的项。",
     whatItDoesNotProve: "自动化规则只覆盖 WCAG 中可机器判定的一部分，键盘陷阱、焦点顺序合理性、屏幕阅读器实际朗读效果多数落在自动化之外。零 violations 不等于无障碍合规。",
   },
   "R-BEIR": {
@@ -238,7 +238,7 @@ export const references: Record<string, ReferenceEntry> = {
     reuse: "code-quotable",
     reuseNote: "Apache-2.0：宽松许可，可整段引用源码并保留出处与版本锚点",
     lastPushedAt: "2026-08-13T14:05:01Z",
-    whatItProves: "从数据库事务日志捕获行级变更并投递为事件，使「数据到底改了什么」可被独立于应用代码地观测。迁移对账与副作用取证都可以据此建立独立查询路径。",
+    whatItProves: "从数据库事务日志捕获行级变更并投递为事件，使「数据到底改了什么」可以独立于应用代码观测。迁移对账与副作用取证都可以据此建立独立查询路径。",
     whatItDoesNotProve: "CDC 是至少一次投递，事件可能重复与乱序。把 CDC 流直接当成对账真值而不做去重与排序，会得到错误结论。",
   },
   "R-DEEPEVAL": {
@@ -255,7 +255,7 @@ export const references: Record<string, ReferenceEntry> = {
     reuse: "code-quotable",
     reuseNote: "Apache-2.0：宽松许可，可整段引用源码并保留出处与版本锚点",
     lastPushedAt: "2026-08-13T08:53:41Z",
-    whatItProves: "LLM 评测可以直接寄生在 pytest 生态里：用例、fixture、参数化、CI 集成全部复用既有工程习惯，降低把评测接进流水线的成本。",
+    whatItProves: "LLM 评测可以直接接入 pytest 生态：用例、fixture、参数化、CI 集成全部复用既有工程习惯，降低把评测接进流水线的成本。",
     whatItDoesNotProve: "指标默认阈值是框架给的示例值，不是你业务的验收线。",
   },
   "R-DORA": {
@@ -374,7 +374,7 @@ export const references: Record<string, ReferenceEntry> = {
     reuse: "code-quotable",
     reuseNote: "MIT：宽松许可，可整段引用源码并保留出处与版本锚点",
     lastPushedAt: "2026-05-17T15:53:30Z",
-    whatItProves: "自然语言需求可以被约束成 Given/When/Then 这种有固定槽位的结构，从而变成程序可消费的对象。真正的价值不在语法，在于填槽时会暴露出「前置条件没说清」「预期结果其实没定义」这些原文里藏着的空洞。",
+    whatItProves: "Given/When/Then 为自然语言需求提供固定槽位，使程序能够读取。填写这些槽位时，还能发现原文没有说清的前置条件和预期结果；只有语法正确并不足以补齐这些缺口。",
     whatItDoesNotProve: "格式正确不等于规则正确。写成 Gherkin 的错误需求仍然是错误需求，权威裁决这一步无法被格式替代。",
   },
   "R-GOOGLE-SRE-SLO": {
@@ -409,7 +409,7 @@ export const references: Record<string, ReferenceEntry> = {
     reuseNote: "Apache-2.0：宽松许可，可整段引用源码并保留出处与版本锚点",
     lastPushedAt: "2026-08-13T14:45:30Z",
     whatItProves: "数据可以像代码一样被断言：非空、唯一、取值域、分布、跨表一致性都能写成可版本化、可在流水线中执行的 expectation，并产出可读的验证结果。",
-    whatItDoesNotProve: "expectation 是你写的假设。数据漂移到一个你没想到的形态时，全绿只说明你没问那个问题。",
+    whatItDoesNotProve: "expectation 是你写的假设。数据漂移到一个你没想到的形态时，全部检查通过只说明这些断言没有覆盖这种形态。",
   },
   "R-HELM": {
     id: "R-HELM",
@@ -494,7 +494,7 @@ export const references: Record<string, ReferenceEntry> = {
     reuseNote: "MIT：宽松许可，可整段引用源码并保留出处与版本锚点",
     lastPushedAt: "2026-08-13T21:12:36Z",
     whatItProves: "评测可以拆成三个独立可替换的部件：dataset 定义问什么、solver 定义怎么问、scorer 定义怎么判。三者分离之后，换模型不用改判据，改判据不用改数据集——这是把一次性评测脚本变成可回归资产的结构条件。",
-    whatItDoesNotProve: "框架不提供判据。scorer 写得对不对、数据集有没有覆盖你的风险切片，框架一概不管，全绿只说明流程跑通了。",
+    whatItDoesNotProve: "框架不提供判据。scorer 写得对不对、数据集有没有覆盖你的风险切片，框架都不负责判断，全绿只说明流程跑通了。",
   },
   "R-ISO-29119": {
     id: "R-ISO-29119",
@@ -528,7 +528,7 @@ export const references: Record<string, ReferenceEntry> = {
     reuseNote: "MIT：宽松许可，可整段引用源码并保留出处与版本锚点",
     lastPushedAt: "2026-08-10T18:39:11Z",
     whatItProves: "结构层断言可以脱离具体框架独立运行，包括在 LLM 结构化输出上——这是传统 Schema 校验能力迁移到 AI 系统时最直接的一条通路。",
-    whatItDoesNotProve: "校验通过只说明形状对。LLM 返回一个字段齐全、类型正确但内容编造的 JSON，Schema 校验会放行。",
+    whatItDoesNotProve: "校验通过只说明结构正确。LLM 返回一个字段齐全、类型正确但内容编造的 JSON，Schema 校验会放行。",
   },
   "R-K6": {
     id: "R-K6",
@@ -612,7 +612,7 @@ export const references: Record<string, ReferenceEntry> = {
     reuse: "code-quotable",
     reuseNote: "MIT：宽松许可，可整段引用源码并保留出处与版本锚点",
     lastPushedAt: "2026-08-13T18:07:47Z",
-    whatItProves: "RAG 不是一个整体，是切分 → 嵌入 → 索引 → 召回 → 重排 → 组装上下文这条可逐段替换的管线。理解这条管线才知道一次失败该在哪一段查。",
+    whatItProves: "RAG 可以拆成切分 → 嵌入 → 索引 → 召回 → 重排 → 组装上下文，每一段都可以单独替换。按这些环节检查，才能定位一次失败发生在哪里。",
     whatItDoesNotProve: "框架提供组件，不提供语料治理。切分策略与元数据设计仍是决定检索质量的主要因素，且高度依赖你的文档形态。",
   },
   "R-LLM-GUARD": {
@@ -1122,7 +1122,7 @@ export const references: Record<string, ReferenceEntry> = {
     reuse: "code-quotable",
     reuseNote: "Apache-2.0：宽松许可，可整段引用源码并保留出处与版本锚点",
     lastPushedAt: "2026-07-08T06:46:06Z",
-    whatItProves: "熔断器的状态机（CLOSED / OPEN / HALF_OPEN）、滑动窗口统计、以及重试与熔断组合时的相互作用。它把「降级」从口号变成有明确状态与阈值的可测对象。",
+    whatItProves: "熔断器的状态机（CLOSED / OPEN / HALF_OPEN）、滑动窗口统计、以及重试与熔断组合时的相互作用。它使「降级」有了明确的状态与阈值，可以据此测试。",
     whatItDoesNotProve: "配置了熔断不等于降级路径正确。熔断打开后返回什么、业务是否可接受，必须单独验证。",
   },
   "R-RFC9110": {
@@ -1157,7 +1157,7 @@ export const references: Record<string, ReferenceEntry> = {
     reuseNote: "MIT：宽松许可，可整段引用源码并保留出处与版本锚点",
     lastPushedAt: "2026-08-14T04:25:06Z",
     whatItProves: "把 OpenAPI 里声明的类型、枚举、边界当成属性，自动生成大量合法与非法请求，检出「实现与自己声明的契约不一致」这一类缺陷——例如声明 int32 实际接受任意长度、声明 required 实际可省略、声明 404 实际返回 500。",
-    whatItDoesNotProve: "它的判据全部来自 Schema，因此对「格式合法但业务错误」完全无能为力。金额为负、状态非法转换、退款超过实付都能通过它的全部检查。把 Schemathesis 全绿当成接口测试完成，正是本模块反复拆解的那个陷阱。",
+    whatItDoesNotProve: "它的判据全部来自 Schema，因此对「格式合法但业务错误」完全无法识别。金额为负、状态非法转换、退款超过实付都能通过它的全部检查。把 Schemathesis 全绿当成接口测试完成，会漏掉这些业务错误。",
   },
   "R-SEMGREP": {
     id: "R-SEMGREP",
@@ -1275,7 +1275,7 @@ export const references: Record<string, ReferenceEntry> = {
     reuse: "code-quotable",
     reuseNote: "Apache-2.0：宽松许可，可整段引用源码并保留出处与版本锚点",
     lastPushedAt: "2026-07-31T08:45:21Z",
-    whatItProves: "副作用断言需要一个可复位的真实数据库或消息队列。Testcontainers 让「调完接口直接查库」成为可在 CI 里稳定重复的动作，而不是只能在共享测试环境上手工做一次。",
+    whatItProves: "副作用断言需要一个可复位的真实数据库或消息队列。Testcontainers 支持在 CI 中稳定重复「调完接口直接查库」这项检查，使它不再局限于共享测试环境中的单次手工执行。",
     whatItDoesNotProve: "容器里的数据库不等于生产数据库。版本、扩展、参数、数据量与并发都不同，性能与锁行为结论不能外推。",
   },
   "R-TGI": {
