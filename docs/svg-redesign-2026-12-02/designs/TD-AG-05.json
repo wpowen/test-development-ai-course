@@ -1,0 +1,65 @@
+{
+  "id": "TD-AG-05",
+  "title": "五次运行按任务计数",
+  "question": "同一任务跑 5 次、成功 4 次，pass@5 和 pass^5 各怎样计数？",
+  "inference": "对同一批任务，至少一次成功就计入 pass@5，五次都成功才计入 pass^5。区间估计以任务为聚类单位。",
+  "family": "compare",
+  "layout": {
+    "columns": [
+      "pass@5",
+      "pass^5"
+    ],
+    "rows": [
+      [
+        "5 次全成功",
+        "分子 +1",
+        "分子 +1"
+      ],
+      [
+        "4 次成功、1 次失败",
+        "分子 +1",
+        "分子 +0"
+      ],
+      [
+        "5 次全失败",
+        "分子 +0",
+        "分子 +0"
+      ],
+      [
+        "共同分母",
+        "该批任务数 n",
+        "该批任务数 n"
+      ]
+    ]
+  },
+  "why": "旧图把两个计数定义放在独立卡片上，下接区间和时长门禁。对照表把同一任务的成败次数与两个分子的变化对齐，沿用合成台账中的四次成功、一次失败作为例子。",
+  "note": "合成计数示意。保留全部运行，逐时长桶报告任务数和区间。样本不足即证据不足。",
+  "color": "blue",
+  "citations": [
+    {
+      "unit": "TD-AG-05",
+      "locator": "body.blocks[15].table.rows[0][1]",
+      "quote": "k 次采样中至少一次成功的比例"
+    },
+    {
+      "unit": "TD-AG-05",
+      "locator": "body.blocks[15].table.rows[1][1]",
+      "quote": "k 次采样全部成功的比例"
+    },
+    {
+      "unit": "TD-AG-05",
+      "locator": "body.blocks[18].table.rows[0][2]",
+      "quote": "先按任务聚合成 0/1，再对 15 做区间估计"
+    },
+    {
+      "unit": "TD-AG-05",
+      "locator": "body.blocks[8].body[1]",
+      "quote": "若长任务样本太少，结论为 EVIDENCE-INSUFFICIENT"
+    },
+    {
+      "unit": "TD-AG-05",
+      "locator": "body.blocks[10].body[0]",
+      "quote": "4/5 的 pass@1 与 0/1 的 pass^5 差异"
+    }
+  ]
+}

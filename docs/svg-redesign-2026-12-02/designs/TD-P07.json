@@ -1,0 +1,65 @@
+{
+  "id": "TD-P07",
+  "title": "先补证，再给失败归因",
+  "question": "同一条取消用例变红，什么时候应报产品缺陷，什么时候只够记录阻断或未知？",
+  "inference": "Run Manifest 固定版本与选择，原始 expected、actual 和 Trace 界定事实。能定位哪个责任面才行动；关键证据缺失时保留 UNKNOWN，首败仍随重试回执保存。",
+  "family": "decision",
+  "layout": {
+    "root": [
+      "这次取消用例为何变红？",
+      "先核构建与选择，再查 Oracle、actual、环境与依赖"
+    ],
+    "branches": [
+      [
+        "同次 Trace 与依赖已核实；SHIPPED 应拒却返回 202",
+        "PRODUCT_FAIL｜留证并建缺陷",
+        "risk"
+      ],
+      [
+        "查明测试数据未建好",
+        "TEST_FAIL｜修夹具",
+        "risk"
+      ],
+      [
+        "确认测试服务未启动",
+        "ENV_BLOCKED｜恢复环境",
+        "risk"
+      ],
+      [
+        "依赖证据支持网关阻断",
+        "DEPENDENCY_BLOCKED｜恢复依赖后复测",
+        "risk"
+      ],
+      [
+        "关键事实缺失，尚无法归因",
+        "UNKNOWN｜补证后再判",
+        "neutral"
+      ]
+    ]
+  },
+  "why": "分支卡用可核查条件绑定分类与下一动作，读者可区分已知的依赖阻断和仍无法归因的网关超时。旧图把环境与依赖合成同一出口，读者无法按证据分别处置。",
+  "note": "教学分类。关键条件无法证实时先补证；重试通过也保留首败。",
+  "color": "rust",
+  "citations": [
+    {
+      "unit": "TD-P07",
+      "locator": "body.blocks[6].body[0]",
+      "quote": "至少区分 PRODUCT_FAIL、TEST_FAIL、ENV_BLOCKED、DEPENDENCY_BLOCKED、UNKNOWN。"
+    },
+    {
+      "unit": "TD-P07",
+      "locator": "body.blocks[13].body[3]",
+      "quote": "诊断顺序是版本/选择、Oracle/actual、环境依赖、产品行为。"
+    },
+    {
+      "unit": "TD-P07",
+      "locator": "body.blocks[13].body[1]",
+      "quote": "也必须保留首败"
+    },
+    {
+      "unit": "TD-P07",
+      "locator": "body.blocks[13].body[0]",
+      "quote": "只有同时保存 expected、actual、trace 和依赖状态，才有资格判断 PRODUCT_FAIL。"
+    }
+  ]
+}

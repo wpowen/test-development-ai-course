@@ -1,0 +1,61 @@
+{
+  "id": "TD-T20",
+  "title": "CI 检查的触发与阻断",
+  "question": "退款高风险切片已失败，为什么 CI 存了报告却仍能合并？",
+  "inference": "按触发时机分配检查。每层归档本版证据并返回退出码，业务 blocker 和检查异常都要让对应阶段失败。发布由人核对四层结果。",
+  "family": "timeline",
+  "layout": {
+    "axis": "各层触发时机",
+    "stops": [
+      [
+        "每次提交",
+        "L0 · 确定性检查",
+        "Schema、权限、格式",
+        "neutral"
+      ],
+      [
+        "合并前",
+        "L1 · 高风险 Smoke",
+        "退款 blocker 命中时保留报告，检查非零退出",
+        "neutral"
+      ],
+      [
+        "夜间触发",
+        "L2 · 回归",
+        "扩大切片，留语义评测报告",
+        "neutral"
+      ],
+      [
+        "发布候选",
+        "L3 · 封存验收",
+        "Manifest、Holdout 与性能",
+        "neutral"
+      ],
+      [
+        "必检通过后",
+        "具名发布判断",
+        "核对当前版本的四层证据",
+        "good"
+      ]
+    ]
+  },
+  "why": "以触发频率标出快测、夜间回归和封存验收的位置，统一出口说明何时阻断。旧 SVG 让四层经编号边汇入 Artifact/退出码，触发位置需要同时读分支和卡片。",
+  "note": "业务 blocker 和必检故障都要留报告并返回非零。对应的合并或晋级暂停。夜间回归按独立日程触发。",
+  "citations": [
+    {
+      "unit": "TD-T20",
+      "locator": "body.blocks[8].body[0]",
+      "quote": "nightly 扩大切片和重复运行；release candidate 锁定完整版本 Manifest、Holdout、性能与人工审批。"
+    },
+    {
+      "unit": "TD-T20",
+      "locator": "body.blocks[4].body[1]",
+      "quote": "技术关键是非零退出码，CI 只能据此阻断。"
+    },
+    {
+      "unit": "TD-T20",
+      "locator": "body.blocks[2].body[3]",
+      "quote": "检查本身出错（评测服务不可用、超时、配置缺失）时必须判为失败"
+    }
+  ]
+}

@@ -1,133 +1,55 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="2308" viewBox="0 0 1600 2308" role="img" aria-labelledby="title desc" data-redraw-version="2">
-<title id="title">污染与版本审计限制榜单结论</title><desc id="desc">版本兼容、暴露审计、封存泄露信号和配对区间共同决定分数是否可比。 审计未检出重复不等于排除间接泄漏 未检出逐字或近重复不能证明没有污染；训练语料和间接泄漏不可见时保持未知。</desc><metadata data-source-ref="docs/svg-redesign-2026-10-26/body-sources/course-3.json#TD-B05 / 三种污染形态的可检出程度差了两个量级;docs/svg-redesign-2026-10-26/body-sources/course-3.json#TD-B05 / 架构节点与交付物;docs/svg-redesign-2026-10-26/body-sources/course-3.json#TD-B05 / 隐藏测试集挡得住过拟合，挡不住训练污染">{&quot;version&quot;:&quot;2.0.0&quot;,&quot;id&quot;:&quot;TD-B05&quot;,&quot;pageIds&quot;:[&quot;TD-B05&quot;],&quot;primaryPageIds&quot;:[&quot;TD-B05&quot;],&quot;layout&quot;:&quot;evidence&quot;,&quot;sourceRefs&quot;:[{&quot;path&quot;:&quot;docs/svg-redesign-2026-10-26/body-sources/course-3.json&quot;,&quot;locator&quot;:&quot;TD-B05 / 三种污染形态的可检出程度差了两个量级&quot;,&quot;quote&quot;:&quot;四行里没有一行能给出「已排除污染」的结论。&quot;},{&quot;path&quot;:&quot;docs/svg-redesign-2026-10-26/body-sources/course-3.json&quot;,&quot;locator&quot;:&quot;TD-B05 / 架构节点与交付物&quot;,&quot;quote&quot;:&quot;把每个分数标注为可比 / 有限可比 / 不可比&quot;},{&quot;path&quot;:&quot;docs/svg-redesign-2026-10-26/body-sources/course-3.json&quot;,&quot;locator&quot;:&quot;TD-B05 / 隐藏测试集挡得住过拟合，挡不住训练污染&quot;,&quot;quote&quot;:&quot;如果这些题目本来就在模型的预训练语料里出现过，隐藏与否都不影响模型已经见过它们这个事实。&quot;}],&quot;supplementalSources&quot;:[],&quot;nodes&quot;:[{&quot;id&quot;:&quot;candidate&quot;,&quot;title&quot;:&quot;Candidate Results&quot;},{&quot;id&quot;:&quot;compatibility&quot;,&quot;title&quot;:&quot;Version Compatibility&quot;},{&quot;id&quot;:&quot;exposure&quot;,&quot;title&quot;:&quot;Duplicate/Exposure Audit&quot;},{&quot;id&quot;:&quot;canary&quot;,&quot;title&quot;:&quot;Sealed Canary&quot;},{&quot;id&quot;:&quot;uncertainty&quot;,&quot;title&quot;:&quot;Paired Uncertainty&quot;},{&quot;id&quot;:&quot;classify&quot;,&quot;title&quot;:&quot;可信度分类&quot;},{&quot;id&quot;:&quot;owner&quot;,&quot;title&quot;:&quot;Rebaseline/Owner&quot;}],&quot;edges&quot;:[{&quot;from&quot;:&quot;candidate&quot;,&quot;to&quot;:&quot;compatibility&quot;,&quot;label&quot;:&quot;版本元数据&quot;,&quot;kind&quot;:&quot;data&quot;},{&quot;from&quot;:&quot;candidate&quot;,&quot;to&quot;:&quot;exposure&quot;,&quot;label&quot;:&quot;样本与暴露记录&quot;,&quot;kind&quot;:&quot;data&quot;},{&quot;from&quot;:&quot;candidate&quot;,&quot;to&quot;:&quot;canary&quot;,&quot;label&quot;:&quot;封存审计输入&quot;,&quot;kind&quot;:&quot;data&quot;},{&quot;from&quot;:&quot;candidate&quot;,&quot;to&quot;:&quot;uncertainty&quot;,&quot;label&quot;:&quot;逐题候选结果&quot;,&quot;kind&quot;:&quot;data&quot;},{&quot;from&quot;:&quot;compatibility&quot;,&quot;to&quot;:&quot;classify&quot;,&quot;label&quot;:&quot;历史可比性&quot;,&quot;kind&quot;:&quot;control&quot;},{&quot;from&quot;:&quot;exposure&quot;,&quot;to&quot;:&quot;classify&quot;,&quot;label&quot;:&quot;污染与未知项&quot;,&quot;kind&quot;:&quot;evidence&quot;},{&quot;from&quot;:&quot;canary&quot;,&quot;to&quot;:&quot;classify&quot;,&quot;label&quot;:&quot;泄露信号&quot;,&quot;kind&quot;:&quot;evidence&quot;},{&quot;from&quot;:&quot;uncertainty&quot;,&quot;to&quot;:&quot;classify&quot;,&quot;label&quot;:&quot;不确定性&quot;,&quot;kind&quot;:&quot;evidence&quot;},{&quot;from&quot;:&quot;classify&quot;,&quot;to&quot;:&quot;owner&quot;,&quot;label&quot;:&quot;分类与缺口&quot;,&quot;kind&quot;:&quot;control&quot;}]}</metadata>
-<style>text{font-family:'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',system-ui,sans-serif}.mono{font-family:'SFMono-Regular',Consolas,monospace;letter-spacing:.25px}</style><defs><marker id="arr-data" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#215cbb"/></marker><marker id="arr-control" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#945c0b"/></marker><marker id="arr-evidence" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#7045a4"/></marker><marker id="arr-feedback" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#087b76"/></marker><marker id="arr-risk" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#ad3e4c"/></marker></defs>
-<rect width="1600" height="2308" fill="#f4f7fb"/><rect width="10" height="174" fill="#215cbb"/>
-<text x="64" y="53" font-size="18" fill="#215cbb" font-weight="750" class="mono">QUALITY ENGINEERING  /  TD-B05</text>
-<text x="64" y="112" font-size="40" fill="#172b45" font-weight="750" >污染与版本审计限制榜单结论</text>
-<text x="64" y="170" font-size="24" fill="#50647c" font-weight="450" >版本兼容、暴露审计、封存泄露信号和配对区间共同决定分数是否可比。</text>
-<g id="system-graph-TD-B05" data-region="64,234,1472,1470">
-<rect x="64" y="234" width="1472" height="1470" rx="14" fill="#fff" stroke="#d9e2ed" />
-<g transform="translate(0 234)" data-graph-scale="1">
-<text x="88" y="43" font-size="20" fill="#215cbb" font-weight="800" class="mono">A</text>
-<text x="122" y="43" font-size="25" fill="#172b45" font-weight="700" >审计未检出重复不等于排除间接泄漏</text>
-<path class="edge edge-data" d="M800 310 L800 360 L248 360 L248 440" fill="none" stroke="#215cbb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-data)" data-from="candidate" data-to="compatibility" data-edge-id="TD-B05-e0"/>
-<path class="edge edge-data" d="M800 310 L800 360 L616 360 L616 440" fill="none" stroke="#215cbb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-data)" data-from="candidate" data-to="exposure" data-edge-id="TD-B05-e1"/>
-<path class="edge edge-data" d="M800 310 L800 360 L984 360 L984 440" fill="none" stroke="#215cbb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-data)" data-from="candidate" data-to="canary" data-edge-id="TD-B05-e2"/>
-<path class="edge edge-data" d="M800 310 L800 360 L1352 360 L1352 440" fill="none" stroke="#215cbb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-data)" data-from="candidate" data-to="uncertainty" data-edge-id="TD-B05-e3"/>
-<path class="edge edge-control" d="M248 710 L248 910 L620 910 L620 980" fill="none" stroke="#945c0b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#arr-control)" data-from="compatibility" data-to="classify" data-edge-id="TD-B05-e4"/>
-<path class="edge edge-evidence" d="M616 710 L616 820 L740 820 L740 980" fill="none" stroke="#7045a4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-evidence)" data-from="exposure" data-to="classify" data-edge-id="TD-B05-e5"/>
-<path class="edge edge-evidence" d="M984 710 L984 820 L860 820 L860 980" fill="none" stroke="#7045a4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-evidence)" data-from="canary" data-to="classify" data-edge-id="TD-B05-e6"/>
-<path class="edge edge-evidence" d="M1352 710 L1352 910 L980 910 L980 980" fill="none" stroke="#7045a4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-evidence)" data-from="uncertainty" data-to="classify" data-edge-id="TD-B05-e7"/>
-<path class="edge edge-control" d="M800 1170 L800 1250" fill="none" stroke="#945c0b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#arr-control)" data-from="classify" data-to="owner" data-edge-id="TD-B05-e8"/>
-<g id="node-TD-B05-candidate" class="node node-input" data-region="560,130,480,180">
-<rect x="560" y="130" width="480" height="180" rx="14" fill="#edf3ff" stroke="none" />
-<text x="582" y="170" font-size="26" fill="#215cbb" font-weight="700" >Candidate Results</text>
-<text x="582" y="221" font-size="23" fill="#172b45" font-weight="450" >收集分数与完整实验元数据</text>
-<text x="582" y="255" font-size="23" fill="#172b45" font-weight="450" >保留数据和模型时间边界</text>
-</g>
-<g id="node-TD-B05-compatibility" class="node node-control" data-region="96,450,304,260">
-<rect x="96" y="450" width="304" height="260" rx="14" fill="#fff5e5" stroke="none" />
-<text x="118" y="490" font-size="26" fill="#945c0b" font-weight="700" >Version</text>
-<text x="118" y="526" font-size="26" fill="#945c0b" font-weight="700" >Compatibility</text>
-<text x="118" y="577" font-size="23" fill="#172b45" font-weight="450" >检查数据与评分协议</text>
-<text x="118" y="611" font-size="23" fill="#172b45" font-weight="450" >版本</text>
-<text x="118" y="645" font-size="23" fill="#172b45" font-weight="450" >判断是否能接续历史</text>
-<text x="118" y="679" font-size="23" fill="#172b45" font-weight="450" >比较</text>
-</g>
-<g id="node-TD-B05-exposure" class="node node-risk" data-region="464,450,304,260">
-<rect x="464" y="450" width="304" height="260" rx="14" fill="#fff0f0" stroke="none" />
-<text x="486" y="490" font-size="26" fill="#ad3e4c" font-weight="700" >Duplicate/</text>
-<text x="486" y="526" font-size="26" fill="#ad3e4c" font-weight="700" >Exposure Audit</text>
-<text x="486" y="577" font-size="23" fill="#172b45" font-weight="450" >哈希、近重复与人工</text>
-<text x="486" y="611" font-size="23" fill="#172b45" font-weight="450" >抽检</text>
-<text x="486" y="645" font-size="23" fill="#172b45" font-weight="450" >间接泄漏保留未知</text>
-</g>
-<g id="node-TD-B05-canary" class="node node-evidence" data-region="832,450,304,260">
-<rect x="832" y="450" width="304" height="260" rx="14" fill="#f4effb" stroke="none" />
-<text x="854" y="490" font-size="26" fill="#7045a4" font-weight="700" >Sealed Canary</text>
-<text x="854" y="541" font-size="23" fill="#172b45" font-weight="450" >检查封存特征样本是否</text>
-<text x="854" y="575" font-size="23" fill="#172b45" font-weight="450" >外泄</text>
-<text x="854" y="609" font-size="23" fill="#172b45" font-weight="450" >发现泄露保留访问记录</text>
-</g>
-<g id="node-TD-B05-uncertainty" class="node node-process" data-region="1200,450,304,260">
-<rect x="1200" y="450" width="304" height="260" rx="14" fill="#eff4fa" stroke="none" />
-<text x="1222" y="490" font-size="26" fill="#344f70" font-weight="700" >Paired Uncertainty</text>
-<text x="1222" y="541" font-size="23" fill="#172b45" font-weight="450" >按匹配任务估计配对</text>
-<text x="1222" y="575" font-size="23" fill="#172b45" font-weight="450" >差值</text>
-<text x="1222" y="609" font-size="23" fill="#172b45" font-weight="450" >报告区间与样本不足</text>
-</g>
-<g id="node-TD-B05-classify" class="node node-control" data-region="560,990,480,180">
-<rect x="560" y="990" width="480" height="180" rx="14" fill="#fff5e5" stroke="none" />
-<text x="582" y="1030" font-size="26" fill="#945c0b" font-weight="700" >可信度分类</text>
-<text x="582" y="1081" font-size="23" fill="#172b45" font-weight="450" >可比、有限可比、不可比</text>
-<text x="582" y="1115" font-size="23" fill="#172b45" font-weight="450" >每个分类绑定审计缺口</text>
-</g>
-<g id="node-TD-B05-owner" class="node node-evidence" data-region="560,1260,480,180">
-<rect x="560" y="1260" width="480" height="180" rx="14" fill="#f4effb" stroke="none" />
-<text x="582" y="1300" font-size="26" fill="#7045a4" font-weight="700" >Rebaseline/Owner</text>
-<text x="582" y="1351" font-size="23" fill="#172b45" font-weight="450" >具名决定是否重建基线</text>
-<text x="582" y="1385" font-size="23" fill="#172b45" font-weight="450" >不得将不兼容分数连线</text>
-</g>
-<rect x="183.4" y="386" width="129.2" height="35" rx="5" fill="#fff" stroke="none" />
-<text x="248" y="410" font-size="21" fill="#215cbb" font-weight="600" text-anchor="middle" class="edge-label">版本元数据</text>
-<rect x="529.56" y="386" width="172.88" height="35" rx="5" fill="#fff" stroke="none" />
-<text x="616" y="410" font-size="21" fill="#215cbb" font-weight="600" text-anchor="middle" class="edge-label">样本与暴露记录</text>
-<rect x="908.48" y="386" width="151.04" height="35" rx="5" fill="#fff" stroke="none" />
-<text x="984" y="410" font-size="21" fill="#215cbb" font-weight="600" text-anchor="middle" class="edge-label">封存审计输入</text>
-<rect x="1276.48" y="386" width="151.04" height="35" rx="5" fill="#fff" stroke="none" />
-<text x="1352" y="410" font-size="21" fill="#215cbb" font-weight="600" text-anchor="middle" class="edge-label">逐题候选结果</text>
-<rect x="355.4" y="865" width="129.2" height="35" rx="5" fill="#fff" stroke="none" />
-<text x="420" y="889" font-size="21" fill="#945c0b" font-weight="600" text-anchor="middle" class="edge-label">历史可比性</text>
-<rect x="554.48" y="765" width="151.04" height="35" rx="5" fill="#fff" stroke="none" />
-<text x="630" y="789" font-size="21" fill="#7045a4" font-weight="600" text-anchor="middle" class="edge-label">污染与未知项</text>
-<rect x="916.32" y="765" width="107.36" height="35" rx="5" fill="#fff" stroke="none" />
-<text x="970" y="789" font-size="21" fill="#7045a4" font-weight="600" text-anchor="middle" class="edge-label">泄露信号</text>
-<rect x="1126.32" y="865" width="107.36" height="35" rx="5" fill="#fff" stroke="none" />
-<text x="1180" y="889" font-size="21" fill="#7045a4" font-weight="600" text-anchor="middle" class="edge-label">不确定性</text>
-<rect x="735.4" y="1196" width="129.2" height="35" rx="5" fill="#fff" stroke="none" />
-<text x="800" y="1220" font-size="21" fill="#945c0b" font-weight="600" text-anchor="middle" class="edge-label">分类与缺口</text>
-</g>
-</g>
-<text x="64" y="1758" font-size="21" fill="#215cbb" font-weight="800" class="mono">B</text>
-<text x="98" y="1758" font-size="27" fill="#172b45" font-weight="700" >把图中的关系落到可执行检查</text>
-<g id="detail-0" data-region="64,1788,470,174">
-<rect x="64" y="1788" width="470" height="174" rx="14" fill="#fff" stroke="#d9e2ed" />
-<rect x="84" y="1810" width="7" height="30" rx="3" fill="#ad3e4c" stroke="none" />
-<text x="106" y="1835" font-size="25" fill="#ad3e4c" font-weight="700" >怎样分层查污染</text>
-<text x="88" y="1890" font-size="23" fill="#172b45" font-weight="450" >逐字哈希、近重复加人工抽检</text>
-<text x="88" y="1925" font-size="23" fill="#172b45" font-weight="450" >语料不可见和间接泄漏写未知</text>
-</g>
-<g id="detail-1" data-region="565,1788,470,174">
-<rect x="565" y="1788" width="470" height="174" rx="14" fill="#fff" stroke="#d9e2ed" />
-<rect x="585" y="1810" width="7" height="30" rx="3" fill="#945c0b" stroke="none" />
-<text x="607" y="1835" font-size="25" fill="#945c0b" font-weight="700" >怎样保护跨版本比较</text>
-<text x="589" y="1890" font-size="23" fill="#172b45" font-weight="450" >核对 dataset 与评分协议兼容</text>
-<text x="589" y="1925" font-size="23" fill="#172b45" font-weight="450" >不兼容则重建基线后再比</text>
-</g>
-<g id="detail-2" data-region="1066,1788,470,174">
-<rect x="1066" y="1788" width="470" height="174" rx="14" fill="#fff" stroke="#d9e2ed" />
-<rect x="1086" y="1810" width="7" height="30" rx="3" fill="#7045a4" stroke="none" />
-<text x="1108" y="1835" font-size="25" fill="#7045a4" font-weight="700" >怎样交付可信度结论</text>
-<text x="1090" y="1890" font-size="23" fill="#172b45" font-weight="450" >每个分数带分类、区间和缺口</text>
-<text x="1090" y="1925" font-size="23" fill="#172b45" font-weight="450" >具名 owner 决定重建与使用范围</text>
-</g>
-<g id="failure-and-output" data-region="64,1994,1472,148">
-<rect x="64" y="1994" width="1472" height="148" rx="14" fill="#172e4c" stroke="none" />
-<text x="88" y="2033" font-size="25" fill="#fff" font-weight="700" >C  故障后的动作与本页交付</text>
-<text x="88" y="2078" font-size="23" fill="#ffdce2" font-weight="450" >版本不兼容、封存泄露或样本不足以支撑排名时停止使用原榜单结论。</text>
-<text x="88" y="2121" font-size="23" fill="#dce9fa" font-weight="450" >交付暴露审计、封存检查、配对区间、可信度分类和重建基线决定。</text>
-</g>
-<text x="64" y="2190" font-size="20" fill="#50647c" font-weight="450" >未检出逐字或近重复不能证明没有污染；训练语料和间接泄漏不可见时保持未知。</text>
-<text x="64" y="2229" font-size="18" fill="#50647c" font-weight="450" >对应课程：TD-B05 · 污染与版本审计限制榜单结论</text>
-<path class="edge edge-data" d="M64 2269 L101 2269" fill="none" stroke="#215cbb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-data)" />
-<text x="120" y="2275" font-size="18" fill="#50647c" font-weight="550" >数据</text>
-<path class="edge edge-control" d="M360 2269 L397 2269" fill="none" stroke="#945c0b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#arr-control)" />
-<text x="416" y="2275" font-size="18" fill="#50647c" font-weight="550" >控制 / 授权</text>
-<path class="edge edge-evidence" d="M656 2269 L693 2269" fill="none" stroke="#7045a4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-evidence)" />
-<text x="712" y="2275" font-size="18" fill="#50647c" font-weight="550" >证据</text>
-<path class="edge edge-feedback" d="M952 2269 L989 2269" fill="none" stroke="#087b76" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="12 5" marker-end="url(#arr-feedback)" />
-<text x="1008" y="2275" font-size="18" fill="#50647c" font-weight="550" >反馈</text>
-<path class="edge edge-risk" d="M1248 2269 L1285 2269" fill="none" stroke="#ad3e4c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-risk)" />
-<text x="1304" y="2275" font-size="18" fill="#50647c" font-weight="550" >风险 / 阻断</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="713" viewBox="0 0 1280 713" role="img" aria-labelledby="title desc" data-diagram-family="matrix">
+<title id="title">榜单高分要过三类审计</title><desc id="desc">按污染、样本和版本审榜单。确认封存外泄就阻断，语料不可见时保留间接泄漏未知。 课程未取得闭源训练语料，图示为审计口径。</desc><metadata>{&quot;id&quot;:&quot;TD-B05&quot;,&quot;family&quot;:&quot;matrix&quot;,&quot;citations&quot;:[{&quot;unit&quot;:&quot;TD-B05&quot;,&quot;locator&quot;:&quot;body.blocks[2].body[1]&quot;,&quot;quote&quot;:&quot;污染有三种形态，检测手段与可检出程度完全不同&quot;},{&quot;unit&quot;:&quot;TD-B05&quot;,&quot;locator&quot;:&quot;body.blocks[8].body[0]&quot;,&quot;quote&quot;:&quot;不确定性审计看样本量、成对变化、重复运行、区间和失败处理；版本审计决定趋势线是否仍合法。&quot;},{&quot;unit&quot;:&quot;TD-B05&quot;,&quot;locator&quot;:&quot;body.blocks[15].table.rows[0][1]&quot;,&quot;quote&quot;:&quot;金丝雀样本外部出现次数 &gt; 0 时阻断，该封存集立即作废重建&quot;}]}</metadata><style>text{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif}.mono{font-family:"SFMono-Regular","Noto Sans Mono",Consolas,monospace}</style><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker></defs><rect width="1280" height="713" fill="#fcfaf5"/>
+<text x="64" y="97" font-size="43" font-weight="780" fill="#192823">榜单高分要过三类审计</text>
+<path d="M64 134L1216 134" fill="none" stroke="#c7d2c9" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="64" y="132" width="74" height="4" rx="0" fill="#964033" stroke="none"/>
+<rect x="64" y="165" width="1152" height="65" rx="5" fill="#192923" stroke="none"/>
+<text x="318" y="203" font-size="24" font-weight="720" fill="#ffffff">拿什么检查</text>
+<text x="775" y="203" font-size="24" font-weight="720" fill="#ffffff">报告怎样限定</text>
+<rect x="64" y="230" width="1152" height="61" rx="0" fill="#ffffff" stroke="none"/>
+<path d="M64 230L1216 230" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="78" y="265" font-size="22" font-weight="730" fill="#192823">逐字重复</text>
+<path d="M302 231L302 291" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="318" y="266" font-size="23" font-weight="500" fill="#192823">可见语料与样本的哈希</text>
+<path d="M759 231L759 291" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="775" y="266" font-size="23" font-weight="500" fill="#192823">未检出限于已比对范围</text>
+<rect x="64" y="291" width="1152" height="61" rx="0" fill="#f3f5ef" stroke="none"/>
+<path d="M64 291L1216 291" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="78" y="326" font-size="22" font-weight="730" fill="#192823">同题改写</text>
+<path d="M302 292L302 352" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="318" y="327" font-size="23" font-weight="500" fill="#192823">语义近重复与人工抽查</text>
+<path d="M759 292L759 352" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="775" y="327" font-size="23" font-weight="500" fill="#192823">记录检索及抽查范围</text>
+<rect x="64" y="352" width="1152" height="61" rx="0" fill="#ffffff" stroke="none"/>
+<path d="M64 352L1216 352" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="78" y="387" font-size="22" font-weight="730" fill="#192823">间接泄漏</text>
+<path d="M302 353L302 413" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="318" y="388" font-size="23" font-weight="500" fill="#192823">训练时间边界与私有题对照</text>
+<path d="M759 353L759 413" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="775" y="388" font-size="23" font-weight="500" fill="#192823">间接泄漏仍未知</text>
+<rect x="64" y="413" width="1152" height="61" rx="0" fill="#f3f5ef" stroke="none"/>
+<path d="M64 413L1216 413" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="78" y="448" font-size="22" font-weight="730" fill="#192823">封存暴露</text>
+<path d="M302 414L302 474" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="318" y="449" font-size="23" font-weight="500" fill="#192823">访问异常或金丝雀外现</text>
+<path d="M759 414L759 474" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="775" y="449" font-size="23" font-weight="500" fill="#192823">可疑先查。确认外泄即阻断、作废重建</text>
+<rect x="64" y="474" width="1152" height="61" rx="0" fill="#ffffff" stroke="none"/>
+<path d="M64 474L1216 474" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="78" y="509" font-size="22" font-weight="730" fill="#192823">样本不足</text>
+<path d="M302 475L302 535" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="318" y="510" font-size="23" font-weight="500" fill="#192823">重复记录、配对差值区间</text>
+<path d="M759 475L759 535" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="775" y="510" font-size="23" font-weight="500" fill="#192823">保留区间，排名证据不足</text>
+<rect x="64" y="535" width="1152" height="61" rx="0" fill="#f3f5ef" stroke="none"/>
+<path d="M64 535L1216 535" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="78" y="570" font-size="22" font-weight="730" fill="#192823">版本断档</text>
+<path d="M302 536L302 596" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="318" y="571" font-size="23" font-weight="500" fill="#192823">任务、数据及 Harness 版本</text>
+<path d="M759 536L759 596" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="775" y="571" font-size="23" font-weight="500" fill="#192823">不兼容就断开趋势</text>
+<path d="M64 596L1216 596" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M64 620L1216 620" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="64" y="651" font-size="20" font-weight="500" fill="#4e5d54">课程未取得闭源训练语料，图示为审计口径。</text>
 </svg>

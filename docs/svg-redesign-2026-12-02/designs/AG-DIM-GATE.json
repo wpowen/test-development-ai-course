@@ -1,0 +1,60 @@
+{
+  "id": "AG-DIM-GATE",
+  "title": "发布门禁怎样给结论",
+  "question": "命中硬红线、证据不足或有剩余风险时，分别进入什么处置？",
+  "inference": "硬红线、统计判定和风险接受各有结论。证据不足可提交有范围的人工审议，仍保留原统计状态。",
+  "family": "matrix",
+  "color": "plum",
+  "why": "读者要把条件逐行映射到结果及动作。旧图法用多条长反馈线跨段，中央路径易抢占状态关系。",
+  "note": "无护栏覆盖的失败模式不能接受。硬阻断以及统计证据不足都保留独立状态。",
+  "layout": {
+    "columns": [
+      "本轮怎么记",
+      "下一步"
+    ],
+    "rows": [
+      [
+        "硬红线命中",
+        "BLOCKED",
+        "停止、保留证据，修复后重审"
+      ],
+      [
+        "D0 失效",
+        "BLOCKED，评分不可用",
+        "重做校准再给统计结论"
+      ],
+      [
+        "区间支持未达约定门槛",
+        "FAIL",
+        "按失败域修复，冻结当前比较"
+      ],
+      [
+        "满足合同的区间判据",
+        "统计 PASS",
+        "进入具名风险审议"
+      ],
+      [
+        "样本或区间不足",
+        "EVIDENCE-INSUFFICIENT",
+        "补证据。若进入限范围审议，逐项列出已知风险与护栏"
+      ],
+      [
+        "具名决定接受",
+        "记录接受范围、到期与回滚",
+        "保留原统计状态，发布另走授权"
+      ]
+    ]
+  },
+  "citations": [
+    {
+      "unit": "ASSET-AG-DIM-GATE",
+      "locator": "body.linked_pages[0].outcomes[2]",
+      "quote": "区分 PASS、EVIDENCE-INSUFFICIENT、BLOCKED 和 risk accepted"
+    },
+    {
+      "unit": "ASSET-AG-DIM-GATE",
+      "locator": "body.linked_pages[0].blocks[20].body[1]",
+      "quote": "D0 失效都会 fail-closed"
+    }
+  ]
+}

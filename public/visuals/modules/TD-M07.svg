@@ -1,132 +1,63 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1881" viewBox="0 0 1600 1881" role="img" aria-labelledby="title desc" data-redraw-version="2">
-<title id="title">专业专题与 Capstone｜模块全景</title><desc id="desc">用本地夹具演练工程集成，将上游工件串联成可审计的发布候选证据链。 本模块学习路径 · 箭头表示学习先后与交付承接 不覆盖 Jira / GitLab / K8s 的运维与安装；课程使用本地夹具模拟接入，真实企业集成与生产发布保持 NOT_RUN；Capstone 的交付范围止于 Fixture Release Candidate。教学路线不证明真实模型或生产效果，未执行环节保持 NOT_RUN。</desc><metadata data-source-ref="content/module-overviews.ts#TD-M07 / stages + logic + boundary">{&quot;version&quot;:&quot;2.0.0&quot;,&quot;id&quot;:&quot;TD-M07&quot;,&quot;pageIds&quot;:[&quot;TD-QP01&quot;,&quot;TD-QP02&quot;,&quot;TD-QP03&quot;,&quot;TD-QP04&quot;,&quot;TD-T25&quot;],&quot;primaryPageIds&quot;:[],&quot;layout&quot;:&quot;flow&quot;,&quot;sourceRefs&quot;:[{&quot;path&quot;:&quot;content/module-overviews.ts&quot;,&quot;locator&quot;:&quot;TD-M07 / stages + logic + boundary&quot;,&quot;quote&quot;:&quot;用本地夹具演练工程集成，将上游工件串联成可审计的发布候选证据链。&quot;}],&quot;supplementalSources&quot;:[],&quot;nodes&quot;:[{&quot;id&quot;:&quot;s1&quot;,&quot;title&quot;:&quot;需求侧接入&quot;},{&quot;id&quot;:&quot;s2&quot;,&quot;title&quot;:&quot;代码侧门禁&quot;},{&quot;id&quot;:&quot;s3&quot;,&quot;title&quot;:&quot;环境隔离&quot;},{&quot;id&quot;:&quot;s4&quot;,&quot;title&quot;:&quot;跨系统事件&quot;},{&quot;id&quot;:&quot;s5&quot;,&quot;title&quot;:&quot;端到端交付&quot;}],&quot;edges&quot;:[{&quot;from&quot;:&quot;s1&quot;,&quot;to&quot;:&quot;s2&quot;,&quot;label&quot;:&quot;学习次序&quot;,&quot;kind&quot;:&quot;data&quot;},{&quot;from&quot;:&quot;s2&quot;,&quot;to&quot;:&quot;s3&quot;,&quot;label&quot;:&quot;学习次序&quot;,&quot;kind&quot;:&quot;data&quot;},{&quot;from&quot;:&quot;s3&quot;,&quot;to&quot;:&quot;s4&quot;,&quot;label&quot;:&quot;学习次序&quot;,&quot;kind&quot;:&quot;data&quot;},{&quot;from&quot;:&quot;s4&quot;,&quot;to&quot;:&quot;s5&quot;,&quot;label&quot;:&quot;学习次序&quot;,&quot;kind&quot;:&quot;data&quot;}]}</metadata>
-<style>text{font-family:'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',system-ui,sans-serif}.mono{font-family:'SFMono-Regular',Consolas,monospace;letter-spacing:.25px}</style><defs><marker id="arr-data" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#215cbb"/></marker><marker id="arr-control" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#945c0b"/></marker><marker id="arr-evidence" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#7045a4"/></marker><marker id="arr-feedback" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#087b76"/></marker><marker id="arr-risk" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#ad3e4c"/></marker></defs>
-<rect width="1600" height="1881" fill="#f4f7fb"/><rect width="10" height="174" fill="#215cbb"/>
-<text x="64" y="53" font-size="18" fill="#215cbb" font-weight="750" class="mono">QUALITY ENGINEERING  /  TD-M07</text>
-<text x="64" y="112" font-size="40" fill="#172b45" font-weight="750" >专业专题与 Capstone｜模块全景</text>
-<text x="64" y="170" font-size="24" fill="#50647c" font-weight="450" >用本地夹具演练工程集成，将上游工件串联成可审计的发布候选证据链。</text>
-<g id="system-graph" data-region="64,234,1472,871.3299874529486">
-<rect x="64" y="234" width="1472" height="871.3299874529486" rx="14" fill="#fff" stroke="#d9e2ed" />
-<text x="88" y="276" font-size="20" fill="#215cbb" font-weight="800" class="mono">A</text>
-<text x="122" y="276" font-size="25" fill="#172b45" font-weight="700" >本模块学习路径 · 箭头表示学习先后与交付承接</text>
-<text x="88" y="311" font-size="18" fill="#50647c" font-weight="550" >流程与交付</text>
-<g transform="translate(222.38393977415308 418.2559598494354) scale(0.8531994981179423)" data-graph-scale="0.8531994981179423">
-<path class="edge edge-data" d="M354.34 136.5 C397.74 136.5 444.33 136.5 488.25 136.5" fill="none" stroke="#215cbb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-data)" data-from="s1" data-to="s2"/>
-<path class="edge edge-data" d="M854.34 136.5 C897.74 136.5 944.33 136.5 988.25 136.5" fill="none" stroke="#215cbb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-data)" data-from="s2" data-to="s3"/>
-<path class="edge edge-data" d="M1092.71 273.39 C1064.98 318.43 1034.24 368.34 1006.85 412.83000000000004" fill="none" stroke="#215cbb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-data)" data-from="s3" data-to="s4"/>
-<path class="edge edge-data" d="M749.66 542.5 C706.27 542.5 659.67 542.5 615.76 542.5" fill="none" stroke="#215cbb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-data)" data-from="s4" data-to="s5"/>
-<g id="node-s1" class="node node-input" data-region="0,0,354,273">
-<rect x="0" y="0" width="354" height="273" rx="14" fill="#edf3ff" stroke="none" />
-<rect x="18" y="17" width="36" height="25" rx="7" fill="#fff" stroke="none" />
-<text x="25" y="35" font-size="15" fill="#215cbb" font-weight="750" class="mono">01</text>
-<text x="22" y="76" font-size="28" fill="#215cbb" font-weight="700" >需求侧接入</text>
-<text x="22" y="119" font-size="23" fill="#172b45" font-weight="450" >需求变更怎么触发重新</text>
-<text x="22" y="153" font-size="23" fill="#172b45" font-weight="450" >验证？</text>
-<text x="22" y="187" font-size="23" fill="#172b45" font-weight="450" >产物：requirement event</text>
-<text x="22" y="221" font-size="23" fill="#172b45" font-weight="450" >与 Basis Gate 报告</text>
-<text x="22" y="255" font-size="23" fill="#172b45" font-weight="450" >TD-QP01</text>
-</g>
-<g id="node-s2" class="node node-control" data-region="500,17,354,239">
-<rect x="500" y="17" width="354" height="239" rx="14" fill="#fff5e5" stroke="none" />
-<rect x="518" y="34" width="36" height="25" rx="7" fill="#fff" stroke="none" />
-<text x="525" y="52" font-size="15" fill="#945c0b" font-weight="750" class="mono">02</text>
-<text x="522" y="93" font-size="28" fill="#945c0b" font-weight="700" >代码侧门禁</text>
-<text x="522" y="136" font-size="23" fill="#172b45" font-weight="450" >这份证据属于哪个 commit？</text>
-<text x="522" y="170" font-size="23" fill="#172b45" font-weight="450" >产物：MR 门禁 Manifest</text>
-<text x="522" y="204" font-size="23" fill="#172b45" font-weight="450" >与 SHA status</text>
-<text x="522" y="238" font-size="23" fill="#172b45" font-weight="450" >TD-QP02</text>
-</g>
-<g id="node-s3" class="node node-ai" data-region="1000,0,354,273">
-<rect x="1000" y="0" width="354" height="273" rx="14" fill="#f4effb" stroke="none" />
-<rect x="1018" y="17" width="36" height="25" rx="7" fill="#fff" stroke="none" />
-<text x="1025" y="35" font-size="15" fill="#7045a4" font-weight="750" class="mono">03</text>
-<text x="1022" y="76" font-size="28" fill="#7045a4" font-weight="700" >环境隔离</text>
-<text x="1022" y="119" font-size="23" fill="#172b45" font-weight="450" >并发跑的测试会互相串</text>
-<text x="1022" y="153" font-size="23" fill="#172b45" font-weight="450" >号吗？</text>
-<text x="1022" y="187" font-size="23" fill="#172b45" font-weight="450" >产物：Ephemeral</text>
-<text x="1022" y="221" font-size="23" fill="#172b45" font-weight="450" >Environment Manifest</text>
-<text x="1022" y="255" font-size="23" fill="#172b45" font-weight="450" >TD-QP03</text>
-</g>
-<g id="node-s4" class="node node-data" data-region="750,423,354,239">
-<rect x="750" y="423" width="354" height="239" rx="14" fill="#e9f7f4" stroke="none" />
-<rect x="768" y="440" width="36" height="25" rx="7" fill="#fff" stroke="none" />
-<text x="775" y="458" font-size="15" fill="#087b76" font-weight="750" class="mono">04</text>
-<text x="772" y="499" font-size="28" fill="#087b76" font-weight="700" >跨系统事件</text>
-<text x="772" y="542" font-size="23" fill="#172b45" font-weight="450" >重复投递会重复执行吗？</text>
-<text x="772" y="576" font-size="23" fill="#172b45" font-weight="450" >产物：事件包与 Inbox/</text>
-<text x="772" y="610" font-size="23" fill="#172b45" font-weight="450" >Outbox/DLQ 记录</text>
-<text x="772" y="644" font-size="23" fill="#172b45" font-weight="450" >TD-QP04</text>
-</g>
-<g id="node-s5" class="node node-evidence" data-region="250,423,354,239">
-<rect x="250" y="423" width="354" height="239" rx="14" fill="#f4effb" stroke="none" />
-<rect x="268" y="440" width="36" height="25" rx="7" fill="#fff" stroke="none" />
-<text x="275" y="458" font-size="15" fill="#7045a4" font-weight="750" class="mono">05</text>
-<text x="272" y="499" font-size="28" fill="#7045a4" font-weight="700" >端到端交付</text>
-<text x="272" y="542" font-size="23" fill="#172b45" font-weight="450" >这个版本凭什么可以发？</text>
-<text x="272" y="576" font-size="23" fill="#172b45" font-weight="450" >产物：Fixture Release</text>
-<text x="272" y="610" font-size="23" fill="#172b45" font-weight="450" >Candidate</text>
-<text x="272" y="644" font-size="23" fill="#172b45" font-weight="450" >TD-T25</text>
-</g>
-<path d="M448.15932 136.5 L450.26 -35.5" stroke="#9aabc0" stroke-width="1.2" stroke-dasharray="3 4" fill="none"/>
-<rect x="394.58" y="-56.5" width="111.36" height="42" rx="6" fill="#fff" stroke="none" />
-<text x="450.26" y="-28.5" font-size="21" fill="#215cbb" font-weight="600" text-anchor="middle" class="edge-label">学习次序</text>
-<path d="M921.1000000000001 136.5 L920.26 -35.5" stroke="#9aabc0" stroke-width="1.2" stroke-dasharray="3 4" fill="none"/>
-<rect x="864.58" y="-56.5" width="111.36" height="42" rx="6" fill="#fff" stroke="none" />
-<text x="920.26" y="-28.5" font-size="21" fill="#215cbb" font-weight="600" text-anchor="middle" class="edge-label">学习次序</text>
-<rect x="972.7162400000001" y="342.11704" width="111.36" height="42" rx="6" fill="#fff" stroke="none" />
-<text x="1028.39624" y="370.11704" font-size="21" fill="#215cbb" font-weight="600" text-anchor="middle" class="edge-label">学习次序</text>
-<path d="M696.4287999999999 542.5 L700.43 370.5" stroke="#9aabc0" stroke-width="1.2" stroke-dasharray="3 4" fill="none"/>
-<rect x="644.75" y="349.5" width="111.36" height="42" rx="6" fill="#fff" stroke="none" />
-<text x="700.43" y="377.5" font-size="21" fill="#215cbb" font-weight="600" text-anchor="middle" class="edge-label">学习次序</text>
-</g>
-</g>
-<text x="64" y="1159.3299874529484" font-size="21" fill="#215cbb" font-weight="800" class="mono">B</text>
-<text x="98" y="1159.3299874529484" font-size="27" fill="#172b45" font-weight="700" >把图中的关系落到可执行检查</text>
-<g id="detail-0" data-region="64,1189.3299874529484,470,279">
-<rect x="64" y="1189.3299874529484" width="470" height="279" rx="14" fill="#fff" stroke="#d9e2ed" />
-<rect x="84" y="1211.3299874529484" width="7" height="30" rx="3" fill="#215cbb" stroke="none" />
-<text x="106" y="1236.3299874529484" font-size="25" fill="#215cbb" font-weight="700" >为什么先学这一步</text>
-<text x="88" y="1291.3299874529484" font-size="23" fill="#172b45" font-weight="450" >前序课页留下契约、评测集和运行收</text>
-<text x="88" y="1326.3299874529484" font-size="23" fill="#172b45" font-weight="450" >据等工件，Capstone 按追溯矩阵选</text>
-<text x="88" y="1361.3299874529484" font-size="23" fill="#172b45" font-weight="450" >取并串联。</text>
-</g>
-<g id="detail-1" data-region="565,1189.3299874529484,470,279">
-<rect x="565" y="1189.3299874529484" width="470" height="279" rx="14" fill="#fff" stroke="#d9e2ed" />
-<rect x="585" y="1211.3299874529484" width="7" height="30" rx="3" fill="#7045a4" stroke="none" />
-<text x="607" y="1236.3299874529484" font-size="25" fill="#7045a4" font-weight="700" >怎样承接下一步</text>
-<text x="589" y="1291.3299874529484" font-size="23" fill="#172b45" font-weight="450" >在本地夹具中演练事件重复投递、异步</text>
-<text x="589" y="1326.3299874529484" font-size="23" fill="#172b45" font-weight="450" >回写迟到、临时环境未回收及通知字段</text>
-<text x="589" y="1361.3299874529484" font-size="23" fill="#172b45" font-weight="450" >泄露，验证幂等、隔离和脱敏。</text>
-</g>
-<g id="detail-2" data-region="1066,1189.3299874529484,470,279">
-<rect x="1066" y="1189.3299874529484" width="470" height="279" rx="14" fill="#fff" stroke="#d9e2ed" />
-<rect x="1086" y="1211.3299874529484" width="7" height="30" rx="3" fill="#945c0b" stroke="none" />
-<text x="1108" y="1236.3299874529484" font-size="25" fill="#945c0b" font-weight="700" >如何判断学会了</text>
-<text x="1090" y="1291.3299874529484" font-size="23" fill="#172b45" font-weight="450" >本地演练依次处理需求变更、当</text>
-<text x="1090" y="1326.3299874529484" font-size="23" fill="#172b45" font-weight="450" >前 SHA 门禁、环境隔离和跨系统</text>
-<text x="1090" y="1361.3299874529484" font-size="23" fill="#172b45" font-weight="450" >事件，最终交付 Fixture Release</text>
-<text x="1090" y="1396.3299874529484" font-size="23" fill="#172b45" font-weight="450" >Candidate。具名责任人核对工件链，</text>
-<text x="1090" y="1431.3299874529484" font-size="23" fill="#172b45" font-weight="450" >再决定是否进入下一阶段。</text>
-</g>
-<g id="failure-and-output" data-region="64,1500.3299874529484,1472,183">
-<rect x="64" y="1500.3299874529484" width="1472" height="183" rx="14" fill="#172e4c" stroke="none" />
-<text x="88" y="1539.3299874529484" font-size="25" fill="#fff" font-weight="700" >C  故障后的动作与本页交付</text>
-<text x="88" y="1584.3299874529484" font-size="23" fill="#ffdce2" font-weight="450" >阶段所需输入、判据或证据缺失时，先返回相应课页补齐；不能把练习执行成功直接当作生产能力证明。</text>
-<text x="88" y="1627.3299874529484" font-size="23" fill="#dce9fa" font-weight="450" >带走物：requirement event 与 Basis Gate 报告；MR 门禁 Manifest 与 SHA status；Ephemeral Environment Manifest；</text>
-<text x="88" y="1662.3299874529484" font-size="23" fill="#dce9fa" font-weight="450" >事件包与 Inbox/Outbox/DLQ 记录；Fixture Release Candidate。</text>
-</g>
-<text x="64" y="1731.3299874529484" font-size="20" fill="#50647c" font-weight="450" >不覆盖 Jira / GitLab / K8s 的运维与安装；课程使用本地夹具模拟接入，真实企业集成与生产发布保持 NOT_RUN；Capstone 的交付范围止于 Fixture</text>
-<text x="64" y="1762.3299874529484" font-size="20" fill="#50647c" font-weight="450" >Release Candidate。教学路线不证明真实模型或生产效果，未执行环节保持 NOT_RUN。</text>
-<text x="64" y="1801.3299874529484" font-size="18" fill="#50647c" font-weight="450" >对应课程：TD-QP01 / TD-QP02 / TD-QP03 / TD-QP04 / TD-T25 · 专业专题与 Capstone｜模块全景</text>
-<path class="edge edge-data" d="M64 1841.3299874529484 L101 1841.3299874529484" fill="none" stroke="#215cbb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-data)" />
-<text x="120" y="1847.3299874529484" font-size="18" fill="#50647c" font-weight="550" >数据</text>
-<path class="edge edge-control" d="M360 1841.3299874529484 L397 1841.3299874529484" fill="none" stroke="#945c0b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#arr-control)" />
-<text x="416" y="1847.3299874529484" font-size="18" fill="#50647c" font-weight="550" >控制 / 授权</text>
-<path class="edge edge-evidence" d="M656 1841.3299874529484 L693 1841.3299874529484" fill="none" stroke="#7045a4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-evidence)" />
-<text x="712" y="1847.3299874529484" font-size="18" fill="#50647c" font-weight="550" >证据</text>
-<path class="edge edge-feedback" d="M952 1841.3299874529484 L989 1841.3299874529484" fill="none" stroke="#087b76" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="12 5" marker-end="url(#arr-feedback)" />
-<text x="1008" y="1847.3299874529484" font-size="18" fill="#50647c" font-weight="550" >反馈</text>
-<path class="edge edge-risk" d="M1248 1841.3299874529484 L1285 1841.3299874529484" fill="none" stroke="#ad3e4c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-risk)" />
-<text x="1304" y="1847.3299874529484" font-size="18" fill="#50647c" font-weight="550" >风险 / 阻断</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="825" viewBox="0 0 1280 825" role="img" aria-labelledby="title desc" data-diagram-family="boundary">
+<title id="title">发布候选的证据要指向同一版本</title><desc id="desc">批准需求、当前提交、隔离环境和事件回执都绑定同一候选。旧 SHA 的报告无法放行当前提交。 本地夹具。企业集成与生产发布 NOT_RUN。</desc><metadata>{&quot;id&quot;:&quot;TD-M07&quot;,&quot;family&quot;:&quot;boundary&quot;,&quot;citations&quot;:[{&quot;unit&quot;:&quot;TD-M07&quot;,&quot;locator&quot;:&quot;body.logic[0]&quot;,&quot;quote&quot;:&quot;GitLab MR 门禁绑定当前提交 SHA&quot;},{&quot;unit&quot;:&quot;TD-M07&quot;,&quot;locator&quot;:&quot;body.linked_pages[1].summary&quot;,&quot;quote&quot;:&quot;以 fail-closed 方式阻断不完整结果&quot;},{&quot;unit&quot;:&quot;TD-M07&quot;,&quot;locator&quot;:&quot;body.logic[2]&quot;,&quot;quote&quot;:&quot;具名责任人核对工件链&quot;},{&quot;unit&quot;:&quot;TD-M07&quot;,&quot;locator&quot;:&quot;body.linked_pages[2].summary&quot;,&quot;quote&quot;:&quot;为每次 MR/测试运行设计短生命周期 namespace&quot;}]}</metadata><style>text{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif}.mono{font-family:"SFMono-Regular","Noto Sans Mono",Consolas,monospace}</style><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker></defs><rect width="1280" height="825" fill="#fcfaf5"/>
+<text x="64" y="97" font-size="43" font-weight="780" fill="#192823">发布候选的证据要指向同一版本</text>
+<path d="M64 134L1216 134" fill="none" stroke="#c7d2c9" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="64" y="132" width="74" height="4" rx="0" fill="#226486" stroke="none"/>
+<rect x="64" y="165" width="273.75" height="347" rx="5" fill="#f5f1e7" stroke="#6a632e" stroke-dasharray="6 4"/>
+<text x="80" y="200" font-size="25" font-weight="760" fill="#6a632e">需求依据</text>
+<text x="80" y="233" font-size="20" font-weight="500" fill="#4e5d54">Jira 夹具</text>
+<path d="M80 260L321.75 260" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="82" y="287" font-size="21" font-weight="740" fill="#192823">需求事件</text>
+<text x="82" y="317" font-size="20" font-weight="500" fill="#4e5d54">批准版本与来源</text>
+<path d="M80 338L321.75 338" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="82" y="365" font-size="21" font-weight="740" fill="#192823">Basis Gate</text>
+<text x="82" y="395" font-size="20" font-weight="500" fill="#4e5d54">核对需求依据</text>
+<rect x="356.75" y="165" width="273.75" height="347" rx="5" fill="#e6f0f7" stroke="#226486"/>
+<text x="372.75" y="200" font-size="25" font-weight="760" fill="#226486">提交门禁</text>
+<text x="372.75" y="233" font-size="20" font-weight="500" fill="#4e5d54">GitLab 夹具</text>
+<path d="M372.75 260L614.5 260" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="374.75" y="287" font-size="21" font-weight="740" fill="#192823">MR 与流水线</text>
+<text x="374.75" y="317" font-size="20" font-weight="500" fill="#4e5d54">绑定当前 commit SHA</text>
+<path d="M372.75 338L614.5 338" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="374.75" y="365" font-size="21" font-weight="740" fill="#192823">门禁状态</text>
+<text x="374.75" y="395" font-size="20" font-weight="500" fill="#4e5d54">缺证或错 SHA 即阻断</text>
+<rect x="649.5" y="165" width="273.75" height="347" rx="5" fill="#f1f5ee" stroke="#226486"/>
+<text x="665.5" y="200" font-size="25" font-weight="760" fill="#226486">隔离运行</text>
+<text x="665.5" y="233" font-size="20" font-weight="500" fill="#4e5d54">K8s 夹具</text>
+<path d="M665.5 260L907.25 260" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="667.5" y="287" font-size="21" font-weight="740" fill="#192823">临时环境</text>
+<text x="667.5" y="317" font-size="20" font-weight="500" fill="#4e5d54">按运行隔离</text>
+<path d="M665.5 338L907.25 338" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="667.5" y="365" font-size="21" font-weight="740" fill="#192823">回收审计</text>
+<text x="667.5" y="395" font-size="20" font-weight="500" fill="#4e5d54">用运行与环境标识查收据</text>
+<rect x="942.25" y="165" width="273.75" height="347" rx="5" fill="#e6f0f7" stroke="#226486"/>
+<text x="958.25" y="200" font-size="25" font-weight="760" fill="#226486">证据汇合</text>
+<text x="958.25" y="233" font-size="20" font-weight="500" fill="#4e5d54">本地工件</text>
+<path d="M958.25 260L1200 260" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="960.25" y="287" font-size="21" font-weight="740" fill="#192823">事件信封</text>
+<text x="960.25" y="317" font-size="20" font-weight="500" fill="#4e5d54">去重、回写、脱敏</text>
+<path d="M958.25 338L1200 338" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="960.25" y="365" font-size="21" font-weight="740" fill="#192823">Fixture Release</text>
+<text x="960.25" y="395" font-size="21" font-weight="740" fill="#192823">Candidate</text>
+<text x="960.25" y="425" font-size="20" font-weight="500" fill="#4e5d54">具名核对依据、当前 SHA</text>
+<text x="960.25" y="454" font-size="20" font-weight="500" fill="#4e5d54">和 run_id</text>
+<text x="72" y="553" font-size="21" font-weight="700" fill="#226486">需求依据</text>
+<path d="M282 549L314 549" fill="none" stroke="#226486" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="326" y="553" font-size="21" font-weight="700" fill="#226486">证据汇合</text>
+<text x="486" y="554" font-size="22" font-weight="500" fill="#192823">批准依据版本</text>
+<text x="72" y="597" font-size="21" font-weight="700" fill="#226486">提交门禁</text>
+<path d="M282 593L314 593" fill="none" stroke="#226486" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="326" y="597" font-size="21" font-weight="700" fill="#226486">隔离运行</text>
+<text x="486" y="598" font-size="22" font-weight="500" fill="#192823">交接当前提交的运行</text>
+<text x="72" y="641" font-size="21" font-weight="700" fill="#226486">提交门禁</text>
+<path d="M282 637L314 637" fill="none" stroke="#226486" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="326" y="641" font-size="21" font-weight="700" fill="#226486">证据汇合</text>
+<text x="486" y="642" font-size="22" font-weight="500" fill="#192823">当前 SHA 门禁状态</text>
+<text x="72" y="685" font-size="21" font-weight="700" fill="#226486">隔离运行</text>
+<path d="M282 681L314 681" fill="none" stroke="#226486" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="326" y="685" font-size="21" font-weight="700" fill="#226486">证据汇合</text>
+<text x="486" y="686" font-size="22" font-weight="500" fill="#192823">运行与回收回执共用 run_id 和环境标识</text>
+<path d="M64 732L1216 732" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="64" y="763" font-size="20" font-weight="500" fill="#4e5d54">本地夹具。企业集成与生产发布 NOT_RUN。</text>
 </svg>

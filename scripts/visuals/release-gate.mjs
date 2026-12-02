@@ -121,7 +121,7 @@ async function inventory(root, prefix) {
   return paths;
 }
 
-async function checkRegistries(candidate, visuals, fileHashes, bindings, integrity) {
+export async function checkRegistries(candidate, visuals, fileHashes, bindings, integrity) {
   for (const [i, bundle] of ['agent-architecture-system', 'career-evolution'].entries()) {
     const base = `materials/${bundle}/`;
     const sourceName = `${i ? 'career' : 'agent'}-visual-source.json`;
@@ -190,6 +190,51 @@ for bundle in ['agent-architecture-system', 'career-evolution']:
   assert.equal(zipCheck.status, 0, `Integrity ZIP verification failed: ${zipCheck.error?.message ?? zipCheck.stderr}`);
 }
 
+export function checkGeometry(qc, visuals, semantic = false) {
+  assert.equal(qc.status, 'PASS', 'QC must PASS');
+  assert.equal(qc.assetCount, 126, 'QC asset count');
+  assert.equal(qc.passCount, 126, 'QC pass count');
+  const qcRows = indexRows(qc.results, 'QC');
+  samePaths(qcRows.keys(), visuals.keys(), 'QC coverage');
+  for (const [path, row] of qcRows) {
+    assert.equal(row.status, 'PASS', `QC must PASS: ${path}`);
+    assert.equal(row.sha256, visuals.get(path).sha256, `QC hash stale: ${path}`);
+    for (const field of ['outside', 'overflow', 'overlaps', 'labelNodeCollisions',
+      semantic ? 'nonVectorElements' : 'semanticEdgeMismatches']) {
+      assert.deepEqual(row[field], [], `QC ${field}: ${path}`);
+    }
+    assert.equal(row.nonVector, 0, `QC nonVector: ${path}`);
+  }
+  noBlockers(qc, 'QC');
+  return qcRows;
+}
+
+export async function checkReviews(reviews, visuals) {
+  const reviewed = new Map(), reviewHashes = {};
+  for (const [group, count] of Object.entries(REVIEW_GROUPS)) {
+    const name = group + '.json';
+    const bytes = await readRegular(reviews, name);
+    reviewHashes[name] = sha256(bytes);
+    const document = JSON.parse(bytes);
+    noBlockers(document, `Review ${group}`);
+    // Both a raw results array and a results envelope are accepted. Inputs
+    // and contact-sheet summaries are never treated as review results.
+    const rows = indexRows(Array.isArray(document) ? document : document.results, `Review ${group}`);
+    assert.equal(rows.size, count, `Review ${group}: count/coverage mismatch`);
+    for (const [path, row] of rows) {
+      assert.ok(!reviewed.has(path), `Review duplicate across groups: ${path}`);
+      assert.ok(visuals.has(path), `Review unknown path: ${path}`);
+      assert.equal(row.visual_inspected, true, `Review visual_inspected required: ${path}`);
+      assert.equal(row.body_checked, true, `Review body_checked required: ${path}`);
+      assert.equal(row.verdict, 'PASS', `Review verdict must PASS: ${path}`);
+      assert.equal(row.sha256, visuals.get(path).sha256, `Review hash stale: ${path}`);
+      reviewed.set(path, row);
+    }
+  }
+  samePaths(reviewed.keys(), visuals.keys(), 'Review coverage');
+  return {reviewed, reviewHashes};
+}
+
 export async function checkRelease(options = {}) {
   const paths = releasePaths(options);
   const root = await fs.realpath(paths.projectRoot);
@@ -216,7 +261,8 @@ export async function checkRelease(options = {}) {
     documents[name] = JSON.parse(bytes);
   }
   const manifest = documents['manifest.json'];
-  assert.equal(manifest.schema_version, '2.0.0', 'Unsupported candidate manifest schema');
+  const semantic = manifest.schema_version === '3.0.0';
+  assert.ok(semantic || manifest.schema_version === '2.0.0', 'Unsupported candidate manifest schema');
   assert.equal(manifest.status, 'COMPLETE_LOCAL_VERIFIED', 'Candidate manifest is incomplete');
   assert.equal(manifest.validation?.rendered, 'batch-verification.json', 'Unsupported QC evidence path');
   assert.equal(manifest.validation?.integrity, 'integrity-verification.json', 'Unsupported integrity evidence path');
@@ -234,19 +280,7 @@ export async function checkRelease(options = {}) {
     assert.equal(row.sha256, fileHashes['public/' + path], `Manifest hash stale: ${path}`);
   }
   const qc = documents['batch-verification.json'];
-  assert.equal(qc.status, 'PASS', 'QC must PASS');
-  assert.equal(qc.assetCount, 126, 'QC asset count');
-  assert.equal(qc.passCount, 126, 'QC pass count');
-  const qcRows = indexRows(qc.results, 'QC');
-  samePaths(qcRows.keys(), visuals.keys(), 'QC coverage');
-  for (const [path, row] of qcRows) {
-    assert.equal(row.status, 'PASS', `QC must PASS: ${path}`);
-    assert.equal(row.sha256, visuals.get(path).sha256, `QC hash stale: ${path}`);
-    for (const field of ['outside', 'overflow', 'overlaps', 'labelNodeCollisions', 'semanticEdgeMismatches']) {
-      assert.deepEqual(row[field], [], `QC ${field}: ${path}`);
-    }
-    assert.equal(row.nonVector, 0, `QC nonVector: ${path}`);
-  }
+  const qcRows = checkGeometry(qc, visuals, semantic);
   const integrity = documents['integrity-verification.json'];
   assert.equal(integrity.status, 'PASS', 'Integrity must PASS');
   for (const field of ['unique_resource_paths', 'changed_svg_files', 'rendered_qc_passes']) {
@@ -254,31 +288,15 @@ export async function checkRelease(options = {}) {
   }
   assert.equal(integrity.material_manifest_coverage, '25/25', 'Integrity material coverage');
   await checkRegistries(candidate, visuals, fileHashes, documents['page-visual-bindings.json'], integrity);
-  noBlockers(qc, 'QC');
   noBlockers(integrity, 'Integrity');
 
-  const reviewed = new Map(), reviewHashes = {};
-  for (const [group, count] of Object.entries(REVIEW_GROUPS)) {
-    const name = group + '.json';
-    const bytes = await readRegular(reviews, name);
-    reviewHashes[name] = sha256(bytes);
-    const document = JSON.parse(bytes);
-    noBlockers(document, `Review ${group}`);
-    // Both a raw results array and a results envelope are accepted. Inputs
-    // and contact-sheet summaries are never treated as review results.
-    const rows = indexRows(Array.isArray(document) ? document : document.results, `Review ${group}`);
-    assert.equal(rows.size, count, `Review ${group}: count/coverage mismatch`);
-    for (const [path, row] of rows) {
-      assert.ok(!reviewed.has(path), `Review duplicate across groups: ${path}`);
-      assert.ok(visuals.has(path), `Review unknown path: ${path}`);
-      assert.equal(row.visual_inspected, true, `Review visual_inspected required: ${path}`);
-      assert.equal(row.body_checked, true, `Review body_checked required: ${path}`);
-      assert.equal(row.verdict, 'PASS', `Review verdict must PASS: ${path}`);
-      assert.equal(row.sha256, visuals.get(path).sha256, `Review hash stale: ${path}`);
-      reviewed.set(path, row);
-    }
+  const {reviewed, reviewHashes} = await checkReviews(reviews, visuals);
+  if (semantic) {
+    const {checkSemanticEvidence} = await import('./semantic-evidence.mjs');
+    const presentation = await readRegular(candidate, 'diagram-presentation.ts');
+    evidenceHashes['diagram-presentation.ts'] = sha256(presentation);
+    await checkSemanticEvidence({root, manifest, qc: qcRows, reviews: reviewed, presentation: presentation.toString('utf8'), fileHashes});
   }
-  samePaths(reviewed.keys(), visuals.keys(), 'Review coverage');
   return {
     formal_root: root, candidate_root: candidate, review_root: reviews,
     visual_count: 126, file_count: 133, file_hashes: fileHashes,

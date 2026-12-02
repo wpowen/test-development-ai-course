@@ -1,0 +1,97 @@
+{
+  "id": "TD-M02",
+  "title": "生成用例要过检测力门槛",
+  "question": "AI 写的测试能在基线运行，什么时候才算确实能检出缺陷？",
+  "inference": "先确认候选用例在批准的基线符合预期，再用同批用例验证已知缺陷。未达到约定检测门槛时退回归因。",
+  "family": "state",
+  "layout": {
+    "states": [
+      [
+        "draft",
+        "候选用例",
+        "从冻结需求和 diff 提取风险",
+        "neutral"
+      ],
+      [
+        "baseline",
+        "基线通过",
+        "批准版本上的运行记录",
+        "neutral"
+      ],
+      [
+        "detected",
+        "检测力达标",
+        "按约定范围留已知故障回执",
+        "good"
+      ],
+      [
+        "blocked",
+        "待诊断",
+        "区分漏用例、弱断言和等价变异",
+        "risk"
+      ]
+    ],
+    "rows": [
+      [
+        "draft",
+        "baseline"
+      ],
+      [
+        "blocked",
+        "detected"
+      ]
+    ],
+    "transitions": [
+      [
+        "draft",
+        "baseline",
+        "基线运行符合独立判据",
+        "normal"
+      ],
+      [
+        "baseline",
+        "detected",
+        "变异对照达到门槛",
+        "normal"
+      ],
+      [
+        "draft",
+        "blocked",
+        "基线未通过",
+        "risk"
+      ],
+      [
+        "baseline",
+        "blocked",
+        "检测率未达门槛或漏检必测缺陷",
+        "risk"
+      ],
+      [
+        "blocked",
+        "draft",
+        "补证或修复后用同一风险再验",
+        "return"
+      ]
+    ]
+  },
+  "why": "节点记录候选批次的证据状态，边写触发条件，清楚显示能运行和有检测力之间的关口。旧图的生成与变异共用一张学习站卡，真正的坏版对照只在辅助段落。",
+  "note": "Mutation 使用注入夹具。提效另需人工基线对照。",
+  "color": "rust",
+  "citations": [
+    {
+      "unit": "TD-M02",
+      "locator": "body.linked_pages[1].summary",
+      "quote": "先跑批准 baseline，再用独立 mutation 观察 killed、survived 与 no coverage"
+    },
+    {
+      "unit": "TD-M02",
+      "locator": "body.logic[1]",
+      "quote": "区分用例遗漏、断言太弱和等价变异"
+    },
+    {
+      "unit": "TD-M02",
+      "locator": "body.logic[2]",
+      "quote": "从冻结的需求和代码 diff 里提取变更风险"
+    }
+  ]
+}

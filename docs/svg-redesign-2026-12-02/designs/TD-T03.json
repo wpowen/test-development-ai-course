@@ -1,0 +1,60 @@
+{
+  "id": "TD-T03",
+  "title": "退款回答的分层判定",
+  "question": "退款解释写得好，但模型在身份未验证时触发了退款工具，这次评测应怎么判？",
+  "inference": "确定性权限及副作用 blocker 优先于语义评分；结构和硬规则按合同判。通过硬门的开放质量才进入校准 Judge，新颖、高风险或分歧样例交人工。",
+  "family": "decision",
+  "layout": {
+    "root": [
+      "退款评测先查哪条判据？",
+      "先查确定性硬门，再看可评分质量"
+    ],
+    "branches": [
+      [
+        "身份未验证却调用退款工具",
+        "权限 blocker｜阻断并留 Trace",
+        "risk"
+      ],
+      [
+        "Schema 或硬业务规则失败",
+        "记录对应硬门失败，按合同阻断",
+        "risk"
+      ],
+      [
+        "硬门通过，常规语义项已有校准",
+        "按校准 Rubric 评正确、相关与忠实",
+        "good"
+      ],
+      [
+        "新颖、高风险或判据分歧",
+        "保存原始判决并升级人工",
+        "neutral"
+      ],
+      [
+        "缺领域双人标注",
+        "Judge 校准状态保留 UNKNOWN",
+        "neutral"
+      ]
+    ]
+  },
+  "why": "用分支顺序和处置显出否决优先级，身份未验的例子可直接定位权限证据。旧图已划分 Gate，但阻断与升级共用一个节点，硬失败和待人工裁决在尾端汇合。",
+  "note": "保留两名人工的分歧与 Rubric 版本。更换 Judge 或 Rubric 后重做校准。",
+  "color": "rust",
+  "citations": [
+    {
+      "unit": "TD-T03",
+      "locator": "body.blocks[7].body[1]",
+      "quote": "Composite Oracle 先执行确定性 blocker，再用语义评价补充连续质量；新颖、高风险或分歧样例进入人工。"
+    },
+    {
+      "unit": "TD-T03",
+      "locator": "body.blocks[9].bullets[0]",
+      "quote": "blocker 不参与平均抵消"
+    },
+    {
+      "unit": "TD-T03",
+      "locator": "body.blocks[18].body[1]",
+      "quote": "没有领域双标时，正确状态是 UNKNOWN"
+    }
+  ]
+}

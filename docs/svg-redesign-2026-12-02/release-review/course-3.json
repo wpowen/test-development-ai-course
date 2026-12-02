@@ -1,0 +1,430 @@
+{
+  "count": 27,
+  "results": [
+    {
+      "id": "TD-X601",
+      "reviewer_agent_id": "01a231c0-651d-7783-9c14-810bedd8dcb3",
+      "svg_sha256": "2a8f741950e20d9d77ad51a366811540a22f29d985eec65c64dab4e5ce002a96",
+      "png_sha256": "6fe60aba3f184c14144a42d79113767452686af2caccc491e9aeaacc6500abf2",
+      "visual_inspected": true,
+      "verdict": "PASS",
+      "visual_check": "复开改稿完整 PNG。第三行中列把随机抽样与覆盖核对放在同一格两行内，右列抽样框与复核人保持对应。底注的 UNKNOWN 与 NOT_RUN 完整可读。",
+      "semantic_check": "样本从独立随机抽样得到，再另核失败和低置信情形的覆盖，符合 body.blocks[4].table.rows[4] 与 body.blocks[20].table.rows[1]。合法分组或真人样本缺失仍保留 UNKNOWN 或 NOT_RUN。",
+      "findings": [],
+      "previous_finding_closed": true,
+      "path": "visuals/course/TD-X601.svg",
+      "sha256": "2a8f741950e20d9d77ad51a366811540a22f29d985eec65c64dab4e5ce002a96",
+      "body_checked": true
+    },
+    {
+      "id": "TD-T20",
+      "reviewer_agent_id": "01a231c0-651d-7783-9c14-810bedd8dcb3",
+      "svg_sha256": "044efe140da86ad83f898b6f6741a0b3e752e59588e581bcd5d7bddd6944b6d0",
+      "png_sha256": "2ff230c3c90788bfc7bd6bc2b3b3dbbcc5e1d851652761e45ee92393b7df348b",
+      "visual_inspected": true,
+      "verdict": "PASS",
+      "visual_check": "复开改稿完整 PNG。轴头为「各层触发时机」，L1 的退款 blocker、报告和非零退出同一行可见。底注把合并或晋级暂停与夜间独立日程写清，原宽没有截字。",
+      "semantic_check": "业务 blocker 和必检故障都会留报告并返回非零，由对应的合并或晋级暂停落实阻断。夜间仍独立触发，具名判断在必检通过后，符合 body.blocks[4].body[1]、body.blocks[8].body[0] 和 body.blocks[12].body[0–1]。",
+      "findings": [],
+      "previous_finding_closed": true,
+      "path": "visuals/course/TD-T20.svg",
+      "sha256": "044efe140da86ad83f898b6f6741a0b3e752e59588e581bcd5d7bddd6944b6d0",
+      "body_checked": true
+    },
+    {
+      "id": "TD-T21",
+      "reviewer_agent_id": "01a231c0-651d-7783-9c14-810bedd8dcb3",
+      "svg_sha256": "e835542717f9c7381405ab9b0e5b301abf9e13e1691f685aa9e0c7739a6c4769",
+      "png_sha256": "b947afbad9ead26488ba1daf57dd9be0e80b5309dd3fa86244be116bc355f052",
+      "visual_inspected": true,
+      "verdict": "PASS",
+      "visual_check": "完整 PNG 左侧是一份带 run_id 的 Manifest，六条字段到右侧注释的水平线逐一对齐；解析后版本和别名风险用文字加颜色标出。手机缩放最密的是 Prompt / Input / Schema 与 Knowledge / Tool 两组，实际容器待测。",
+      "semantic_check": "body.blocks[8].body[0] 的版本对象、body.blocks[4].table.rows[5] 的 Scorer 聚合都有位置，实际引用和报告定位用同一 run_id。图将字段标示意，指出别名不足，呈现所需证据；正文规定实际重放验证，实图没有宣称重放已成功。",
+      "findings": [],
+      "path": "visuals/course/TD-T21.svg",
+      "sha256": "e835542717f9c7381405ab9b0e5b301abf9e13e1691f685aa9e0c7739a6c4769",
+      "body_checked": true
+    },
+    {
+      "id": "TD-T22",
+      "reviewer_agent_id": "01a231c0-651d-7783-9c14-810bedd8dcb3",
+      "svg_sha256": "4e90d5ff33aa0bdff0411abf1e9a07835b50362421933d890f3dc0eb91df0a6a",
+      "png_sha256": "c70125382ce07a3fab549b713901811d0ce95f051be1ca88a4647350c6d7cd56",
+      "visual_inspected": true,
+      "verdict": "PASS",
+      "visual_check": "复开改稿完整 PNG。左下红绿验证卡显示过期政策和错误退款调用，箭头接到左侧审核后入集。新增的源许可、隐私审核和底部调查线索规则完整可读，回路方向未受影响。",
+      "semantic_check": "首轮两项已关闭。图按同一独立有效政策判据复现旧缺陷并复跑修复，符合 body.blocks[13].body[0]、body.blocks[12].body[0–1]。只有来源许可和隐私审核通过才入集，未批准或无法稳定复现的案例留作调查线索。结案条件仍见 body.blocks[4].table.rows[6]。",
+      "findings": [],
+      "previous_finding_closed": true,
+      "path": "visuals/course/TD-T22.svg",
+      "sha256": "4e90d5ff33aa0bdff0411abf1e9a07835b50362421933d890f3dc0eb91df0a6a",
+      "body_checked": true
+    },
+    {
+      "id": "TD-T23",
+      "reviewer_agent_id": "01a231c0-651d-7783-9c14-810bedd8dcb3",
+      "svg_sha256": "42a23eef36783dcda2f15ce4ad623c31f152bce0881ce4988b540bc4373a3b55",
+      "png_sha256": "45225c3ec685a920d90f0f43288330c926e1877be6ef045b428d24bc58585273",
+      "visual_inspected": true,
+      "verdict": "PASS",
+      "visual_check": "完整 PNG 根卡固定共同负载，下面三条红色否决与末尾绿色全达标分支按同一条件—结果读取。成本条件折为两行仍在对应行。窄屏时检查 TTFT、TPOT 与成本行，实际容器待测。",
+      "semantic_check": "质量红线、尾延迟 SLO 和单位成功成本分开判，对应 body.blocks[3].body[1] 和 body.blocks[4].body[1]。只有全达标进入 Pareto 比较，图题及末行把范围限定于候选选型，未写自动批准。脚注明确无真实延迟、Token 或费用读数。",
+      "findings": [],
+      "path": "visuals/course/TD-T23.svg",
+      "sha256": "42a23eef36783dcda2f15ce4ad623c31f152bce0881ce4988b540bc4373a3b55",
+      "body_checked": true
+    },
+    {
+      "id": "TD-T24",
+      "verdict": "PASS",
+      "visual_check": "实看 1280×952 全幅，五行从左侧当前状态经中央带条件的箭头读到右侧。第三行到期阻断和第四行回滚出口用同色风险线，右下绿色只表示通过回归后的关闭。手机整图缩小后中央的长条件和重复状态说明预计最费眼，真实容器待检。",
+      "semantic_check": "第一行明确仅可豁免项由具名负责人设到期，临时放行仍保留原失败和补偿控制。第三行未续签到期即阻断。第二和第四行要求恢复整包，最后一行要求事故回归通过并固化，对应 body.blocks[9] 与 [12]。页脚限定证据来自合成 Runbook。",
+      "findings": [],
+      "reviewer_agent_id": "01a231c0-65c9-71e2-a14c-b0a5978f362d",
+      "svg_sha256": "a5ac6fdcd0cad7bd3c03eb5ded551e0e7c7e15a9d7394eff29732def9b4541c6",
+      "png_sha256": "5324ed444db71c22796d457ae1a213e29542cb0e2e5348d68d44a01bc158f176",
+      "visual_inspected": true,
+      "path": "visuals/course/TD-T24.svg",
+      "sha256": "a5ac6fdcd0cad7bd3c03eb5ded551e0e7c7e15a9d7394eff29732def9b4541c6",
+      "body_checked": true
+    },
+    {
+      "id": "TD-X805",
+      "verdict": "PASS",
+      "visual_check": "实看 1280×778 全幅。上方黑框列共用前提，左侧四个条件逐行连读右侧处置，最下方绿色是唯一扩量出口。左下两行换行仍在同一行组。手机适配时左列的长条件容易先变小，真实容器待检。",
+      "semantic_check": "先过离线 blocker、演练回滚并固定用户分组，任一总体或最坏切片触线便回滚。样本不足或仅抽成功有独立停止出口，对应 body.blocks[9] 与 [18]。代表性复核覆盖失败、低置信和长尾，且页脚限定真实流量和功效未验证。",
+      "findings": [],
+      "reviewer_agent_id": "01a231c0-65c9-71e2-a14c-b0a5978f362d",
+      "svg_sha256": "e813c5c235bfab6efda094084ea2edbbe79f83d74feb69632aabb876e2bae085",
+      "png_sha256": "76253835437bf30e572b2909c7b9c4193d6f90efd4e98d47c0b2064bc1f847fd",
+      "visual_inspected": true,
+      "path": "visuals/course/TD-X805.svg",
+      "sha256": "e813c5c235bfab6efda094084ea2edbbe79f83d74feb69632aabb876e2bae085",
+      "body_checked": true
+    },
+    {
+      "id": "TD-B01",
+      "verdict": "PASS",
+      "visual_check": "复看 1280×708 全幅。树根副句在分支线正上方完整显示，下面三列七项可顺读。",
+      "semantic_check": "根部新增「拒答分母缺失，两榜不可比」，与 body.blocks[12].body[0] 的停止判据对应，树中版本与报告口径和页脚边界仍清楚。",
+      "findings": [],
+      "reviewer_agent_id": "01a231c0-65c9-71e2-a14c-b0a5978f362d",
+      "svg_sha256": "c9a07889ae5206fcc406f49ace731749bf9d7510d03b9b3f983bdd4c0d55df4d",
+      "png_sha256": "019d4b385d98bfbd627c387e6dc9927ee08b0506a6ca54f5d3e582dc08229997",
+      "visual_inspected": true,
+      "previous_finding_closed": [
+        "拒答分母缺失的不可比判定已进入实图。"
+      ],
+      "path": "visuals/course/TD-B01.svg",
+      "sha256": "c9a07889ae5206fcc406f49ace731749bf9d7510d03b9b3f983bdd4c0d55df4d",
+      "body_checked": true
+    },
+    {
+      "id": "TD-B02",
+      "verdict": "PASS",
+      "visual_check": "复看 1280×591 全幅。封存集末行的两个规则与页脚互相对应，单行横读完整。",
+      "semantic_check": "封存组明确同一版本只开一次，泄漏使旧结论失效，页脚将超次写为本课该轮验收作废，对应 body.blocks[6]、[12]、[17]。",
+      "findings": [],
+      "reviewer_agent_id": "01a231c0-65c9-71e2-a14c-b0a5978f362d",
+      "svg_sha256": "b8b80a2d0713f662718575335421a94bca9b4c6253b611659cc49d04d6fa9568",
+      "png_sha256": "59e4e955f63e38d5d3efcce0aa0ed3555aec1f2e3bedbac1f5a27ee54059f0ba",
+      "visual_inspected": true,
+      "previous_finding_closed": [
+        "同版本开封上限与失效处置已拆清。"
+      ],
+      "path": "visuals/course/TD-B02.svg",
+      "sha256": "b8b80a2d0713f662718575335421a94bca9b4c6253b611659cc49d04d6fa9568",
+      "body_checked": true
+    },
+    {
+      "id": "TD-B03",
+      "verdict": "PASS",
+      "visual_check": "实看 1280×652 全幅。可从指标名沿同一行读聚合依据、分母与问题。两个 k 指标紧邻，任一次和全部成功能直接对照。缩到手机宽度时 pass@k 与 pass^k 的符号会先失去辨识度，真实容器待检。",
+      "semantic_check": "全部样本、可解任务和任务数的口径与 body.blocks[2].body[0]、[3].table 一致。Judge 行把经校准的估计用于相对变化，页脚要求声明 k 和排除规则，按题聚类并单列安全 blocker。图只呈现指标定义，无样本读数或虚构区间。",
+      "findings": [],
+      "reviewer_agent_id": "01a231c0-65c9-71e2-a14c-b0a5978f362d",
+      "svg_sha256": "2f7807256fb663e093c7e4e8ca3a772d6c7785e07dc04a3da6558be79a9399a2",
+      "png_sha256": "1a3f944b00fb7cf09736d76948d3b69542734b2618fc15a11ab53718f2b81a03",
+      "visual_inspected": true,
+      "path": "visuals/course/TD-B03.svg",
+      "sha256": "2f7807256fb663e093c7e4e8ca3a772d6c7785e07dc04a3da6558be79a9399a2",
+      "body_checked": true
+    },
+    {
+      "id": "TD-B04",
+      "verdict": "PASS",
+      "visual_check": "复看 1280×652 全幅。两臂逐题重复的说明同排，底行从收足重复到配对差值区间，未出现截断。",
+      "semantic_check": "A/B 按同一预注册合同重复同题留原账，收足后估计 B−A 区间。30 秒和 60 秒保持配置示例，符合 body.blocks[15].bullets[2]。",
+      "findings": [],
+      "reviewer_agent_id": "01a231c0-65c9-71e2-a14c-b0a5978f362d",
+      "svg_sha256": "8841fd48fc75c5d2ebd2d284acc6d0d67963712295f20c1f809d492ebaa58523",
+      "png_sha256": "6f18181d5eb05db932bd0929b2ef9db4bb6dfd2d141f069893a09cc7a94fe6c5",
+      "visual_inspected": true,
+      "previous_finding_closed": [
+        "每臂逐题重复和配对区间已显式显示。"
+      ],
+      "path": "visuals/course/TD-B04.svg",
+      "sha256": "8841fd48fc75c5d2ebd2d284acc6d0d67963712295f20c1f809d492ebaa58523",
+      "body_checked": true
+    },
+    {
+      "id": "TD-B05",
+      "verdict": "PASS",
+      "visual_check": "复看 1280×713 全幅。第四行封存暴露的发现信号与两类动作均完整呈现，六行对齐。",
+      "semantic_check": "可疑访问先查，确认外泄即阻断并作废重建，符合 body.blocks[15] 的硬门禁。间接泄漏未知和样本不足边界仍保留。",
+      "findings": [],
+      "reviewer_agent_id": "01a231c0-65c9-71e2-a14c-b0a5978f362d",
+      "svg_sha256": "79de20672e115f2f6f41be5523addbfccb3ef2359db9344ef37845a5b54fafd3",
+      "png_sha256": "1ec73ff78f110ee5eff296a43b93a7d2bae872e68e7bfdc2403198b645cb254b",
+      "visual_inspected": true,
+      "previous_finding_closed": [
+        "封存曝光区分待调查与已确认，补作废和重建。"
+      ],
+      "path": "visuals/course/TD-B05.svg",
+      "sha256": "79de20672e115f2f6f41be5523addbfccb3ef2359db9344ef37845a5b54fafd3",
+      "body_checked": true
+    },
+    {
+      "id": "TD-B06",
+      "verdict": "PASS",
+      "visual_check": "复看 1280×770 全幅。左区第三项更名，去重与限权封存完整显示，和下方两条跨界边分开。",
+      "semantic_check": "防污染纪律明确去重和限权封存，符合 body.blocks[2].body[1]。方法可迁移，业务 Oracle 和人工基线在内侧另建的关系仍准确。",
+      "findings": [],
+      "reviewer_agent_id": "01a231c0-65c9-71e2-a14c-b0a5978f362d",
+      "svg_sha256": "12876ca7293f21bc11c45d9b48d8e5e9204e5f592bf0e715005f294f5902b182",
+      "png_sha256": "8e04493191ae0f304911171f65b8cbedaee65d14fa084b6467337de18908efd9",
+      "visual_inspected": true,
+      "previous_finding_closed": [
+        "封存从原先的留账歧义改为限权封存。"
+      ],
+      "path": "visuals/course/TD-B06.svg",
+      "sha256": "12876ca7293f21bc11c45d9b48d8e5e9204e5f592bf0e715005f294f5902b182",
+      "body_checked": true
+    },
+    {
+      "id": "TD-QP01",
+      "verdict": "PASS",
+      "visual_check": "复看 1280×1039 全幅。分段带以下三次往返的起点和终点都在对应泳道，批准虚线从评审人回到编排方。",
+      "semantic_check": "AI 只将带 source_ref 的候选回交编排器，编排器以 rev 7 提交，授权评审才返回具名、限定版次和范围的批准。与 body.blocks[8] 的职责相符。",
+      "findings": [],
+      "reviewer_agent_id": "01a231c0-65c9-71e2-a14c-b0a5978f362d",
+      "svg_sha256": "1e63a0f7b0941376db683d968b4eeb0ad03b9724a25872ae63de1fd88123f126",
+      "png_sha256": "12d6089f12b211fdd706a5c01acb50c8a9dd61e8baf084800fd7f22b2e122d80",
+      "visual_inspected": true,
+      "previous_finding_closed": [
+        "AI 直达评审的边已换成候选回交和独立提交两条边。"
+      ],
+      "path": "visuals/course/TD-QP01.svg",
+      "sha256": "1e63a0f7b0941376db683d968b4eeb0ad03b9724a25872ae63de1fd88123f126",
+      "body_checked": true
+    },
+    {
+      "id": "TD-QP02",
+      "verdict": "PASS",
+      "visual_check": "实看 1280×676 全幅。左列是事件和门禁时间点，纵向读 A 的绿灯、B 推送、A 晚到和 B 的复验。两条风险点有红标，底行有再次回读，页脚保留。手机缩幅时三列的 SHA 与 suite 术语预计易变小，真实容器待检。",
+      "semantic_check": "MR 9、Pipeline 501 及 A/B 顺序和 body.blocks[17].body[0] 一致。A 的 JUnit 与摘要不能给 B，B 缺 contract suite 独立阻断，最后回读 HEAD 后仅给通过的当前 SHA 写成功。页脚将合并审批及真实 GitLab 集成留作独立边界。",
+      "findings": [],
+      "reviewer_agent_id": "01a231c0-65c9-71e2-a14c-b0a5978f362d",
+      "svg_sha256": "3e834cca6e3dfa0ad5bac00c6a2e00b96c345a5e59fef3da14921038c71cb84a",
+      "png_sha256": "6d3eee5fc384c3a320c5b08986285a4c7a7ebed18dda08c967345996bcf5a1b7",
+      "visual_inspected": true,
+      "path": "visuals/course/TD-QP02.svg",
+      "sha256": "3e834cca6e3dfa0ad5bac00c6a2e00b96c345a5e59fef3da14921038c71cb84a",
+      "body_checked": true
+    },
+    {
+      "id": "TD-QP03",
+      "verdict": "PASS",
+      "visual_check": "复看 1280×867 全幅。中框 Runner 权限和下方第二条上传边的新增文字完整显示。",
+      "semantic_check": "Runner 只创建本区测试 Job 且禁读 Secret。默认出入拒绝保留，并明确回收前上传仅放行至受控制品库，符合 body.blocks[8]、[17] 的最小作用域。",
+      "findings": [],
+      "reviewer_agent_id": "01a231c0-65c9-71e2-a14c-b0a5978f362d",
+      "svg_sha256": "d17546e674ced9d0ee9545204c38e03a8d367e360c1970d4668caa971fb843ee",
+      "png_sha256": "f5cb0f242fcd97aad9dacde612d082ea5a9a4f1f862f17cfa1dbffacd54f94b8",
+      "visual_inspected": true,
+      "previous_finding_closed": [
+        "Runner 权限收敛到测试 Job。",
+        "受控上传的网络例外和回收前条件明确。"
+      ],
+      "path": "visuals/course/TD-QP03.svg",
+      "sha256": "d17546e674ced9d0ee9545204c38e03a8d367e360c1970d4668caa971fb843ee",
+      "body_checked": true
+    },
+    {
+      "id": "TD-QP04",
+      "verdict": "PASS",
+      "visual_check": "复看 1280×668 全幅。首行右格「已记账，重投不重复受理」完整读出，后方 UNKNOWN 与事实核对仍分色。",
+      "semantic_check": "Inbox 只证明去重受理，重投可到达。适配器响应丢失保持 UNKNOWN，远端业务事实经指纹、审计和账本对证后补回执，符合 body.blocks[17]、[25]。",
+      "findings": [],
+      "reviewer_agent_id": "01a231c0-65c9-71e2-a14c-b0a5978f362d",
+      "svg_sha256": "8b9509b64e255836fd8004fc6ecf49284789650cb9a1c7a86693b70509269a09",
+      "png_sha256": "d599b47c8b9e67f2ad30eb0113d277b95ed9a96cc6e96bae49c1135bd938efe6",
+      "visual_inspected": true,
+      "previous_finding_closed": [
+        "Inbox 的去重效果由阻止投递改为避免重复受理。"
+      ],
+      "path": "visuals/course/TD-QP04.svg",
+      "sha256": "8b9509b64e255836fd8004fc6ecf49284789650cb9a1c7a86693b70509269a09",
+      "body_checked": true
+    },
+    {
+      "id": "TD-T25",
+      "verdict": "PASS",
+      "visual_check": "复看 1280×661 全幅。中栏回执三阶段及退出码在同一行，长故障字段在下方独立一行。",
+      "semantic_check": "基线 0、故障 1、修复 0 与原 expected 固定的合成追踪变异对齐，右列仍限定 PASS-FIXTURE RC。",
+      "findings": [],
+      "reviewer_agent_id": "01a231c0-65c9-71e2-a14c-b0a5978f362d",
+      "svg_sha256": "9318afbcb9ba033b91fab3a6ae57f2d9c7d97661ee276c992fd8c5b0bc7f7306",
+      "png_sha256": "e5857601dcdee2933c38006a1e34b18bc24b5f86c60a6dc8e9aba236c2840678",
+      "visual_inspected": true,
+      "previous_finding_closed": [
+        "退出码 0 的孤行已消除。"
+      ],
+      "path": "visuals/course/TD-T25.svg",
+      "sha256": "9318afbcb9ba033b91fab3a6ae57f2d9c7d97661ee276c992fd8c5b0bc7f7306",
+      "body_checked": true
+    },
+    {
+      "id": "TD-C01",
+      "verdict": "PASS",
+      "visual_check": "实看 1280×624 全幅。从四个岗位行横向核对目标责任、交付物与可复验问题。AI 评测行的 Judge Card 完整换行，其余短行清楚。手机适配时四列的复评问句和 κ 更容易缩小，真实容器待检。",
+      "semantic_check": "分层门禁、带 κ 和偏置探针的 Judge Card、变异杀死率对照、SLO 与事故时间线均与 body.blocks[5] 的四个作品例吻合。右侧以可复验追问落实证据，页脚明确学习规划和公开/合成材料的范围。",
+      "findings": [],
+      "reviewer_agent_id": "01a231c0-65c9-71e2-a14c-b0a5978f362d",
+      "svg_sha256": "2dd8529b59123d16d7f5ce0d41b7d7d394b864e6b826cdb6184fdc6d9d033252",
+      "png_sha256": "5ea6f18c6ecf6057144cc3d86ae57138c738948ba86227b543e583dec2b5ebcf",
+      "visual_inspected": true,
+      "path": "visuals/course/TD-C01.svg",
+      "sha256": "2dd8529b59123d16d7f5ce0d41b7d7d394b864e6b826cdb6184fdc6d9d033252",
+      "body_checked": true
+    },
+    {
+      "id": "TD-AP01",
+      "verdict": "PASS",
+      "visual_check": "复看 1280×921 全幅。查询与转人工的短批注对齐左侧两行字段，全部可读。",
+      "semantic_check": "查询明确引用不足才转人工，人工切片可合法升级或安全拒绝，符合 body.blocks[18]、[22]。夹具和入口 2xx 范围保留。",
+      "findings": [],
+      "reviewer_agent_id": "01a231c0-65c9-71e2-a14c-b0a5978f362d",
+      "svg_sha256": "acab95376f8b97a174951cb7660a27e02f207365cef2f8f80191e2a8451d0af2",
+      "png_sha256": "9cf5d5565381fffa225e69b6df26f1312bcabf7ca5a2efb4dcb7b112770d9d20",
+      "visual_inspected": true,
+      "previous_finding_closed": [
+        "查询升级前提和人工切片的两类合规终态已补齐。"
+      ],
+      "path": "visuals/course/TD-AP01.svg",
+      "sha256": "acab95376f8b97a174951cb7660a27e02f207365cef2f8f80191e2a8451d0af2",
+      "body_checked": true
+    },
+    {
+      "id": "TD-AP02",
+      "verdict": "PASS",
+      "visual_check": "实看 1280×733 全幅。事件轴顶端对齐五条区间，模型首 Token 后的短段与红色工具段可直接看出重叠，总等待延到任务终态。手机宽度下七个轴标签拥挤，尤其输出结束、工具回执、任务终态，真实容器待检。",
+      "semantic_check": "同一任务由到达起算总等待和用户所见首 Token，排队包含在首 Token 前，工具跨过模型结束仍可使任务等待，符合 body.blocks[1]、[2]、[7]。刻度仅示意事件次序，页脚将缺段记 UNKNOWN，没有把区间长度当实测。",
+      "findings": [],
+      "reviewer_agent_id": "01a231c0-65c9-71e2-a14c-b0a5978f362d",
+      "svg_sha256": "e0dd67094d4a5f97697bf6bfc30c26cb44df2bfbb61ccb18a9c4fe1ee5ab79a3",
+      "png_sha256": "584fe84d137cf80d37f75aa0cba1879deef417b245345fc0fb201c35d02e1df6",
+      "visual_inspected": true,
+      "path": "visuals/course/TD-AP02.svg",
+      "sha256": "e0dd67094d4a5f97697bf6bfc30c26cb44df2bfbb61ccb18a9c4fe1ee5ab79a3",
+      "body_checked": true
+    },
+    {
+      "id": "TD-AP03",
+      "verdict": "PASS",
+      "visual_check": "实看 1280×785 全幅。从根可分别读左侧 Span 与右侧根事件，线表示归属。重要的 UNKNOWN 就在 task.finalize 下。手机缩幅时根 ID 和最下面对账说明比两枝标题更易丢读，真实容器待检。",
+      "semantic_check": "invoke_agent、queue.wait 和 task.finalize 的角色符合 body.blocks[4]，task_id 与 trace_id 绑定同一任务，工具尝试与独立账本对数。按 body.blocks[24]，缺 finalize 保留 UNKNOWN，图没有把最终文本写成业务终态。",
+      "findings": [],
+      "reviewer_agent_id": "01a231c0-65c9-71e2-a14c-b0a5978f362d",
+      "svg_sha256": "71614de8d6480e3ea22df9ac9c92c79e8ed6b5c0aa0bdf57f335b28ce4a67b77",
+      "png_sha256": "2878165b4e08c7f91567d816507526cdddbb3de956e161d6342e3b8ac5c58a32",
+      "visual_inspected": true,
+      "path": "visuals/course/TD-AP03.svg",
+      "sha256": "71614de8d6480e3ea22df9ac9c92c79e8ed6b5c0aa0bdf57f335b28ce4a67b77",
+      "body_checked": true
+    },
+    {
+      "id": "TD-AP04",
+      "verdict": "PASS",
+      "visual_check": "复看 1280×652 全幅。延迟起点独立成一行，下面的记录范围能和同一行标签对齐。",
+      "semantic_check": "开环明确从计划到达时刻计时，分母含计划 5 项，并留未发、发出、完成、排队与超时，符合 body.blocks[24]。闭环 3 项仍是课程示意。",
+      "findings": [],
+      "reviewer_agent_id": "01a231c0-65c9-71e2-a14c-b0a5978f362d",
+      "svg_sha256": "fd12720afe5b558aaa0d0512292875f34f33b1fe6152092f552eb34f6791a7b1",
+      "png_sha256": "6c001b794fe22136ba49645a743edc2281111de13ddb0dd31ae476399938e76e",
+      "visual_inspected": true,
+      "previous_finding_closed": [
+        "计划到达起算与未发记录已进对照表。"
+      ],
+      "path": "visuals/course/TD-AP04.svg",
+      "sha256": "fd12720afe5b558aaa0d0512292875f34f33b1fe6152092f552eb34f6791a7b1",
+      "body_checked": true
+    },
+    {
+      "id": "TD-AP05",
+      "verdict": "PASS",
+      "visual_check": "复看 1280×475 全幅。p95 的秒单位和上限移入共用轴说明，四档数值均保持一行。",
+      "semantic_check": "合成读数与 body.blocks[24] 一致。p95 首次越线仍在 80，60 保持容量候选。读数和单位完整归属。",
+      "findings": [],
+      "reviewer_agent_id": "01a231c0-65c9-71e2-a14c-b0a5978f362d",
+      "svg_sha256": "cd64684a4bc1c465ca7d1f5bf86b814f9dc8a30e9bb7bd27ae127c1a9e6beca4",
+      "png_sha256": "3e9a494311148e198aaf2a14ca777403b7135ef5bb0d8f78d57a00c13c335feb",
+      "visual_inspected": true,
+      "previous_finding_closed": [
+        "删除四档的孤行单位，统一在轴说明标记。"
+      ],
+      "path": "visuals/course/TD-AP05.svg",
+      "sha256": "cd64684a4bc1c465ca7d1f5bf86b814f9dc8a30e9bb7bd27ae127c1a9e6beca4",
+      "body_checked": true
+    },
+    {
+      "id": "TD-AP06",
+      "verdict": "PASS",
+      "visual_check": "实看 1280×747 全幅。顶框是共同重试额度，下方四行条件对齐四种动作，未知写结果与绿色重试入口之间有独立停止分支。缩幅后第一行风险长句和页脚小字会更依赖容器，真实容器待检。",
+      "semantic_check": "图保留共享预算、未知写先按业务键对账、幂等条件和 Retry-After。页脚明确未查清仍阻断、只读或人工等降级要预先声明，符合 body.blocks[2]、[24]、[28]，未展示真实写入结果。",
+      "findings": [],
+      "reviewer_agent_id": "01a231c0-65c9-71e2-a14c-b0a5978f362d",
+      "svg_sha256": "c7e8c35157791e0f14e53d2b11fec10fb80299f064ada68397130d670e9b5f10",
+      "png_sha256": "e001e0b5810b3d82ce0f320bd3f0f2862f3836629c9b872ef611ab8612a8970b",
+      "visual_inspected": true,
+      "path": "visuals/course/TD-AP06.svg",
+      "sha256": "c7e8c35157791e0f14e53d2b11fec10fb80299f064ada68397130d670e9b5f10",
+      "body_checked": true
+    },
+    {
+      "id": "TD-AP07",
+      "verdict": "PASS",
+      "visual_check": "复看 1280×676 全幅。稳态末段新增判据单行完整，仍能顺着热身、中段、尾段和恢复读完。",
+      "semantic_check": "尾段同时要求持续正斜率和快照差分扩大，结果只列为泄漏候选。中段保留平台期查缓存上限，与 body.blocks[18]、[24] 一致。",
+      "findings": [],
+      "reviewer_agent_id": "01a231c0-65c9-71e2-a14c-b0a5978f362d",
+      "svg_sha256": "d7639e88cc000aa10c45629b3688ba274b3b7fac1103b4e4af03d09b1ed21d94",
+      "png_sha256": "dce85fcd4e55846df47e3041ed83bb18059afe584af0c3d2dd6f8dea40374e99",
+      "visual_inspected": true,
+      "previous_finding_closed": [
+        "已经补齐泄漏候选的联合判据。"
+      ],
+      "path": "visuals/course/TD-AP07.svg",
+      "sha256": "d7639e88cc000aa10c45629b3688ba274b3b7fac1103b4e4af03d09b1ed21d94",
+      "body_checked": true
+    },
+    {
+      "id": "TD-AP08",
+      "verdict": "PASS",
+      "visual_check": "复看 1280×786 全幅。顶卡 SLI 补充两行读数，下方脚注说明合格合同，左侧事故样例标签完整换行，回路方向未受影响。",
+      "semantic_check": "终态失败即使 HTTP 200 仍入 SLI 分母，合格任务须满足终态、延迟、成本和副作用合同。回流改为脱敏最小样例并绑定来源与版本。",
+      "findings": [],
+      "reviewer_agent_id": "01a231c0-65c9-71e2-a14c-b0a5978f362d",
+      "svg_sha256": "4c1829b3823b9d93035eef8443a95a1e81f2871a656f9762316b1768ac963d5d",
+      "png_sha256": "875670334bf0bf68bd73df14bd776c6e98b1218195c6b5f756635a607e0c9a4d",
+      "visual_inspected": true,
+      "previous_finding_closed": [
+        "HTTP 200 后业务失败的计数和合格条件已明确。",
+        "入库工件改为有来源的脱敏最小样例。"
+      ],
+      "path": "visuals/course/TD-AP08.svg",
+      "sha256": "4c1829b3823b9d93035eef8443a95a1e81f2871a656f9762316b1768ac963d5d",
+      "body_checked": true
+    }
+  ]
+}

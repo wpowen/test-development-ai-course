@@ -1,0 +1,91 @@
+{
+  "id": "TD-QP01",
+  "title": "测试执行绑定当前需求版本",
+  "question": "收到变更通知后，何时能发测试执行请求？",
+  "inference": "以 Jira 回读确认当前版本。未决冲突阻断执行，只有带来源的当前版候选获具名、限范围批准，才可发出执行请求。",
+  "family": "sequence",
+  "layout": {
+    "actors": [
+      "Jira",
+      "接入与编排",
+      "AI 助手",
+      "授权评审人"
+    ],
+    "events": [
+      [
+        0,
+        1,
+        "PROJ-42 变更通知",
+        "async"
+      ],
+      [
+        1,
+        0,
+        "REST 回读需求、变更与权限",
+        "call"
+      ],
+      [
+        0,
+        1,
+        "当前需求是 rev 7",
+        "return"
+      ],
+      [
+        1,
+        1,
+        "发现技术方案仍引 rev 6，BLOCKED",
+        "self"
+      ],
+      [
+        null,
+        null,
+        "责任人裁决冲突，Basis Gate 通过",
+        "phase"
+      ],
+      [
+        1,
+        2,
+        "rev 7 冻结依据",
+        "call"
+      ],
+      [
+        2,
+        1,
+        "返回带 source_ref 的候选",
+        "return"
+      ],
+      [
+        1,
+        3,
+        "提交 rev 7 候选",
+        "call"
+      ],
+      [
+        3,
+        1,
+        "具名批准（rev 7、scope）",
+        "return"
+      ]
+    ]
+  },
+  "why": "将通知、回读、候选与批准画到各自的参与方泳道。编排器回读后发现旧技术方案并阻断，依据通过门禁后再将 AI 候选交给授权评审。旧图已有回读与审批节点，版本冲突需另看底部检查卡和正文。",
+  "note": "课程案例示意。真实 Jira 租户、模型和审批均为 NOT_RUN。",
+  "color": "indigo",
+  "citations": [
+    {
+      "unit": "TD-QP01",
+      "locator": "body.blocks[17].body[0]",
+      "quote": "回读发现 issue 当前 revision 已是 7，技术方案仍引用 revision 6"
+    },
+    {
+      "unit": "TD-QP01",
+      "locator": "body.blocks[9].body[2]",
+      "quote": "需求再次更新时停止旧 revision 的执行请求，建立 superseded 关系，并要求按当前 revision 重新评审"
+    },
+    {
+      "unit": "TD-QP01",
+      "locator": "body.blocks[8].body[1]",
+      "quote": "Review Console 记录 reviewer、scope、decision、reason 和 approved revision"
+    }
+  ]
+}

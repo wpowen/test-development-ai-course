@@ -1,0 +1,56 @@
+{
+  "id": "TD-A01",
+  "title": "一次生成请求的五层证据",
+  "question": "普通接口的协议断言通过后，同一次生成请求还需要核对什么？",
+  "inference": "用 request_id 关联协议、生成版本、模型行为、资源成本和可靠性证据。HTTP 通过只完成协议判定，供应商内部版本不可见时记 UNKNOWN，副作用以业务回执核实。",
+  "family": "trace",
+  "layout": {
+    "case": "退款解释请求 · 同一 request_id",
+    "observations": [
+      [
+        "协议",
+        "HTTP 状态、鉴权与幂等",
+        "沿用共同接口契约",
+        "neutral"
+      ],
+      [
+        "生成版本",
+        "模型别名、Prompt / Schema / 工具版本",
+        "内部版本不可见时记 UNKNOWN",
+        "risk"
+      ],
+      [
+        "模型行为",
+        "结构校验、语义断言、拒答用例",
+        "以规则判断输出",
+        "neutral"
+      ],
+      [
+        "资源成本",
+        "调用级 Token、延迟与费用",
+        "可归因到本次请求",
+        "neutral"
+      ],
+      [
+        "可靠性",
+        "错误类别、retryable、业务回执",
+        "核实恢复动作和副作用",
+        "neutral"
+      ]
+    ]
+  },
+  "why": "以同一个请求身份定位五份证据，读者可以逐面检查 HTTP 成功后仍待核实的内容。旧 SVG 把退款解释请求、五份证据及复核做成编号卡并引入跨线桥，观察面之间的独立性藏在连线说明里。",
+  "note": "离线 Manifest 夹具仅验证记录与门禁。",
+  "citations": [
+    {
+      "unit": "TD-A01",
+      "locator": "body.blocks[12].body[0]",
+      "quote": "每层有独立证据与 owner。"
+    },
+    {
+      "unit": "TD-A01",
+      "locator": "body.blocks[11].body[2]",
+      "quote": "动态或内部版本明确 UNKNOWN；错误类别带 retryable 决策"
+    }
+  ]
+}

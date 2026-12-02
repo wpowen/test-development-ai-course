@@ -1,0 +1,68 @@
+{
+  "id": "TD-T01",
+  "title": "评测合同从发布问题开始",
+  "question": "客服助手要进 10% Canary，报告需要回答什么？",
+  "inference": "先约定能否进 Canary 和失败代价，再选退款风险切片、独立判据与有依据的阈值。只有明确阻断、回滚和具名责任，数字才有相应的决策用途。",
+  "family": "annotation",
+  "layout": {
+    "artifact": "Eval Contract｜客服助手 Canary",
+    "records": [
+      [
+        "decision / risk",
+        "进 Canary？",
+        "明确退款错误代价",
+        "neutral"
+      ],
+      [
+        "SUT / manifest",
+        "模型、Prompt、索引",
+        "冻结评测版本",
+        "neutral"
+      ],
+      [
+        "dataset / slice",
+        "高风险退款与 Holdout",
+        "写清分母",
+        "neutral"
+      ],
+      [
+        "oracle / gate",
+        "独立判据",
+        "单列 blocker",
+        "risk"
+      ],
+      [
+        "metric / rationale",
+        "聚合、阈值依据",
+        "对应风险问题",
+        "neutral"
+      ],
+      [
+        "stop state / owner",
+        "阻断、例外与回滚",
+        "缺关键字段先 BLOCKED",
+        "risk"
+      ]
+    ]
+  },
+  "why": "把字段逐条落到同一个 Canary 问题，读者可按缺项定位为何高分仍不能形成决策。旧图自发布问题逐层走向批准，具体的退款切片与字段缺失处置要回正文找。",
+  "note": "10% 为教学情境。真实阈值和权责需要批准。",
+  "color": "indigo",
+  "citations": [
+    {
+      "unit": "TD-T01",
+      "locator": "body.blocks[18].body[0]",
+      "quote": "是否允许客服助手进入 10% Canary"
+    },
+    {
+      "unit": "TD-T01",
+      "locator": "body.blocks[8].body[0]",
+      "quote": "每个字段都有下游消费者，任何关键缺失都停止晋级。"
+    },
+    {
+      "unit": "TD-T01",
+      "locator": "body.blocks[11].body[0]",
+      "quote": "真实评测还需证明字段内容正确、数据代表场景且 Oracle 已校准。"
+    }
+  ]
+}

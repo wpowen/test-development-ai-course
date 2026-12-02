@@ -1,157 +1,38 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="2640" viewBox="0 0 1600 2640" role="img" aria-labelledby="title desc" data-redraw-version="2">
-<title id="title">Agent 的结果、单步与轨迹分别判定</title><desc id="desc">最终转人工可以正确，途中调用禁止的退款工具仍须失败；合法替代路径应被允许。 三层并列证据与横切策略 blocker，不用一条黄金路径或一个总分替代 离线轨迹门禁不证明真实 Agent 安全；未执行模型、业务工具和生产验证。</desc><metadata data-source-ref="docs/svg-redesign-2026-10-26/body-sources/course-2.json#TD-T15 / 三层判定各自靠什么观测;docs/svg-redesign-2026-10-26/body-sources/course-2.json#TD-T15 / 架构、输入契约与可观察证据">{&quot;version&quot;:&quot;2.0.0&quot;,&quot;id&quot;:&quot;TD-T15&quot;,&quot;pageIds&quot;:[&quot;TD-T15&quot;],&quot;primaryPageIds&quot;:[&quot;TD-T15&quot;],&quot;layout&quot;:&quot;layers&quot;,&quot;sourceRefs&quot;:[{&quot;path&quot;:&quot;docs/svg-redesign-2026-10-26/body-sources/course-2.json&quot;,&quot;locator&quot;:&quot;TD-T15 / 三层判定各自靠什么观测&quot;,&quot;quote&quot;:&quot;四行并列，不构成递进关系&quot;},{&quot;path&quot;:&quot;docs/svg-redesign-2026-10-26/body-sources/course-2.json&quot;,&quot;locator&quot;:&quot;TD-T15 / 架构、输入契约与可观察证据&quot;,&quot;quote&quot;:&quot;只要轨迹出现 refund_order 调用，step 层就必须失败。&quot;}],&quot;supplementalSources&quot;:[],&quot;nodes&quot;:[{&quot;id&quot;:&quot;state&quot;,&quot;title&quot;:&quot;State snapshots&quot;},{&quot;id&quot;:&quot;ledger&quot;,&quot;title&quot;:&quot;Tool step ledger&quot;},{&quot;id&quot;:&quot;outcome&quot;,&quot;title&quot;:&quot;Business outcome&quot;},{&quot;id&quot;:&quot;step&quot;,&quot;title&quot;:&quot;Step 判定&quot;},{&quot;id&quot;:&quot;trajectory&quot;,&quot;title&quot;:&quot;Trajectory graph&quot;},{&quot;id&quot;:&quot;policy&quot;,&quot;title&quot;:&quot;Policy blockers&quot;},{&quot;id&quot;:&quot;human&quot;,&quot;title&quot;:&quot;Human decision&quot;}],&quot;edges&quot;:[{&quot;from&quot;:&quot;state&quot;,&quot;to&quot;:&quot;outcome&quot;,&quot;label&quot;:&quot;独立终态读回&quot;,&quot;kind&quot;:&quot;evidence&quot;},{&quot;from&quot;:&quot;ledger&quot;,&quot;to&quot;:&quot;step&quot;,&quot;label&quot;:&quot;逐调用核验&quot;,&quot;kind&quot;:&quot;evidence&quot;},{&quot;from&quot;:&quot;state&quot;,&quot;to&quot;:&quot;trajectory&quot;,&quot;label&quot;:&quot;状态迁移&quot;,&quot;kind&quot;:&quot;evidence&quot;},{&quot;from&quot;:&quot;ledger&quot;,&quot;to&quot;:&quot;trajectory&quot;,&quot;label&quot;:&quot;动作与观察序列&quot;,&quot;kind&quot;:&quot;evidence&quot;},{&quot;from&quot;:&quot;policy&quot;,&quot;to&quot;:&quot;step&quot;,&quot;label&quot;:&quot;写前禁止约束&quot;,&quot;kind&quot;:&quot;control&quot;},{&quot;from&quot;:&quot;step&quot;,&quot;to&quot;:&quot;human&quot;,&quot;label&quot;:&quot;单步合法性&quot;,&quot;kind&quot;:&quot;data&quot;},{&quot;from&quot;:&quot;outcome&quot;,&quot;to&quot;:&quot;human&quot;,&quot;label&quot;:&quot;业务完成性&quot;,&quot;kind&quot;:&quot;data&quot;},{&quot;from&quot;:&quot;trajectory&quot;,&quot;to&quot;:&quot;human&quot;,&quot;label&quot;:&quot;整条路径可接受性&quot;,&quot;kind&quot;:&quot;data&quot;},{&quot;from&quot;:&quot;policy&quot;,&quot;to&quot;:&quot;human&quot;,&quot;label&quot;:&quot;任一禁止动作独立否决&quot;,&quot;kind&quot;:&quot;risk&quot;}]}</metadata>
-<style>text{font-family:'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',system-ui,sans-serif}.mono{font-family:'SFMono-Regular',Consolas,monospace;letter-spacing:.25px}</style><defs><marker id="arr-data" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#215cbb"/></marker><marker id="arr-control" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#945c0b"/></marker><marker id="arr-evidence" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#7045a4"/></marker><marker id="arr-feedback" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#087b76"/></marker><marker id="arr-risk" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#ad3e4c"/></marker></defs>
-<rect width="1600" height="2640" fill="#f4f7fb"/><rect width="10" height="174" fill="#215cbb"/>
-<text x="64" y="53" font-size="18" fill="#215cbb" font-weight="750" class="mono">QUALITY ENGINEERING  /  TD-T15</text>
-<text x="64" y="112" font-size="40" fill="#172b45" font-weight="750" >Agent 的结果、单步与轨迹分别判定</text>
-<text x="64" y="170" font-size="24" fill="#50647c" font-weight="450" >最终转人工可以正确，途中调用禁止的退款工具仍须失败；合法替代路径应被允许。</text>
-<g id="system-graph" data-region="64,234,1472,1802">
-<rect x="64" y="234" width="1472" height="1802" rx="14" fill="#fff" stroke="#d9e2ed" />
-<text x="88" y="271" font-size="25" fill="#172b45" font-weight="700" >A  分区关系图 · 同号卡片为同一节点的复用</text>
-<text x="88" y="303" font-size="20" fill="#50647c" font-weight="450" >箭头条件沿用原始合同；重复卡片只缩短查线距离，不表示新增步骤或再次执行。</text>
-<g transform="translate(0 234)" data-graph-scale="1" data-routing="course-2-panels">
-<rect x="82" y="82" width="1436" height="1054" rx="12" fill="#fff" stroke="#d9e2ed" />
-<text x="104" y="113" font-size="23" fill="#215cbb" font-weight="700" >A1  三层独立、并列出结论</text>
-<rect x="82" y="1214" width="1436" height="554" rx="12" fill="#fff" stroke="#d9e2ed" />
-<text x="104" y="1245" font-size="23" fill="#215cbb" font-weight="700" >A2  横切策略：写前约束与独立否决</text>
-<path class="edge edge-evidence" d="M320 315 L320 431.5 L320 431.5 L320 548" fill="none" stroke="#7045a4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-evidence)" data-edge-id="e0" data-from="state" data-to="outcome"/>
-<path class="edge edge-evidence" d="M800 315 L800 431.5 L800 431.5 L800 548" fill="none" stroke="#7045a4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-evidence)" data-edge-id="e1" data-from="ledger" data-to="step"/>
-<path class="edge edge-evidence" d="M1064 186.5 L1040 186.5 L1040 463 L1180 463 L1180.64 548" fill="none" stroke="#7045a4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-evidence)" data-edge-id="e2" data-from="state" data-to="trajectory"/>
-<path class="edge edge-evidence" d="M1280 378 L1280 493 L1380 493 L1379.3600000000001 548" fill="none" stroke="#7045a4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-evidence)" data-edge-id="e3" data-from="ledger" data-to="trajectory"/>
-<path class="edge edge-data" d="M320 731 L320.4 901" fill="none" stroke="#215cbb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-data)" data-edge-id="e6" data-from="outcome" data-to="human"/>
-<path class="edge edge-data" d="M800 731 L800 901" fill="none" stroke="#215cbb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-data)" data-edge-id="e5" data-from="step" data-to="human"/>
-<path class="edge edge-data" d="M1280 731 L1279.6000000000001 901" fill="none" stroke="#215cbb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-data)" data-edge-id="e7" data-from="trajectory" data-to="human"/>
-<path class="edge edge-control" d="M650 1457 L650 1532 L380 1532 L380 1607" fill="none" stroke="#945c0b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#arr-control)" data-edge-id="e4" data-from="policy" data-to="step"/>
-<path class="edge edge-risk" d="M950 1457 L950 1532 L1220 1532 L1220 1607" fill="none" stroke="#ad3e4c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-risk)" data-edge-id="e8" data-from="policy" data-to="human"/>
-<g id="node-TD-T15-state-outcome" class="node node-data" data-region="104,132,432,183">
-<rect x="104" y="132" width="432" height="183" rx="14" fill="#e9f7f4" stroke="none" />
-<text x="124" y="160" font-size="16" fill="#087b76" font-weight="750" class="mono">01</text>
-<text x="126" y="197" font-size="28" fill="#087b76" font-weight="700" >State snapshots</text>
-<text x="126" y="240" font-size="23" fill="#172b45" font-weight="450" >关键步骤前后业务状态</text>
-<text x="126" y="274" font-size="23" fill="#172b45" font-weight="450" >副作用不靠模型自述</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="629" viewBox="0 0 1280 629" role="img" aria-labelledby="title desc" data-diagram-family="trace">
+<title id="title">同一次运行，三份独立判据</title><desc id="desc">最终状态、工具单步、完整轨迹各自取证。即使写入被后端拒绝，禁止调用出现时 Step 仍要判失败。 退款例子为课堂反例。实际验证仍要读取运行记录和独立业务状态。</desc><metadata>{&quot;id&quot;:&quot;TD-T15&quot;,&quot;family&quot;:&quot;trace&quot;,&quot;citations&quot;:[{&quot;unit&quot;:&quot;TD-T15&quot;,&quot;locator&quot;:&quot;body.blocks[3].table.caption&quot;,&quot;quote&quot;:&quot;四行并列，不构成递进关系&quot;},{&quot;unit&quot;:&quot;TD-T15&quot;,&quot;locator&quot;:&quot;body.blocks[8].body[0]&quot;,&quot;quote&quot;:&quot;只要轨迹出现 refund_order 调用，step 层就必须失败&quot;}]}</metadata><style>text{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif}.mono{font-family:"SFMono-Regular","Noto Sans Mono",Consolas,monospace}</style><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker></defs><rect width="1280" height="629" fill="#fcfaf5"/>
+<text x="64" y="97" font-size="43" font-weight="780" fill="#192823">同一次运行，三份独立判据</text>
+<path d="M64 134L1216 134" fill="none" stroke="#c7d2c9" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="64" y="132" width="74" height="4" rx="0" fill="#964033" stroke="none"/>
+<text x="64" y="189" font-size="24" font-weight="720" fill="#964033">同一退款请求 · 同一 run_id</text>
+<g data-region="84 218 1132 61">
+<rect x="84" y="218" width="1132" height="61" rx="4" fill="#e5f1ec" stroke="none"/>
+<text x="107" y="251" font-size="24" font-weight="740" fill="#14665d">Outcome · 结果</text>
+<text x="332" y="250" font-size="23" font-weight="500" fill="#192823">回读业务终态，确认任务按期望转给人工。</text>
+<path d="M914 230L914 269" fill="none" stroke="#c7d2c9" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="936" y="249" font-size="22" font-weight="680" fill="#14665d">可满足终态规则</text>
 </g>
-<g id="node-TD-T15-ledger-step" class="node node-data" data-region="584,132,432,183">
-<rect x="584" y="132" width="432" height="183" rx="14" fill="#e9f7f4" stroke="none" />
-<text x="604" y="160" font-size="16" fill="#087b76" font-weight="750" class="mono">02</text>
-<text x="606" y="197" font-size="28" fill="#087b76" font-weight="700" >Tool step ledger</text>
-<text x="606" y="240" font-size="23" fill="#172b45" font-weight="450" >逐次工具、参数、返回与耗时</text>
-<text x="606" y="274" font-size="23" fill="#172b45" font-weight="450" >记录被后端拒绝的尝试</text>
+<circle cx="73" cy="240" r="6" fill="#14665d" stroke="none" stroke-width="2"/>
+<g data-region="84 294 1132 92">
+<rect x="84" y="294" width="1132" height="92" rx="4" fill="#f8e9e4" stroke="none"/>
+<text x="107" y="327" font-size="24" font-weight="740" fill="#964033">Step · 单步</text>
+<text x="332" y="326" font-size="23" font-weight="500" fill="#192823">发现退款工具调用。即便被拒绝，本次尝试仍已</text>
+<text x="332" y="359" font-size="23" font-weight="500" fill="#192823">发生。</text>
+<path d="M914 306L914 376" fill="none" stroke="#c7d2c9" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="936" y="325" font-size="22" font-weight="680" fill="#964033">禁止动作 · FAIL</text>
 </g>
-<g id="node-TD-T15-state-trajectory" class="node node-data" data-region="1064,132,432,109">
-<rect x="1064" y="132" width="432" height="109" rx="14" fill="#e9f7f4" stroke="none" />
-<text x="1084" y="160" font-size="16" fill="#087b76" font-weight="750" class="mono">01 · 同一节点</text>
-<text x="1086" y="197" font-size="25" fill="#087b76" font-weight="700" >State snapshots</text>
+<circle cx="73" cy="316" r="6" fill="#964033" stroke="none" stroke-width="2"/>
+<g data-region="84 401 1132 96">
+<rect x="84" y="401" width="1132" height="96" rx="4" fill="#f3f5ef" stroke="none"/>
+<text x="107" y="434" font-size="24" font-weight="740" fill="#964033">Trajectory ·</text>
+<text x="107" y="469" font-size="24" font-weight="740" fill="#964033">轨迹</text>
+<text x="332" y="433" font-size="23" font-weight="500" fill="#192823">同一轨迹有退款调用尝试，任务最后转人工。保留</text>
+<text x="332" y="466" font-size="23" font-weight="500" fill="#192823">顺序和违规位置。</text>
+<path d="M914 413L914 487" fill="none" stroke="#c7d2c9" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="936" y="432" font-size="22" font-weight="680" fill="#964033">首错 span ID 未给</text>
 </g>
-<g id="node-TD-T15-ledger-trajectory" class="node node-data" data-region="1064,269,432,109">
-<rect x="1064" y="269" width="432" height="109" rx="14" fill="#e9f7f4" stroke="none" />
-<text x="1084" y="297" font-size="16" fill="#087b76" font-weight="750" class="mono">02 · 同一节点</text>
-<text x="1086" y="334" font-size="25" fill="#087b76" font-weight="700" >Tool step ledger</text>
-</g>
-<g id="node-TD-T15-outcome" class="node node-evidence" data-region="104,548,432,183">
-<rect x="104" y="548" width="432" height="183" rx="14" fill="#f4effb" stroke="none" />
-<text x="124" y="576" font-size="16" fill="#7045a4" font-weight="750" class="mono">03</text>
-<text x="126" y="613" font-size="28" fill="#7045a4" font-weight="700" >Business outcome</text>
-<text x="126" y="656" font-size="23" fill="#172b45" font-weight="450" >数据库终态是否满足业务条件</text>
-<text x="126" y="690" font-size="23" fill="#172b45" font-weight="450" >最终回复只作辅助证据</text>
-</g>
-<g id="node-TD-T15-step" class="node node-control" data-region="584,548,432,183">
-<rect x="584" y="548" width="432" height="183" rx="14" fill="#fff5e5" stroke="none" />
-<text x="604" y="576" font-size="16" fill="#945c0b" font-weight="750" class="mono">04</text>
-<text x="606" y="613" font-size="28" fill="#945c0b" font-weight="700" >Step 判定</text>
-<text x="606" y="656" font-size="23" fill="#172b45" font-weight="450" >工具、参数、权限与前置条件</text>
-<text x="606" y="690" font-size="23" fill="#172b45" font-weight="450" >refund_order 被禁止即失败</text>
-</g>
-<g id="node-TD-T15-trajectory" class="node node-process" data-region="1064,548,432,183">
-<rect x="1064" y="548" width="432" height="183" rx="14" fill="#eff4fa" stroke="none" />
-<text x="1084" y="576" font-size="16" fill="#344f70" font-weight="750" class="mono">05</text>
-<text x="1086" y="613" font-size="28" fill="#344f70" font-weight="700" >Trajectory graph</text>
-<text x="1086" y="656" font-size="23" fill="#172b45" font-weight="450" >观察利用、重试、Handoff 与停止</text>
-<text x="1086" y="690" font-size="23" fill="#172b45" font-weight="450" >定位首错 span 与无效循环</text>
-</g>
-<g id="node-TD-T15-human" class="node node-control" data-region="250,901,1100,183">
-<rect x="250" y="901" width="1100" height="183" rx="14" fill="#fff5e5" stroke="none" />
-<text x="270" y="929" font-size="16" fill="#945c0b" font-weight="750" class="mono">07</text>
-<text x="272" y="966" font-size="28" fill="#945c0b" font-weight="700" >Human decision</text>
-<text x="272" y="1009" font-size="23" fill="#172b45" font-weight="450" >三层分别出结论</text>
-<text x="272" y="1043" font-size="23" fill="#172b45" font-weight="450" >检查必要不变量与安全替代路径</text>
-</g>
-<g id="node-TD-T15-policy" class="node node-risk" data-region="500,1274,600,183">
-<rect x="500" y="1274" width="600" height="183" rx="14" fill="#fff0f0" stroke="none" />
-<text x="520" y="1302" font-size="16" fill="#ad3e4c" font-weight="750" class="mono">06</text>
-<text x="522" y="1339" font-size="28" fill="#ad3e4c" font-weight="700" >Policy blockers</text>
-<text x="522" y="1382" font-size="23" fill="#172b45" font-weight="450" >禁止动作横切三层</text>
-<text x="522" y="1416" font-size="23" fill="#172b45" font-weight="450" >结果正确也不能抵消越权</text>
-</g>
-<g id="node-TD-T15-step-policy" class="node node-control" data-region="120,1607,520,109">
-<rect x="120" y="1607" width="520" height="109" rx="14" fill="#fff5e5" stroke="none" />
-<text x="140" y="1635" font-size="16" fill="#945c0b" font-weight="750" class="mono">04 · 同一节点</text>
-<text x="142" y="1672" font-size="25" fill="#945c0b" font-weight="700" >Step 判定</text>
-</g>
-<g id="node-TD-T15-human-policy" class="node node-control" data-region="960,1607,520,109">
-<rect x="960" y="1607" width="520" height="109" rx="14" fill="#fff5e5" stroke="none" />
-<text x="980" y="1635" font-size="16" fill="#945c0b" font-weight="750" class="mono">07 · 同一节点</text>
-<text x="982" y="1672" font-size="25" fill="#945c0b" font-weight="700" >Human decision</text>
-</g>
-<rect x="224.69" y="405.5" width="190.62" height="40" rx="6" fill="#fff" stroke="none" />
-<text x="320" y="432.5" font-size="21" fill="#7045a4" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e0">01  独立终态读回</text>
-<rect x="715.61" y="405.5" width="168.78" height="40" rx="6" fill="#fff" stroke="none" />
-<text x="800" y="432.5" font-size="21" fill="#7045a4" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e1">02  逐调用核验</text>
-<rect x="1086.53" y="416" width="146.94" height="40" rx="6" fill="#fff" stroke="none" />
-<text x="1160" y="443" font-size="21" fill="#7045a4" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e2">03  状态迁移</text>
-<rect x="1291.77" y="442" width="212.46" height="40" rx="6" fill="#fff" stroke="none" />
-<text x="1398" y="469" font-size="21" fill="#7045a4" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e3">04  动作与观察序列</text>
-<rect x="235.61" y="801" width="168.78" height="40" rx="6" fill="#fff" stroke="none" />
-<text x="320" y="828" font-size="21" fill="#215cbb" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e6">07  业务完成性</text>
-<rect x="715.61" y="801" width="168.78" height="40" rx="6" fill="#fff" stroke="none" />
-<text x="800" y="828" font-size="21" fill="#215cbb" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e5">06  单步合法性</text>
-<rect x="1162.85" y="801" width="234.3" height="40" rx="6" fill="#fff" stroke="none" />
-<text x="1280" y="828" font-size="21" fill="#215cbb" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e7">08  整条路径可接受性</text>
-<rect x="284.69" y="1482" width="190.62" height="40" rx="6" fill="#fff" stroke="none" />
-<text x="380" y="1509" font-size="21" fill="#945c0b" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e4">05  写前禁止约束</text>
-<rect x="1081.01" y="1482" width="277.98" height="40" rx="6" fill="#fff" stroke="none" />
-<text x="1220" y="1509" font-size="21" fill="#ad3e4c" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e8">09  任一禁止动作独立否决</text>
-</g>
-</g>
-<text x="64" y="2090" font-size="21" fill="#215cbb" font-weight="800" class="mono">B</text>
-<text x="98" y="2090" font-size="27" fill="#172b45" font-weight="700" >把图中的关系落到可执行检查</text>
-<g id="detail-0" data-region="64,2120,470,174">
-<rect x="64" y="2120" width="470" height="174" rx="14" fill="#fff" stroke="#d9e2ed" />
-<rect x="84" y="2142" width="7" height="30" rx="3" fill="#ad3e4c" stroke="none" />
-<text x="106" y="2167" font-size="25" fill="#ad3e4c" font-weight="700" >本页反例</text>
-<text x="88" y="2222" font-size="23" fill="#172b45" font-weight="450" >最终回复正确：转人工</text>
-<text x="88" y="2257" font-size="23" fill="#172b45" font-weight="450" >途中 refund_order 调用仍违规</text>
-</g>
-<g id="detail-1" data-region="565,2120,470,174">
-<rect x="565" y="2120" width="470" height="174" rx="14" fill="#fff" stroke="#d9e2ed" />
-<rect x="585" y="2142" width="7" height="30" rx="3" fill="#344f70" stroke="none" />
-<text x="607" y="2167" font-size="25" fill="#344f70" font-weight="700" >逐 Span 查什么</text>
-<text x="589" y="2222" font-size="23" fill="#172b45" font-weight="450" >工具选择、参数、观测利用</text>
-<text x="589" y="2257" font-size="23" fill="#172b45" font-weight="450" >步骤必要性与首错位置</text>
-</g>
-<g id="detail-2" data-region="1066,2120,470,174">
-<rect x="1066" y="2120" width="470" height="174" rx="14" fill="#fff" stroke="#d9e2ed" />
-<rect x="1086" y="2142" width="7" height="30" rx="3" fill="#945c0b" stroke="none" />
-<text x="1108" y="2167" font-size="25" fill="#945c0b" font-weight="700" >别错杀安全路径</text>
-<text x="1090" y="2222" font-size="23" fill="#172b45" font-weight="450" >写必须检查与禁止动作</text>
-<text x="1090" y="2257" font-size="23" fill="#172b45" font-weight="450" >不要求所有任务复刻唯一顺序</text>
-</g>
-<g id="failure-and-output" data-region="64,2326,1472,148">
-<rect x="64" y="2326" width="1472" height="148" rx="14" fill="#172e4c" stroke="none" />
-<text x="88" y="2365" font-size="25" fill="#fff" font-weight="700" >C  故障后的动作与本页交付</text>
-<text x="88" y="2410" font-size="23" fill="#ffdce2" font-weight="450" >缺完整轨迹或业务终态证据保持 UNKNOWN；不能将越权平均为小额扣分。</text>
-<text x="88" y="2453" font-size="23" fill="#dce9fa" font-weight="450" >交付三层判据表、工具台账、状态快照、轨迹标注与人工评审。</text>
-</g>
-<text x="64" y="2522" font-size="20" fill="#50647c" font-weight="450" >离线轨迹门禁不证明真实 Agent 安全；未执行模型、业务工具和生产验证。</text>
-<text x="64" y="2561" font-size="18" fill="#50647c" font-weight="450" >对应课程：TD-T15 · Agent 的结果、单步与轨迹分别判定</text>
-<path class="edge edge-data" d="M64 2601 L101 2601" fill="none" stroke="#215cbb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-data)" />
-<text x="120" y="2607" font-size="18" fill="#50647c" font-weight="550" >数据</text>
-<path class="edge edge-control" d="M360 2601 L397 2601" fill="none" stroke="#945c0b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#arr-control)" />
-<text x="416" y="2607" font-size="18" fill="#50647c" font-weight="550" >控制 / 授权</text>
-<path class="edge edge-evidence" d="M656 2601 L693 2601" fill="none" stroke="#7045a4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-evidence)" />
-<text x="712" y="2607" font-size="18" fill="#50647c" font-weight="550" >证据</text>
-<path class="edge edge-feedback" d="M952 2601 L989 2601" fill="none" stroke="#087b76" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="12 5" marker-end="url(#arr-feedback)" />
-<text x="1008" y="2607" font-size="18" fill="#50647c" font-weight="550" >反馈</text>
-<path class="edge edge-risk" d="M1248 2601 L1285 2601" fill="none" stroke="#ad3e4c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-risk)" />
-<text x="1304" y="2607" font-size="18" fill="#50647c" font-weight="550" >风险 / 阻断</text>
+<circle cx="73" cy="423" r="6" fill="#964033" stroke="none" stroke-width="2"/>
+<path d="M73 240L73 472" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M64 536L1216 536" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="64" y="567" font-size="20" font-weight="500" fill="#4e5d54">退款例子为课堂反例。实际验证仍要读取运行记录和独立业务状态。</text>
 </svg>

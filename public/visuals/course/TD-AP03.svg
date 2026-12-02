@@ -1,132 +1,34 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="2173" viewBox="0 0 1600 2173" role="img" aria-labelledby="title desc" data-redraw-version="2">
-<title id="title">父子闭包与账本共同校验 Trace</title><desc id="desc">任务根关联每次物理尝试；终态与账本可回读，才有故障归因和重放依据。 边表示归属与证据核对，不把 span 树误画成调用先后 本地闭包不证明真实 telemetry 已接入；provider/model、集成与生产观测均 NOT_RUN。</desc><metadata data-source-ref="docs/svg-redesign-2026-10-26/body-sources/course-3.json#TD-AP03 / 架构节点与交付物;docs/svg-redesign-2026-10-26/body-sources/course-3.json#TD-AP03 / AP03 Project lab：Trace 闭包与重放审计;docs/svg-redesign-2026-10-26/body-sources/course-3.json#TD-AP03 / AP03 最终练习：修复一条断链 Trace">{&quot;version&quot;:&quot;2.0.0&quot;,&quot;id&quot;:&quot;TD-AP03&quot;,&quot;pageIds&quot;:[&quot;TD-AP03&quot;],&quot;primaryPageIds&quot;:[&quot;TD-AP03&quot;],&quot;layout&quot;:&quot;layers&quot;,&quot;sourceRefs&quot;:[{&quot;path&quot;:&quot;docs/svg-redesign-2026-10-26/body-sources/course-3.json&quot;,&quot;locator&quot;:&quot;TD-AP03 / 架构节点与交付物&quot;,&quot;quote&quot;:&quot;一个任务一个根，排队、生成、工具尝试各自成子 span，终态作为事件落在根上。&quot;},{&quot;path&quot;:&quot;docs/svg-redesign-2026-10-26/body-sources/course-3.json&quot;,&quot;locator&quot;:&quot;TD-AP03 / AP03 Project lab：Trace 闭包与重放审计&quot;,&quot;quote&quot;:&quot;tool attempt 必须与 ledger 调用数相等&quot;},{&quot;path&quot;:&quot;docs/svg-redesign-2026-10-26/body-sources/course-3.json&quot;,&quot;locator&quot;:&quot;TD-AP03 / AP03 最终练习：修复一条断链 Trace&quot;,&quot;quote&quot;:&quot;不能通过删除失败 span 让图看起来完整。&quot;}],&quot;supplementalSources&quot;:[],&quot;nodes&quot;:[{&quot;id&quot;:&quot;root&quot;,&quot;title&quot;:&quot;invoke_agent root&quot;},{&quot;id&quot;:&quot;queue&quot;,&quot;title&quot;:&quot;queue.wait span&quot;},{&quot;id&quot;:&quot;generation&quot;,&quot;title&quot;:&quot;generation span&quot;},{&quot;id&quot;:&quot;attempt&quot;,&quot;title&quot;:&quot;tool / retry attempt&quot;},{&quot;id&quot;:&quot;terminal&quot;,&quot;title&quot;:&quot;task.finalize event&quot;},{&quot;id&quot;:&quot;ledger&quot;,&quot;title&quot;:&quot;Attempt ledger&quot;},{&quot;id&quot;:&quot;closure&quot;,&quot;title&quot;:&quot;闭包与重放审计&quot;}],&quot;edges&quot;:[{&quot;from&quot;:&quot;root&quot;,&quot;to&quot;:&quot;queue&quot;,&quot;label&quot;:&quot;子 span&quot;,&quot;kind&quot;:&quot;data&quot;},{&quot;from&quot;:&quot;root&quot;,&quot;to&quot;:&quot;generation&quot;,&quot;label&quot;:&quot;子 span&quot;,&quot;kind&quot;:&quot;data&quot;},{&quot;from&quot;:&quot;root&quot;,&quot;to&quot;:&quot;attempt&quot;,&quot;label&quot;:&quot;子 span&quot;,&quot;kind&quot;:&quot;data&quot;},{&quot;from&quot;:&quot;root&quot;,&quot;to&quot;:&quot;terminal&quot;,&quot;label&quot;:&quot;根上的终态事件&quot;,&quot;kind&quot;:&quot;data&quot;},{&quot;from&quot;:&quot;queue&quot;,&quot;to&quot;:&quot;closure&quot;,&quot;label&quot;:&quot;父子关系&quot;,&quot;kind&quot;:&quot;evidence&quot;},{&quot;from&quot;:&quot;generation&quot;,&quot;to&quot;:&quot;closure&quot;,&quot;label&quot;:&quot;版本与结构&quot;,&quot;kind&quot;:&quot;evidence&quot;},{&quot;from&quot;:&quot;attempt&quot;,&quot;to&quot;:&quot;closure&quot;,&quot;label&quot;:&quot;尝试数与工具快照&quot;,&quot;kind&quot;:&quot;evidence&quot;},{&quot;from&quot;:&quot;terminal&quot;,&quot;to&quot;:&quot;closure&quot;,&quot;label&quot;:&quot;终态存在&quot;,&quot;kind&quot;:&quot;evidence&quot;},{&quot;from&quot;:&quot;ledger&quot;,&quot;to&quot;:&quot;closure&quot;,&quot;label&quot;:&quot;调用数独立对账&quot;,&quot;kind&quot;:&quot;evidence&quot;}]}</metadata>
-<style>text{font-family:'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',system-ui,sans-serif}.mono{font-family:'SFMono-Regular',Consolas,monospace;letter-spacing:.25px}</style><defs><marker id="arr-data" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#215cbb"/></marker><marker id="arr-control" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#945c0b"/></marker><marker id="arr-evidence" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#7045a4"/></marker><marker id="arr-feedback" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#087b76"/></marker><marker id="arr-risk" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#ad3e4c"/></marker></defs>
-<rect width="1600" height="2173" fill="#f4f7fb"/><rect width="10" height="174" fill="#215cbb"/>
-<text x="64" y="53" font-size="18" fill="#215cbb" font-weight="750" class="mono">QUALITY ENGINEERING  /  TD-AP03</text>
-<text x="64" y="112" font-size="40" fill="#172b45" font-weight="750" >父子闭包与账本共同校验 Trace</text>
-<text x="64" y="170" font-size="24" fill="#50647c" font-weight="450" >任务根关联每次物理尝试；终态与账本可回读，才有故障归因和重放依据。</text>
-<g id="system-graph-TD-AP03" data-region="64,234,1472,1300">
-<rect x="64" y="234" width="1472" height="1300" rx="14" fill="#fff" stroke="#d9e2ed" />
-<g transform="translate(0 234)" data-graph-scale="1">
-<text x="88" y="43" font-size="20" fill="#215cbb" font-weight="800" class="mono">A</text>
-<text x="122" y="43" font-size="25" fill="#172b45" font-weight="700" >边表示归属与证据核对，不把 span 树误画成调用先后</text>
-<path class="edge edge-data" d="M720 310 L720 390 L250 390 L250 470" fill="none" stroke="#215cbb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-data)" data-from="root" data-to="queue" data-edge-id="TD-AP03-e0"/>
-<path class="edge edge-data" d="M720 310 L720 390 L616 390 L616 470" fill="none" stroke="#215cbb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-data)" data-from="root" data-to="generation" data-edge-id="TD-AP03-e1"/>
-<path class="edge edge-data" d="M720 310 L720 390 L982 390 L982 470" fill="none" stroke="#215cbb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-data)" data-from="root" data-to="attempt" data-edge-id="TD-AP03-e2"/>
-<path class="edge edge-data" d="M720 310 L720 390 L1348 390 L1348 470" fill="none" stroke="#215cbb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-data)" data-from="root" data-to="terminal" data-edge-id="TD-AP03-e3"/>
-<path class="edge edge-evidence" d="M250 740 L250 1000 L1140 1000 L1140 1070" fill="none" stroke="#7045a4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-evidence)" data-from="queue" data-to="closure" data-edge-id="TD-AP03-e4"/>
-<path class="edge edge-evidence" d="M616 740 L616 940 L1240 940 L1240 1070" fill="none" stroke="#7045a4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-evidence)" data-from="generation" data-to="closure" data-edge-id="TD-AP03-e5"/>
-<path class="edge edge-evidence" d="M982 740 L982 880 L1340 880 L1340 1070" fill="none" stroke="#7045a4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-evidence)" data-from="attempt" data-to="closure" data-edge-id="TD-AP03-e6"/>
-<path class="edge edge-evidence" d="M1348 740 L1348 820 L1440 820 L1440 1070" fill="none" stroke="#7045a4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-evidence)" data-from="terminal" data-to="closure" data-edge-id="TD-AP03-e7"/>
-<path class="edge edge-evidence" d="M1300 310 L1300 350 L1520 350 L1520 1175 L1510 1175" fill="none" stroke="#7045a4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-evidence)" data-from="ledger" data-to="closure" data-edge-id="TD-AP03-e8"/>
-<g id="node-TD-AP03-root" class="node node-input" data-region="480,130,480,180">
-<rect x="480" y="130" width="480" height="180" rx="14" fill="#edf3ff" stroke="none" />
-<text x="502" y="170" font-size="26" fill="#215cbb" font-weight="700" >invoke_agent root</text>
-<text x="502" y="221" font-size="23" fill="#172b45" font-weight="450" >一次任务一个根 span</text>
-<text x="502" y="255" font-size="23" fill="#172b45" font-weight="450" >绑定 task_id 与 trace_id</text>
-</g>
-<g id="node-TD-AP03-queue" class="node node-process" data-region="100,480,300,260">
-<rect x="100" y="480" width="300" height="260" rx="14" fill="#eff4fa" stroke="none" />
-<text x="122" y="520" font-size="26" fill="#344f70" font-weight="700" >queue.wait span</text>
-<text x="122" y="571" font-size="23" fill="#172b45" font-weight="450" >排队单独记录</text>
-<text x="122" y="605" font-size="23" fill="#172b45" font-weight="450" >保留起止与 parent_id</text>
-</g>
-<g id="node-TD-AP03-generation" class="node node-ai" data-region="466,480,300,260">
-<rect x="466" y="480" width="300" height="260" rx="14" fill="#f4effb" stroke="none" />
-<text x="488" y="520" font-size="26" fill="#7045a4" font-weight="700" >generation span</text>
-<text x="488" y="571" font-size="23" fill="#172b45" font-weight="450" >逐次记录模型与 token</text>
-<text x="488" y="605" font-size="23" fill="#172b45" font-weight="450" >版本与隐私状态可查</text>
-</g>
-<g id="node-TD-AP03-attempt" class="node node-risk" data-region="832,480,300,260">
-<rect x="832" y="480" width="300" height="260" rx="14" fill="#fff0f0" stroke="none" />
-<text x="854" y="520" font-size="26" fill="#ad3e4c" font-weight="700" >tool / retry</text>
-<text x="854" y="556" font-size="26" fill="#ad3e4c" font-weight="700" >attempt</text>
-<text x="854" y="607" font-size="23" fill="#172b45" font-weight="450" >每次物理尝试独立 span</text>
-<text x="854" y="641" font-size="23" fill="#172b45" font-weight="450" >schema hash、幂等键</text>
-<text x="854" y="675" font-size="23" fill="#172b45" font-weight="450" >可查</text>
-</g>
-<g id="node-TD-AP03-terminal" class="node node-control" data-region="1198,480,300,260">
-<rect x="1198" y="480" width="300" height="260" rx="14" fill="#fff5e5" stroke="none" />
-<text x="1220" y="520" font-size="26" fill="#945c0b" font-weight="700" >task.finalize event</text>
-<text x="1220" y="571" font-size="23" fill="#172b45" font-weight="450" >记录业务终态或人工</text>
-<text x="1220" y="605" font-size="23" fill="#172b45" font-weight="450" >升级</text>
-<text x="1220" y="639" font-size="23" fill="#172b45" font-weight="450" >缺失时不得以回答判</text>
-<text x="1220" y="673" font-size="23" fill="#172b45" font-weight="450" >成功</text>
-</g>
-<g id="node-TD-AP03-ledger" class="node node-data" data-region="1100,130,400,180">
-<rect x="1100" y="130" width="400" height="180" rx="14" fill="#e9f7f4" stroke="none" />
-<text x="1122" y="170" font-size="26" fill="#087b76" font-weight="700" >Attempt ledger</text>
-<text x="1122" y="221" font-size="23" fill="#172b45" font-weight="450" >独立记录实际调用</text>
-<text x="1122" y="255" font-size="23" fill="#172b45" font-weight="450" >与 tool span 数对账</text>
-</g>
-<g id="node-TD-AP03-closure" class="node node-evidence" data-region="1100,1080,400,190">
-<rect x="1100" y="1080" width="400" height="190" rx="14" fill="#f4effb" stroke="none" />
-<text x="1122" y="1120" font-size="26" fill="#7045a4" font-weight="700" >闭包与重放审计</text>
-<text x="1122" y="1171" font-size="23" fill="#172b45" font-weight="450" >检查 parent 图和终态</text>
-<text x="1122" y="1205" font-size="23" fill="#172b45" font-weight="450" >字段级脱敏保留结构</text>
-</g>
-<rect x="201.15" y="420" width="97.69999999999999" height="35" rx="5" fill="#fff" stroke="none" />
-<text x="250" y="444" font-size="21" fill="#215cbb" font-weight="600" text-anchor="middle" class="edge-label">子 span</text>
-<rect x="567.15" y="420" width="97.69999999999999" height="35" rx="5" fill="#fff" stroke="none" />
-<text x="616" y="444" font-size="21" fill="#215cbb" font-weight="600" text-anchor="middle" class="edge-label">子 span</text>
-<rect x="933.15" y="420" width="97.69999999999999" height="35" rx="5" fill="#fff" stroke="none" />
-<text x="982" y="444" font-size="21" fill="#215cbb" font-weight="600" text-anchor="middle" class="edge-label">子 span</text>
-<rect x="1261.56" y="420" width="172.88" height="35" rx="5" fill="#fff" stroke="none" />
-<text x="1348" y="444" font-size="21" fill="#215cbb" font-weight="600" text-anchor="middle" class="edge-label">根上的终态事件</text>
-<rect x="446.32" y="955" width="107.36" height="35" rx="5" fill="#fff" stroke="none" />
-<text x="500" y="979" font-size="21" fill="#7045a4" font-weight="600" text-anchor="middle" class="edge-label">父子关系</text>
-<rect x="735.4" y="895" width="129.2" height="35" rx="5" fill="#fff" stroke="none" />
-<text x="800" y="919" font-size="21" fill="#7045a4" font-weight="600" text-anchor="middle" class="edge-label">版本与结构</text>
-<rect x="1012.64" y="835" width="194.72" height="35" rx="5" fill="#fff" stroke="none" />
-<text x="1110" y="859" font-size="21" fill="#7045a4" font-weight="600" text-anchor="middle" class="edge-label">尝试数与工具快照</text>
-<rect x="1334.32" y="775" width="107.36" height="35" rx="5" fill="#fff" stroke="none" />
-<text x="1388" y="799" font-size="21" fill="#7045a4" font-weight="600" text-anchor="middle" class="edge-label">终态存在</text>
-<rect x="1323.56" y="345" width="172.88" height="35" rx="5" fill="#fff" stroke="none" />
-<text x="1410" y="369" font-size="21" fill="#7045a4" font-weight="600" text-anchor="middle" class="edge-label">调用数独立对账</text>
-</g>
-</g>
-<text x="64" y="1588" font-size="21" fill="#215cbb" font-weight="800" class="mono">B</text>
-<text x="98" y="1588" font-size="27" fill="#172b45" font-weight="700" >把图中的关系落到可执行检查</text>
-<g id="detail-0" data-region="64,1618,470,209">
-<rect x="64" y="1618" width="470" height="209" rx="14" fill="#fff" stroke="#d9e2ed" />
-<rect x="84" y="1640" width="7" height="30" rx="3" fill="#ad3e4c" stroke="none" />
-<text x="106" y="1665" font-size="25" fill="#ad3e4c" font-weight="700" >怎样注入断链</text>
-<text x="88" y="1720" font-size="23" fill="#172b45" font-weight="450" >孤儿 span、错误 parent、缺</text>
-<text x="88" y="1755" font-size="23" fill="#172b45" font-weight="450" >terminal</text>
-<text x="88" y="1790" font-size="23" fill="#172b45" font-weight="450" >分别测试过度脱敏，不删失败记录</text>
-</g>
-<g id="detail-1" data-region="565,1618,470,209">
-<rect x="565" y="1618" width="470" height="209" rx="14" fill="#fff" stroke="#d9e2ed" />
-<rect x="585" y="1640" width="7" height="30" rx="3" fill="#344f70" stroke="none" />
-<text x="607" y="1665" font-size="25" fill="#344f70" font-weight="700" >怎样定位责任层</text>
-<text x="589" y="1720" font-size="23" fill="#172b45" font-weight="450" >先传播与采集，再存储和采样</text>
-<text x="589" y="1755" font-size="23" fill="#172b45" font-weight="450" >比对 collector receipt 与账本</text>
-</g>
-<g id="detail-2" data-region="1066,1618,470,209">
-<rect x="1066" y="1618" width="470" height="209" rx="14" fill="#fff" stroke="#d9e2ed" />
-<rect x="1086" y="1640" width="7" height="30" rx="3" fill="#945c0b" stroke="none" />
-<text x="1108" y="1665" font-size="25" fill="#945c0b" font-weight="700" >怎样允许重放</text>
-<text x="1090" y="1720" font-size="23" fill="#172b45" font-weight="450" >高危动作全量保留可审计轨迹</text>
-<text x="1090" y="1755" font-size="23" fill="#172b45" font-weight="450" >提交 schema diff、隐私表与 replay</text>
-<text x="1090" y="1790" font-size="23" fill="#172b45" font-weight="450" >case</text>
-</g>
-<g id="failure-and-output" data-region="64,1859,1472,148">
-<rect x="64" y="1859" width="1472" height="148" rx="14" fill="#172e4c" stroke="none" />
-<text x="88" y="1898" font-size="25" fill="#fff" font-weight="700" >C  故障后的动作与本页交付</text>
-<text x="88" y="1943" font-size="23" fill="#ffdce2" font-weight="450" >缺 terminal 判业务 UNKNOWN；span 与 ledger 不一致先修 writer/collector，禁止报表伪造 parent。</text>
-<text x="88" y="1986" font-size="23" fill="#dce9fa" font-weight="450" >交付 root-to-terminal 图、字段缺口卡、脱敏策略与最小修复后的重放样例。</text>
-</g>
-<text x="64" y="2055" font-size="20" fill="#50647c" font-weight="450" >本地闭包不证明真实 telemetry 已接入；provider/model、集成与生产观测均 NOT_RUN。</text>
-<text x="64" y="2094" font-size="18" fill="#50647c" font-weight="450" >对应课程：TD-AP03 · 父子闭包与账本共同校验 Trace</text>
-<path class="edge edge-data" d="M64 2134 L101 2134" fill="none" stroke="#215cbb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-data)" />
-<text x="120" y="2140" font-size="18" fill="#50647c" font-weight="550" >数据</text>
-<path class="edge edge-control" d="M360 2134 L397 2134" fill="none" stroke="#945c0b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#arr-control)" />
-<text x="416" y="2140" font-size="18" fill="#50647c" font-weight="550" >控制 / 授权</text>
-<path class="edge edge-evidence" d="M656 2134 L693 2134" fill="none" stroke="#7045a4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-evidence)" />
-<text x="712" y="2140" font-size="18" fill="#50647c" font-weight="550" >证据</text>
-<path class="edge edge-feedback" d="M952 2134 L989 2134" fill="none" stroke="#087b76" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="12 5" marker-end="url(#arr-feedback)" />
-<text x="1008" y="2140" font-size="18" fill="#50647c" font-weight="550" >反馈</text>
-<path class="edge edge-risk" d="M1248 2134 L1285 2134" fill="none" stroke="#ad3e4c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-risk)" />
-<text x="1304" y="2140" font-size="18" fill="#50647c" font-weight="550" >风险 / 阻断</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="785" viewBox="0 0 1280 785" role="img" aria-labelledby="title desc" data-diagram-family="hierarchy">
+<title id="title">任务 Trace 要闭合到终态</title><desc id="desc">同一任务只挂一个根。通过 parent_id 回查工具尝试，并与独立账本对数。缺 finalize 时业务终态保持 UNKNOWN。 保留 parent_id、工具 schema hash 和脱敏状态。工具尝试数须和独立账本一致。</desc><metadata>{&quot;id&quot;:&quot;TD-AP03&quot;,&quot;family&quot;:&quot;hierarchy&quot;,&quot;citations&quot;:[{&quot;unit&quot;:&quot;TD-AP03&quot;,&quot;locator&quot;:&quot;body.blocks[4].body[0]&quot;,&quot;quote&quot;:&quot;一个任务一个根，排队、生成、工具尝试各自成子 span，终态作为事件落在根上。&quot;},{&quot;unit&quot;:&quot;TD-AP03&quot;,&quot;locator&quot;:&quot;body.blocks[24].body[0]&quot;,&quot;quote&quot;:&quot;tool attempt 必须与 ledger 调用数相等&quot;},{&quot;unit&quot;:&quot;TD-AP03&quot;,&quot;locator&quot;:&quot;body.blocks[24].body[0]&quot;,&quot;quote&quot;:&quot;terminal 缺失时只能报告 UNKNOWN&quot;}]}</metadata><style>text{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif}.mono{font-family:"SFMono-Regular","Noto Sans Mono",Consolas,monospace}</style><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker></defs><rect width="1280" height="785" fill="#fcfaf5"/>
+<text x="64" y="97" font-size="43" font-weight="780" fill="#192823">任务 Trace 要闭合到终态</text>
+<path d="M64 134L1216 134" fill="none" stroke="#c7d2c9" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="64" y="132" width="74" height="4" rx="0" fill="#334e91" stroke="none"/>
+<text x="640" y="198" font-size="33" font-weight="760" fill="#334e91" text-anchor="middle">invoke_agent · 一个 Task Root</text>
+<text x="640" y="237" font-size="21" font-weight="500" fill="#4e5d54" text-anchor="middle">同一 task_id 与 trace_id</text>
+<path d="M640 252L640 274" fill="none" stroke="#334e91" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M346 274L934 274" fill="none" stroke="#334e91" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M346 274L346 296" fill="none" stroke="#334e91" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="64" y="296" width="564" height="55" rx="0" fill="#e9edf9" stroke="none"/>
+<text x="77" y="323" font-size="25" font-weight="750" fill="#334e91">根下的 Span</text>
+<path d="M72 364L72 380" fill="none" stroke="#334e91" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="87" y="382" font-size="22" font-weight="740" fill="#192823">queue.wait</text>
+<text x="87" y="415" font-size="21" font-weight="500" fill="#4e5d54">单列排队</text>
+<path d="M72 441L72 457" fill="none" stroke="#334e91" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="87" y="459" font-size="22" font-weight="740" fill="#192823">generation</text>
+<text x="87" y="492" font-size="21" font-weight="500" fill="#4e5d54">逐次生成与版本</text>
+<path d="M72 518L72 534" fill="none" stroke="#334e91" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="87" y="536" font-size="22" font-weight="740" fill="#192823">tool / retry</text>
+<text x="87" y="569" font-size="21" font-weight="500" fill="#4e5d54">每次尝试各留 Span</text>
+<path d="M72 595L72 611" fill="none" stroke="#334e91" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="87" y="613" font-size="22" font-weight="740" fill="#192823">handoff</text>
+<text x="87" y="646" font-size="21" font-weight="500" fill="#4e5d54">保留人工升级</text>
+<path d="M934 274L934 296" fill="none" stroke="#334e91" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="652" y="296" width="564" height="55" rx="0" fill="#e9edf9" stroke="none"/>
+<text x="665" y="323" font-size="25" font-weight="750" fill="#334e91">根上的事件</text>
+<path d="M660 364L660 380" fill="none" stroke="#334e91" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="675" y="382" font-size="22" font-weight="740" fill="#192823">task.finalize</text>
+<text x="675" y="415" font-size="21" font-weight="500" fill="#4e5d54">缺失时终态 UNKNOWN</text>
+<path d="M64 692L1216 692" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="64" y="723" font-size="20" font-weight="500" fill="#4e5d54">保留 parent_id、工具 schema hash 和脱敏状态。工具尝试数须和独立账本一致。</text>
 </svg>

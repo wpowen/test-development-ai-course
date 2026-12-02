@@ -1,0 +1,57 @@
+{
+  "id": "TD-PS01",
+  "title": "一次取消的四层读回",
+  "question": "收到 202 后，怎样核对退款是否实际发生，并排除重投多退？",
+  "inference": "用请求、事件和账本条目的关联把四层观察落到同一取消上。202 只表明受理；合法状态转移、独立账本和消费记录共同支持资金结果。",
+  "family": "trace",
+  "layout": {
+    "case": "一笔订单取消｜request_id · Idempotency-Key",
+    "observations": [
+      [
+        "协议",
+        "原始 HTTP 响应",
+        "202｜已受理",
+        "neutral"
+      ],
+      [
+        "Schema",
+        "响应与事件契约",
+        "字段和类型匹配",
+        "neutral"
+      ],
+      [
+        "业务状态",
+        "独立订单查询",
+        "已支付且未发货 → CANCEL_PENDING",
+        "good"
+      ],
+      [
+        "副作用",
+        "独立退款账本与事件消费",
+        "核对同次取消的入账与消费",
+        "neutral"
+      ],
+      [
+        "重放",
+        "同一 Idempotency-Key",
+        "累计退款计数增量 ≤ 1",
+        "good"
+      ]
+    ]
+  },
+  "why": "用同一取消身份汇合各观察面，保留异步账本和事件消费各自的出处。旧图主要以 Gateway 和领域服务箭头组织，四层判据分散在组件分支。",
+  "note": "教学断言。拒绝请求应保持订单状态和副作用不变，账本走独立查询。",
+  "color": "teal",
+  "citations": [
+    {
+      "unit": "TD-PS01",
+      "locator": "body.blocks[9].body[0]",
+      "quote": "订单取消接口允许已支付且未发货订单进入 CANCEL_PENDING，并发出一次退款事件。"
+    },
+    {
+      "unit": "TD-PS01",
+      "locator": "body.blocks[14].body[2]",
+      "quote": "拒绝请求零副作用；同一 Idempotency-Key 的退款计数增量至多为一；request_id、event_id 与 ledger entry 可关联。"
+    }
+  ]
+}

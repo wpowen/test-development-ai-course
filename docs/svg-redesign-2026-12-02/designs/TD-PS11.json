@@ -1,0 +1,62 @@
+{
+  "id": "TD-PS11",
+  "title": "退款回答退化的同一条 Trace",
+  "question": "Judge 分数没变，用户却说退款回答变差，怎样区分检索、模型与工具的证据？",
+  "inference": "用同一 trace_id 把入口、索引、模型、工具和终态接回同一风险切片，核对版本与实验窗口。关键观测缺失时保留 UNKNOWN，确认且脱敏的失败可回流回归集。",
+  "family": "trace",
+  "layout": {
+    "case": "一条退款客服任务｜request_id · trace_id · 风险切片",
+    "observations": [
+      [
+        "Gateway",
+        "入口与任务身份",
+        "确认请求归属与采样",
+        "neutral"
+      ],
+      [
+        "Retrieval",
+        "索引版本与文档 ID",
+        "核对依据是否来自预期索引",
+        "neutral"
+      ],
+      [
+        "Model",
+        "模型、Prompt、Scorer 版本",
+        "比较同口径质量判据",
+        "neutral"
+      ],
+      [
+        "Tool",
+        "工具名、参数摘要和结果",
+        "核对执行错误与依赖状态",
+        "neutral"
+      ],
+      [
+        "Terminal",
+        "任务终态与人工判定",
+        "同切片可复核；缺段则 UNKNOWN",
+        "risk"
+      ]
+    ]
+  },
+  "why": "五个观察面共用一条任务身份，具体显示版本或采样断点，便于理解为什么稳定的 Judge 分数不足以排除退化。旧图把检索、模型、工具合成一个 Span 节点，难按职责追源。",
+  "note": "教学 Trace 字段。fault 窗口需可关联，默认 telemetry 仅保留脱敏或最小化字段。",
+  "color": "indigo",
+  "citations": [
+    {
+      "unit": "TD-PS11",
+      "locator": "body.blocks[10].body[0]",
+      "quote": "关联 request_id、trace_id、模型/Prompt/Scorer/知识库版本、风险 slice、检索文档 ID"
+    },
+    {
+      "unit": "TD-PS11",
+      "locator": "body.blocks[14].body[2]",
+      "quote": "Trace 覆盖 gateway/retrieval/model/tool/terminal；敏感输入不进入默认 telemetry；fault 窗口可关联"
+    },
+    {
+      "unit": "TD-PS11",
+      "locator": "body.blocks[14].body[0]",
+      "quote": "telemetry 缺失时是否保持 UNKNOWN"
+    }
+  ]
+}

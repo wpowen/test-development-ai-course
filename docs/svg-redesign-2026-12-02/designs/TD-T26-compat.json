@@ -1,0 +1,86 @@
+{
+  "id": "TD-T26-compat",
+  "title": "AI 写测试的净提效对照",
+  "question": "AI 很快写出一批退款用例，哪些证据才够判断它省了总工时？",
+  "inference": "人工与 AI 共用需求、判据与缺陷集。检测力达标后，用包括复核与返工的净工时差及区间检验预注册的改进门槛。",
+  "family": "compare",
+  "color": "indigo",
+  "layout": {
+    "columns": [
+      "人工基线",
+      "AI 候选"
+    ],
+    "rows": [
+      [
+        "共同任务",
+        "同版需求、风险与 Oracle",
+        "同任务、同验收；同人或交叉设计"
+      ],
+      [
+        "检测力",
+        "记录同组缺陷的检出率",
+        "运行同组 Mutation，比对漏检"
+      ],
+      [
+        "可采纳产出",
+        "编译、执行，交同一复核人",
+        "按同一标准复核，记录采纳数"
+      ],
+      [
+        "净工时与成本",
+        "编写、复核及修订",
+        "所有候选均计生成、复核、修改和丢弃；另记模型开销"
+      ],
+      [
+        "最终价值",
+        "新增独立缺陷作为基线",
+        "比对新增缺陷与重复覆盖"
+      ]
+    ]
+  },
+  "why": "兼容路径沿用材料主图的同任务配对，显式给采纳门槛并将模型费单列。TD-C03 可把同一组工件登记为待复评的能力证据。旧兼容图把对照写在生命周期一张卡内，两组同口径证据需要去正文对齐。",
+  "note": "采用条件为检测力达标，且净工时差的区间支持达到预注册的最小实际改进。仅覆盖这次离线对照条件。",
+  "citations": [
+    {
+      "unit": "TD-T26",
+      "locator": "body.blocks[7].body[0]",
+      "quote": "同一需求版本、风险样本、判断依据、缺陷注入、预算和复评人"
+    },
+    {
+      "unit": "TD-T26",
+      "locator": "body.blocks[6].table.rows[0][2]",
+      "quote": "（生成 + 复核 + 返工）总工时相对人工基线"
+    },
+    {
+      "unit": "TD-T26",
+      "locator": "body.blocks[11].body[2]",
+      "quote": "被具名 reviewer 接受的测试"
+    },
+    {
+      "unit": "TD-C03",
+      "locator": "body.blocks[7].body[1]",
+      "quote": "缺失字段传播为 UNKNOWN，并路由到下一件最小工件。"
+    },
+    {
+      "unit": "TD-T26",
+      "locator": "body.blocks[2].body[1]",
+      "quote": "复核、修改、丢弃的时间必须计入 AI 组"
+    },
+    {
+      "unit": "TD-T26",
+      "locator": "body.blocks[18].bullets[1]",
+      "quote": "或采用交叉设计消除个体差异"
+    },
+    {
+      "unit": "TD-T26",
+      "locator": "body.blocks[6].table.rows[0][2]",
+      "quote": "总工时相对人工基线的差值对照预注册效应量"
+    },
+    {
+      "unit": "TD-T26",
+      "locator": "body.blocks[19].table.rows[1][1]",
+      "quote": "以配对或聚类 bootstrap 95% CI 判定"
+    }
+  ],
+  "alias_of": "career-evidence-lifecycle"
+}

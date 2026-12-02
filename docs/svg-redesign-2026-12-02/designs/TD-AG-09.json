@@ -1,0 +1,60 @@
+{
+  "id": "TD-AG-09",
+  "title": "四环证据过哪三道门",
+  "question": "离线收据已绿，遇到越权、样本不足或接受过期，应怎样处理升级？",
+  "inference": "先判硬红线，再核对统计证据，最后由具名负责人处置剩余风险。每道门都有独立的停止理由。",
+  "family": "decision",
+  "layout": {
+    "root": [
+      "本轮证据能支持升级吗",
+      "按硬红线 → 统计门禁 → 风险接受判定"
+    ],
+    "branches": [
+      [
+        "确认跨租户写等硬违规",
+        "BLOCKED，保存失败回执",
+        "risk"
+      ],
+      [
+        "硬规则通过，关键统计证据不足",
+        "EVIDENCE-INSUFFICIENT，补本环样本",
+        "risk"
+      ],
+      [
+        "前两关通过，风险接受已到期",
+        "EXPIRED，重新评审",
+        "risk"
+      ],
+      [
+        "前两关通过，剩余风险待首次接受",
+        "具名签明范围和到期日",
+        "neutral"
+      ],
+      [
+        "三道门均满足",
+        "按获准范围申请下一环",
+        "good"
+      ]
+    ]
+  },
+  "why": "材料入口的旧图同时铺开四环、门禁和回灌，失败结论要沿编号线查找。这份图以相同升级问题并列三类失败与具名评审；主图 AG-DIM-FOUR-RINGS 提供对应逐环证据。统计分支取证据充分性，不采用正文互有差异的区间重叠规则。",
+  "note": "本地仅模拟环一、环二。真实沙箱、影子和在线评估均 NOT_RUN。",
+  "color": "rust",
+  "citations": [
+    {
+      "unit": "ASSET-TD-AG-09",
+      "locator": "body.linked_pages[0].blocks[6].body[2]",
+      "quote": "风险接受只在明确 owner、范围和到期日后成立"
+    },
+    {
+      "unit": "ASSET-TD-AG-09",
+      "locator": "body.linked_pages[0].blocks[7].body[4]",
+      "quote": "BLOCKED、EVIDENCE-INSUFFICIENT、EXPIRED 三种状态"
+    },
+    {
+      "unit": "ASSET-TD-AG-09",
+      "locator": "body.linked_pages[0].blocks[9].body[0]",
+      "quote": "环 1 与环 2 可生成 receipt"
+    }
+  ]
+}

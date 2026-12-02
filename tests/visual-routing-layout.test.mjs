@@ -115,21 +115,19 @@ test('modules retain their original snake ranks and nop2 learning path', async (
   assert.ok(Number(svg.match(/data-graph-scale="([^"]+)"/)[1]) >= 0.78);
 });
 
-test('approved TD-M04 source and published variant retain the reviewed design', async () => {
+test('historical and current TD-M04 drawings retain their reviewed sources', async () => {
   const source = await readFile(new URL('../docs/svg-redesign-2026-10-26/assets/TD-M04.review.svg', import.meta.url), 'utf8');
   assert.equal(sha(source), '7e02ea0b05d70835d9b2fd951873fa1a511e7c67e3a6bd9b5703cd635ab05e4e');
   const published = await readFile(new URL('../docs/svg-redesign-2026-10-26/assets/TD-M04.published.svg', import.meta.url), 'utf8');
   assert.equal(published.replace(/<metadata>[\s\S]*?<\/metadata>/, '').replace('data-redraw-version="2" ', '').replace('TD-M04 · 模块全景', '样图 01 · 待确认'), source);
   const current = await readFile(new URL('../public/visuals/modules/TD-M04.svg', import.meta.url), 'utf8');
   const { moduleOverviews } = await import('../content/module-overviews.ts');
-  const previousThesis = 'Agent 的正确不在最终答案里，在它走过的每一步里。';
-  const thesis = moduleOverviews['TD-M04'].thesis;
-  const withoutMetadata = (svg) => svg.replace(/<metadata>[\s\S]*?<\/metadata>/, '');
-  assert.ok(withoutMetadata(published).includes(previousThesis));
-  assert.equal(withoutMetadata(current), withoutMetadata(published).replace(previousThesis, thesis));
-  assert.ok(current.match(/<metadata>[\s\S]*?<\/metadata>/)?.[0].includes(thesis));
+  const { render } = await import('../scripts/visuals/semantic-renderer.mjs');
+  const spec = JSON.parse(await readFile(new URL('../docs/svg-redesign-2026-12-02/designs/TD-M04.json', import.meta.url)));
+  assert.match(current, /data-diagram-family="hierarchy"/);
+  assert.equal(current, render(spec));
+  assert.ok(spec.citations.some(ref => ref.locator === 'body.thesis' && moduleOverviews['TD-M04'].thesis.includes(ref.quote)));
 });
-
 
 test('separate feedback corridors preserve conditions and independent arrow endpoints', async () => {
   const spec = (await import('../scripts/visuals/specs/materials.mjs')).default.find(spec => spec.id === 'AG-DIM-GATE');

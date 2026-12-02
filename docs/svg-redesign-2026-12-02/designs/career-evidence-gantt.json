@@ -1,0 +1,56 @@
+{
+  "id": "career-evidence-gantt",
+  "title": "三次按工件验收的学习检查",
+  "question": "转向 AI 评测的示例计划里，30、60、90 天各交什么，卡住时往哪退？",
+  "inference": "每次检查都有工件和退出判据。切片缺样本就补，故障未检出就回退到判据，复评分歧升级给具名负责人。",
+  "family": "timeline",
+  "layout": {
+    "stops": [
+      [
+        "起点",
+        "定位责任范围",
+        "保留既有作品与当前测试缺口",
+        "neutral"
+      ],
+      [
+        "第 30 天",
+        "数据切片与指标卡",
+        "高风险语言未覆盖，停下补样本",
+        "neutral"
+      ],
+      [
+        "第 60 天",
+        "RAG 检索故障与回执",
+        "Mutation 未打红，回到 Oracle 设计",
+        "risk"
+      ],
+      [
+        "第 90 天",
+        "独立 Oracle 与跨页复评",
+        "分歧未收敛，交导师／业务 owner",
+        "neutral"
+      ]
+    ],
+    "axis": "可编辑的计划检查点（按顺序）"
+  },
+  "why": "课内示例有明确的计划检查点和失败出口，时间线展示何时核查工件。旧图已经用 A/B/C 窗口避开实绩甘特，部分失败动作集中在底部；这里将每个动作直接放回对应检查点。",
+  "note": "日期由任务与 reviewer 调整。示意只表达计划顺序。",
+  "color": "plum",
+  "citations": [
+    {
+      "unit": "ASSET-career-evidence-gantt",
+      "locator": "body.linked_pages[0].blocks[10].body[0]",
+      "quote": "60 天完成 RAG retrieval fault，90 天完成独立 Oracle 和复评"
+    },
+    {
+      "unit": "ASSET-career-evidence-gantt",
+      "locator": "body.linked_pages[0].blocks[7].body[2]",
+      "quote": "60 天若 mutation 未打红，选择“回退到 Oracle 设计”"
+    },
+    {
+      "unit": "ASSET-career-evidence-gantt",
+      "locator": "body.linked_pages[0].blocks[8].body[2]",
+      "quote": "每阶段写继续/停止/回退条件"
+    }
+  ]
+}

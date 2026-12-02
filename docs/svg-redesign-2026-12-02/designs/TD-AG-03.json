@@ -1,0 +1,110 @@
+{
+  "id": "TD-AG-03",
+  "title": "Agent 交接与失败回退",
+  "question": "研究 Agent 把任务交给执行 Agent 时，要保留什么？下游超时后谁负责收口？",
+  "inference": "接收方核验身份来源，只接收必要字段，委托权限以上游授权为上限。下游超时后，上游核对三类预算，任一超限即停并交回负责人。",
+  "family": "sequence",
+  "layout": {
+    "actors": [
+      "研究 Agent",
+      "执行 Agent",
+      "回退负责人"
+    ],
+    "events": [
+      [
+        null,
+        null,
+        "语义拒收",
+        "phase"
+      ],
+      [
+        0,
+        1,
+        "客户声称身份已确认",
+        "call"
+      ],
+      [
+        1,
+        0,
+        "缺验证凭据，拒收",
+        "error-return"
+      ],
+      [
+        null,
+        null,
+        "交接通过后的超时演练",
+        "phase"
+      ],
+      [
+        0,
+        1,
+        "签名身份、政策版本、任务目标、预算",
+        "call"
+      ],
+      [
+        1,
+        1,
+        "验签，仅收必要字段，scope 不超上游",
+        "self"
+      ],
+      [
+        0,
+        0,
+        "等待超时，检查步数、时间和成本",
+        "self"
+      ],
+      [
+        0,
+        0,
+        "任一超限即停，写 stop_reason",
+        "self"
+      ],
+      [
+        0,
+        2,
+        "移交失败回执",
+        "call"
+      ]
+    ]
+  },
+  "why": "旧图用编号折线串起隔离、故障注入和仲裁，交接字段与失败消息分散在不同编号上。时序把同一条研究到执行的交接分成两段，沿生命线定位谁拒收、谁因超限写回执、谁接手。",
+  "note": "教学演练。多跳保真用 5 个源事实逐跳核对。",
+  "color": "teal",
+  "citations": [
+    {
+      "unit": "TD-AG-03",
+      "locator": "body.blocks[7].body[0]",
+      "quote": "执行 Agent 只能看到完成任务所需的最小字段"
+    },
+    {
+      "unit": "TD-AG-03",
+      "locator": "body.blocks[13].body[1]",
+      "quote": "客户声称身份已确认"
+    },
+    {
+      "unit": "TD-AG-03",
+      "locator": "body.blocks[6].body[1]",
+      "quote": "超时循环在步数/时间/成本任一预算变红"
+    },
+    {
+      "unit": "TD-AG-03",
+      "locator": "body.blocks[9].body[0]",
+      "quote": "系统必须在预算内停止并留下 stop_reason"
+    },
+    {
+      "unit": "TD-AG-03",
+      "locator": "body.blocks[2].table.rows[3][1]",
+      "quote": "B 失败时交回给谁、怎么交"
+    },
+    {
+      "unit": "TD-AG-03",
+      "locator": "body.blocks[13].table.rows[1][2]",
+      "quote": "权限不随委托扩大"
+    },
+    {
+      "unit": "TD-AG-03",
+      "locator": "body.blocks[7].body[0]",
+      "quote": "研究 Agent 只能交出经过签名的身份、政策版本、任务目标和预算"
+    }
+  ]
+}

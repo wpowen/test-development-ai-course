@@ -1,0 +1,91 @@
+{
+  "id": "TD-PS08",
+  "title": "迁移回退窗口与收缩分界",
+  "question": "订单状态迁移中，历史回填和持续写入如何在同一窗口核对，哪里还能切回旧结构？",
+  "inference": "并行核对回填与 CDC 增量，消费者已迁移、持续对账和回退演练通过后才切读。旧结构需保持同步且对账一致才可切回；删除旧结构是不可逆分界。",
+  "family": "interval",
+  "layout": {
+    "ticks": [
+      "Expand",
+      "启双写与影子读",
+      "开始分片回填",
+      "追平高水位",
+      "获准切读",
+      "Contract"
+    ],
+    "spans": [
+      [
+        0,
+        5,
+        "保留旧 status 结构",
+        "main"
+      ],
+      [
+        1,
+        4,
+        "切读前影子读：比对状态语义",
+        "secondary"
+      ],
+      [
+        2,
+        3,
+        "回填：核对分片键、行数、金额",
+        "secondary"
+      ],
+      [
+        2,
+        3,
+        "CDC 并行：核对增量与去重",
+        "secondary"
+      ],
+      [
+        3,
+        4,
+        "消费者已迁移；持续对账与回退演练通过",
+        "main"
+      ],
+      [
+        4,
+        5,
+        "旧列仍同步且对账一致才可切回",
+        "risk"
+      ]
+    ],
+    "axis": "迁移事件顺序｜区间按事件位置示意"
+  },
+  "why": "用并行区间呈现回填与 CDC 重叠，旧读兼容带贯穿切读并在删除旧列时结束。旧图的回滚卡同时向切读、双写和收缩连线，回退窗口起止需自行辨认。",
+  "note": "事件示意。Contract 前再核消费者与影子读零差异；删旧结构不可逆。",
+  "color": "teal",
+  "citations": [
+    {
+      "unit": "TD-PS08",
+      "locator": "body.blocks[9].body[0]",
+      "quote": "回填与 CDC 同时发生，必须证明主键集合、金额汇总、状态语义和变化事件都没有丢失。"
+    },
+    {
+      "unit": "TD-PS08",
+      "locator": "body.blocks[7].table.rows[3][2]",
+      "quote": "切回旧结构"
+    },
+    {
+      "unit": "TD-PS08",
+      "locator": "body.blocks[7].body[1]",
+      "quote": "的回滚方式——最后一步是不可逆的分界线。"
+    },
+    {
+      "unit": "TD-PS08",
+      "locator": "body.blocks[12].table.rows[2][1]",
+      "quote": "消费者迁移完成且影子差异为零"
+    },
+    {
+      "unit": "TD-PS08",
+      "locator": "body.blocks[11].body[0]",
+      "quote": "追平 CDC 高水位并连续对账，确认全部消费者迁移后才切主读。"
+    },
+    {
+      "unit": "TD-PS08",
+      "locator": "body.blocks[2].body[3]",
+      "quote": "必须实际演练一次"
+    }
+  ]
+}

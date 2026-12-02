@@ -1,0 +1,69 @@
+{
+  "id": "TD-A03",
+  "title": "把耗时拆到原始事件",
+  "question": "首包、首个有效 Token 和最后一个 Token，分别用在哪个指标里？",
+  "inference": "客户端 TTFT 从发请求量到看见首个有效 Token。TPOT 用首末时间差除以输出 Token 数减一，ITL 保留各相邻间隔。",
+  "family": "interval",
+  "color": "blue",
+  "why": "区间的起止点就是教学对象。旧图按统计阶段串联指标，不能直接看出首包事件与首 Token 的边界和重叠范围。",
+  "note": "首包可能与首 Token 同时到达。TPOT＝首末时间差÷(输出 Token 数−1)，少于两个有效 Token 时不可计算。服务端观测另定起止点。",
+  "layout": {
+    "axis": "同一客户端时钟 · 只示意事件先后",
+    "ticks": [
+      "客户端发出请求",
+      "客户端收首包",
+      "见到首个有效 Token",
+      "见到第二个 Token",
+      "见到末个 Token"
+    ],
+    "spans": [
+      [
+        0,
+        1,
+        "首包耗时",
+        "secondary"
+      ],
+      [
+        0,
+        2,
+        "TTFT · 请求到首 Token",
+        "main"
+      ],
+      [
+        2,
+        4,
+        "首末 Token 时间差 · TPOT 分子",
+        "main"
+      ],
+      [
+        2,
+        3,
+        "ITL · 首个相邻间隔",
+        "secondary"
+      ],
+      [
+        3,
+        4,
+        "ITL · 末段相邻间隔",
+        "secondary"
+      ]
+    ]
+  },
+  "citations": [
+    {
+      "unit": "TD-A03",
+      "locator": "body.blocks[5].table.rows[0][1]",
+      "quote": "请求发出 → 首个 token 事件"
+    },
+    {
+      "unit": "TD-A03",
+      "locator": "body.blocks[5].table.rows[1][1]",
+      "quote": "(末 token 时间 − 首 token 时间) ÷ (token 数 − 1)"
+    },
+    {
+      "unit": "TD-A03",
+      "locator": "body.blocks[5].table.rows[2][1]",
+      "quote": "相邻 token 时间差序列的分位"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "TD-PS09",
+  "title": "Goodput 的计数口径",
+  "question": "客服 Agent 每秒完成数升高时，哪些任务实际计入可用吞吐？",
+  "inference": "按同一次开放负载测量窗口，数质量、安全和延迟都达标的成功任务，再除以窗口时长；同时读到达、丢弃、阶段耗时与全部尝试成本。",
+  "family": "metric",
+  "layout": {
+    "numerator": "质量、安全、延迟均达标的成功任务数",
+    "denominator": "同一开放负载台阶的测量窗口时长",
+    "checks": [
+      [
+        "到达账本",
+        "按外部速率发起；核对计划到达与丢弃迭代"
+      ],
+      [
+        "任务判定",
+        "按固定风险切片核对任务 Oracle 与尾延迟"
+      ],
+      [
+        "阶段定位",
+        "同一 Trace 区分排队、TTFT、TPOT 与总时长"
+      ],
+      [
+        "单位成功成本",
+        "全尝试成本（含重试与工具）÷ 同窗正确且满足 SLO 的任务数"
+      ]
+    ]
+  },
+  "why": "分子分母和同窗读回直接回答哪些完成能计入，保留开放到达和成本的不同口径。旧图将阶段计时、质量和成本接到容量决定，缺少吞吐的时间分母。",
+  "note": "公式按本页三项达标条件；材料指标卡另含成本条件，合并报告前需确认口径。容量需以目标负载实测。",
+  "color": "blue",
+  "citations": [
+    {
+      "unit": "TD-PS09",
+      "locator": "body.blocks[14].body[2]",
+      "quote": "仅质量/安全/延迟同时合格计 Goodput；重试与工具成本计入 cost_per_success。"
+    },
+    {
+      "unit": "TD-PS09",
+      "locator": "body.blocks[1].table.rows[2][1]",
+      "quote": "满足 SLO 的成功吞吐"
+    },
+    {
+      "unit": "TD-PS09",
+      "locator": "body.blocks[2].body[0]",
+      "quote": "开放模型固定到达率"
+    },
+    {
+      "unit": "TD-PS09",
+      "locator": "body.blocks[1].table.rows[3][1]",
+      "quote": "每个成功任务的花费"
+    }
+  ]
+}

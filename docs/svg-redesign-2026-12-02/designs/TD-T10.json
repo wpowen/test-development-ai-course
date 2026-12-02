@@ -1,0 +1,54 @@
+{
+  "id": "TD-T10",
+  "title": "沿着 Gold 证据定位检索缺口",
+  "question": "答复看起来对，怎样知道必要文档在哪一层丢了？",
+  "inference": "同一查询先锁定语料版本、相关性标注和 k，再找必要证据首次消失的位置。检索独立判定，关键证据已进入 Context 才把问题交给生成层。",
+  "family": "decision",
+  "layout": {
+    "root": [
+      "必要证据在哪一关消失？",
+      "用版本化 qrels 锚定同一查询"
+    ],
+    "branches": [
+      [
+        "语料无文档或语义被切散",
+        "补权威文档或调整分块",
+        "neutral"
+      ],
+      [
+        "完整文档未进候选",
+        "核对改写、召回与预期 ACL",
+        "neutral"
+      ],
+      [
+        "已召回，排在 k 之外",
+        "检查重排和 k 的设定",
+        "neutral"
+      ],
+      [
+        "在 Top-k，未进入 Context",
+        "检查上下文组装与预算",
+        "neutral"
+      ],
+      [
+        "已进入 Context，仍答错",
+        "核对生成与引用",
+        "neutral"
+      ]
+    ]
+  },
+  "why": "用最先失去 Gold 证据的观察结果决定修复层，正文可继续解释指标定义。旧 SVG 把 Miss reason 卡在多个节点旁重复，分支能直接对照各检查点和后续动作。",
+  "note": "合成夹具的召回失败独立判红，即使回答碰巧正确。",
+  "citations": [
+    {
+      "unit": "TD-T10",
+      "locator": "body.blocks[9].body[0]",
+      "quote": "相关文档已召回但位次低则检查 ranking；文档在 Context 中仍答错才进入生成层。"
+    },
+    {
+      "unit": "TD-T10",
+      "locator": "body.blocks[7].body[1]",
+      "quote": "必须单独检查相关文档是否进入 top-k、位次、过滤条件和 query rewrite"
+    }
+  ]
+}

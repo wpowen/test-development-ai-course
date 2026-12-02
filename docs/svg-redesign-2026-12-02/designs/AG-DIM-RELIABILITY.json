@@ -1,0 +1,55 @@
+{
+  "id": "AG-DIM-RELIABILITY",
+  "title": "成功过与每次成功分开数",
+  "question": "一个任务五次只成功过一部分，它会算进哪项指标？",
+  "inference": "同一任务重复 k 次，有一次成功就进入 pass@k，全部成功才进入 pass^k。两项都以任务数为分母。",
+  "family": "compare",
+  "layout": {
+    "columns": [
+      "pass@k",
+      "pass^k"
+    ],
+    "rows": [
+      [
+        "计入条件",
+        "至少一次成功",
+        "全部 k 次成功"
+      ],
+      [
+        "任务甲：成、败、成、败、成",
+        "计入",
+        "不计入"
+      ],
+      [
+        "任务乙：成、成、成、成、成",
+        "计入",
+        "计入"
+      ],
+      [
+        "全批计算",
+        "符合左侧条件的任务数 ÷ N",
+        "符合右侧条件的任务数 ÷ N"
+      ]
+    ]
+  },
+  "why": "同一任务行同时接受两个集合判据，混合结果立即看出差别，全部成功的任务进入两列。旧图给出两个公式卡及聚类说明，缺少可同时在两列中试判的同一任务记录。",
+  "note": "甲乙为符号示意。N 为按同一协议重复的任务数；区间按任务聚类。",
+  "color": "plum",
+  "citations": [
+    {
+      "unit": "ASSET-AG-DIM-RELIABILITY",
+      "locator": "body.linked_pages[0].blocks[15].table.rows[0][1]",
+      "quote": "k 次采样中至少一次成功的比例"
+    },
+    {
+      "unit": "ASSET-AG-DIM-RELIABILITY",
+      "locator": "body.linked_pages[0].blocks[15].table.rows[1][1]",
+      "quote": "k 次采样全部成功的比例"
+    },
+    {
+      "unit": "ASSET-AG-DIM-RELIABILITY",
+      "locator": "body.linked_pages[0].blocks[7].body[0]",
+      "quote": "判断规则按任务聚合"
+    }
+  ]
+}

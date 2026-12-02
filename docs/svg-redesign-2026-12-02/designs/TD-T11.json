@@ -1,0 +1,43 @@
+{
+  "id": "TD-T11",
+  "title": "真实引用也可能不支持声明",
+  "question": "引用确实存在，为什么「已自动退款」这句话仍判失败？",
+  "inference": "按原子声明逐条核对。policy-refund-v3 在本次上下文，实际引用只说进入人工复核，无法支持已自动退款。整份 Context 的忠实度另判。",
+  "family": "annotation",
+  "layout": {
+    "artifact": "Claim · 「已自动退款」",
+    "records": [
+      [
+        "citation_id",
+        "policy-refund-v3",
+        "在本次 Context 中，存在性过关",
+        "good"
+      ],
+      [
+        "实际引用 span",
+        "「进入人工复核」",
+        "只支持进入复核，引用对齐失败",
+        "risk"
+      ],
+      [
+        "整份 Context",
+        "另查所有可用片段",
+        "本例未支持自动退款，忠实度失败",
+        "risk"
+      ]
+    ]
+  },
+  "why": "把原文和失败判定直接挂在同一退款声明上，使合法 ID 与实际语义支持一眼可对。旧 SVG 将声明、引用存在性和实际片段分成多张编号卡，需要沿连线才能跟完同一个声明。",
+  "citations": [
+    {
+      "unit": "TD-T11",
+      "locator": "body.blocks[7].body[0]",
+      "quote": "原文只说“进入人工复核”，输出却写“已自动退款”。"
+    },
+    {
+      "unit": "TD-T11",
+      "locator": "body.blocks[2].body[1]",
+      "quote": "第二层核查指定引用片段是否支持相邻 claim。"
+    }
+  ]
+}

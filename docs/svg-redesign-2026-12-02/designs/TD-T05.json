@@ -1,0 +1,62 @@
+{
+  "id": "TD-T05",
+  "title": "审计风险候选的证据缺口",
+  "question": "退款规则与审计代码一起变时，什么样的风险候选能真正交给测试设计？",
+  "inference": "把批准规则、设计约束、实际 diff 与独立 Oracle 逐项核实，再交具名 owner。审计候选少 diff_ref 即阻断；虚构 SLA 的另一条候选也应被拦。",
+  "family": "annotation",
+  "layout": {
+    "artifact": "R-AUDIT｜退款审计风险候选",
+    "records": [
+      [
+        "requirement_ref",
+        "PRD-v4#R13",
+        "定位本例的审计要求",
+        "neutral"
+      ],
+      [
+        "设计约束",
+        "审计事件的行为",
+        "核对状态与副作用语义",
+        "neutral"
+      ],
+      [
+        "diff_ref",
+        "events.py#L9-L16",
+        "定位实际改动；缺失时 BLOCKED",
+        "risk"
+      ],
+      [
+        "oracle_id",
+        "O-AUDIT-ONCE",
+        "从独立注册表验证审计仅一次",
+        "good"
+      ],
+      [
+        "owner / disposition",
+        "qa-refund；CANDIDATE",
+        "待具名业务 owner 复核",
+        "neutral"
+      ]
+    ]
+  },
+  "why": "把引用绑定到审计候选的真实字段，并显示缺哪条会停。旧图把四类输入和独立门禁连在总流程里，看不出 fault 缺失的是 R-AUDIT 的 diff_ref。",
+  "note": "合成夹具。另有虚构 SLA 与未注册 Oracle 路径，须阻断。",
+  "color": "plum",
+  "citations": [
+    {
+      "unit": "TD-T05",
+      "locator": "body.blocks[7].body[0]",
+      "quote": "同时代码变更资格判断和审计事件。"
+    },
+    {
+      "unit": "TD-T05",
+      "locator": "body.blocks[8].body[1]",
+      "quote": "独立 allowlist 检查 Oracle，业务 owner 才能接受。"
+    },
+    {
+      "unit": "TD-T05",
+      "locator": "body.blocks[12].body[0]",
+      "quote": "故障删除审计风险的 diff_ref，并注入不存在的 SLA/Oracle。"
+    }
+  ]
+}

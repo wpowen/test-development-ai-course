@@ -1,0 +1,2524 @@
+{
+  "schema_version": "3.0.0",
+  "status": "COMPLETE_LOCAL_VERIFIED",
+  "quality_requirement": "NO_OPEN_FINDINGS",
+  "baseline_commit": "6deefa86d42abef2073e6dd40499d75a9eccd2fb",
+  "source_files": [
+    "content/course.ts",
+    "content/module-overviews.ts",
+    "content/modules/advanced-quality-gaps.ts",
+    "content/modules/agent-architecture-deep.ts",
+    "content/modules/agent-architecture-system.ts",
+    "content/modules/agent-performance.ts",
+    "content/modules/agent-testing-intro-deep.ts",
+    "content/modules/ai-assisted-testing.ts",
+    "content/modules/ai-quality-foundations.ts",
+    "content/modules/ai-serving-career.ts",
+    "content/modules/benchmark-capstone.ts",
+    "content/modules/career-evolution-deep.ts",
+    "content/modules/career-evolution.ts",
+    "content/modules/llm-agent.ts",
+    "content/modules/profession-reality.ts",
+    "content/modules/professional-specializations.ts",
+    "content/modules/quality-platform-specializations.ts",
+    "content/modules/quality-system.ts",
+    "content/modules/requirements-testing-lifecycle.ts",
+    "docs/svg-redesign-2026-10-26/body-sources/career-development-original.md",
+    "docs/svg-redesign-2026-10-26/body-sources/course-1.json",
+    "docs/svg-redesign-2026-10-26/body-sources/course-2.json",
+    "docs/svg-redesign-2026-10-26/body-sources/course-3.json",
+    "public/materials/agent-architecture-system/docs/01-architecture-overview-8-domains.md",
+    "public/materials/agent-architecture-system/docs/10-four-ring-execution-model.md",
+    "public/materials/agent-architecture-system/docs/11-three-stage-gate.md",
+    "public/materials/career-evolution/artifacts/TD-C03-capability-self-assessment.json",
+    "scripts/visuals/specs/aliases.mjs"
+  ],
+  "source_hashes": {
+    "content/module-overviews.ts": "14f794999a6d3dc40cdd32c3de78bb764c895c60df38ef9bf518c28c2b4c1927",
+    "content/modules/advanced-quality-gaps.ts": "3565f25f8b6157395ca44f1b105ff1cbf4bad0fc505f050dac4251c6ff9cf47a",
+    "content/modules/agent-architecture-deep.ts": "45fbe9ec78f6e1510c4e5c9b995d21d027330f058f23aab3e9ed69950ed7dd04",
+    "content/modules/agent-architecture-system.ts": "e575f5b3f45ff385ca56f2d9cf30eaf25e51782d3bb238c3ed462ef2f464fc5a",
+    "content/modules/agent-performance.ts": "e6981c6e24718aadcee6c901c2d3d54630d66a24384d6aff8a99cdb0bf67ffa0",
+    "content/modules/agent-testing-intro-deep.ts": "0c93355acdaade4d2adeeedd4148d0714e4cfd0eef0afcd1d1182eebead280c7",
+    "content/modules/ai-assisted-testing.ts": "eb3546057951f7980fc06831bdbc747ecb56b58675a5d7c376d4e08a4be3658a",
+    "content/modules/ai-quality-foundations.ts": "936253e50c333ef66b40e78e2aadb7f28bc80d0d56fe0a11560e2c513bd43cbf",
+    "content/modules/ai-serving-career.ts": "07e2697d01253186d60d8e7d6799ca56bf3fc5b189377fb84e5a028af39e3398",
+    "content/modules/benchmark-capstone.ts": "ae729b3908b2c041691c5ad809d960d306a526982a2ff7690aa312e7a8c3e4a2",
+    "content/modules/career-evolution-deep.ts": "6d060d54712ebe9cb58a08a34b4ee17e7e3ded37cb3544e818a7b4d6daad3262",
+    "content/modules/career-evolution.ts": "c76f7e8f30627ded30810f4a48f4f85ce25080bf89441987c9f4115fd8c0eb26",
+    "content/modules/llm-agent.ts": "5730323d95b30707ee4eab6928fd7732a804c8928f39dfdaa8cbebae8dc310f8",
+    "content/modules/profession-reality.ts": "7059fe3e242c2f3c9b8b372d1fd554346c511f6a2d4783d8bd577092cef45abe",
+    "content/modules/professional-specializations.ts": "0d05258820445573a587c02a044984df92b7198daaddbc63049a349fbfb05dd1",
+    "content/modules/quality-platform-specializations.ts": "3d4f65027ba0325dea63ceeb9178dd50608cf76cd2bd5487f36a55ec75d8cdfa",
+    "content/modules/quality-system.ts": "953329fbd73a7db2cb88c86679f2cb0013376226267654db630f503a9fcfa06e",
+    "content/modules/requirements-testing-lifecycle.ts": "7bb1d568bad7d222b143d4fb9e407c6acb54350fd17b74cb83c6a46b246e2081",
+    "docs/svg-redesign-2026-10-26/body-sources/career-development-original.md": "468528975272ff7fa99ccdea10c73c7530c891d8a10de21d1786740b462fa439",
+    "docs/svg-redesign-2026-10-26/body-sources/course-1.json": "73b7a63b8bf97789bf4e83f58189045e3785e6cc7f6dd836c96204e6afc78bd0",
+    "docs/svg-redesign-2026-10-26/body-sources/course-2.json": "b63765dccbb0c10dc610ee8a8c7d51b3a0c4eeb9f70e583e49274637411e6c3d",
+    "docs/svg-redesign-2026-10-26/body-sources/course-3.json": "d78a6132dad814645e0ddb033926bbd27929667071bd2360192399fc9475557f",
+    "public/materials/agent-architecture-system/docs/01-architecture-overview-8-domains.md": "036b2b6e9e9f5bc373d8891801adc05a4885bfb0f9db21eca886cf5576b000e5",
+    "public/materials/agent-architecture-system/docs/10-four-ring-execution-model.md": "4a13a7565b851abdbe6e0fc3999907c74ee38d20b96674304f655a6cf71df6bd",
+    "public/materials/agent-architecture-system/docs/11-three-stage-gate.md": "dc771516b02b0441b3f8b18f2d3ef93425a3304878a4c9739ebfd49b4277f60d",
+    "public/materials/career-evolution/artifacts/TD-C03-capability-self-assessment.json": "3d95fb0d35fde1065d5118cce1d4abe0a256c2bd853eec0dfde05c4aedf385af",
+    "scripts/visuals/specs/aliases.mjs": "ef80f74192bc486b4c31a7550dbd2de42a01c1b1df306d2c2db90eecb26ecdfe",
+    "content/course.ts": "db558df59bccde22dac0a504a6012e294ac4bc450d50e6f3cc186c513e4802dd"
+  },
+  "previous_polish_closure_sha256": "e9f40f6ed20e2e28714b96055b31bab44462d457a8cc47d0459dfd4b7cb103d0",
+  "validation": {
+    "rendered": "batch-verification.json",
+    "integrity": "integrity-verification.json"
+  },
+  "asset_count": 126,
+  "citation_count": 419,
+  "visuals": [
+    {
+      "id": "AG-DIM-36",
+      "path": "materials/agent-architecture-system/visuals/AG-DIM-36.svg",
+      "unit_id": "ASSET-AG-DIM-36",
+      "kind": "supplement",
+      "public": true,
+      "page_ids": [
+        "TD-AG-00"
+      ],
+      "primary_page_ids": [],
+      "form": "hierarchy",
+      "form_label": "结构树",
+      "spec_sha256": "7bb5db9e8f3d970d027f81ef415300a16b6a2e68be63f20a00eada5f9784e46c",
+      "sha256": "d06a1ab0363d45d41e39e0f85f9936fe297064f95f0ee0570d1b5e7fff758937",
+      "old_sha256": "583150a3517af5b1050c929f227ee7a49897591c0f15a3774aafe171e355612b",
+      "author_agent_id": "01a231c0-6644-7c62-a6e1-ea664a272dca"
+    },
+    {
+      "id": "AG-DIM-ARCHITECTURE",
+      "path": "materials/agent-architecture-system/visuals/AG-DIM-ARCHITECTURE.svg",
+      "unit_id": "TD-AG-00",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-AG-00"
+      ],
+      "primary_page_ids": [
+        "TD-AG-00"
+      ],
+      "form": "boundary",
+      "form_label": "系统边界",
+      "spec_sha256": "0ee02341b8169e489d53fcc915e83d590e82422f8c07f82ffe0135fd12c46c96",
+      "sha256": "ae039312df2686df6326ad5fede2fada9fb350ed3689cc438378d964711f3e8f",
+      "old_sha256": "2875ddcf60934e51f27fd38ec5fc62262654b89c179aa49c4896960da646598d",
+      "author_agent_id": "01a231c0-6644-7c62-a6e1-ea664a272dca"
+    },
+    {
+      "id": "AG-DIM-FOUR-RINGS",
+      "path": "materials/agent-architecture-system/visuals/AG-DIM-FOUR-RINGS.svg",
+      "unit_id": "TD-AG-09",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-AG-09"
+      ],
+      "primary_page_ids": [
+        "TD-AG-09"
+      ],
+      "form": "matrix",
+      "form_label": "判定矩阵",
+      "spec_sha256": "07e42bda207f194a82d7fe767f05b5c2f6d4dcf7f49563995f8ef36c9e02a4ed",
+      "sha256": "083219136e0b1f750e0d87bf8a2a9d8eaaeced0ec5bb94690bf1cc63432aa488",
+      "old_sha256": "f4d23a09229de5780e6addc1d671c16a10bb99ca2c115346436ae804c9d6f974",
+      "author_agent_id": "01a231c0-6644-7c62-a6e1-ea664a272dca"
+    },
+    {
+      "id": "AG-DIM-GATE",
+      "path": "materials/agent-architecture-system/visuals/AG-DIM-GATE.svg",
+      "unit_id": "ASSET-AG-DIM-GATE",
+      "kind": "supplement",
+      "public": true,
+      "page_ids": [
+        "TD-AG-09"
+      ],
+      "primary_page_ids": [],
+      "form": "matrix",
+      "form_label": "判定矩阵",
+      "spec_sha256": "464bafa26d91e95da19fbeeb57444ebce4af8fca3adc95cfa117884b3a77048d",
+      "sha256": "f8624193a0b0403dba2eed3641ef556ede1e6411fd201deaacc80ba3cee97a1e",
+      "old_sha256": "f11a27cf0736cdf763d807059355dd7f18337f6dceec297306dd38b371a5ec09",
+      "author_agent_id": "coordinator"
+    },
+    {
+      "id": "AG-DIM-RELIABILITY",
+      "path": "materials/agent-architecture-system/visuals/AG-DIM-RELIABILITY.svg",
+      "unit_id": "ASSET-AG-DIM-RELIABILITY",
+      "kind": "supplement",
+      "public": true,
+      "page_ids": [
+        "TD-AG-05"
+      ],
+      "primary_page_ids": [],
+      "form": "compare",
+      "form_label": "同轴对照",
+      "spec_sha256": "fbf26b094c7d79fad53188e9416880dac2a91ceaa463bd56a5a7e6851b799110",
+      "sha256": "8ce5bf8cf27197ac5d6a8ab6ddecf6f605eb113a118892a067c1a7a97baae5da",
+      "old_sha256": "ef0502f223ae5b39c24abd7a37e3c430e0564eb201e58b238f0aac49b3e5fcb0",
+      "author_agent_id": "01a231c0-6644-7c62-a6e1-ea664a272dca"
+    },
+    {
+      "id": "TD-A01",
+      "path": "visuals/course/TD-A01.svg",
+      "unit_id": "TD-A01",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-A01"
+      ],
+      "primary_page_ids": [
+        "TD-A01"
+      ],
+      "form": "trace",
+      "form_label": "证据剖面",
+      "spec_sha256": "adb77f6cec08f38c2b2794af5d3e492a8840cd45077fad45de662ec388dbf309",
+      "sha256": "9f26936ad02b453181bb09450956a424ac3fb017ed03b07c400ea7bcd05420ad",
+      "old_sha256": "b1977fcd64cb992f0ee6e988ecb85526f5fd88d0e05be3f60ac4c29b5cac8b8c",
+      "author_agent_id": "01a231c0-65c9-71e2-a14c-b0a5978f362d"
+    },
+    {
+      "id": "TD-A02",
+      "path": "visuals/course/TD-A02.svg",
+      "unit_id": "TD-A02",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-A02"
+      ],
+      "primary_page_ids": [
+        "TD-A02"
+      ],
+      "form": "matrix",
+      "form_label": "判定矩阵",
+      "spec_sha256": "b33de7586896233389746992ec7d54a806f5db74a73ed4cdcf51b8c3f1f69cda",
+      "sha256": "e361abd8dc10a376942f39084ac1e450994fe309f37c878b7275cdfd6c5e50b7",
+      "old_sha256": "f4da23b40b0950e60e8f796e7397dac91fcc7d7430a9ca851c3dda0f81a13da2",
+      "author_agent_id": "01a231c0-65c9-71e2-a14c-b0a5978f362d"
+    },
+    {
+      "id": "TD-A03",
+      "path": "visuals/course/TD-A03.svg",
+      "unit_id": "TD-A03",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-A03"
+      ],
+      "primary_page_ids": [
+        "TD-A03"
+      ],
+      "form": "interval",
+      "form_label": "测量区间",
+      "spec_sha256": "686dbe393aa035761596aad0852ca3b8cc220942a193bf19041d26c974193b09",
+      "sha256": "8c4caf88135a1d7a68dc0aa35341a894e34e0b92c991707f9a65a79b2d6fbc99",
+      "old_sha256": "2f06920a533ff0b68dee643279c0a1e705852aeb39be82cc61a5619e68605d06",
+      "author_agent_id": "coordinator"
+    },
+    {
+      "id": "TD-A04",
+      "path": "visuals/course/TD-A04.svg",
+      "unit_id": "TD-A04",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-A04"
+      ],
+      "primary_page_ids": [
+        "TD-A04"
+      ],
+      "form": "compare",
+      "form_label": "同轴对照",
+      "spec_sha256": "479d1baa229d723210e51a28b4b6af360ae159c5c9fd9cb46ee3a600f8991c73",
+      "sha256": "a294756cc655ea7b5aef493776a7303cbd47e6706d1529217bf4af7cff42a6b3",
+      "old_sha256": "5a06a3d1a18352796d304b140a3cdfdbd8baad8bb458c08467fae71fe65246e3",
+      "author_agent_id": "01a231c0-65c9-71e2-a14c-b0a5978f362d"
+    },
+    {
+      "id": "TD-A05",
+      "path": "visuals/course/TD-A05.svg",
+      "unit_id": "TD-A05",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-A05"
+      ],
+      "primary_page_ids": [
+        "TD-A05"
+      ],
+      "form": "decision",
+      "form_label": "条件分流",
+      "spec_sha256": "2bd066e4431d3518d7cbaadb8f8606961ae930f27ed24e1cadd9476397d3eea8",
+      "sha256": "0c4e13be00d9e089245a44f02d6fdcfd7785a0e5a46fa2c0a20a69d4f6b1e399",
+      "old_sha256": "645ccd88f528bb4e9d21e7fd5cad8a35fd36f621d37b36c0da092bc9fc8cc123",
+      "author_agent_id": "01a231c0-65c9-71e2-a14c-b0a5978f362d"
+    },
+    {
+      "id": "TD-A06",
+      "path": "visuals/course/TD-A06.svg",
+      "unit_id": "TD-A06",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-A06"
+      ],
+      "primary_page_ids": [
+        "TD-A06"
+      ],
+      "form": "decision",
+      "form_label": "条件分流",
+      "spec_sha256": "b600f8416c97f3576e2c964f210dfbdbcfe91a3d34954be2bc3ba45fb1e4667b",
+      "sha256": "89be11ae9d9c60cc2091d36eb802973dbf6d6e0c74fce1375e094345cbb713a1",
+      "old_sha256": "d472a78b358828f67c297a02841b624c7751232e080b60165d98e913259d9ce6",
+      "author_agent_id": "01a231c0-65c9-71e2-a14c-b0a5978f362d"
+    },
+    {
+      "id": "TD-AG-00-compat",
+      "path": "visuals/course/TD-AG-00.svg",
+      "unit_id": "ASSET-TD-AG-00-compat",
+      "kind": "compatibility",
+      "public": true,
+      "page_ids": [
+        "TD-AG-00"
+      ],
+      "primary_page_ids": [],
+      "form": "boundary",
+      "form_label": "系统边界",
+      "spec_sha256": "ad85c7198c1be7f4b2caa9fb1ff2628ff5131781af43bb78d1f3d0d65c40300e",
+      "sha256": "656904b7de38ae497fe4c9873f32b324851232db373d6be819b5308b014570a6",
+      "old_sha256": "ed78e65b2a9e171f380639f497ae5408f8d833061a1d12a0eb4bdd21a0dfe5ea",
+      "author_agent_id": "01a231c0-656c-7da1-a00c-fda2852fe8de"
+    },
+    {
+      "id": "TD-AG-00",
+      "path": "materials/agent-architecture-system/visuals/TD-AG-00.svg",
+      "unit_id": "ASSET-TD-AG-00",
+      "kind": "supplement",
+      "public": true,
+      "page_ids": [
+        "TD-AG-00"
+      ],
+      "primary_page_ids": [],
+      "form": "boundary",
+      "form_label": "系统边界",
+      "spec_sha256": "b07b87d2ceb993f47c0961857dc3643e1aeebc31d8fbd8c5cab09db4c50645c9",
+      "sha256": "8b788789839b1fd9328e1ec93985053bee9e5dca2a6d8cf29a9aa9e9368574c1",
+      "old_sha256": "f9f046f4f1625b5c0ee52bbd19fcb4ca3dba4675b6417382dcd844e26519683c",
+      "author_agent_id": "coordinator"
+    },
+    {
+      "id": "TD-AG-01",
+      "path": "materials/agent-architecture-system/visuals/TD-AG-01.svg",
+      "unit_id": "TD-AG-01",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-AG-01"
+      ],
+      "primary_page_ids": [
+        "TD-AG-01"
+      ],
+      "form": "decision",
+      "form_label": "条件分流",
+      "spec_sha256": "5cf50b0bb7dca35a03c8079422d05acf950d8e4e44c7bba19a83ae1f561eac64",
+      "sha256": "ad992bedd5b4b65fe7cc0a396408ed4b45b7273fe78fa4c1373ca3837c5193b4",
+      "old_sha256": "01d0e652301621a171b3697d074e96b8cc98c580ebe3bc6f0aa888f1a8d2b5ce",
+      "author_agent_id": "01a231c0-656c-7da1-a00c-fda2852fe8de"
+    },
+    {
+      "id": "TD-AG-02",
+      "path": "materials/agent-architecture-system/visuals/TD-AG-02.svg",
+      "unit_id": "TD-AG-02",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-AG-02"
+      ],
+      "primary_page_ids": [
+        "TD-AG-02"
+      ],
+      "form": "trace",
+      "form_label": "证据剖面",
+      "spec_sha256": "116aa61f9378d50640fafffc6e66f541b767c52d5de8e31a16d0d9b33639d03a",
+      "sha256": "99617d01adb28d5d1b53a6f9f324bd4f88446eb96b55ec3ec92d0ec54c570898",
+      "old_sha256": "fc08a5d39ebcb4f09daca24edc29cfe6ec3caae7cc893ef5051a0ae0337bdb8c",
+      "author_agent_id": "01a231c0-656c-7da1-a00c-fda2852fe8de"
+    },
+    {
+      "id": "TD-AG-03",
+      "path": "materials/agent-architecture-system/visuals/TD-AG-03.svg",
+      "unit_id": "TD-AG-03",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-AG-03"
+      ],
+      "primary_page_ids": [
+        "TD-AG-03"
+      ],
+      "form": "sequence",
+      "form_label": "消息时序",
+      "spec_sha256": "b7d6e682b0c72c9d48f0349b0db639a301146af37be15ae337b764d0c36d7ba0",
+      "sha256": "923751cf7ddcc1d0d77cfd2db34880a4eabcca36840c030b8665febf79c372ec",
+      "old_sha256": "af093c79bcbb3703c2b7dbc2488645ea2a63984cded8577fbe63ff3f749c6145",
+      "author_agent_id": "01a231c0-656c-7da1-a00c-fda2852fe8de"
+    },
+    {
+      "id": "TD-AG-04",
+      "path": "materials/agent-architecture-system/visuals/TD-AG-04.svg",
+      "unit_id": "TD-AG-04",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-AG-04"
+      ],
+      "primary_page_ids": [
+        "TD-AG-04"
+      ],
+      "form": "state",
+      "form_label": "状态迁移",
+      "spec_sha256": "1d763a23b432fbe45fcaa2072fe5f29acd8ccd4b8886735986e187f19dab7399",
+      "sha256": "0233eeaef481b94ed007abd5f420f449bebc0ab685f09eb0e0163110bc9e7d4e",
+      "old_sha256": "0b2dd106ea24d7c8f32a62fbf4591ba398d13b45f3d4e86237d45e2092dd3c90",
+      "author_agent_id": "01a231c0-656c-7da1-a00c-fda2852fe8de"
+    },
+    {
+      "id": "TD-AG-05",
+      "path": "materials/agent-architecture-system/visuals/TD-AG-05.svg",
+      "unit_id": "TD-AG-05",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-AG-05"
+      ],
+      "primary_page_ids": [
+        "TD-AG-05"
+      ],
+      "form": "compare",
+      "form_label": "同轴对照",
+      "spec_sha256": "a2358708754efe5a261d94f69ff3c0d0fc178db21e500521c0e0aeafbe1c8933",
+      "sha256": "86da8fd326fa0dfa007aae449b16b4ec1a83881ef73dcbaac75489a1ddab7dc8",
+      "old_sha256": "efe7d8cc37e062460d7f6208244b59881b7c0597af97fe6a7d0f5c772cc9b253",
+      "author_agent_id": "01a231c0-656c-7da1-a00c-fda2852fe8de"
+    },
+    {
+      "id": "TD-AG-06",
+      "path": "materials/agent-architecture-system/visuals/TD-AG-06.svg",
+      "unit_id": "TD-AG-06",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-AG-06"
+      ],
+      "primary_page_ids": [
+        "TD-AG-06"
+      ],
+      "form": "boundary",
+      "form_label": "系统边界",
+      "spec_sha256": "4359c04ea43c68fe33b38f1ee181f55f24a7360bb967aad0aa1ae6c65b2e952d",
+      "sha256": "7eea6b8fb63dc02ae1daef4e6085294448af5138344d9931139532b4225bfc28",
+      "old_sha256": "526e4c1c8d6f7057fab33d0594c045f3349c3701a44feb061bfd5cb6d3799bca",
+      "author_agent_id": "01a231c0-6644-7c62-a6e1-ea664a272dca"
+    },
+    {
+      "id": "TD-AG-07",
+      "path": "materials/agent-architecture-system/visuals/TD-AG-07.svg",
+      "unit_id": "TD-AG-07",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-AG-07"
+      ],
+      "primary_page_ids": [
+        "TD-AG-07"
+      ],
+      "form": "metric",
+      "form_label": "指标构成",
+      "spec_sha256": "e59b7cb116e77060cf0e3f8ce292821760cc173b96cc63b31516cb833cc02244",
+      "sha256": "979703ffbead5b6ce3d78ff69b2a6f4978e131d7e5f8ddb7e9e90315be02a13a",
+      "old_sha256": "529a5ec7ad54685e958d7d662f89d80e8e3d0b3d911b1aed8d681140034b744b",
+      "author_agent_id": "01a231c0-6644-7c62-a6e1-ea664a272dca"
+    },
+    {
+      "id": "TD-AG-08",
+      "path": "materials/agent-architecture-system/visuals/TD-AG-08.svg",
+      "unit_id": "TD-AG-08",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-AG-08"
+      ],
+      "primary_page_ids": [
+        "TD-AG-08"
+      ],
+      "form": "annotation",
+      "form_label": "工件批注",
+      "spec_sha256": "d521aa6de99733dbd2d53c61fa6d03aa1e18606fd4e3145473ceebad9f96d660",
+      "sha256": "ca8f11c4bd7e83de65adfbabc5ac512c2520eb9416c9fcb47c7872b2383119cb",
+      "old_sha256": "c87b28f6135aad99c7ebe0dbd9ab9f988b56b1f000efae7f3eddb33005468556",
+      "author_agent_id": "01a231c0-6644-7c62-a6e1-ea664a272dca"
+    },
+    {
+      "id": "TD-AG-09",
+      "path": "materials/agent-architecture-system/visuals/TD-AG-09.svg",
+      "unit_id": "ASSET-TD-AG-09",
+      "kind": "supplement",
+      "public": true,
+      "page_ids": [
+        "TD-AG-09"
+      ],
+      "primary_page_ids": [],
+      "form": "decision",
+      "form_label": "条件分流",
+      "spec_sha256": "2fdedbe3c844045e69bd946aea251375cf0129d008b9972493d97ec8c9fc3054",
+      "sha256": "0061fa489a9f1ea96ab68ef44ba06d10bd0759bdbdf4da6cc9242305f13b97d6",
+      "old_sha256": "76ce48e234770ef79cf0014868d225222df9de995a1d29db638a55279acc753a",
+      "author_agent_id": "01a231c0-6644-7c62-a6e1-ea664a272dca"
+    },
+    {
+      "id": "TD-AG-10",
+      "path": "materials/agent-architecture-system/visuals/TD-AG-10.svg",
+      "unit_id": "TD-AG-10",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-AG-10"
+      ],
+      "primary_page_ids": [
+        "TD-AG-10"
+      ],
+      "form": "compare",
+      "form_label": "同轴对照",
+      "spec_sha256": "8e3df665f5913d78aa086025a93fd4c2f5c75e2ddc6b4f97fe9c46d9ee0c592c",
+      "sha256": "cc0cd1b448a616ede18f3198975e92c49cd5135465ab4b8a4e3828f73ea7e3cb",
+      "old_sha256": "b98fe974b348cdf95ebf595152ded6d52eb2c187994d9e90e23909aa2136ed44",
+      "author_agent_id": "01a231c0-6644-7c62-a6e1-ea664a272dca"
+    },
+    {
+      "id": "TD-AP01",
+      "path": "visuals/course/TD-AP01.svg",
+      "unit_id": "TD-AP01",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-AP01"
+      ],
+      "primary_page_ids": [
+        "TD-AP01"
+      ],
+      "form": "annotation",
+      "form_label": "工件批注",
+      "spec_sha256": "3c859a542130bb6e4c8a913c161d6c8733e4e08863f6a962f0387bbcefcf3f97",
+      "sha256": "acab95376f8b97a174951cb7660a27e02f207365cef2f8f80191e2a8451d0af2",
+      "old_sha256": "b36933affbb5f0aa9e9a61e5dc4c53fb48505c6146243bf09fc4f031b2c35b61",
+      "author_agent_id": "01a231c0-656c-7da1-a00c-fda2852fe8de"
+    },
+    {
+      "id": "TD-AP02",
+      "path": "visuals/course/TD-AP02.svg",
+      "unit_id": "TD-AP02",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-AP02"
+      ],
+      "primary_page_ids": [
+        "TD-AP02"
+      ],
+      "form": "interval",
+      "form_label": "测量区间",
+      "spec_sha256": "4d0086728c657441c9be2b0de976b34703a378534642a2d7f86fe521c7f3c815",
+      "sha256": "e0dd67094d4a5f97697bf6bfc30c26cb44df2bfbb61ccb18a9c4fe1ee5ab79a3",
+      "old_sha256": "295d8b6f151805d7e6c4c61acc293ba9a623bb3235c802986ba4c8ee9f39ac1e",
+      "author_agent_id": "01a231c0-656c-7da1-a00c-fda2852fe8de"
+    },
+    {
+      "id": "TD-AP03",
+      "path": "visuals/course/TD-AP03.svg",
+      "unit_id": "TD-AP03",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-AP03"
+      ],
+      "primary_page_ids": [
+        "TD-AP03"
+      ],
+      "form": "hierarchy",
+      "form_label": "结构树",
+      "spec_sha256": "603542b07f61bfbf727e5b5634f8a40b95ae90309b22e98a103b8b7a307e38ba",
+      "sha256": "71614de8d6480e3ea22df9ac9c92c79e8ed6b5c0aa0bdf57f335b28ce4a67b77",
+      "old_sha256": "3812df21dcc9e8bc348b6b016cfff6c3b53171df0ab91c71c1a6fe7253139973",
+      "author_agent_id": "01a231c0-656c-7da1-a00c-fda2852fe8de"
+    },
+    {
+      "id": "TD-AP04",
+      "path": "visuals/course/TD-AP04.svg",
+      "unit_id": "TD-AP04",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-AP04"
+      ],
+      "primary_page_ids": [
+        "TD-AP04"
+      ],
+      "form": "compare",
+      "form_label": "同轴对照",
+      "spec_sha256": "e99bd1302bcf2710b611686e24e8827274a8f2c31cd1d594fa24f5bf1afe7180",
+      "sha256": "fd12720afe5b558aaa0d0512292875f34f33b1fe6152092f552eb34f6791a7b1",
+      "old_sha256": "4a5677f7066be916ae048a0fa0c52d65d2fdc522de9c9f043f8db51674aaa990",
+      "author_agent_id": "01a231c0-656c-7da1-a00c-fda2852fe8de"
+    },
+    {
+      "id": "TD-AP05",
+      "path": "visuals/course/TD-AP05.svg",
+      "unit_id": "TD-AP05",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-AP05"
+      ],
+      "primary_page_ids": [
+        "TD-AP05"
+      ],
+      "form": "timeline",
+      "form_label": "阶段路径",
+      "spec_sha256": "f37585982e95559475cfc8608c0096dfbd96faf7e702e9bfa120269d38bcd829",
+      "sha256": "cd64684a4bc1c465ca7d1f5bf86b814f9dc8a30e9bb7bd27ae127c1a9e6beca4",
+      "old_sha256": "61f1a7511b7c4e8f847b0987b592268d8e02395e6b296e5447e1311480b41554",
+      "author_agent_id": "01a231c0-656c-7da1-a00c-fda2852fe8de"
+    },
+    {
+      "id": "TD-AP06",
+      "path": "visuals/course/TD-AP06.svg",
+      "unit_id": "TD-AP06",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-AP06"
+      ],
+      "primary_page_ids": [
+        "TD-AP06"
+      ],
+      "form": "decision",
+      "form_label": "条件分流",
+      "spec_sha256": "06c708a595d5e130f7f40cf87e7985bc1064df1746449b473f6bfe5767d5406a",
+      "sha256": "c7e8c35157791e0f14e53d2b11fec10fb80299f064ada68397130d670e9b5f10",
+      "old_sha256": "cc30125a6affa3d1a864eb820a3f59603d4035472e14bc3c6267faca94c5351d",
+      "author_agent_id": "01a231c0-656c-7da1-a00c-fda2852fe8de"
+    },
+    {
+      "id": "TD-AP07",
+      "path": "visuals/course/TD-AP07.svg",
+      "unit_id": "TD-AP07",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-AP07"
+      ],
+      "primary_page_ids": [
+        "TD-AP07"
+      ],
+      "form": "timeline",
+      "form_label": "阶段路径",
+      "spec_sha256": "453b709a71b36df8f28b136adc17eb2f3a0bf700c9be63f98ee2029e6971c50f",
+      "sha256": "d7639e88cc000aa10c45629b3688ba274b3b7fac1103b4e4af03d09b1ed21d94",
+      "old_sha256": "f336d105f9362e5c89b3d5d96147f3a040748453991f0778679d7bc975313eb1",
+      "author_agent_id": "01a231c0-656c-7da1-a00c-fda2852fe8de"
+    },
+    {
+      "id": "TD-AP08",
+      "path": "visuals/course/TD-AP08.svg",
+      "unit_id": "TD-AP08",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-AP08"
+      ],
+      "primary_page_ids": [
+        "TD-AP08"
+      ],
+      "form": "cycle",
+      "form_label": "反馈闭环",
+      "spec_sha256": "af7a6716f34d67318cc06bd7ed16f32c7ac96a0d37ee5c1de8115800b41dcb76",
+      "sha256": "4c1829b3823b9d93035eef8443a95a1e81f2871a656f9762316b1768ac963d5d",
+      "old_sha256": "ca73b3e985676a162974402003211824518f1fd142434af0a0928e2d519b9f79",
+      "author_agent_id": "01a231c0-656c-7da1-a00c-fda2852fe8de"
+    },
+    {
+      "id": "TD-B01",
+      "path": "visuals/course/TD-B01.svg",
+      "unit_id": "TD-B01",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-B01"
+      ],
+      "primary_page_ids": [
+        "TD-B01"
+      ],
+      "form": "hierarchy",
+      "form_label": "结构树",
+      "spec_sha256": "d756caa0e5cd3e709236a2fdb380658317cff0ccc16ee0762c1b28f6ae269c75",
+      "sha256": "c9a07889ae5206fcc406f49ace731749bf9d7510d03b9b3f983bdd4c0d55df4d",
+      "old_sha256": "bdb2c27471bcb46a5c9f34eaf8deb986d05d1ed988b34282b63bd7dafdf63d44",
+      "author_agent_id": "01a231c0-656c-7da1-a00c-fda2852fe8de"
+    },
+    {
+      "id": "TD-B02",
+      "path": "visuals/course/TD-B02.svg",
+      "unit_id": "TD-B02",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-B02"
+      ],
+      "primary_page_ids": [
+        "TD-B02"
+      ],
+      "form": "matrix",
+      "form_label": "判定矩阵",
+      "spec_sha256": "875342fa864168d7b2f3378930aa9f1f445a5440d5e3d3af1e0119e018e3dce7",
+      "sha256": "b8b80a2d0713f662718575335421a94bca9b4c6253b611659cc49d04d6fa9568",
+      "old_sha256": "5f996f7b4c88ddb383427f517b736d211c17a41e696f02368691748c47117ada",
+      "author_agent_id": "01a231c0-656c-7da1-a00c-fda2852fe8de"
+    },
+    {
+      "id": "TD-B03",
+      "path": "visuals/course/TD-B03.svg",
+      "unit_id": "TD-B03",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-B03"
+      ],
+      "primary_page_ids": [
+        "TD-B03"
+      ],
+      "form": "matrix",
+      "form_label": "判定矩阵",
+      "spec_sha256": "5fbbc112a9933b898aea92ec686c75825080a526a6220195bad0df9274dae132",
+      "sha256": "2f7807256fb663e093c7e4e8ca3a772d6c7785e07dc04a3da6558be79a9399a2",
+      "old_sha256": "5c12ab006c9eea4d6f7f09be08fffef5dff39a6e0b98393c8b8a18341d7818c8",
+      "author_agent_id": "01a231c0-656c-7da1-a00c-fda2852fe8de"
+    },
+    {
+      "id": "TD-B04",
+      "path": "visuals/course/TD-B04.svg",
+      "unit_id": "TD-B04",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-B04"
+      ],
+      "primary_page_ids": [
+        "TD-B04"
+      ],
+      "form": "compare",
+      "form_label": "同轴对照",
+      "spec_sha256": "9274ae57e651a48c9d590d9275eca7d8aab2036a5c751c67dc6d6786555e9567",
+      "sha256": "8841fd48fc75c5d2ebd2d284acc6d0d67963712295f20c1f809d492ebaa58523",
+      "old_sha256": "b10cfe9d774580fe92602a50ef9aa00e2a068bb6019bcfdcb328ed0a8dc9be4a",
+      "author_agent_id": "01a231c0-656c-7da1-a00c-fda2852fe8de"
+    },
+    {
+      "id": "TD-B05",
+      "path": "visuals/course/TD-B05.svg",
+      "unit_id": "TD-B05",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-B05"
+      ],
+      "primary_page_ids": [
+        "TD-B05"
+      ],
+      "form": "matrix",
+      "form_label": "判定矩阵",
+      "spec_sha256": "efab77aa503773541b034a4a511848c6adf9101593fc50f7aaa8777fc4192f45",
+      "sha256": "79de20672e115f2f6f41be5523addbfccb3ef2359db9344ef37845a5b54fafd3",
+      "old_sha256": "d12cedd448cb27bc6e182b5e68c689e3b482ed4996b58a471fe56cf122a2f5a9",
+      "author_agent_id": "01a231c0-656c-7da1-a00c-fda2852fe8de"
+    },
+    {
+      "id": "TD-B06",
+      "path": "visuals/course/TD-B06.svg",
+      "unit_id": "TD-B06",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-B06"
+      ],
+      "primary_page_ids": [
+        "TD-B06"
+      ],
+      "form": "boundary",
+      "form_label": "系统边界",
+      "spec_sha256": "4caac4721b3dc9d7fdbe73647e2e384825a674cffe3b24f2009d68dd09f4fe0d",
+      "sha256": "12876ca7293f21bc11c45d9b48d8e5e9204e5f592bf0e715005f294f5902b182",
+      "old_sha256": "6c46d7643e8d6d50f55d71713ef4b44c7af21a40180901b9acf7a00484cba814",
+      "author_agent_id": "01a231c0-656c-7da1-a00c-fda2852fe8de"
+    },
+    {
+      "id": "TD-C01",
+      "path": "visuals/course/TD-C01.svg",
+      "unit_id": "TD-C01",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-C01"
+      ],
+      "primary_page_ids": [
+        "TD-C01"
+      ],
+      "form": "matrix",
+      "form_label": "判定矩阵",
+      "spec_sha256": "fd6fb6acaf91da25c9317f45499856e1b5edb0ed805383bdbbd939ed58e2a9e5",
+      "sha256": "2dd8529b59123d16d7f5ce0d41b7d7d394b864e6b826cdb6184fdc6d9d033252",
+      "old_sha256": "69b2305e12bc7939ac179fc0e359bc9d87f280ec3fde0c2aab35b24d188d4abf",
+      "author_agent_id": "01a231c0-656c-7da1-a00c-fda2852fe8de"
+    },
+    {
+      "id": "TD-F02",
+      "path": "visuals/course/TD-F02.svg",
+      "unit_id": "TD-F02",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-F02"
+      ],
+      "primary_page_ids": [
+        "TD-F02"
+      ],
+      "form": "annotation",
+      "form_label": "工件批注",
+      "spec_sha256": "245acc411adea55176641192be516bbc3a89240c895a56b119de836260fd43e5",
+      "sha256": "e877fd961898327455fc556b8f5d915bbeeff01d594689523d02d9621ef2292c",
+      "old_sha256": "81b4a9a7c84711172cb426748968b67e5e3c6bf160e59244cb00deb6903b8cda",
+      "author_agent_id": "01a231c0-651d-7783-9c14-810bedd8dcb3"
+    },
+    {
+      "id": "TD-F03",
+      "path": "visuals/course/TD-F03.svg",
+      "unit_id": "TD-F03",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-F03"
+      ],
+      "primary_page_ids": [
+        "TD-F03"
+      ],
+      "form": "compare",
+      "form_label": "同轴对照",
+      "spec_sha256": "007c24db7a5ddfc93cdd145232fe6f6c96d66eb75722b74fc40da5ad543d1077",
+      "sha256": "3391a0cce8b56e0a888b8a1b6601437eaebffd0c5023d673b1074585c42c3504",
+      "old_sha256": "eff0c6343767e5ca72db58b69bf92e79f55b08d9b049fe934048b8982a16dddf",
+      "author_agent_id": "01a231c0-651d-7783-9c14-810bedd8dcb3"
+    },
+    {
+      "id": "TD-F04",
+      "path": "visuals/course/TD-F04.svg",
+      "unit_id": "TD-F04",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-F04"
+      ],
+      "primary_page_ids": [
+        "TD-F04"
+      ],
+      "form": "boundary",
+      "form_label": "系统边界",
+      "spec_sha256": "64e9a059bb17a29092ed6cc92d6d9e5f94f3dd63a86e23dae8afb488f1888292",
+      "sha256": "7bbb5eaf2c60172dced2a1f355782781a171a54b8a87ef8da19f09b006244723",
+      "old_sha256": "6fda135c0d4070ed3df04fcf42e667fb1e868c3f636370e648b1e480813af4b8",
+      "author_agent_id": "01a231c0-651d-7783-9c14-810bedd8dcb3"
+    },
+    {
+      "id": "TD-FP01",
+      "path": "visuals/course/TD-FP01.svg",
+      "unit_id": "TD-FP01",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-FP01"
+      ],
+      "primary_page_ids": [
+        "TD-FP01"
+      ],
+      "form": "annotation",
+      "form_label": "工件批注",
+      "spec_sha256": "6e1ddab0a8bff2d7381e5538677bf55b65b6c94c0450545a966c78c28c7c65e3",
+      "sha256": "c23120bdcdf7cbecd67d2b84f82a4c00cbac40e7f8e248f1025d36b1ddf5ac13",
+      "old_sha256": "0156bac39197e82be7b9ca41d1614522766506bc5dd247fa4cfff91e95e81d31",
+      "author_agent_id": "01a231c0-651d-7783-9c14-810bedd8dcb3"
+    },
+    {
+      "id": "TD-M00",
+      "path": "visuals/modules/TD-M00.svg",
+      "unit_id": "TD-M00",
+      "kind": "module",
+      "public": true,
+      "page_ids": [
+        "TD-F01",
+        "TD-P01",
+        "TD-P02",
+        "TD-P03",
+        "TD-P04",
+        "TD-P05",
+        "TD-P06",
+        "TD-P07",
+        "TD-P08"
+      ],
+      "primary_page_ids": [],
+      "form": "timeline",
+      "form_label": "阶段路径",
+      "spec_sha256": "39fd813bc837fd85ad190684175bd78b53a717cf76d35ca9d42a085f09daef0e",
+      "sha256": "0a3e1102d54a53780e6861413c4f8d6763d3241c6ef9b29a69fdaf275be0ca66",
+      "old_sha256": "741a0cec1d8cad926ccad84def9fd7fb16a37622c2d8987e8f24beb47bf99cda",
+      "author_agent_id": "01a231c0-6644-7c62-a6e1-ea664a272dca"
+    },
+    {
+      "id": "TD-M01",
+      "path": "visuals/modules/TD-M01.svg",
+      "unit_id": "TD-M01",
+      "kind": "module",
+      "public": true,
+      "page_ids": [
+        "TD-FP01",
+        "TD-F02",
+        "TD-F03",
+        "TD-F04",
+        "TD-T01",
+        "TD-T02",
+        "TD-T03",
+        "TD-T04"
+      ],
+      "primary_page_ids": [],
+      "form": "hierarchy",
+      "form_label": "结构树",
+      "spec_sha256": "593f7d7e0b83086fb419dba582fbfaf68e0b9f798ff7aa4750005bdd2018b490",
+      "sha256": "2cae6539f6a0f975b2ddce81885edf8e01eeca97488363c9534cc061d891ee39",
+      "old_sha256": "fe52727805813ea27058adee9239d58d186ca9811f624491d620d0134b25f71b",
+      "author_agent_id": "01a231c0-6644-7c62-a6e1-ea664a272dca"
+    },
+    {
+      "id": "TD-M02",
+      "path": "visuals/modules/TD-M02.svg",
+      "unit_id": "TD-M02",
+      "kind": "module",
+      "public": true,
+      "page_ids": [
+        "TD-T05",
+        "TD-T06",
+        "TD-T07",
+        "TD-T08"
+      ],
+      "primary_page_ids": [],
+      "form": "state",
+      "form_label": "状态迁移",
+      "spec_sha256": "7f935b8851c0f160cc7f495d93b4e396fc5d9155d82d958efc4e44cf7a6bee46",
+      "sha256": "4caca8a25d62b57c1f82617e25401c647016ebbed6988641cb2714e76843281f",
+      "old_sha256": "fc4ecb1cfe26115d04d1535a2bc487a86ab6ac0052c514ad979bd3ba7de55028",
+      "author_agent_id": "01a231c0-6644-7c62-a6e1-ea664a272dca"
+    },
+    {
+      "id": "TD-M03",
+      "path": "visuals/modules/TD-M03.svg",
+      "unit_id": "TD-M03",
+      "kind": "module",
+      "public": true,
+      "page_ids": [
+        "TD-T09",
+        "TD-T10",
+        "TD-T11",
+        "TD-T12",
+        "TD-X501",
+        "TD-X502",
+        "TD-T13",
+        "TD-T14"
+      ],
+      "primary_page_ids": [],
+      "form": "trace",
+      "form_label": "证据剖面",
+      "spec_sha256": "003bdcfcad478cb4d3ddeb59244fbe81b37263579f17dbcf11a77aa9bef3aca5",
+      "sha256": "04a5ed0357fea9969534ad53deeac73e5b9a8d56ae812807d879fe415b2841bf",
+      "old_sha256": "2b613829bfb35792fd578c5f0c61d0a6c13d79d7c565a77c0833738603f17225",
+      "author_agent_id": "01a231c0-6644-7c62-a6e1-ea664a272dca"
+    },
+    {
+      "id": "TD-M04",
+      "path": "visuals/modules/TD-M04.svg",
+      "unit_id": "TD-M04",
+      "kind": "module",
+      "public": true,
+      "page_ids": [
+        "TD-T15",
+        "TD-T16",
+        "TD-T17",
+        "TD-T18",
+        "TD-T19",
+        "TD-W01",
+        "TD-W02",
+        "TD-W03",
+        "TD-X603",
+        "TD-X604"
+      ],
+      "primary_page_ids": [],
+      "form": "hierarchy",
+      "form_label": "结构树",
+      "spec_sha256": "7c9a1a3ec47b1d9c138516167ad3eb0cba99055954f71a0d0c4eb8dc74537062",
+      "sha256": "14bf65a7c2f4f1d2fa99f692139da3b381d824d342fbb384d0c0c1913ae8c19a",
+      "old_sha256": "16938e144f3a8fd1139d51cfb928b241ccbc5ddf46545e7c0108dbbcb66f74f2",
+      "author_agent_id": "coordinator"
+    },
+    {
+      "id": "TD-M05",
+      "path": "visuals/modules/TD-M05.svg",
+      "unit_id": "TD-M05",
+      "kind": "module",
+      "public": true,
+      "page_ids": [
+        "TD-X602",
+        "TD-X601",
+        "TD-T20",
+        "TD-T21",
+        "TD-T22",
+        "TD-T23",
+        "TD-T24",
+        "TD-X805"
+      ],
+      "primary_page_ids": [],
+      "form": "cycle",
+      "form_label": "反馈闭环",
+      "spec_sha256": "b18dae472578fe070b39def4d9960a1c8a0fdf48d84b59fb5e6b0c74361d7651",
+      "sha256": "3971cd632d9db3701227c31ae9858a9de8b77718cb9b16c7eee8e4e4ac4f033b",
+      "old_sha256": "2a77789fec2010609caf1fb89ae2f7285802bb2ec9b2376e052f7601f875ff47",
+      "author_agent_id": "01a231c0-6644-7c62-a6e1-ea664a272dca"
+    },
+    {
+      "id": "TD-M06",
+      "path": "visuals/modules/TD-M06.svg",
+      "unit_id": "TD-M06",
+      "kind": "module",
+      "public": true,
+      "page_ids": [
+        "TD-B01",
+        "TD-B02",
+        "TD-B03",
+        "TD-B04",
+        "TD-B05",
+        "TD-B06"
+      ],
+      "primary_page_ids": [],
+      "form": "compare",
+      "form_label": "同轴对照",
+      "spec_sha256": "40830bbbf3614b4311dfcb572a4a5a28a5a88c8ac4e7503a2607f4a63f836f15",
+      "sha256": "63d675fc4b356001c91f1fa4d6209cca99b3846424057f821f858116e299ede0",
+      "old_sha256": "75235eea2eaa3368386a83ae32a83b39a33689daba5de36e3d956101719fc110",
+      "author_agent_id": "01a231c0-6644-7c62-a6e1-ea664a272dca"
+    },
+    {
+      "id": "TD-M07",
+      "path": "visuals/modules/TD-M07.svg",
+      "unit_id": "TD-M07",
+      "kind": "module",
+      "public": true,
+      "page_ids": [
+        "TD-QP01",
+        "TD-QP02",
+        "TD-QP03",
+        "TD-QP04",
+        "TD-T25"
+      ],
+      "primary_page_ids": [],
+      "form": "boundary",
+      "form_label": "系统边界",
+      "spec_sha256": "c21872ff725c078c2db27d23c1b3539641891b5d9e009f1ff490453ea3e67fc4",
+      "sha256": "c8cac00fca5acc5b13a1f29d041ef45f2726b4e6425d783edcf972156496fc2b",
+      "old_sha256": "ec73d67dc79db413b2c5463976ac23426b801565333f997d1324637932687a5f",
+      "author_agent_id": "01a231c0-6644-7c62-a6e1-ea664a272dca"
+    },
+    {
+      "id": "TD-M08",
+      "path": "visuals/modules/TD-M08.svg",
+      "unit_id": "TD-M08",
+      "kind": "module",
+      "public": true,
+      "page_ids": [
+        "TD-PS01",
+        "TD-PS02",
+        "TD-PS03",
+        "TD-PS04",
+        "TD-PS05",
+        "TD-PS06",
+        "TD-PS07",
+        "TD-PS08",
+        "TD-PS09",
+        "TD-PS10",
+        "TD-PS11",
+        "TD-PS12",
+        "TD-X101"
+      ],
+      "primary_page_ids": [],
+      "form": "matrix",
+      "form_label": "判定矩阵",
+      "spec_sha256": "de2936f43c863463863a296fe002d730b5cdd1c6065abd9750322026e02fc32a",
+      "sha256": "e280d48da906e09dd3b311bb8a7e9ed93a78c0717dba1b238109198164ed6475",
+      "old_sha256": "c2e8667c0d429b1791fa125eb632ef3c075b8cbc220348368aed31368bfaace4",
+      "author_agent_id": "01a231c0-6644-7c62-a6e1-ea664a272dca"
+    },
+    {
+      "id": "TD-M09",
+      "path": "visuals/modules/TD-M09.svg",
+      "unit_id": "TD-M09",
+      "kind": "module",
+      "public": true,
+      "page_ids": [
+        "TD-A01",
+        "TD-A02",
+        "TD-A03",
+        "TD-A04",
+        "TD-A05",
+        "TD-A06"
+      ],
+      "primary_page_ids": [],
+      "form": "trace",
+      "form_label": "证据剖面",
+      "spec_sha256": "282249a8946dac971f520d562d362f1b374e1d0321c1188a1269682e4b1d1957",
+      "sha256": "a273462d1d9642974b7e3c43500cf75c98cc938b801e649349633dc042a223e5",
+      "old_sha256": "70df4265d32b0601cb813e58a51d32f261a540f10c98947eb0350bb601347c00",
+      "author_agent_id": "01a231c0-6644-7c62-a6e1-ea664a272dca"
+    },
+    {
+      "id": "TD-M10",
+      "path": "visuals/modules/TD-M10.svg",
+      "unit_id": "TD-M10",
+      "kind": "module",
+      "public": true,
+      "page_ids": [
+        "TD-C01",
+        "TD-C02",
+        "TD-C03",
+        "TD-C04",
+        "TD-F05",
+        "TD-T26",
+        "TD-R01"
+      ],
+      "primary_page_ids": [],
+      "form": "decision",
+      "form_label": "条件分流",
+      "spec_sha256": "d4cb1c260741ecfb8d46b75532c8f3492c04a469c3341adb1837d2952cbd008f",
+      "sha256": "0088a50f57719183ad0ab6485003f2dada5fc86f003536b99e953163e8048efa",
+      "old_sha256": "0a60d8afd7a43531dbebbb56012617e839740a1d8043fd7df5044848f2e0a89d",
+      "author_agent_id": "01a231c0-6644-7c62-a6e1-ea664a272dca"
+    },
+    {
+      "id": "TD-M11",
+      "path": "visuals/modules/TD-M11.svg",
+      "unit_id": "TD-M11",
+      "kind": "module",
+      "public": true,
+      "page_ids": [
+        "TD-AP01",
+        "TD-AP02",
+        "TD-AP03",
+        "TD-AP04",
+        "TD-AP05",
+        "TD-AP06",
+        "TD-AP07",
+        "TD-AP08"
+      ],
+      "primary_page_ids": [],
+      "form": "interval",
+      "form_label": "测量区间",
+      "spec_sha256": "61ec0f19a19af554e3f38196dad5b8c011628c58bddb641efd98fee2b26a2ea5",
+      "sha256": "5bce07b611b0854fd4bfc3432cd396c207715323adab213634786b5a67977f48",
+      "old_sha256": "3d944481eeecd51db586ef9048438c0329783c9cda94c7b76a1f54a855d8d77e",
+      "author_agent_id": "01a231c0-6644-7c62-a6e1-ea664a272dca"
+    },
+    {
+      "id": "TD-M12",
+      "path": "visuals/modules/TD-M12.svg",
+      "unit_id": "TD-M12",
+      "kind": "module",
+      "public": true,
+      "page_ids": [
+        "TD-AG-00",
+        "TD-AG-01",
+        "TD-AG-02",
+        "TD-AG-03",
+        "TD-AG-04",
+        "TD-AG-05",
+        "TD-AG-06",
+        "TD-AG-07",
+        "TD-AG-08",
+        "TD-AG-09",
+        "TD-AG-10"
+      ],
+      "primary_page_ids": [],
+      "form": "trace",
+      "form_label": "证据剖面",
+      "spec_sha256": "19ab13edb878cde656421ddfaa9187ac67de8d0b06aa3350bc83021d33ddd3de",
+      "sha256": "bf0192fe87e28787a8bac07cfc807d21a560ce438084469dab26a7159f26be48",
+      "old_sha256": "9594e5567d589afa09eeab922614ad2ce6cf1648524bcb5492bbfda45a4171a0",
+      "author_agent_id": "coordinator"
+    },
+    {
+      "id": "TD-M13",
+      "path": "visuals/modules/TD-M13.svg",
+      "unit_id": "TD-M13",
+      "kind": "module",
+      "public": false,
+      "page_ids": [
+        "TD-AI-01",
+        "TD-AI-02",
+        "TD-AI-03",
+        "TD-AI-04",
+        "TD-AI-05"
+      ],
+      "primary_page_ids": [],
+      "form": "timeline",
+      "form_label": "阶段路径",
+      "spec_sha256": "326a691bc416b4c04f847b06dc1696b97cfccf10fda422938cdb73220e70cb65",
+      "sha256": "4c0c8a5807784afcd56a527aedbf6b96ba4ea23bae0ec9cac1b05fa0a6e4b5ed",
+      "old_sha256": "88cc5b9388682d156c1a95154466761b4dbffabd3d1465da7a49ebad28f2f5c1",
+      "author_agent_id": "01a231c0-6644-7c62-a6e1-ea664a272dca"
+    },
+    {
+      "id": "TD-P01",
+      "path": "visuals/course/TD-P01.svg",
+      "unit_id": "TD-P01",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-P01"
+      ],
+      "primary_page_ids": [
+        "TD-P01"
+      ],
+      "form": "compare",
+      "form_label": "同轴对照",
+      "spec_sha256": "a66fa2c33effaedbf8f6cba486fc1d23405ae33f30f14b4f3da15e9b6a8cd2b4",
+      "sha256": "746378ec078b7d9adb47007a63f5aec29211a42b04e9418650fa2afde2922643",
+      "old_sha256": "87de43a546964ce05cade0aacece0e003f695f8a8d8a45a4c44cc81f972c86a3",
+      "author_agent_id": "coordinator"
+    },
+    {
+      "id": "TD-P02",
+      "path": "visuals/course/TD-P02.svg",
+      "unit_id": "TD-P02",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-P02"
+      ],
+      "primary_page_ids": [
+        "TD-P02"
+      ],
+      "form": "annotation",
+      "form_label": "工件批注",
+      "spec_sha256": "3dd5ddd76e995c4e23edcd4f49ad772c33d8441dd86102efd4c6600932264302",
+      "sha256": "e49e767ca6655f740d875bbc7cde11bbacbc8d48d4f84fd9c6f06565556157b6",
+      "old_sha256": "50ad05b279ae6ddef03524e36c7dbe680c6225e6dd95834c194afc14eb8aceb3",
+      "author_agent_id": "coordinator"
+    },
+    {
+      "id": "TD-P03",
+      "path": "visuals/course/TD-P03.svg",
+      "unit_id": "TD-P03",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-P03"
+      ],
+      "primary_page_ids": [
+        "TD-P03"
+      ],
+      "form": "sequence",
+      "form_label": "消息时序",
+      "spec_sha256": "e6d4b7355ed3f79f42806087e4e25baac1189545c7f3a70f3fe0b4fc7e483b27",
+      "sha256": "203d4e6e51765cde62f373070ab3e8596494bb56ec04a07d607c44408bd53ac3",
+      "old_sha256": "504d851f609214f0133d331a3c08662f42361c16da2f65f11e75a9c90e6a8bfe",
+      "author_agent_id": "coordinator"
+    },
+    {
+      "id": "TD-P04",
+      "path": "visuals/course/TD-P04.svg",
+      "unit_id": "TD-P04",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-P04"
+      ],
+      "primary_page_ids": [
+        "TD-P04"
+      ],
+      "form": "matrix",
+      "form_label": "判定矩阵",
+      "spec_sha256": "2c505e077d77eeb4783e3ddd36d57e916d682769411ef96a7e5f61f2dad64a1a",
+      "sha256": "c267406857d2d9cdb62fbb367845bd8863f800191bbe44fb2146fe1178ad6f18",
+      "old_sha256": "296e553fdcbd4f061384ec4c1d5eb443342743e41422b1700ca72ed66ea303e6",
+      "author_agent_id": "01a231c0-651d-7783-9c14-810bedd8dcb3"
+    },
+    {
+      "id": "TD-P05",
+      "path": "visuals/course/TD-P05.svg",
+      "unit_id": "TD-P05",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-P05"
+      ],
+      "primary_page_ids": [
+        "TD-P05"
+      ],
+      "form": "boundary",
+      "form_label": "系统边界",
+      "spec_sha256": "c03171dc46044c10c91cc59f5686dde9e2b522bacca0b0890fbcfdbd798b513f",
+      "sha256": "db5acc11f0aecc80311d5e6d69ffd2907d4158f01533ae294a6970c8232090b8",
+      "old_sha256": "b8c28ab600262b0fa54e9bcb0e91fc7b97020323b749cbe927a3b774553ce5dc",
+      "author_agent_id": "01a231c0-651d-7783-9c14-810bedd8dcb3"
+    },
+    {
+      "id": "TD-P06",
+      "path": "visuals/course/TD-P06.svg",
+      "unit_id": "TD-P06",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-P06"
+      ],
+      "primary_page_ids": [
+        "TD-P06"
+      ],
+      "form": "matrix",
+      "form_label": "判定矩阵",
+      "spec_sha256": "e5a9b2769ce9eb9b3d357c20f2936bd0dafe2ff3d1c74842ff876692fe92af51",
+      "sha256": "c87934cedeadc8867c4e5aee21d5a67654b1140292f60d49bc89151e458a1a34",
+      "old_sha256": "a475fa1b3ae11ea3f060bf24c451da3412f0142b7cd1a00d81c900b28084a618",
+      "author_agent_id": "01a231c0-651d-7783-9c14-810bedd8dcb3"
+    },
+    {
+      "id": "TD-P07",
+      "path": "visuals/course/TD-P07.svg",
+      "unit_id": "TD-P07",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-P07"
+      ],
+      "primary_page_ids": [
+        "TD-P07"
+      ],
+      "form": "decision",
+      "form_label": "条件分流",
+      "spec_sha256": "f43082364fbe5e989cd37532e3825c0239ac9aed3f577de53f1b4040190ddf03",
+      "sha256": "a6a3afdb2ba313ec5283f4ab86be96cc77b9a5c2b57293203434826985a1230f",
+      "old_sha256": "e588ed0bb7a496adf8ec6af951ef5a8e36c0cf273123b29b7497f90a18d173c4",
+      "author_agent_id": "01a231c0-651d-7783-9c14-810bedd8dcb3"
+    },
+    {
+      "id": "TD-P08",
+      "path": "visuals/course/TD-P08.svg",
+      "unit_id": "TD-P08",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-P08"
+      ],
+      "primary_page_ids": [
+        "TD-P08"
+      ],
+      "form": "timeline",
+      "form_label": "阶段路径",
+      "spec_sha256": "a923078379065594931636ff96442087aeb4937bb91cad24cb63518ad9443811",
+      "sha256": "3bc18df285c31dd229858be5e589bd1ef14e0148f686d5be421700009a5a09e7",
+      "old_sha256": "c6782300bf5d534095dd55712cfa1cd4d3f36dd40779c16e26ae0ed12d0ecd8a",
+      "author_agent_id": "01a231c0-651d-7783-9c14-810bedd8dcb3"
+    },
+    {
+      "id": "TD-PS01",
+      "path": "visuals/course/TD-PS01.svg",
+      "unit_id": "TD-PS01",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-PS01"
+      ],
+      "primary_page_ids": [
+        "TD-PS01"
+      ],
+      "form": "trace",
+      "form_label": "证据剖面",
+      "spec_sha256": "3ac4b92e2e7a45c4b27febb49cfb7edea20f384323805e40ba3fef6db8db7c40",
+      "sha256": "50dd921ab19f25b5bd017922b6053fdb4eeeb59bda2811b07206a567451a158f",
+      "old_sha256": "e62da51f7379278d56c5fa1c4f467101ff4bf058b894d29e15258ac848845d49",
+      "author_agent_id": "01a231c0-651d-7783-9c14-810bedd8dcb3"
+    },
+    {
+      "id": "TD-PS02",
+      "path": "visuals/course/TD-PS02.svg",
+      "unit_id": "TD-PS02",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-PS02"
+      ],
+      "primary_page_ids": [
+        "TD-PS02"
+      ],
+      "form": "annotation",
+      "form_label": "工件批注",
+      "spec_sha256": "e8f9a62e675ad5ecfc5a52ae409a6540bb39c05ab9a6fd1af475f43086334220",
+      "sha256": "76c0211952e36070ad8e48d54a2a0c8f6719cdff0ad4ed2547b6a9d8eaa3f03c",
+      "old_sha256": "9857d8fa8d351d50bb56297b3e2214d3f65a1d0812afd82bc7cd96dd1e1b173e",
+      "author_agent_id": "01a231c0-651d-7783-9c14-810bedd8dcb3"
+    },
+    {
+      "id": "TD-PS03",
+      "path": "visuals/course/TD-PS03.svg",
+      "unit_id": "TD-PS03",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-PS03"
+      ],
+      "primary_page_ids": [
+        "TD-PS03"
+      ],
+      "form": "sequence",
+      "form_label": "消息时序",
+      "spec_sha256": "2cfe7364cefb7cda85361999947efbb21178eca27cc4b9d3bfeb563bd58ee54a",
+      "sha256": "e2a67c916b5aa417e4db808e0573b48edb4c96facd4ec0dd01a80bf665c7a825",
+      "old_sha256": "560c939fdb57ad8b3fc5e1ca0851b78bb806230d43cf482e338dcc8eb975a040",
+      "author_agent_id": "01a231c0-651d-7783-9c14-810bedd8dcb3"
+    },
+    {
+      "id": "TD-PS04",
+      "path": "visuals/course/TD-PS04.svg",
+      "unit_id": "TD-PS04",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-PS04"
+      ],
+      "primary_page_ids": [
+        "TD-PS04"
+      ],
+      "form": "sequence",
+      "form_label": "消息时序",
+      "spec_sha256": "56f9fc1ae3db71e677e29fde001cc4e4c2b10ed6c57405757028e89fe0fde05d",
+      "sha256": "c62649581a08a5b0d674138b3037a4eabaa33a4efd38dca1bac3892b1c425f84",
+      "old_sha256": "d2cad52aa8d57fea315d13058e165b826da95d4ab43acfb6b5ddcec75ea6d448",
+      "author_agent_id": "01a231c0-651d-7783-9c14-810bedd8dcb3"
+    },
+    {
+      "id": "TD-PS05",
+      "path": "visuals/course/TD-PS05.svg",
+      "unit_id": "TD-PS05",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-PS05"
+      ],
+      "primary_page_ids": [
+        "TD-PS05"
+      ],
+      "form": "annotation",
+      "form_label": "工件批注",
+      "spec_sha256": "b1f49aa3aa8f9dfb96ba908e109ad423c3a9bc5616740605dea2efb05fa85672",
+      "sha256": "d1f012924fe3f21ee83eb37b00b2c7a0f742888ace49815b2f3da89f59c5ac72",
+      "old_sha256": "8d1d48497b292e40a0751e1b97410264c29ccf3739bb22a9f5875211ef0a3f79",
+      "author_agent_id": "01a231c0-651d-7783-9c14-810bedd8dcb3"
+    },
+    {
+      "id": "TD-PS06",
+      "path": "visuals/course/TD-PS06.svg",
+      "unit_id": "TD-PS06",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-PS06"
+      ],
+      "primary_page_ids": [
+        "TD-PS06"
+      ],
+      "form": "state",
+      "form_label": "状态迁移",
+      "spec_sha256": "1ddb2afd5217bfe8134c8252ec863ee6058e4191c688c135b60fd0630393b8fb",
+      "sha256": "ad971af45351a67ab8033fc24f20dae83d7dda1652e2888163ebb043be6e3870",
+      "old_sha256": "0d6253d46477e9727d5da4b4c3e1b872f83330a5cb497643f59899563c171d28",
+      "author_agent_id": "01a231c0-651d-7783-9c14-810bedd8dcb3"
+    },
+    {
+      "id": "TD-PS07",
+      "path": "visuals/course/TD-PS07.svg",
+      "unit_id": "TD-PS07",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-PS07"
+      ],
+      "primary_page_ids": [
+        "TD-PS07"
+      ],
+      "form": "decision",
+      "form_label": "条件分流",
+      "spec_sha256": "e30fa22ef61e38d35e76f6ded5135df5a45bec843cc4bb41cd7de8c29f13e067",
+      "sha256": "23d19decbb458828b93c8e691c3db9367011668491ff3e5c74fe66d1db76193f",
+      "old_sha256": "b44de19e7faf8920ad83fb30e43867560e311057438a5ed47a75b0a6b4d2dd28",
+      "author_agent_id": "01a231c0-651d-7783-9c14-810bedd8dcb3"
+    },
+    {
+      "id": "TD-PS08",
+      "path": "visuals/course/TD-PS08.svg",
+      "unit_id": "TD-PS08",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-PS08"
+      ],
+      "primary_page_ids": [
+        "TD-PS08"
+      ],
+      "form": "interval",
+      "form_label": "测量区间",
+      "spec_sha256": "99d79fc442c39c1ca1adb14b8150cda7e996ad7ad99dea6ed5ed1a5863cb1ee6",
+      "sha256": "a5071b0e4e8fecc099b8f14e2662394dca468f01710aa371fa6b3d7ededf8302",
+      "old_sha256": "002f3f788ff6ef5e2ec2a09daf05882749b6a5979a7b36c9c322771a5c020c99",
+      "author_agent_id": "01a231c0-651d-7783-9c14-810bedd8dcb3"
+    },
+    {
+      "id": "TD-PS09",
+      "path": "visuals/course/TD-PS09.svg",
+      "unit_id": "TD-PS09",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-PS09"
+      ],
+      "primary_page_ids": [
+        "TD-PS09"
+      ],
+      "form": "metric",
+      "form_label": "指标构成",
+      "spec_sha256": "a48bf227b4800ff8a21aa9f1afbade0ee3006311fd0d5490abeded1fe23aa7c2",
+      "sha256": "72353505bd1da513f626d61a5b19b031bcbf986adb0fd07882b4e859e399804c",
+      "old_sha256": "9b050baf07ea7c69d36459aa373043a535541f69ffdb2a7b83cce7c7153ca8f0",
+      "author_agent_id": "01a231c0-651d-7783-9c14-810bedd8dcb3"
+    },
+    {
+      "id": "TD-PS10",
+      "path": "visuals/course/TD-PS10.svg",
+      "unit_id": "TD-PS10",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-PS10"
+      ],
+      "primary_page_ids": [
+        "TD-PS10"
+      ],
+      "form": "state",
+      "form_label": "状态迁移",
+      "spec_sha256": "9ebdc499d6616befcc47ea5ba12a996029d37965fb8d19f11928681fe08ebe8a",
+      "sha256": "493b5ede5331950bb8de68555aacaed137f50f908c9ff6703f9d85e7e441252a",
+      "old_sha256": "99312f8a73be15ee555cab12a2866383753cdc93917918726f1a2aa8668254d9",
+      "author_agent_id": "01a231c0-651d-7783-9c14-810bedd8dcb3"
+    },
+    {
+      "id": "TD-PS11",
+      "path": "visuals/course/TD-PS11.svg",
+      "unit_id": "TD-PS11",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-PS11"
+      ],
+      "primary_page_ids": [
+        "TD-PS11"
+      ],
+      "form": "trace",
+      "form_label": "证据剖面",
+      "spec_sha256": "861fbb23cdfdf26abd3c8df28abece302ecd0c9f6d85c6cc997edcf50976f002",
+      "sha256": "d5908d29c86c2bbc86fe70aaae4ce01cbcad6730e89886c7447a34abe5edd463",
+      "old_sha256": "f47f5c6be2d84f88341f9f4c69d041f08c080f36ffc3094cb06082df2413d95f",
+      "author_agent_id": "01a231c0-651d-7783-9c14-810bedd8dcb3"
+    },
+    {
+      "id": "TD-PS12",
+      "path": "visuals/course/TD-PS12.svg",
+      "unit_id": "TD-PS12",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-PS12"
+      ],
+      "primary_page_ids": [
+        "TD-PS12"
+      ],
+      "form": "boundary",
+      "form_label": "系统边界",
+      "spec_sha256": "2a687dbaf144b98a4a03643d0098019013efcdcb3db31883233c154aa010ad72",
+      "sha256": "85653f96ac8325dacbc7e623453d1267eb90adc1cf178a599a3d66ff08a345d2",
+      "old_sha256": "1b7ed38f8f9be52f1f8713a052b42e8c25c1412f98066113f05b897444b1af53",
+      "author_agent_id": "01a231c0-651d-7783-9c14-810bedd8dcb3"
+    },
+    {
+      "id": "TD-QP01",
+      "path": "visuals/course/TD-QP01.svg",
+      "unit_id": "TD-QP01",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-QP01"
+      ],
+      "primary_page_ids": [
+        "TD-QP01"
+      ],
+      "form": "sequence",
+      "form_label": "消息时序",
+      "spec_sha256": "aca8f005aac9f6d112122be2660c8aa5ce4aee25010205c3bb8fc90d960bcfad",
+      "sha256": "1e63a0f7b0941376db683d968b4eeb0ad03b9724a25872ae63de1fd88123f126",
+      "old_sha256": "b4bbf7463b86354da482d5c5c929886a0a54866a01bb67d30f7ea2eaf840ccc3",
+      "author_agent_id": "01a231c0-656c-7da1-a00c-fda2852fe8de"
+    },
+    {
+      "id": "TD-QP02",
+      "path": "visuals/course/TD-QP02.svg",
+      "unit_id": "TD-QP02",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-QP02"
+      ],
+      "primary_page_ids": [
+        "TD-QP02"
+      ],
+      "form": "timeline",
+      "form_label": "阶段路径",
+      "spec_sha256": "814bcf974fca137004d12ae483cbc1e2fb751572bedf2b752f4e1a45ffd39296",
+      "sha256": "3e834cca6e3dfa0ad5bac00c6a2e00b96c345a5e59fef3da14921038c71cb84a",
+      "old_sha256": "e9cf5c7f284b14552bc4ed13d0d04a87bd562d36d9329f9569143238e31f11bd",
+      "author_agent_id": "01a231c0-656c-7da1-a00c-fda2852fe8de"
+    },
+    {
+      "id": "TD-QP03",
+      "path": "visuals/course/TD-QP03.svg",
+      "unit_id": "TD-QP03",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-QP03"
+      ],
+      "primary_page_ids": [
+        "TD-QP03"
+      ],
+      "form": "boundary",
+      "form_label": "系统边界",
+      "spec_sha256": "6d0b24e309653efee0a4b01b29a25ee239fc4b25cf20b52ba0130f1e438589ed",
+      "sha256": "d17546e674ced9d0ee9545204c38e03a8d367e360c1970d4668caa971fb843ee",
+      "old_sha256": "29ed23e4cedbffae656bf80f9803a3a40809a881af1cb1b9026985456e0eeb35",
+      "author_agent_id": "01a231c0-656c-7da1-a00c-fda2852fe8de"
+    },
+    {
+      "id": "TD-QP04",
+      "path": "visuals/course/TD-QP04.svg",
+      "unit_id": "TD-QP04",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-QP04"
+      ],
+      "primary_page_ids": [
+        "TD-QP04"
+      ],
+      "form": "trace",
+      "form_label": "证据剖面",
+      "spec_sha256": "57d3eb8a9e87f12979819c497811daeb708a6e2d38f58e60ff401bf18703a8d1",
+      "sha256": "8b9509b64e255836fd8004fc6ecf49284789650cb9a1c7a86693b70509269a09",
+      "old_sha256": "464ed176783465c179d7d6d1d38052cb8c69dce20dc4ad00e63eeebf9aec8599",
+      "author_agent_id": "01a231c0-656c-7da1-a00c-fda2852fe8de"
+    },
+    {
+      "id": "TD-T01",
+      "path": "visuals/course/TD-T01.svg",
+      "unit_id": "TD-T01",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-T01"
+      ],
+      "primary_page_ids": [
+        "TD-T01"
+      ],
+      "form": "annotation",
+      "form_label": "工件批注",
+      "spec_sha256": "83156306e46caa1ba8111ab94d1ccd69344ef1543d250153639d987b8d78833e",
+      "sha256": "ef440c9131b3a2b1096e8b36e2d7104339f947597468ec7e955b316d4447cae3",
+      "old_sha256": "feb5a78e3396199ed1db5a11867f77d6e25a40c92df4c80d781619cf02b6c2dd",
+      "author_agent_id": "01a231c0-651d-7783-9c14-810bedd8dcb3"
+    },
+    {
+      "id": "TD-T02",
+      "path": "visuals/course/TD-T02.svg",
+      "unit_id": "TD-T02",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-T02"
+      ],
+      "primary_page_ids": [
+        "TD-T02"
+      ],
+      "form": "boundary",
+      "form_label": "系统边界",
+      "spec_sha256": "8fd01f41f840bbb3c04eea0be5c6a5f438aa7d0b08c8892a8e1efa5de9e5e45a",
+      "sha256": "569543a4115c5b88ae64c3d76b13291a5c6c9832c8b273849f24d5e4fa7eee09",
+      "old_sha256": "6325a3c306ee20c4fbe86316b7170dc536d649aef732498c1a0473d4d94ac52d",
+      "author_agent_id": "01a231c0-651d-7783-9c14-810bedd8dcb3"
+    },
+    {
+      "id": "TD-T03",
+      "path": "visuals/course/TD-T03.svg",
+      "unit_id": "TD-T03",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-T03"
+      ],
+      "primary_page_ids": [
+        "TD-T03"
+      ],
+      "form": "decision",
+      "form_label": "条件分流",
+      "spec_sha256": "ef9c03c75cd9585c9ad031cd8c28a08ade1d19835fe8e5d269c23e3cb06252f6",
+      "sha256": "0afa05b90277ee448b129690cdcaf87549d0ab0fb3996cf2b149252a2c9176f8",
+      "old_sha256": "de4a8abe359375b376350c06b87f0f9c2fee6fe6d6e15f4e1f6d622181bfe3e7",
+      "author_agent_id": "01a231c0-651d-7783-9c14-810bedd8dcb3"
+    },
+    {
+      "id": "TD-T04",
+      "path": "visuals/course/TD-T04.svg",
+      "unit_id": "TD-T04",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-T04"
+      ],
+      "primary_page_ids": [
+        "TD-T04"
+      ],
+      "form": "compare",
+      "form_label": "同轴对照",
+      "spec_sha256": "d2a1915e19a4b8e26523572ef06efa1136ee65ab4bd7bf0978695346fbf781bf",
+      "sha256": "02afd22e1a362e06aa30645cfda9308f14c9a9e2571060c1ce0634fdf6b7f93f",
+      "old_sha256": "75ef2da69e3ad3fa25c888a54529193e5d0ecd9ccb650b7746ee236126cdb11f",
+      "author_agent_id": "01a231c0-651d-7783-9c14-810bedd8dcb3"
+    },
+    {
+      "id": "TD-T05",
+      "path": "visuals/course/TD-T05.svg",
+      "unit_id": "TD-T05",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-T05"
+      ],
+      "primary_page_ids": [
+        "TD-T05"
+      ],
+      "form": "annotation",
+      "form_label": "工件批注",
+      "spec_sha256": "370c15ca1302f276e58a7fd28a8d85222ad519eadb4448b453fdbbdf32188c7d",
+      "sha256": "39558cb88264eb2101f8bed8147892db45a98e6a522ff20e91be907b2ce804ce",
+      "old_sha256": "561e199ffc7e1144025d7b6d773ae357822cfe9e1434582e61d34f52d459399e",
+      "author_agent_id": "01a231c0-651d-7783-9c14-810bedd8dcb3"
+    },
+    {
+      "id": "TD-T06",
+      "path": "visuals/course/TD-T06.svg",
+      "unit_id": "TD-T06",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-T06"
+      ],
+      "primary_page_ids": [
+        "TD-T06"
+      ],
+      "form": "compare",
+      "form_label": "同轴对照",
+      "spec_sha256": "6f79604ae9c3c28a0876435028421b85a5ff82b94c5aa93e027a9f94ab8932a3",
+      "sha256": "b8e7059d57e168112f48b8109dd55ee55c36721fb34de2043542287afe30909a",
+      "old_sha256": "255affcf2432f34822436efd3667b13bd5605a23277a2562bfaee5bc769e209d",
+      "author_agent_id": "01a231c0-651d-7783-9c14-810bedd8dcb3"
+    },
+    {
+      "id": "TD-T07",
+      "path": "visuals/course/TD-T07.svg",
+      "unit_id": "TD-T07",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-T07"
+      ],
+      "primary_page_ids": [
+        "TD-T07"
+      ],
+      "form": "matrix",
+      "form_label": "判定矩阵",
+      "spec_sha256": "6c939d32a6d68e8f874b63a574b3f73ee0debaccedbb897af0f12b170d071945",
+      "sha256": "36f9f25b45890fbb6e17aebb524d1e2ec24a0d89d246d99028bc0ac783df55bd",
+      "old_sha256": "857939ec942d745f81fea6c1e50d1220f356b51a9a77305e032f5d928ae61115",
+      "author_agent_id": "01a231c0-651d-7783-9c14-810bedd8dcb3"
+    },
+    {
+      "id": "TD-T08",
+      "path": "visuals/course/TD-T08.svg",
+      "unit_id": "TD-T08",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-T08"
+      ],
+      "primary_page_ids": [
+        "TD-T08"
+      ],
+      "form": "boundary",
+      "form_label": "系统边界",
+      "spec_sha256": "bde73ce5ca48f2b009b5a404da11ea5e5f88dfb9932e7cc3fe6b02be3d545f1a",
+      "sha256": "f69f425176b84c209f1ef10e3d195e2065dd4795eac233d1a67da76ac41aa56c",
+      "old_sha256": "f592a53f2942d4536f1d9ef02dffb63ae5ee900dff975b4717151e86f13fe8b6",
+      "author_agent_id": "01a231c0-65c9-71e2-a14c-b0a5978f362d"
+    },
+    {
+      "id": "TD-T09",
+      "path": "visuals/course/TD-T09.svg",
+      "unit_id": "TD-T09",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-T09"
+      ],
+      "primary_page_ids": [
+        "TD-T09"
+      ],
+      "form": "boundary",
+      "form_label": "系统边界",
+      "spec_sha256": "8bf4132fff0ebf868f3bed73428c0fb3e322dab059e57966d01ccb89d6f10e53",
+      "sha256": "2026e0241c3c0b08a995db6eb8b28cfe224663ad1afe1d49c18bacec4ae07429",
+      "old_sha256": "aef15259a958a8aa1115ff353469712abd97ee2b19a06e469d8d6f5850d0b61e",
+      "author_agent_id": "01a231c0-65c9-71e2-a14c-b0a5978f362d"
+    },
+    {
+      "id": "TD-T10",
+      "path": "visuals/course/TD-T10.svg",
+      "unit_id": "TD-T10",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-T10"
+      ],
+      "primary_page_ids": [
+        "TD-T10"
+      ],
+      "form": "decision",
+      "form_label": "条件分流",
+      "spec_sha256": "3629f5355904fa5d3d2b2043b75e6c3280be5aec8ff8b32ce8b673f68914ae9b",
+      "sha256": "da4fb85397deaa8157556ffb0fa4b352cdd6921aa352718155b0de4259db169b",
+      "old_sha256": "85596cd041a6f4c5cb37afa8a82301b31487e0c48209b36fba0d4acd889c00cf",
+      "author_agent_id": "01a231c0-65c9-71e2-a14c-b0a5978f362d"
+    },
+    {
+      "id": "TD-T11",
+      "path": "visuals/course/TD-T11.svg",
+      "unit_id": "TD-T11",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-T11"
+      ],
+      "primary_page_ids": [
+        "TD-T11"
+      ],
+      "form": "annotation",
+      "form_label": "工件批注",
+      "spec_sha256": "c5e53f56e9059be4116ef82ba1143e523465d627511e91565bcb1323cafa008f",
+      "sha256": "0f1f04f88f73bc9d481725205aa166d0062901abc39e285cf50e937d60fa1972",
+      "old_sha256": "f33a842f0541eeff79cc8b826c269de517ccb2d0a62e361eecebf52353457a83",
+      "author_agent_id": "01a231c0-65c9-71e2-a14c-b0a5978f362d"
+    },
+    {
+      "id": "TD-T12",
+      "path": "visuals/course/TD-T12.svg",
+      "unit_id": "TD-T12",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-T12"
+      ],
+      "primary_page_ids": [
+        "TD-T12"
+      ],
+      "form": "matrix",
+      "form_label": "判定矩阵",
+      "spec_sha256": "f9ec30ca00bdb3c9b36ddd73ab0cb7f60569e2a7466247d241e833469767dd1e",
+      "sha256": "f6e90b1ea97dd81e6f60b1305bc084d85ff5d5b0f6e0b67c1e1094596ca3a566",
+      "old_sha256": "bd8d306332aefc5f4826336737bddd3e8c3f1fe17b5abade0b7b5b0a25892f3f",
+      "author_agent_id": "01a231c0-65c9-71e2-a14c-b0a5978f362d"
+    },
+    {
+      "id": "TD-T13",
+      "path": "visuals/course/TD-T13.svg",
+      "unit_id": "TD-T13",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-T13"
+      ],
+      "primary_page_ids": [
+        "TD-T13"
+      ],
+      "form": "compare",
+      "form_label": "同轴对照",
+      "spec_sha256": "f17ba623381f7a29d3084fa177e5c69bb988e8a2458bc9eac8ed65d56e7b7f9c",
+      "sha256": "972e6321b09b4604ecabddaf0ef456cf5ad16dfa0e01163ff74a124272e85a48",
+      "old_sha256": "d9f1e68a3dd0a9ac87e762b5c5358bde83281a60c4d5657f5535ddd16b54cd08",
+      "author_agent_id": "01a231c0-65c9-71e2-a14c-b0a5978f362d"
+    },
+    {
+      "id": "TD-T14",
+      "path": "visuals/course/TD-T14.svg",
+      "unit_id": "TD-T14",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-T14"
+      ],
+      "primary_page_ids": [
+        "TD-T14"
+      ],
+      "form": "cycle",
+      "form_label": "反馈闭环",
+      "spec_sha256": "bfa7334c80993848cef29d620f3b230b99d25e7b1dee3ff36306f595c1e44424",
+      "sha256": "4805e74d5c02060478d2a66d39f4f9338294894b53ab546edad14d2c8f5053c1",
+      "old_sha256": "66f3501c6c623a0f169659714969d99c2c48f4406cc899099b385c86ed7e23af",
+      "author_agent_id": "01a231c0-65c9-71e2-a14c-b0a5978f362d"
+    },
+    {
+      "id": "TD-T15",
+      "path": "visuals/course/TD-T15.svg",
+      "unit_id": "TD-T15",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-T15"
+      ],
+      "primary_page_ids": [
+        "TD-T15"
+      ],
+      "form": "trace",
+      "form_label": "证据剖面",
+      "spec_sha256": "2071c9ba427b12cc546c385143b5b5aab19be0416c255864a0e465efda23a047",
+      "sha256": "bf0088f400c748d2f0c92f4eb8baa35c975e611266b84130b00a6997aa150e25",
+      "old_sha256": "ac6396baf32fec086da558b72a728c15d60afba3db264b3ec7821b42df01b8a0",
+      "author_agent_id": "coordinator"
+    },
+    {
+      "id": "TD-T16",
+      "path": "visuals/course/TD-T16.svg",
+      "unit_id": "TD-T16",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-T16"
+      ],
+      "primary_page_ids": [
+        "TD-T16"
+      ],
+      "form": "sequence",
+      "form_label": "消息时序",
+      "spec_sha256": "e1575d04e8e7777912e2da3985723a2ee0e97309edb1cde24351cf7c4d3f4ba5",
+      "sha256": "250c284f31903db37a6ecd29ec13ffe202519121c1b5ef08d6c9fd544586f1a3",
+      "old_sha256": "e33bac53d461f184574845b057c6488ef8d718e161f980eac860d5926f2ab5d2",
+      "author_agent_id": "01a231c0-65c9-71e2-a14c-b0a5978f362d"
+    },
+    {
+      "id": "TD-T17",
+      "path": "visuals/course/TD-T17.svg",
+      "unit_id": "TD-T17",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-T17"
+      ],
+      "primary_page_ids": [
+        "TD-T17"
+      ],
+      "form": "boundary",
+      "form_label": "系统边界",
+      "spec_sha256": "66015633c7b3c0634fa5c5e5e90da96296f0110a98417443827cd548bd3397bc",
+      "sha256": "4d0aa5acd96051583c927e64c7d41b8bbf2eeedfcb42cdd7d0278462e574d7a2",
+      "old_sha256": "e1ff365c2e05a565e1b624dc0581dfb5b916be35afc3ac5c9b4f87cc77280a9a",
+      "author_agent_id": "01a231c0-65c9-71e2-a14c-b0a5978f362d"
+    },
+    {
+      "id": "TD-T18",
+      "path": "visuals/course/TD-T18.svg",
+      "unit_id": "TD-T18",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-T18"
+      ],
+      "primary_page_ids": [
+        "TD-T18"
+      ],
+      "form": "compare",
+      "form_label": "同轴对照",
+      "spec_sha256": "d71d227135cc50559e3bf753825796a4b27037f5ecb7cc048b397916fdb42a8c",
+      "sha256": "1a9471e57e497969f1a7cfe061d26302823b05de5d574b0c1ec96f4d62528d8e",
+      "old_sha256": "f55d7d5e9b3863304057999f2b97a53163ba2aea8d8d4428d156737f2777611b",
+      "author_agent_id": "01a231c0-65c9-71e2-a14c-b0a5978f362d"
+    },
+    {
+      "id": "TD-T19",
+      "path": "visuals/course/TD-T19.svg",
+      "unit_id": "TD-T19",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-T19"
+      ],
+      "primary_page_ids": [
+        "TD-T19"
+      ],
+      "form": "annotation",
+      "form_label": "工件批注",
+      "spec_sha256": "b3150017b8c1102096e870998c21a44f09dbcd5f661004f56a0708ade7d62b7e",
+      "sha256": "292644dd9319e19e48a71bbe27e7d4ad3e1c2968907b2373baa39108e5fefdbf",
+      "old_sha256": "7ec37be89c85e4b098e002852096df2ad9b9b4e72bb89ef9c8fdd2fe4c88dbde",
+      "author_agent_id": "01a231c0-65c9-71e2-a14c-b0a5978f362d"
+    },
+    {
+      "id": "TD-T20",
+      "path": "visuals/course/TD-T20.svg",
+      "unit_id": "TD-T20",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-T20"
+      ],
+      "primary_page_ids": [
+        "TD-T20"
+      ],
+      "form": "timeline",
+      "form_label": "阶段路径",
+      "spec_sha256": "9d6edcc63d4b9cf8b0eca15d71fda483c7bba044c1a5c79a351bf19b174e71d0",
+      "sha256": "044efe140da86ad83f898b6f6741a0b3e752e59588e581bcd5d7bddd6944b6d0",
+      "old_sha256": "4a8553d5c1b8487c597688937f72ff76303f0ffd1283df41a24305339a389ed8",
+      "author_agent_id": "01a231c0-65c9-71e2-a14c-b0a5978f362d"
+    },
+    {
+      "id": "TD-T21",
+      "path": "visuals/course/TD-T21.svg",
+      "unit_id": "TD-T21",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-T21"
+      ],
+      "primary_page_ids": [
+        "TD-T21"
+      ],
+      "form": "annotation",
+      "form_label": "工件批注",
+      "spec_sha256": "0840aeedd7c79269bc100895374bc954ede3b31713be6abddfb4c8b05c49e8aa",
+      "sha256": "e835542717f9c7381405ab9b0e5b301abf9e13e1691f685aa9e0c7739a6c4769",
+      "old_sha256": "eb40afad0f10cf9de1e79c428aadf5e160cc36e6c61248e21449c146c10b9fdf",
+      "author_agent_id": "01a231c0-65c9-71e2-a14c-b0a5978f362d"
+    },
+    {
+      "id": "TD-T22",
+      "path": "visuals/course/TD-T22.svg",
+      "unit_id": "TD-T22",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-T22"
+      ],
+      "primary_page_ids": [
+        "TD-T22"
+      ],
+      "form": "cycle",
+      "form_label": "反馈闭环",
+      "spec_sha256": "f7640ae6bbc542801ca4b33be5c1c809cd790c151b94ed8630c8b263df14d598",
+      "sha256": "4e90d5ff33aa0bdff0411abf1e9a07835b50362421933d890f3dc0eb91df0a6a",
+      "old_sha256": "657198cd207199c43452ff4d2b404b679fac51f108f1dc87ec5a7ee4b2f87901",
+      "author_agent_id": "01a231c0-65c9-71e2-a14c-b0a5978f362d"
+    },
+    {
+      "id": "TD-T23",
+      "path": "visuals/course/TD-T23.svg",
+      "unit_id": "TD-T23",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-T23"
+      ],
+      "primary_page_ids": [
+        "TD-T23"
+      ],
+      "form": "decision",
+      "form_label": "条件分流",
+      "spec_sha256": "3d478ff58a7daf134d831565f30f117a52a8fcd4f7b23e955453845a195e228d",
+      "sha256": "42a23eef36783dcda2f15ce4ad623c31f152bce0881ce4988b540bc4373a3b55",
+      "old_sha256": "26ab112e2d51a34e822c4cffd5139766cf8015df89ccbabb22a059934a6b6aa0",
+      "author_agent_id": "01a231c0-65c9-71e2-a14c-b0a5978f362d"
+    },
+    {
+      "id": "TD-T24",
+      "path": "visuals/course/TD-T24.svg",
+      "unit_id": "TD-T24",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-T24"
+      ],
+      "primary_page_ids": [
+        "TD-T24"
+      ],
+      "form": "state",
+      "form_label": "状态迁移",
+      "spec_sha256": "179dc5e8fea271ae362dc2c0faeb7690c839da06f05261312f1a5cf597ce3cf4",
+      "sha256": "a5ac6fdcd0cad7bd3c03eb5ded551e0e7c7e15a9d7394eff29732def9b4541c6",
+      "old_sha256": "90c70af0a1ee637c52492799f727c7e487d8a01843bf147df85b516406c421ea",
+      "author_agent_id": "01a231c0-656c-7da1-a00c-fda2852fe8de"
+    },
+    {
+      "id": "TD-T25",
+      "path": "visuals/course/TD-T25.svg",
+      "unit_id": "TD-T25",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-T25"
+      ],
+      "primary_page_ids": [
+        "TD-T25"
+      ],
+      "form": "hierarchy",
+      "form_label": "结构树",
+      "spec_sha256": "fda7718305f26c01f1e6989b762281cfb752c8b75347960987c3e71ef6c905e1",
+      "sha256": "9318afbcb9ba033b91fab3a6ae57f2d9c7d97661ee276c992fd8c5b0bc7f7306",
+      "old_sha256": "b15b6f9c7e17d246ef68bd8b0c7fff4c8d744ab9643a63f925dabc52bda0b1f8",
+      "author_agent_id": "01a231c0-656c-7da1-a00c-fda2852fe8de"
+    },
+    {
+      "id": "TD-T26-compat",
+      "path": "visuals/course/TD-T26.svg",
+      "unit_id": "ASSET-TD-T26-compat",
+      "kind": "compatibility",
+      "public": true,
+      "page_ids": [
+        "TD-C03",
+        "TD-T26"
+      ],
+      "primary_page_ids": [],
+      "form": "compare",
+      "form_label": "同轴对照",
+      "spec_sha256": "e169c1c1fbcc7f5302f4503bbc88866149ee8996e9de994b7b4947b35eef7035",
+      "sha256": "4cb5412af2110150dd58058e9202fefb20d2aea6c1c3ed0c573657651c75936a",
+      "old_sha256": "140da3fbb626f1f99f942065afee74e3bae26b2417eb56afbc079c6aadf51a75",
+      "author_agent_id": "01a231c0-656c-7da1-a00c-fda2852fe8de"
+    },
+    {
+      "id": "TD-W01",
+      "path": "visuals/course/TD-W01.svg",
+      "unit_id": "TD-W01",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-W01"
+      ],
+      "primary_page_ids": [
+        "TD-W01"
+      ],
+      "form": "compare",
+      "form_label": "同轴对照",
+      "spec_sha256": "4ad96c8a5cf36c72c5293bd26b4096bca2754c390e02827cb134257d52af18ec",
+      "sha256": "b0519552b77bf875c83d35061203f184e43dc8d38b13d82dd34cb79d84cf5852",
+      "old_sha256": "eadcfa85a5657afa2f98f1914970b72438484cadc5e462373a964d9478b60beb",
+      "author_agent_id": "01a231c0-65c9-71e2-a14c-b0a5978f362d"
+    },
+    {
+      "id": "TD-W02",
+      "path": "visuals/course/TD-W02.svg",
+      "unit_id": "TD-W02",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-W02"
+      ],
+      "primary_page_ids": [
+        "TD-W02"
+      ],
+      "form": "state",
+      "form_label": "状态迁移",
+      "spec_sha256": "91084a2f46d39ac521c16f2f89b4ff8225de4e88e74fd796b50ec0ecf3d64c03",
+      "sha256": "e54a2c920b617b6acfa663d38e91cf847ec33068526ed8543f1330f0e7a02a07",
+      "old_sha256": "10c031eaa03a4cf39b59006014bd5a156657772b695a5d25451b50ef28b44eb6",
+      "author_agent_id": "01a231c0-65c9-71e2-a14c-b0a5978f362d"
+    },
+    {
+      "id": "TD-W03",
+      "path": "visuals/course/TD-W03.svg",
+      "unit_id": "TD-W03",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-W03"
+      ],
+      "primary_page_ids": [
+        "TD-W03"
+      ],
+      "form": "compare",
+      "form_label": "同轴对照",
+      "spec_sha256": "5f15a4ee7bc598ca954278e0f4de27b643265ce0bc379e1005ce263f031bb901",
+      "sha256": "2696971b9db083845978b1507183dd11f09bfb9028a317d705e0b0e05c08442f",
+      "old_sha256": "23aadfda3d42f203de2a049ff4c9f3486f94c63eb365ad4af6e0d0c569f5f9e9",
+      "author_agent_id": "01a231c0-65c9-71e2-a14c-b0a5978f362d"
+    },
+    {
+      "id": "TD-X101",
+      "path": "visuals/course/TD-X101.svg",
+      "unit_id": "TD-X101",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-X101"
+      ],
+      "primary_page_ids": [
+        "TD-X101"
+      ],
+      "form": "trace",
+      "form_label": "证据剖面",
+      "spec_sha256": "6b141078d208942cd249a93c5ce7bc67ddd3d28827a979e3a05bab2e8eb40f88",
+      "sha256": "c752ad716386abb5d846d2597f6ee52026cebc882ad422deadb17dff487dc16e",
+      "old_sha256": "b7c0e5195917f539bf604917a742ba2cde65214c8a6170012c8120de77b986aa",
+      "author_agent_id": "01a231c0-651d-7783-9c14-810bedd8dcb3"
+    },
+    {
+      "id": "TD-X501",
+      "path": "visuals/course/TD-X501.svg",
+      "unit_id": "TD-X501",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-X501"
+      ],
+      "primary_page_ids": [
+        "TD-X501"
+      ],
+      "form": "compare",
+      "form_label": "同轴对照",
+      "spec_sha256": "1bfb3499e5dcd607954e8f666b71d6f47620098b09953d84da9c9bedd1efea74",
+      "sha256": "60844484fa7f8ba8992954c85cca64ace069a93a191e39e596c743d9d4055b43",
+      "old_sha256": "d05e42032ff3976c59b85c5ead23d03ebc962459622db03dd76650649865987d",
+      "author_agent_id": "01a231c0-65c9-71e2-a14c-b0a5978f362d"
+    },
+    {
+      "id": "TD-X502",
+      "path": "visuals/course/TD-X502.svg",
+      "unit_id": "TD-X502",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-X502"
+      ],
+      "primary_page_ids": [
+        "TD-X502"
+      ],
+      "form": "matrix",
+      "form_label": "判定矩阵",
+      "spec_sha256": "d9054ad6be495a6280032707410a55d8ae53a646988e163fb2b7068e2973a57a",
+      "sha256": "3123b7c8f708da63bab81ff11f1cb00f6005204f31fdeb7abd1266d3e53a0331",
+      "old_sha256": "db8a5afcc874136157e79ab4018cb3f8f84d709a40b25946c667b372412bc81a",
+      "author_agent_id": "01a231c0-65c9-71e2-a14c-b0a5978f362d"
+    },
+    {
+      "id": "TD-X601",
+      "path": "visuals/course/TD-X601.svg",
+      "unit_id": "TD-X601",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-X601"
+      ],
+      "primary_page_ids": [
+        "TD-X601"
+      ],
+      "form": "matrix",
+      "form_label": "判定矩阵",
+      "spec_sha256": "ebfe355aae6d6501e4ad05eefbb823abffa023cc897b13a4d5ee1b12c7290ce1",
+      "sha256": "2a8f741950e20d9d77ad51a366811540a22f29d985eec65c64dab4e5ce002a96",
+      "old_sha256": "2a12f51cbbd6f174bb23172261096a852707c3f93d42d9b916fdbbffd430791c",
+      "author_agent_id": "01a231c0-65c9-71e2-a14c-b0a5978f362d"
+    },
+    {
+      "id": "TD-X602",
+      "path": "visuals/course/TD-X602.svg",
+      "unit_id": "TD-X602",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-X602"
+      ],
+      "primary_page_ids": [
+        "TD-X602"
+      ],
+      "form": "boundary",
+      "form_label": "系统边界",
+      "spec_sha256": "9bc2829174b622fa9af5c5865a18940b7f486d116859f7b8509ee44d4889b055",
+      "sha256": "0b6e19458e1b32f25217bcffa7360defce25f639b330d7f340a08e47d1fd55d1",
+      "old_sha256": "30c97a19ebe88bdaaa65b6205378f2a9486c4ace8c1221e7b515fc95128fbcf2",
+      "author_agent_id": "01a231c0-65c9-71e2-a14c-b0a5978f362d"
+    },
+    {
+      "id": "TD-X603",
+      "path": "visuals/course/TD-X603.svg",
+      "unit_id": "TD-X603",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-X603"
+      ],
+      "primary_page_ids": [
+        "TD-X603"
+      ],
+      "form": "decision",
+      "form_label": "条件分流",
+      "spec_sha256": "ada56dc005d91b4eb7417ef0ad9c00ddf170e1bfd929f8754a49669f70a78029",
+      "sha256": "84cd4e38b7873297c2f25e35fd98cb4092d43baa18a0ff9bbaeeffb3efd252cc",
+      "old_sha256": "0dcd3efb231b4a2cf0ce2cd56c9f315671a50b773c740b334eaecb5915516fd9",
+      "author_agent_id": "01a231c0-65c9-71e2-a14c-b0a5978f362d"
+    },
+    {
+      "id": "TD-X604",
+      "path": "visuals/course/TD-X604.svg",
+      "unit_id": "TD-X604",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-X604"
+      ],
+      "primary_page_ids": [
+        "TD-X604"
+      ],
+      "form": "compare",
+      "form_label": "同轴对照",
+      "spec_sha256": "4ce0d3e583c80fef2ee5b60653f2634f13290eb0ff48dec85fe0fb94b06a939a",
+      "sha256": "dc951ccac5b74c5ddb1bcccd361400cc665e3b89662183f9ccb833a93c1119f5",
+      "old_sha256": "aea9e1298bb862101c02b2db2c8967698937760238ac5c384a3ed69671fa635e",
+      "author_agent_id": "01a231c0-65c9-71e2-a14c-b0a5978f362d"
+    },
+    {
+      "id": "TD-X805",
+      "path": "visuals/course/TD-X805.svg",
+      "unit_id": "TD-X805",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-X805"
+      ],
+      "primary_page_ids": [
+        "TD-X805"
+      ],
+      "form": "decision",
+      "form_label": "条件分流",
+      "spec_sha256": "8d8752de1cd3c264f319f4fa985c507c82c8d023536c58fe3cceed41e7980293",
+      "sha256": "e813c5c235bfab6efda094084ea2edbbe79f83d74feb69632aabb876e2bae085",
+      "old_sha256": "8b050e37aca7f7bb8dc59307b27c411d77120120fd839b5391439d4b26089378",
+      "author_agent_id": "01a231c0-656c-7da1-a00c-fda2852fe8de"
+    },
+    {
+      "id": "career-background-paths",
+      "path": "materials/career-evolution/visuals/career-background-paths.svg",
+      "unit_id": "TD-R01",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-R01",
+        "TD-C03"
+      ],
+      "primary_page_ids": [
+        "TD-R01"
+      ],
+      "form": "decision",
+      "form_label": "条件分流",
+      "spec_sha256": "ff0940213afb9925c32aba53251f6d7ba74012b4d571a6bc6d075bf4c3141d99",
+      "sha256": "ca9940bfac2551cf8edae0c1ef9fa218351b3c1d32ff9bbf91a8e263a47723d1",
+      "old_sha256": "e6569745976b8825ee20fb3ec1e8b5c6541f4dfba7683cc20e1f6554fc5bfbe7",
+      "author_agent_id": "01a231c0-6644-7c62-a6e1-ea664a272dca"
+    },
+    {
+      "id": "career-capability-allocation",
+      "path": "materials/career-evolution/visuals/career-capability-allocation.svg",
+      "unit_id": "TD-C04",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-C04"
+      ],
+      "primary_page_ids": [
+        "TD-C04"
+      ],
+      "form": "proportion",
+      "form_label": "比例构成",
+      "spec_sha256": "b3900e385d82456ee6cd1dd55383f86773acd3be514d5047a288d33b4efd7b6b",
+      "sha256": "34f9de137b1eb2aee131ee1b3d483fdc29a86f979b83f6d1b580cc32c2834008",
+      "old_sha256": "21a754095414ad73c33e2e0ec76051630ef3e48dca963c760f703fba58dc0e94",
+      "author_agent_id": "coordinator"
+    },
+    {
+      "id": "career-capability-mindmap",
+      "path": "materials/career-evolution/visuals/career-capability-mindmap.svg",
+      "unit_id": "TD-F05",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-F05",
+        "TD-C03"
+      ],
+      "primary_page_ids": [
+        "TD-F05"
+      ],
+      "form": "matrix",
+      "form_label": "判定矩阵",
+      "spec_sha256": "1c67eb3783dadec48809a320e7567748902c713a78bfaf0b8ee97fffde7e5e4d",
+      "sha256": "7f8875f8e8e5ed990d2152bd6b4669d96b2358b930ff09c58a089fe347e0d5a0",
+      "old_sha256": "71457d8dbfea0f5dfbc4746c06e6213f3a238ece32e9bca9c2ebfe848f82c4bf",
+      "author_agent_id": "01a231c0-6644-7c62-a6e1-ea664a272dca"
+    },
+    {
+      "id": "career-evidence-gantt",
+      "path": "materials/career-evolution/visuals/career-evidence-gantt.svg",
+      "unit_id": "ASSET-career-evidence-gantt",
+      "kind": "supplement",
+      "public": true,
+      "page_ids": [
+        "TD-C03"
+      ],
+      "primary_page_ids": [],
+      "form": "timeline",
+      "form_label": "阶段路径",
+      "spec_sha256": "3c3e1c5110d8ba7de1bfb435782a19870e5356bf10a830893a1ba17a93eb3d7e",
+      "sha256": "7150ba7a092ff29f2fd08782546bb4b86852a423ea8e3f2040f070fd05c2bc5c",
+      "old_sha256": "b933dd0aed51eb474c0ee3164f39db568b606d174a89a2a7ec9692551be6f92c",
+      "author_agent_id": "01a231c0-6644-7c62-a6e1-ea664a272dca"
+    },
+    {
+      "id": "career-evidence-lifecycle",
+      "path": "materials/career-evolution/visuals/career-evidence-lifecycle.svg",
+      "unit_id": "TD-T26",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-T26",
+        "TD-C03"
+      ],
+      "primary_page_ids": [
+        "TD-T26"
+      ],
+      "form": "compare",
+      "form_label": "同轴对照",
+      "spec_sha256": "f1f0a3d289b2212e6d591b518cefe3c0ddd37148b1be448c173cd872ffabd281",
+      "sha256": "cda0f04cd7c9523fe57ca748f8c7db1b53aace9ac21b426446658039093268f1",
+      "old_sha256": "ef71f937946c6cc3a76d88d1305948beb1182f097329f9285c1f81e88eb698ce",
+      "author_agent_id": "01a231c0-6644-7c62-a6e1-ea664a272dca"
+    },
+    {
+      "id": "career-evidence-radar",
+      "path": "materials/career-evolution/visuals/career-evidence-radar.svg",
+      "unit_id": "TD-C03",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-C03"
+      ],
+      "primary_page_ids": [
+        "TD-C03"
+      ],
+      "form": "annotation",
+      "form_label": "工件批注",
+      "spec_sha256": "02850f59cfa6f5375471eaa796008fdd79e205f7a7230b323da5a5b78c611a4a",
+      "sha256": "7d9881fa8fe49c08eddd880dbb48984c20ef144c94495047933ee55d4802ddf6",
+      "old_sha256": "22ac1043b8230268319d927a7ce851eefc2d6461fa56db427669bea6d9110a6e",
+      "author_agent_id": "01a231c0-6644-7c62-a6e1-ea664a272dca"
+    },
+    {
+      "id": "career-priority-quadrant",
+      "path": "materials/career-evolution/visuals/career-priority-quadrant.svg",
+      "unit_id": "ASSET-career-priority-quadrant",
+      "kind": "supplement",
+      "public": true,
+      "page_ids": [
+        "TD-C03"
+      ],
+      "primary_page_ids": [],
+      "form": "quadrant",
+      "form_label": "定性象限",
+      "spec_sha256": "c75f195039b2c46f1ee3e9171fd9a1697735b21b16992dbc97ab0a9d89a0ae1e",
+      "sha256": "2703c33d34f1b5688ada84716dbea2a239f4083a941ed07721b47b16e1aaf7fb",
+      "old_sha256": "a729f0dfe8d948520e897a0c98f55e337d82199eb736839cc0d4299c85af97a3",
+      "author_agent_id": "01a231c0-6644-7c62-a6e1-ea664a272dca"
+    },
+    {
+      "id": "career-responsibility-ladder",
+      "path": "materials/career-evolution/visuals/career-responsibility-ladder.svg",
+      "unit_id": "TD-C02",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-C02",
+        "TD-C04"
+      ],
+      "primary_page_ids": [
+        "TD-C02"
+      ],
+      "form": "matrix",
+      "form_label": "判定矩阵",
+      "spec_sha256": "fdb7b9c9b22f0bcb413736c29b4fcf55a528efb16ab5d2b7ab55fcc53366c0a4",
+      "sha256": "c1e686674676ad83e1a6ece88f5b949d02e2328f0af88b5b8262c46cb0bf9747",
+      "old_sha256": "ef4d80f81a1b9dd87b22c5dece0146e76d3b656cd0d5ffcb6c8c21ca6081caa6",
+      "author_agent_id": "01a231c0-6644-7c62-a6e1-ea664a272dca"
+    },
+    {
+      "id": "career-role-comparison",
+      "path": "materials/career-evolution/visuals/career-role-comparison.svg",
+      "unit_id": "TD-F01",
+      "kind": "lesson",
+      "public": true,
+      "page_ids": [
+        "TD-F01",
+        "TD-C02",
+        "TD-F05"
+      ],
+      "primary_page_ids": [
+        "TD-F01"
+      ],
+      "form": "matrix",
+      "form_label": "判定矩阵",
+      "spec_sha256": "dc8045fd3863604b984a66ee60b56253b0d4a13ccf901048500f276e06b2a2c7",
+      "sha256": "b31728c2552d863147a966e639f80b8d4314177338b323c275934e6e3b0b2331",
+      "old_sha256": "7a2eeb0434dc43629d07c20ca84bac2ff9197e67dde80e47fa3dadbda351b69f",
+      "author_agent_id": "01a231c0-6644-7c62-a6e1-ea664a272dca"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "TD-AP01",
+  "title": "一份负载契约要写到终态",
+  "question": "退款、查询、转人工怎样算压测合格？",
+  "inference": "按可判定的任务计数。缺业务 Oracle 的样本留排除原因，各切片按合同核对终态。",
+  "family": "annotation",
+  "color": "teal",
+  "layout": {
+    "artifact": "客服 workload-v2.json",
+    "records": [
+      [
+        "退款",
+        "订单检索＋写工具",
+        "对账金额和幂等",
+        "risk"
+      ],
+      [
+        "查询",
+        "检索订单",
+        "引用不足时才转人工",
+        "neutral"
+      ],
+      [
+        "转人工",
+        "升级原因及时限",
+        "合法升级或安全拒绝",
+        "neutral"
+      ],
+      [
+        "input_tokens / tool_hops",
+        "输入和调用按桶",
+        "保留任务复杂度",
+        "neutral"
+      ],
+      [
+        "eligible / excluded_reason",
+        "可判定任务入分母",
+        "记录排除原因",
+        "neutral"
+      ],
+      [
+        "profile_hash",
+        "切片比例和规则摘要",
+        "变更算新实验",
+        "neutral"
+      ]
+    ]
+  },
+  "why": "批注把三条任务样本直接挂到负载字段和验收凭据上，读者可据此审查 manifest。旧图已分出三切片，终态如何读回仍要沿线跳到公共 Oracle 卡。",
+  "note": "教学夹具。入口 2xx 只证明接收。",
+  "citations": [
+    {
+      "unit": "TD-AP01",
+      "locator": "body.blocks[18].body[0]",
+      "quote": "三类必须分别记录输入长度、工具路径、允许终态和业务 Oracle。"
+    },
+    {
+      "unit": "TD-AP01",
+      "locator": "body.blocks[22].body[1]",
+      "quote": "剔除缺少业务 Oracle 的样本并记录 excluded_reason"
+    },
+    {
+      "unit": "TD-AP01",
+      "locator": "body.blocks[28].body[0]",
+      "quote": "验收必须同时看到 workload hash、样本分母、切片比例、业务 Oracle 和 excluded_reason"
+    },
+    {
+      "unit": "TD-AP01",
+      "locator": "body.blocks[24].body[0]",
+      "quote": "查询允许引用不足后转人工"
+    },
+    {
+      "unit": "TD-AP01",
+      "locator": "body.blocks[18].body[0]",
+      "quote": "转人工允许安全拒绝"
+    }
+  ]
+}

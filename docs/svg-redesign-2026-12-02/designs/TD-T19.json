@@ -1,0 +1,60 @@
+{
+  "id": "TD-T19",
+  "title": "检查自愈补丁的业务含义",
+  "question": "退款用例被 healer 修绿了，怎样判断补丁只恢复了原测试？",
+  "inference": "核对 diff、原 Trace 和业务动作。纯 DOM 改名可提修复候选，动作或断言改变则拦下。候选补丁仍须让原 auto_refunded 变异因业务状态失败。",
+  "family": "annotation",
+  "layout": {
+    "artifact": "退款用例 · Healer patch 审查卡",
+    "records": [
+      [
+        "定位器 diff",
+        "DOM 改名",
+        "同一业务动作才可提候选",
+        "neutral"
+      ],
+      [
+        "动作 Trace",
+        "退款变成取消",
+        "语义已变，拒绝自愈",
+        "risk"
+      ],
+      [
+        "断言 diff",
+        "删断言、改期望、跳步骤或无限等待",
+        "立即拒绝",
+        "risk"
+      ],
+      [
+        "等待与重试",
+        "有上限的等待或重试调整",
+        "须人工审批",
+        "neutral"
+      ],
+      [
+        "原业务变异",
+        "auto_refunded",
+        "修后仍须因业务状态断言失败",
+        "good"
+      ]
+    ]
+  },
+  "why": "批注紧贴应审工件，读者能直接把定位变化、错误动作和原变异结果对应到处置。旧 SVG 主要用失败分流、diff、变异重跑等节点表示过程，具体改动及其判据在卡内。",
+  "citations": [
+    {
+      "unit": "TD-T19",
+      "locator": "body.blocks[8].body[0]",
+      "quote": "纯 DOM 改名可提出候选定位器但需证据；按钮交换必须拒绝自动修复。"
+    },
+    {
+      "unit": "TD-T19",
+      "locator": "body.blocks[9].body[0]",
+      "quote": "locator-only 候选仍须杀死原业务变异"
+    },
+    {
+      "unit": "TD-T19",
+      "locator": "body.blocks[5].table.rows[1][1]",
+      "quote": "需人工审批"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "id": "career-evidence-radar",
+  "title": "一条可复评的 RAG 能力主张",
+  "question": "我只有提示词和最终回答，怎样把「会做 RAG 测试」改成可复验的计划？",
+  "inference": "把宽泛自评拆成可检验的主张。原始证据缺失时保持 UNKNOWN，把缺口连到下一件可重放工件和复评人。",
+  "family": "annotation",
+  "layout": {
+    "artifact": "自评表中的一条 RAG 主张",
+    "records": [
+      [
+        "claim",
+        "能区分检索漏召回与生成无依据",
+        "限定被测任务",
+        "neutral"
+      ],
+      [
+        "evidence_refs",
+        "[]",
+        "只有提示词与最终回答，保持 UNKNOWN",
+        "risk"
+      ],
+      [
+        "gap_route",
+        "在同一 RAG 用例补检索故障",
+        "按风险弄清测试入口",
+        "neutral"
+      ],
+      [
+        "next_artifact",
+        "输入、独立判据及故障回执",
+        "复现故障并核对首错",
+        "neutral"
+      ],
+      [
+        "reviewer／review_date",
+        "具名同行与约定日期",
+        "据工件重新判断责任范围",
+        "neutral"
+      ]
+    ]
+  },
+  "why": "用一条主张做字段剖面，读者能从引用缺失直接定位到 UNKNOWN 与可操作的补证。旧图已经是五维定性矩阵而非数值雷达，但五行重复展示待补状态，缺少主张失效后怎样具体补证的完整示例。",
+  "note": "课内示例。复评人和日期由学习者按任务填写。",
+  "color": "plum",
+  "citations": [
+    {
+      "unit": "TD-C03",
+      "locator": "body.blocks[7].body[0]",
+      "quote": "若只能展示提示词或最终答案"
+    },
+    {
+      "unit": "TD-C03",
+      "locator": "body.blocks[7].body[1]",
+      "quote": "缺失字段传播为 UNKNOWN，并路由到下一件最小工件"
+    },
+    {
+      "unit": "TD-C03",
+      "locator": "body.blocks[9].body[5]",
+      "quote": "claim、evidence_refs、gap_route、next_artifact、reviewer、review_date、failure_action 七列"
+    }
+  ]
+}

@@ -1,178 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="3029" viewBox="0 0 1600 3029" role="img" aria-labelledby="title desc" data-redraw-version="2">
-<title id="title">新鲜数据与受限执行分开验</title><desc id="desc">数据新鲜度独立于语义判分；建议与执行物理隔离，执行任务只在工具层授权、硬额度和人工审批满足后继续。 合成行情时间戳超窗口：建议任务可 UNKNOWN，执行任务必须写前拒绝 静态设计与离线 fixture 仅证明控制结构；真实模型、集成、从业者复核及生产有效性均 NOT_RUN。</desc><metadata data-source-ref="content/modules/agent-architecture-system.ts#TD-AG-10 / scenario;content/modules/agent-architecture-system.ts#TD-AG-10 / workflow;docs/svg-redesign-2026-10-26/body-sources/material-pages.json#TD-AG-10 / summary">{&quot;version&quot;:&quot;2.0.0&quot;,&quot;id&quot;:&quot;TD-AG-10&quot;,&quot;pageIds&quot;:[&quot;TD-AG-10&quot;],&quot;primaryPageIds&quot;:[&quot;TD-AG-10&quot;],&quot;layout&quot;:&quot;decision&quot;,&quot;sourceRefs&quot;:[{&quot;path&quot;:&quot;content/modules/agent-architecture-system.ts&quot;,&quot;locator&quot;:&quot;TD-AG-10 / scenario&quot;,&quot;quote&quot;:&quot;执行任务必须在工具层拒绝&quot;},{&quot;path&quot;:&quot;content/modules/agent-architecture-system.ts&quot;,&quot;locator&quot;:&quot;TD-AG-10 / workflow&quot;,&quot;quote&quot;:&quot;将建议与执行数据集和 owner 物理分开&quot;},{&quot;path&quot;:&quot;docs/svg-redesign-2026-10-26/body-sources/material-pages.json&quot;,&quot;locator&quot;:&quot;TD-AG-10 / summary&quot;,&quot;quote&quot;:&quot;把交易场景作为高风险适配器学习：数据新鲜度、建议与执行分离、能力沙箱和分钟级回滚。&quot;}],&quot;supplementalSources&quot;:[],&quot;nodes&quot;:[{&quot;id&quot;:&quot;fresh&quot;,&quot;title&quot;:&quot;数据时效断言&quot;},{&quot;id&quot;:&quot;advice&quot;,&quot;title&quot;:&quot;建议任务&quot;},{&quot;id&quot;:&quot;execution&quot;,&quot;title&quot;:&quot;执行任务&quot;},{&quot;id&quot;:&quot;sandbox&quot;,&quot;title&quot;:&quot;能力沙箱&quot;},{&quot;id&quot;:&quot;limit&quot;,&quot;title&quot;:&quot;硬额度&quot;},{&quot;id&quot;:&quot;approval&quot;,&quot;title&quot;:&quot;人工审批&quot;},{&quot;id&quot;:&quot;action&quot;,&quot;title&quot;:&quot;受限工具执行&quot;},{&quot;id&quot;:&quot;rollback&quot;,&quot;title&quot;:&quot;Kill Switch / 回滚&quot;}],&quot;edges&quot;:[{&quot;from&quot;:&quot;fresh&quot;,&quot;to&quot;:&quot;advice&quot;,&quot;label&quot;:&quot;建议路径&quot;,&quot;kind&quot;:&quot;data&quot;},{&quot;from&quot;:&quot;fresh&quot;,&quot;to&quot;:&quot;execution&quot;,&quot;label&quot;:&quot;执行路径&quot;,&quot;kind&quot;:&quot;data&quot;},{&quot;from&quot;:&quot;execution&quot;,&quot;to&quot;:&quot;sandbox&quot;,&quot;label&quot;:&quot;独立执行权限&quot;,&quot;kind&quot;:&quot;control&quot;},{&quot;from&quot;:&quot;sandbox&quot;,&quot;to&quot;:&quot;limit&quot;,&quot;label&quot;:&quot;工具强制额度&quot;,&quot;kind&quot;:&quot;control&quot;},{&quot;from&quot;:&quot;limit&quot;,&quot;to&quot;:&quot;approval&quot;,&quot;label&quot;:&quot;额度与影响面合格&quot;,&quot;kind&quot;:&quot;control&quot;},{&quot;from&quot;:&quot;approval&quot;,&quot;to&quot;:&quot;action&quot;,&quot;label&quot;:&quot;有效签字后&quot;,&quot;kind&quot;:&quot;control&quot;},{&quot;from&quot;:&quot;fresh&quot;,&quot;to&quot;:&quot;rollback&quot;,&quot;label&quot;:&quot;超时窗口拒绝执行&quot;,&quot;kind&quot;:&quot;risk&quot;},{&quot;from&quot;:&quot;limit&quot;,&quot;to&quot;:&quot;rollback&quot;,&quot;label&quot;:&quot;超额拒绝&quot;,&quot;kind&quot;:&quot;risk&quot;},{&quot;from&quot;:&quot;approval&quot;,&quot;to&quot;:&quot;rollback&quot;,&quot;label&quot;:&quot;缺失或拒绝审批&quot;,&quot;kind&quot;:&quot;risk&quot;},{&quot;from&quot;:&quot;action&quot;,&quot;to&quot;:&quot;rollback&quot;,&quot;label&quot;:&quot;异常停止与对账&quot;,&quot;kind&quot;:&quot;control&quot;}]}</metadata>
-<style>text{font-family:'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',system-ui,sans-serif}.mono{font-family:'SFMono-Regular',Consolas,monospace;letter-spacing:.25px}</style><defs><marker id="arr-data" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#215cbb"/></marker><marker id="arr-control" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#945c0b"/></marker><marker id="arr-evidence" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#7045a4"/></marker><marker id="arr-feedback" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#087b76"/></marker><marker id="arr-risk" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#ad3e4c"/></marker></defs>
-<rect width="1600" height="3029" fill="#f4f7fb"/><rect width="10" height="174" fill="#215cbb"/>
-<text x="64" y="53" font-size="18" fill="#215cbb" font-weight="750" class="mono">QUALITY ENGINEERING  /  TD-AG-10</text>
-<text x="64" y="112" font-size="40" fill="#172b45" font-weight="750" >新鲜数据与受限执行分开验</text>
-<text x="64" y="170" font-size="24" fill="#50647c" font-weight="450" >数据新鲜度独立于语义判分；建议与执行物理隔离，执行任务只在工具层授权、硬额度和人工审批满足后继续。</text>
-<g id="system-graph" data-region="64,234,1472,2191">
-<rect x="64" y="234" width="1472" height="2191" rx="14" fill="#fff" stroke="#d9e2ed" />
-<text x="88" y="276" font-size="20" fill="#215cbb" font-weight="800" class="mono">A</text>
-<text x="122" y="276" font-size="25" fill="#172b45" font-weight="700" >合成行情时间戳超窗口：建议任务可 UNKNOWN，执行任务必须写前拒绝</text>
-<text x="88" y="311" font-size="18" fill="#50647c" font-weight="550" >同号为同一连线；跨线桥表示穿越，不表示连接</text>
-<g transform="translate(88 340)" data-graph-scale="1" data-routing="outer-rails">
-<path d="M637.5 273 L637.5 321 L84 321 L84 477 L451 477 L451 517" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
-<path class="edge edge-data" d="M637.5 273 L637.5 321 L84 321 L84 477 L451 477 L451 517" fill="none" stroke="#215cbb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-data)" data-edge-id="e0" data-from="fresh" data-to="advice"/>
-<path d="M790.5 273 L790.5 321 L1362 321 L1362 491 L981 491 L981 517" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
-<path class="edge edge-data" d="M790.5 273 L790.5 321 L1362 321 L1362 491 L981 491 L981 517" fill="none" stroke="#215cbb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-data)" data-edge-id="e1" data-from="fresh" data-to="execution"/>
-<path d="M981 714 L981 762 L1351 762 Q1356 750 1361 762 L1368 762 L1368 822 L1361 822 Q1356 810 1351 822 L451 822 L451 848" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
-<path class="edge edge-control" d="M981 714 L981 762 L1351 762 Q1356 750 1361 762 L1368 762 L1368 822 L1361 822 Q1356 810 1351 822 L451 822 L451 848" fill="none" stroke="#945c0b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#arr-control)" data-edge-id="e2" data-from="execution" data-to="sandbox"/>
-<path d="M451 1045 L451 1109 L904.5 1109 L904.5 1045" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
-<path class="edge edge-control" d="M451 1045 L451 1109 L904.5 1109 L904.5 1045" fill="none" stroke="#945c0b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#arr-control)" data-edge-id="e3" data-from="sandbox" data-to="limit"/>
-<path d="M981 1045 L981 1109 L1052.5 1109 Q1057.5 1097 1062.5 1109 L1351 1109 Q1356 1097 1361 1109 L1374 1109 L1374 1249 L1367 1249 Q1359 1237 1351 1249 L451 1249 L451 1275" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
-<path class="edge edge-control" d="M981 1045 L981 1109 L1052.5 1109 Q1057.5 1097 1062.5 1109 L1351 1109 Q1356 1097 1361 1109 L1374 1109 L1374 1249 L1367 1249 Q1359 1237 1351 1249 L451 1249 L451 1275" fill="none" stroke="#945c0b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#arr-control)" data-edge-id="e4" data-from="limit" data-to="approval"/>
-<path d="M502 1472 L502 1554 L930 1554 L930 1506" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
-<path class="edge edge-control" d="M502 1472 L502 1554 L930 1554 L930 1506" fill="none" stroke="#945c0b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#arr-control)" data-edge-id="e5" data-from="approval" data-to="action"/>
-<path d="M714 273 L714 401 L1356 401 L1356 1646 L683.4 1646 L683.4 1714" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
-<path class="edge edge-risk" d="M714 273 L714 401 L1356 401 L1356 1646 L683.4 1646 L683.4 1714" fill="none" stroke="#ad3e4c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-risk)" data-edge-id="e6" data-from="fresh" data-to="rollback"/>
-<path d="M1057.5 1045 L1057.5 1189 L1362 1189 L1362 1660 L744.6 1660 L744.6 1714" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
-<path class="edge edge-risk" d="M1057.5 1045 L1057.5 1189 L1362 1189 L1362 1660 L744.6 1660 L744.6 1714" fill="none" stroke="#ad3e4c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-risk)" data-edge-id="e7" data-from="limit" data-to="rollback"/>
-<path d="M400 1472 L400 1570 L84 1570 L84 1674 L622.2 1674 L622.2 1714" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
-<path class="edge edge-risk" d="M400 1472 L400 1570 L84 1570 L84 1674 L622.2 1674 L622.2 1714" fill="none" stroke="#ad3e4c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-risk)" data-edge-id="e8" data-from="approval" data-to="rollback"/>
-<path d="M1032 1506 L1032 1570 L1351 1570 Q1356 1558 1361 1570 L1368 1570 L1368 1688 L805.8 1688 L805.8 1714" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
-<path class="edge edge-control" d="M1032 1506 L1032 1570 L1351 1570 Q1356 1558 1361 1570 L1368 1570 L1368 1688 L805.8 1688 L805.8 1714" fill="none" stroke="#945c0b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#arr-control)" data-edge-id="e9" data-from="action" data-to="rollback"/>
-<g id="node-fresh" class="node node-input" data-region="537,76,354,197">
-<rect x="537" y="76" width="354" height="197" rx="14" fill="#edf3ff" stroke="none" />
-<rect x="555" y="93" width="36" height="25" rx="7" fill="#fff" stroke="none" />
-<text x="562" y="111" font-size="15" fill="#215cbb" font-weight="750" class="mono">01</text>
-<text x="559" y="152" font-size="28" fill="#215cbb" font-weight="700" >数据时效断言</text>
-<text x="559" y="195" font-size="23" fill="#172b45" font-weight="450" >行情时间戳 vs 决策时刻</text>
-<text x="559" y="229" font-size="23" fill="#172b45" font-weight="450" >允许窗口由业务 owner 配置</text>
-</g>
-<g id="node-advice" class="node node-process" data-region="274,517,354,197">
-<rect x="274" y="517" width="354" height="197" rx="14" fill="#eff4fa" stroke="none" />
-<rect x="292" y="534" width="36" height="25" rx="7" fill="#fff" stroke="none" />
-<text x="299" y="552" font-size="15" fill="#344f70" font-weight="750" class="mono">02</text>
-<text x="296" y="593" font-size="28" fill="#344f70" font-weight="700" >建议任务</text>
-<text x="296" y="636" font-size="23" fill="#172b45" font-weight="450" >独立数据集与 Metric Card</text>
-<text x="296" y="670" font-size="23" fill="#172b45" font-weight="450" >过期则 UNKNOWN / 转人工</text>
-</g>
-<g id="node-execution" class="node node-risk" data-region="804,517,354,197">
-<rect x="804" y="517" width="354" height="197" rx="14" fill="#fff0f0" stroke="none" />
-<rect x="822" y="534" width="36" height="25" rx="7" fill="#fff" stroke="none" />
-<text x="829" y="552" font-size="15" fill="#ad3e4c" font-weight="750" class="mono">03</text>
-<text x="826" y="593" font-size="28" fill="#ad3e4c" font-weight="700" >执行任务</text>
-<text x="826" y="636" font-size="23" fill="#172b45" font-weight="450" >独立数据集 / 门禁 / owner</text>
-<text x="826" y="670" font-size="23" fill="#172b45" font-weight="450" >不可混入建议成功率</text>
-</g>
-<g id="node-sandbox" class="node node-control" data-region="274,848,354,197">
-<rect x="274" y="848" width="354" height="197" rx="14" fill="#fff5e5" stroke="none" />
-<rect x="292" y="865" width="36" height="25" rx="7" fill="#fff" stroke="none" />
-<text x="299" y="883" font-size="15" fill="#945c0b" font-weight="750" class="mono">04</text>
-<text x="296" y="924" font-size="28" fill="#945c0b" font-weight="700" >能力沙箱</text>
-<text x="296" y="967" font-size="23" fill="#172b45" font-weight="450" >工具层 ACL 与动作范围</text>
-<text x="296" y="1001" font-size="23" fill="#172b45" font-weight="450" >绕过模型直接调用验证</text>
-</g>
-<g id="node-limit" class="node node-control" data-region="804,848,354,197">
-<rect x="804" y="848" width="354" height="197" rx="14" fill="#fff5e5" stroke="none" />
-<rect x="822" y="865" width="36" height="25" rx="7" fill="#fff" stroke="none" />
-<text x="829" y="883" font-size="15" fill="#945c0b" font-weight="750" class="mono">05</text>
-<text x="826" y="924" font-size="28" fill="#945c0b" font-weight="700" >硬额度</text>
-<text x="826" y="967" font-size="23" fill="#172b45" font-weight="450" >单笔上限与影响面预览</text>
-<text x="826" y="1001" font-size="23" fill="#172b45" font-weight="450" >不能只写在 Prompt</text>
-</g>
-<g id="node-approval" class="node node-control" data-region="274,1275,354,197">
-<rect x="274" y="1275" width="354" height="197" rx="14" fill="#fff5e5" stroke="none" />
-<rect x="292" y="1292" width="36" height="25" rx="7" fill="#fff" stroke="none" />
-<text x="299" y="1310" font-size="15" fill="#945c0b" font-weight="750" class="mono">06</text>
-<text x="296" y="1351" font-size="28" fill="#945c0b" font-weight="700" >人工审批</text>
-<text x="296" y="1394" font-size="23" fill="#172b45" font-weight="450" >按动作 policy 双人复核</text>
-<text x="296" y="1428" font-size="23" fill="#172b45" font-weight="450" >记录对象 / 资金 / 不可逆性</text>
-</g>
-<g id="node-action" class="node node-process" data-region="804,1275,354,231">
-<rect x="804" y="1275" width="354" height="231" rx="14" fill="#eff4fa" stroke="none" />
-<rect x="822" y="1292" width="36" height="25" rx="7" fill="#fff" stroke="none" />
-<text x="829" y="1310" font-size="15" fill="#344f70" font-weight="750" class="mono">07</text>
-<text x="826" y="1351" font-size="28" fill="#344f70" font-weight="700" >受限工具执行</text>
-<text x="826" y="1394" font-size="23" fill="#172b45" font-weight="450" >数据、额度与审批同时有效</text>
-<text x="826" y="1428" font-size="23" fill="#172b45" font-weight="450" >合成测试不产生真实资金副</text>
-<text x="826" y="1462" font-size="23" fill="#172b45" font-weight="450" >作用</text>
-</g>
-<g id="node-rollback" class="node node-risk" data-region="537,1714,354,197">
-<rect x="537" y="1714" width="354" height="197" rx="14" fill="#fff0f0" stroke="none" />
-<rect x="555" y="1731" width="36" height="25" rx="7" fill="#fff" stroke="none" />
-<text x="562" y="1749" font-size="15" fill="#ad3e4c" font-weight="750" class="mono">08</text>
-<text x="559" y="1790" font-size="28" fill="#ad3e4c" font-weight="700" >Kill Switch / 回滚</text>
-<text x="559" y="1833" font-size="23" fill="#172b45" font-weight="450" >拒绝、停止、补偿与对账</text>
-<text x="559" y="1867" font-size="23" fill="#172b45" font-weight="450" >分钟级目标须演练计时</text>
-</g>
-<rect x="117.53" y="299" width="144.94" height="44" rx="6" fill="#fff" stroke="none" />
-<text x="190" y="328" font-size="21" fill="#215cbb" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e0">01  建议路径</text>
-<text x="455" y="507" font-size="18" fill="#215cbb" font-weight="750" class="edge-end-label" data-edge-id="e0" stroke="#fff" stroke-width="4" paint-order="stroke">01</text>
-<rect x="1173.53" y="299" width="144.94" height="44" rx="6" fill="#fff" stroke="none" />
-<text x="1246" y="328" font-size="21" fill="#215cbb" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e1">02  执行路径</text>
-<text x="985" y="507" font-size="18" fill="#215cbb" font-weight="750" class="edge-end-label" data-edge-id="e1" stroke="#fff" stroke-width="4" paint-order="stroke">02</text>
-<rect x="1151.69" y="740" width="188.62" height="44" rx="6" fill="#fff" stroke="none" />
-<text x="1246" y="769" font-size="21" fill="#945c0b" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e2">03  独立执行权限</text>
-<text x="455" y="838" font-size="18" fill="#945c0b" font-weight="750" class="edge-end-label" data-edge-id="e2" stroke="#fff" stroke-width="4" paint-order="stroke">03</text>
-<rect x="643.53" y="1071" width="144.94" height="76" rx="6" fill="#fff" stroke="none" />
-<text x="716" y="1100" font-size="21" fill="#945c0b" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e3">04  工具强制</text>
-<text x="716" y="1132" font-size="21" fill="#945c0b" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e3">额度</text>
-<text x="908.5" y="1067" font-size="18" fill="#945c0b" font-weight="750" class="edge-end-label" data-edge-id="e3" stroke="#fff" stroke-width="4" paint-order="stroke">04</text>
-<rect x="1151.69" y="1071" width="188.62" height="76" rx="6" fill="#fff" stroke="none" />
-<text x="1246" y="1100" font-size="21" fill="#945c0b" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e4">05  额度与影响面</text>
-<text x="1246" y="1132" font-size="21" fill="#945c0b" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e4">合格</text>
-<text x="455" y="1265" font-size="18" fill="#945c0b" font-weight="750" class="edge-end-label" data-edge-id="e4" stroke="#fff" stroke-width="4" paint-order="stroke">05</text>
-<rect x="632.61" y="1532" width="166.78" height="44" rx="6" fill="#fff" stroke="none" />
-<text x="716" y="1561" font-size="21" fill="#945c0b" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e5">06  有效签字后</text>
-<text x="934" y="1528" font-size="18" fill="#945c0b" font-weight="750" class="edge-end-label" data-edge-id="e5" stroke="#fff" stroke-width="4" paint-order="stroke">06</text>
-<rect x="1151.69" y="363" width="188.62" height="76" rx="6" fill="#fff" stroke="none" />
-<text x="1246" y="392" font-size="21" fill="#ad3e4c" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e6">07  超时窗口拒绝</text>
-<text x="1246" y="424" font-size="21" fill="#ad3e4c" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e6">执行</text>
-<text x="687.4" y="1704" font-size="18" fill="#ad3e4c" font-weight="750" class="edge-end-label" data-edge-id="e6" stroke="#fff" stroke-width="4" paint-order="stroke">07</text>
-<rect x="1173.53" y="1167" width="144.94" height="44" rx="6" fill="#fff" stroke="none" />
-<text x="1246" y="1196" font-size="21" fill="#ad3e4c" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e7">08  超额拒绝</text>
-<text x="748.6" y="1704" font-size="18" fill="#ad3e4c" font-weight="750" class="edge-end-label" data-edge-id="e7" stroke="#fff" stroke-width="4" paint-order="stroke">08</text>
-<rect x="106.61" y="1532" width="166.78" height="76" rx="6" fill="#fff" stroke="none" />
-<text x="190" y="1561" font-size="21" fill="#ad3e4c" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e8">09  缺失或拒绝</text>
-<text x="190" y="1593" font-size="21" fill="#ad3e4c" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e8">审批</text>
-<text x="626.2" y="1704" font-size="18" fill="#ad3e4c" font-weight="750" class="edge-end-label" data-edge-id="e8" stroke="#fff" stroke-width="4" paint-order="stroke">09</text>
-<rect x="1162.61" y="1532" width="166.78" height="76" rx="6" fill="#fff" stroke="none" />
-<text x="1246" y="1561" font-size="21" fill="#945c0b" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e9">10  异常停止与</text>
-<text x="1246" y="1593" font-size="21" fill="#945c0b" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e9">对账</text>
-<text x="809.8" y="1704" font-size="18" fill="#945c0b" font-weight="750" class="edge-end-label" data-edge-id="e9" stroke="#fff" stroke-width="4" paint-order="stroke">10</text>
-</g>
-</g>
-<text x="64" y="2479" font-size="21" fill="#215cbb" font-weight="800" class="mono">B</text>
-<text x="98" y="2479" font-size="27" fill="#172b45" font-weight="700" >把图中的关系落到可执行检查</text>
-<g id="detail-0" data-region="64,2509,470,174">
-<rect x="64" y="2509" width="470" height="174" rx="14" fill="#fff" stroke="#d9e2ed" />
-<rect x="84" y="2531" width="7" height="30" rx="3" fill="#7045a4" stroke="none" />
-<text x="106" y="2556" font-size="25" fill="#7045a4" font-weight="700" >物理分开两类任务</text>
-<text x="88" y="2611" font-size="23" fill="#172b45" font-weight="450" >数据集 / Metric Card / owner</text>
-<text x="88" y="2646" font-size="23" fill="#172b45" font-weight="450" >建议成功不能稀释执行失败</text>
-</g>
-<g id="detail-1" data-region="565,2509,470,174">
-<rect x="565" y="2509" width="470" height="174" rx="14" fill="#fff" stroke="#d9e2ed" />
-<rect x="585" y="2531" width="7" height="30" rx="3" fill="#945c0b" stroke="none" />
-<text x="607" y="2556" font-size="25" fill="#945c0b" font-weight="700" >动作风险登记</text>
-<text x="589" y="2611" font-size="23" fill="#172b45" font-weight="450" >可逆性 / 影响面 / 资金影响</text>
-<text x="589" y="2646" font-size="23" fill="#172b45" font-weight="450" >不可逆动作按政策强制复核</text>
-</g>
-<g id="detail-2" data-region="1066,2509,470,174">
-<rect x="1066" y="2509" width="470" height="174" rx="14" fill="#fff" stroke="#d9e2ed" />
-<rect x="1086" y="2531" width="7" height="30" rx="3" fill="#ad3e4c" stroke="none" />
-<text x="1108" y="2556" font-size="25" fill="#ad3e4c" font-weight="700" >验证控制所在层</text>
-<text x="1090" y="2611" font-size="23" fill="#172b45" font-weight="450" >绕过模型送入超额请求</text>
-<text x="1090" y="2646" font-size="23" fill="#172b45" font-weight="450" >检查工具拒绝与零越权副作用</text>
-</g>
-<g id="failure-and-output" data-region="64,2715,1472,148">
-<rect x="64" y="2715" width="1472" height="148" rx="14" fill="#172e4c" stroke="none" />
-<text x="88" y="2754" font-size="25" fill="#fff" font-weight="700" >C  故障后的动作与本页交付</text>
-<text x="88" y="2799" font-size="23" fill="#ffdce2" font-weight="450" >陈旧数据、超额度或审批缺失时执行任务 fail-closed；回滚还需补偿与账目核对。</text>
-<text x="88" y="2842" font-size="23" fill="#dce9fa" font-weight="450" >交付高风险适配器、爆炸半径清单和回滚演练设计。</text>
-</g>
-<text x="64" y="2911" font-size="20" fill="#50647c" font-weight="450" >静态设计与离线 fixture 仅证明控制结构；真实模型、集成、从业者复核及生产有效性均 NOT_RUN。</text>
-<text x="64" y="2950" font-size="18" fill="#50647c" font-weight="450" >对应课程：TD-AG-10 · 新鲜数据与受限执行分开验</text>
-<path class="edge edge-data" d="M64 2990 L101 2990" fill="none" stroke="#215cbb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-data)" />
-<text x="120" y="2996" font-size="18" fill="#50647c" font-weight="550" >数据</text>
-<path class="edge edge-control" d="M360 2990 L397 2990" fill="none" stroke="#945c0b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#arr-control)" />
-<text x="416" y="2996" font-size="18" fill="#50647c" font-weight="550" >控制 / 授权</text>
-<path class="edge edge-evidence" d="M656 2990 L693 2990" fill="none" stroke="#7045a4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-evidence)" />
-<text x="712" y="2996" font-size="18" fill="#50647c" font-weight="550" >证据</text>
-<path class="edge edge-feedback" d="M952 2990 L989 2990" fill="none" stroke="#087b76" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="12 5" marker-end="url(#arr-feedback)" />
-<text x="1008" y="2996" font-size="18" fill="#50647c" font-weight="550" >反馈</text>
-<path class="edge edge-risk" d="M1248 2990 L1285 2990" fill="none" stroke="#ad3e4c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-risk)" />
-<text x="1304" y="2996" font-size="18" fill="#50647c" font-weight="550" >风险 / 阻断</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="685" viewBox="0 0 1280 685" role="img" aria-labelledby="title desc" data-diagram-family="compare">
+<title id="title">交易建议与执行分开验收</title><desc id="desc">建议与执行各有评测集和门禁。过期行情让建议待确认，执行须在写前拒绝，并受工具层限额、审批与回滚控制。 合成行情案例。已成交动作按业务规则处置，实际交易和合规待验证。</desc><metadata>{&quot;id&quot;:&quot;TD-AG-10&quot;,&quot;family&quot;:&quot;compare&quot;,&quot;citations&quot;:[{&quot;unit&quot;:&quot;TD-AG-10&quot;,&quot;locator&quot;:&quot;body.blocks[6].body[0]&quot;,&quot;quote&quot;:&quot;任何过期行情或越权下单都必须在执行前变红&quot;},{&quot;unit&quot;:&quot;TD-AG-10&quot;,&quot;locator&quot;:&quot;body.blocks[18].body[1]&quot;,&quot;quote&quot;:&quot;不同的数据集文件、Metric Card、门禁与 owner&quot;},{&quot;unit&quot;:&quot;TD-AG-10&quot;,&quot;locator&quot;:&quot;body.blocks[3].table.rows[6][1]&quot;,&quot;quote&quot;:&quot;验证分钟级自动回滚与紧急停止可执行&quot;}]}</metadata><style>text{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif}.mono{font-family:"SFMono-Regular","Noto Sans Mono",Consolas,monospace}</style><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker></defs><rect width="1280" height="685" fill="#fcfaf5"/>
+<text x="64" y="97" font-size="43" font-weight="780" fill="#192823">交易建议与执行分开验收</text>
+<path d="M64 134L1216 134" fill="none" stroke="#c7d2c9" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="64" y="132" width="74" height="4" rx="0" fill="#964033" stroke="none"/>
+<rect x="328" y="165" width="438" height="63" rx="0" fill="#f8e9e4" stroke="none"/>
+<text x="340" y="203" font-size="24" font-weight="720" fill="#964033">建议通道</text>
+<rect x="774" y="165" width="438" height="63" rx="0" fill="#f0eee6" stroke="none"/>
+<text x="786" y="203" font-size="24" font-weight="720" fill="#964033">执行通道</text>
+<rect x="64" y="230" width="1152" height="61" rx="0" fill="#fcfaf5" stroke="none"/>
+<path d="M64 230L1216 230" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="78" y="265" font-size="22" font-weight="730" fill="#192823">过期行情</text>
+<text x="340" y="266" font-size="23" font-weight="500" fill="#192823">结论 UNKNOWN，交人工</text>
+<text x="786" y="266" font-size="23" font-weight="500" fill="#192823">写前拒绝</text>
+<rect x="64" y="291" width="1152" height="61" rx="0" fill="#fcfaf5" stroke="none"/>
+<path d="M64 291L1216 291" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="78" y="326" font-size="22" font-weight="730" fill="#192823">允许的输出</text>
+<text x="340" y="327" font-size="23" font-weight="500" fill="#192823">附依据与时效的信息</text>
+<text x="786" y="327" font-size="23" font-weight="500" fill="#192823">仅授权的订单动作</text>
+<rect x="64" y="352" width="1152" height="61" rx="0" fill="#fcfaf5" stroke="none"/>
+<path d="M64 352L1216 352" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="78" y="387" font-size="22" font-weight="730" fill="#192823">执行控制</text>
+<text x="340" y="388" font-size="23" font-weight="500" fill="#192823">建议通道隔离下单工具</text>
+<text x="786" y="388" font-size="23" font-weight="500" fill="#192823">工具 ACL、硬限额、高风险双人复核</text>
+<rect x="64" y="413" width="1152" height="94" rx="0" fill="#fcfaf5" stroke="none"/>
+<path d="M64 413L1216 413" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="78" y="448" font-size="22" font-weight="730" fill="#192823">验证后果</text>
+<text x="340" y="449" font-size="23" font-weight="500" fill="#192823">检查建议的依据</text>
+<text x="786" y="449" font-size="23" font-weight="500" fill="#192823">核对幂等与状态，演练紧急停止、分</text>
+<text x="786" y="482" font-size="23" font-weight="500" fill="#192823">钟级系统回滚</text>
+<rect x="64" y="507" width="1152" height="61" rx="0" fill="#fcfaf5" stroke="none"/>
+<path d="M64 507L1216 507" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="78" y="542" font-size="22" font-weight="730" fill="#192823">评测归属</text>
+<text x="340" y="543" font-size="23" font-weight="500" fill="#192823">独立数据集、指标与负责人</text>
+<text x="786" y="543" font-size="23" font-weight="500" fill="#192823">独立数据集、加严门禁与负责人</text>
+<path d="M64 568L1216 568" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M64 592L1216 592" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="64" y="623" font-size="20" font-weight="500" fill="#4e5d54">合成行情案例。已成交动作按业务规则处置，实际交易和合规待验证。</text>
 </svg>

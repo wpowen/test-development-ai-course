@@ -6,6 +6,8 @@ import { glossary, type GlossaryEntry } from "../content/glossary";
 import { references, referencesByPage, resolveReferences, type ReferenceEntry } from "../content/references";
 import { GlossaryView } from "./reference-views";
 import { ModuleOverviewView } from "./module-view";
+import { CourseVisual } from "./course-visual";
+import { getReaderDiagram } from "./reader-diagram";
 import { PathOverview } from "./path-overview";
 import { GlossaryDrawer, GlossaryText } from "./glossary-interaction";
 import { TechnicalWorkbench } from "./technical-workbench";
@@ -211,6 +213,9 @@ export default function Home() {
     return resolveReferences(ordered);
   }, [current]);
 
+  const architecture = current.architecture;
+  const diagram = getReaderDiagram(architecture?.visual?.src);
+
   return (
     <div className={`app-shell${navCollapsed ? " nav-collapsed" : ""}${railCollapsed ? " rail-collapsed" : ""}`}>
       <header className="topbar">
@@ -350,18 +355,18 @@ export default function Home() {
 
           <section className="why-card"><b>为什么测试开发需要这一页</b><p><GlossaryText text={current.why} onOpen={openGlossaryEntry} /></p></section>
 
-          {current.architecture && <section className="architecture-card">
-            <p className="eyebrow">架构 / 流程</p>
-            <h2><GlossaryText text={current.architecture.title} onOpen={openGlossaryEntry} /></h2>
-            {current.architecture.visual && <figure className="course-visual">
-              <a href={current.architecture.visual.src} target="_blank" rel="noreferrer" aria-label={`打开高清原图：${current.architecture.visual.alt}`}>
-                {/* eslint-disable-next-line @next/next/no-img-element -- local SVG architecture diagrams are already static assets; preserve direct SVG loading and browser-native zoom */}
-                <img src={current.architecture.visual.src} alt={current.architecture.visual.alt} loading="lazy" decoding="async" />
-              </a>
-              <figcaption><GlossaryText text={current.architecture.caption} onOpen={openGlossaryEntry} /> 手机端可在图内左右滑动，点击图片可打开高清原图。</figcaption>
-            </figure>}
-            <div className="architecture-flow">{current.architecture.nodes.map((node, index) => <div className="architecture-step" key={node}><b>{String(index + 1).padStart(2, "0")}</b><span><GlossaryText text={node} onOpen={openGlossaryEntry} /></span></div>)}</div>
-            {!current.architecture.visual && <p><GlossaryText text={current.architecture.caption} onOpen={openGlossaryEntry} /></p>}
+          {architecture && <section className="architecture-card">
+            <p className="eyebrow">{diagram ? "本课图解" : "架构 / 流程"}</p>
+            <h2><GlossaryText text={diagram?.question ?? architecture.title} onOpen={openGlossaryEntry} /></h2>
+            {architecture.visual && <CourseVisual
+              key={current.id}
+              visualSrc={architecture.visual.src}
+              visualAlt={architecture.visual.alt}
+              diagram={diagram}
+              fallbackCaption={<GlossaryText text={architecture.caption} onOpen={openGlossaryEntry} />}
+            />}
+            {!diagram && <div className="architecture-flow">{architecture.nodes.map((node, index) => <div className="architecture-step" key={node}><b>{String(index + 1).padStart(2, "0")}</b><span><GlossaryText text={node} onOpen={openGlossaryEntry} /></span></div>)}</div>}
+            {!architecture.visual && <p><GlossaryText text={architecture.caption} onOpen={openGlossaryEntry} /></p>}
           </section>}
 
               {current.prerequisites.length > 0 && <section className="prerequisites"><b>前置页面</b>{current.prerequisites.map((id) => {

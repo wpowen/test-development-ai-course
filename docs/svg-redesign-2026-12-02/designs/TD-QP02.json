@@ -1,0 +1,62 @@
+{
+  "id": "TD-QP02",
+  "title": "MR 9 的旧绿灯",
+  "question": "Pipeline 501 已通过，为什么 MR 9 仍要等？",
+  "inference": "晚到的绿色报告仍属于 A。B 的门禁只采信属于当前 HEAD、套件齐全且摘要匹配的证据。",
+  "family": "timeline",
+  "layout": {
+    "stops": [
+      [
+        "HEAD 为 A",
+        "Pipeline 501 通过",
+        "JUnit 与制品摘要归 A",
+        "neutral"
+      ],
+      [
+        "推送 B",
+        "HEAD 切到 B",
+        "等待 B 的证据",
+        "neutral"
+      ],
+      [
+        "A 的回调晚到",
+        "回读 HEAD 为 B",
+        "拒绝将 A 的绿灯写给 B",
+        "risk"
+      ],
+      [
+        "为 B 重跑",
+        "检查 B 的 JUnit",
+        "缺 contract suite 即阻断",
+        "risk"
+      ],
+      [
+        "写状态前",
+        "再次回读 HEAD",
+        "只为通过检查的当前 SHA 写成功",
+        "neutral"
+      ]
+    ],
+    "axis": "事件次序示意"
+  },
+  "why": "事件位置显示 A 先通过、B 先成为 HEAD、A 再回调的交错，并把 B 的套件齐全要求放进复验阶段。旧图用三条跨层的 SHA 比对线表示版本绑定，具体竞态在底部检查卡里，读者需自行补出 A 与 B 的先后。",
+  "note": "课程竞态示意。合并还需满足审批与保护规则。真实 GitLab 集成为 NOT_RUN。",
+  "color": "blue",
+  "citations": [
+    {
+      "unit": "TD-QP02",
+      "locator": "body.blocks[17].body[0]",
+      "quote": "MR 9 先产生 commit A 和绿色 Pipeline 501，随后推送 commit B"
+    },
+    {
+      "unit": "TD-QP02",
+      "locator": "body.blocks[26].body[0]",
+      "quote": "若 B 缺少 contract suite，也不能用 unit suite 的绿色替代完整性。"
+    },
+    {
+      "unit": "TD-QP02",
+      "locator": "body.blocks[9].body[1]",
+      "quote": "发布阶段再次回读 MR HEAD，再写 status。"
+    }
+  ]
+}

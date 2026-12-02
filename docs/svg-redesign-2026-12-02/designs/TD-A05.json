@@ -1,0 +1,54 @@
+{
+  "id": "TD-A05",
+  "title": "慢请求先定位阶段",
+  "question": "首字慢、出字慢或整体变慢时，该先核对哪段证据？",
+  "inference": "把指标对齐到同一请求。阶段信号用于提出候选，单变量实验用于确认或推翻；缺关键 Trace 或内部遥测时保留 UNKNOWN。",
+  "family": "decision",
+  "layout": {
+    "root": [
+      "这次慢在哪里？",
+      "同一 request_id 的 Trace 与资源信号"
+    ],
+    "branches": [
+      [
+        "TTFT 高，排队占比升高",
+        "查到达记录和队列等待",
+        "neutral"
+      ],
+      [
+        "长输入的 TTFT 高",
+        "比较 prefill span 与缓存命中",
+        "neutral"
+      ],
+      [
+        "TPOT 高，decode 变长",
+        "核对生成占用、批内竞争",
+        "neutral"
+      ],
+      [
+        "长会话抖动伴缓存逐出",
+        "查 KV 抢占与重算",
+        "neutral"
+      ],
+      [
+        "模型耗时正常，工具变慢",
+        "查下游超时与重试",
+        "neutral"
+      ]
+    ]
+  },
+  "why": "分支把每种可见症状连到一项可验证的下一检查，多个信号可同时成立。旧 SVG 已列 Queue、Decode 和 KV 候选，但同号跨线的布线要求读者先追连接，才看到各阶段的判别依据。",
+  "note": "缺阶段 Trace 或内部遥测时记 UNKNOWN。同现只支持假设，固定其余变量做干预。",
+  "citations": [
+    {
+      "unit": "TD-A05",
+      "locator": "body.blocks[11].body[1]",
+      "quote": "先按阶段症状分流，再把慢请求与 queue_time、prefill、decode、GPU memory、KV usage、batch 和工具 span 对齐；最后每次只改变一个变量。"
+    },
+    {
+      "unit": "TD-A05",
+      "locator": "body.blocks[15].body[0]",
+      "quote": "缺阶段 Trace 或 profiler 时应写 UNKNOWN。"
+    }
+  ]
+}

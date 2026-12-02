@@ -1,0 +1,71 @@
+{
+  "id": "TD-B03",
+  "title": "指标先对齐分母与判据",
+  "question": "五个分数来自同一批任务，报告里为什么要分开写？",
+  "inference": "同一台账可算整体答对、业务完成与重复稳定性。先读分母和排除项，再按题区分至少一次成功与次次成功，Judge 的评分误差单独报告。",
+  "family": "matrix",
+  "color": "indigo",
+  "layout": {
+    "columns": [
+      "聚合依据",
+      "分母",
+      "回答什么"
+    ],
+    "rows": [
+      [
+        "Accuracy",
+        "判对样本",
+        "全部样本",
+        "有多少答对"
+      ],
+      [
+        "Resolved rate",
+        "按业务判定完成",
+        "合同定义的可解任务",
+        "有多少办成"
+      ],
+      [
+        "pass@k",
+        "k 次中任一次成功",
+        "任务数",
+        "重试能否找到解"
+      ],
+      [
+        "pass^k",
+        "k 次都成功",
+        "任务数",
+        "多轮是否可靠"
+      ],
+      [
+        "Judge score",
+        "经校准的评分",
+        "样本数",
+        "相对变化"
+      ]
+    ]
+  },
+  "why": "按指标并排聚合依据、分母和问题，可以解释同一台账为什么会产生不同读数。旧图把多个口径写入 Metric Calculator 卡，读者要到正文逐个找分母。",
+  "note": "声明 k、超时和环境排除规则。重复运行按题聚类，安全 blocker 单独判定。",
+  "citations": [
+    {
+      "unit": "TD-B03",
+      "locator": "body.blocks[2].body[0]",
+      "quote": "pass@k 的分母是任务数、分子是「k 次尝试中至少成功一次」；pass^k 的分子是「k 次全部成功」。"
+    },
+    {
+      "unit": "TD-B03",
+      "locator": "body.blocks[19].bullets[1]",
+      "quote": "聚类单位是题目，不是采样次数"
+    },
+    {
+      "unit": "TD-B03",
+      "locator": "body.blocks[2].body[0]",
+      "quote": "Resolved rate 的分母通常是可解任务数，排除了环境失败。"
+    },
+    {
+      "unit": "TD-B03",
+      "locator": "body.blocks[2].body[2]",
+      "quote": "不能与确定性断言混成一个平均"
+    }
+  ]
+}

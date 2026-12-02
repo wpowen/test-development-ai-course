@@ -1,0 +1,60 @@
+{
+  "id": "TD-P06",
+  "title": "从测试包到原始失败",
+  "question": "AI 把 TestPackage 转成测试代码后，哪些执行细节可替换，哪些必须能原样回查？",
+  "inference": "适配器可以翻译请求和收集证据，批准的 expected 由独立 Oracle 固定。断言错误、每次重试和跳过理由应在报告可见，同一 test_id 能追到代码和需求。",
+  "family": "matrix",
+  "layout": {
+    "columns": [
+      "执行职责",
+      "需保留的约束或读回"
+    ],
+    "rows": [
+      [
+        "API / UI 适配",
+        "翻译动作和定位器",
+        "沿用批准的 expected"
+      ],
+      [
+        "账本 / 事件探针",
+        "查询测试副作用",
+        "独立只读取证"
+      ],
+      [
+        "Runner",
+        "按 Oracle 比对",
+        "传播金额断言失败"
+      ],
+      [
+        "运行报告",
+        "记录选择、退出码、重试",
+        "保留首败与跳过原因"
+      ],
+      [
+        "追溯索引",
+        "test_id 对应代码",
+        "关联需求、风险与 oracle_id"
+      ]
+    ]
+  },
+  "why": "每行把一个执行面与其不可丢失的语义并排，读者可以定位在哪一层恢复被吞掉的金额断言。旧图将多个适配器和故障输入汇到 Runner，代码与业务判据的对应需要另外查。",
+  "note": "订单操作使用受控测试环境。",
+  "color": "indigo",
+  "citations": [
+    {
+      "unit": "TD-P06",
+      "locator": "body.blocks[13].body[0]",
+      "quote": "它不能改变 expected、吞断言异常或无限重试。"
+    },
+    {
+      "unit": "TD-P06",
+      "locator": "body.blocks[8].body[0]",
+      "quote": "test_id -> file/function -> requirement_ids -> risk_ids -> oracle_ids"
+    },
+    {
+      "unit": "TD-P06",
+      "locator": "body.blocks[5].body[0]",
+      "quote": "数据库/事件适配器只读验证副作用"
+    }
+  ]
+}

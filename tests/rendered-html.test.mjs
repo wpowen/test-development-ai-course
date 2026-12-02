@@ -4,6 +4,7 @@ import test from "node:test";
 
 import { catalogPages, pages, releaseScope } from "../content/course.ts";
 import { glossary } from "../content/glossary.ts";
+import { semanticDiagrams } from "../content/diagram-presentation.ts";
 
 async function render() {
   const workerUrl = new URL("../dist/server/index.js", import.meta.url);
@@ -45,7 +46,21 @@ test("server-renders the test-development AI tutorial shell", async () => {
   assert.doesNotMatch(html, /cdn\.tailwindcss/);
   assert.match(html, /测试开发如何与 AI 协作，以及哪些发布责任必须由人承担/);
   assert.doesNotMatch(html, /测试开发职业责任与 AI 授权边界/);
-  assert.match(html, /流程说明/);
+  const path = pages[0].architecture.visual.src;
+  const diagram = semanticDiagrams[path];
+  const src = path + "?v=" + diagram.sha256.slice(0, 12);
+  const architecture = html.match(/<section class="architecture-card">([\s\S]*?)<\/section>/)?.[1] ?? "";
+  assert.match(architecture, /本课图解/);
+  assert.equal(architecture.match(/<h2>(.*?)<\/h2>/s)?.[1].replace(/<[^>]*>/g, ""), diagram.question);
+  assert.match(architecture, /<figure class="course-visual" data-semantic-diagram="true"/);
+  assert.ok(architecture.includes('href="' + src + '"'));
+  assert.ok(architecture.includes('src="' + src + '" alt="' + diagram.title + "。" + diagram.inference + '"'));
+  assert.match(architecture, /loading="lazy" decoding="async"/);
+  assert.ok(architecture.includes([diagram.inference, diagram.note].filter(Boolean).join(" ")));
+  assert.match(architecture, /aria-pressed="false">放大图<\/button>/);
+  assert.match(architecture, /<details class="diagram-reading"><summary>读图文字版<\/summary>/);
+  assert.ok(architecture.includes("<li>" + diagram.rows[0].join("，") + "</li>"));
+  assert.doesNotMatch(architecture, /class="architecture-flow"/);
   assert.match(html, />复制使用<\/button>/);
   assert.match(html, />在页面运行<\/button>/);
   assert.match(html, />打开完整 Prompt<\/button>/);

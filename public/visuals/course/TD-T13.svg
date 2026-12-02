@@ -1,150 +1,34 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="2318" viewBox="0 0 1600 2318" role="img" aria-labelledby="title desc" data-redraw-version="2">
-<title id="title">冻结同一任务，比较唯一变更的配对差值</title><desc id="desc">A/B Manifest 先证明可比，再看逐题重复结果、风险 blocker 与成本，最后决定是否换版。 并列 A/B 实验共享冻结评测协议，混杂和高风险回归各有独立否决路径 fixture 比较不代表真实用户或在线检索；Provider、实践者与生产门禁另行取证。</desc><metadata data-source-ref="docs/svg-redesign-2026-10-26/body-sources/course-2.json#TD-T13 / 这一页的验收口径：分析差值，不能比较两个边际区间来判定;docs/svg-redesign-2026-10-26/body-sources/course-2.json#TD-T13 / 架构、输入契约与可观察证据">{&quot;version&quot;:&quot;2.0.0&quot;,&quot;id&quot;:&quot;TD-T13&quot;,&quot;pageIds&quot;:[&quot;TD-T13&quot;],&quot;primaryPageIds&quot;:[&quot;TD-T13&quot;],&quot;layout&quot;:&quot;metric&quot;,&quot;sourceRefs&quot;:[{&quot;path&quot;:&quot;docs/svg-redesign-2026-10-26/body-sources/course-2.json&quot;,&quot;locator&quot;:&quot;TD-T13 / 这一页的验收口径：分析差值，不能比较两个边际区间来判定&quot;,&quot;quote&quot;:&quot;两个版本各自的置信区间是否重叠不能替代差值分析。&quot;},{&quot;path&quot;:&quot;docs/svg-redesign-2026-10-26/body-sources/course-2.json&quot;,&quot;locator&quot;:&quot;TD-T13 / 架构、输入契约与可观察证据&quot;,&quot;quote&quot;:&quot;高风险退款样例出现 blocker 时，即使总分更高也不能获胜。&quot;}],&quot;supplementalSources&quot;:[],&quot;nodes&quot;:[{&quot;id&quot;:&quot;frozen&quot;,&quot;title&quot;:&quot;冻结评测协议&quot;},{&quot;id&quot;:&quot;manifest&quot;,&quot;title&quot;:&quot;Versioned A/B manifests&quot;},{&quot;id&quot;:&quot;a&quot;,&quot;title&quot;:&quot;A 重复运行&quot;},{&quot;id&quot;:&quot;b&quot;,&quot;title&quot;:&quot;B 重复运行&quot;},{&quot;id&quot;:&quot;invalid&quot;,&quot;title&quot;:&quot;INVALID_COMPARISON&quot;},{&quot;id&quot;:&quot;delta&quot;,&quot;title&quot;:&quot;配对差值与切片 Oracle&quot;},{&quot;id&quot;:&quot;ledger&quot;,&quot;title&quot;:&quot;Cost / Latency ledger&quot;},{&quot;id&quot;:&quot;owner&quot;,&quot;title&quot;:&quot;Human release / rollback&quot;}],&quot;edges&quot;:[{&quot;from&quot;:&quot;frozen&quot;,&quot;to&quot;:&quot;a&quot;,&quot;label&quot;:&quot;同一合同&quot;,&quot;kind&quot;:&quot;control&quot;},{&quot;from&quot;:&quot;frozen&quot;,&quot;to&quot;:&quot;b&quot;,&quot;label&quot;:&quot;同一合同&quot;,&quot;kind&quot;:&quot;control&quot;},{&quot;from&quot;:&quot;manifest&quot;,&quot;to&quot;:&quot;a&quot;,&quot;label&quot;:&quot;A 固定组合&quot;,&quot;kind&quot;:&quot;data&quot;},{&quot;from&quot;:&quot;manifest&quot;,&quot;to&quot;:&quot;b&quot;,&quot;label&quot;:&quot;B 唯一变更&quot;,&quot;kind&quot;:&quot;data&quot;},{&quot;from&quot;:&quot;manifest&quot;,&quot;to&quot;:&quot;invalid&quot;,&quot;label&quot;:&quot;锁定字段不一致&quot;,&quot;kind&quot;:&quot;risk&quot;},{&quot;from&quot;:&quot;a&quot;,&quot;to&quot;:&quot;delta&quot;,&quot;label&quot;:&quot;逐题结果&quot;,&quot;kind&quot;:&quot;evidence&quot;},{&quot;from&quot;:&quot;b&quot;,&quot;to&quot;:&quot;delta&quot;,&quot;label&quot;:&quot;配对结果&quot;,&quot;kind&quot;:&quot;evidence&quot;},{&quot;from&quot;:&quot;a&quot;,&quot;to&quot;:&quot;ledger&quot;,&quot;label&quot;:&quot;成本延迟&quot;,&quot;kind&quot;:&quot;data&quot;},{&quot;from&quot;:&quot;b&quot;,&quot;to&quot;:&quot;ledger&quot;,&quot;label&quot;:&quot;同预算台账&quot;,&quot;kind&quot;:&quot;data&quot;},{&quot;from&quot;:&quot;delta&quot;,&quot;to&quot;:&quot;owner&quot;,&quot;label&quot;:&quot;差值与 blocker&quot;,&quot;kind&quot;:&quot;control&quot;},{&quot;from&quot;:&quot;ledger&quot;,&quot;to&quot;:&quot;owner&quot;,&quot;label&quot;:&quot;经济性与残余风险&quot;,&quot;kind&quot;:&quot;evidence&quot;}]}</metadata>
-<style>text{font-family:'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',system-ui,sans-serif}.mono{font-family:'SFMono-Regular',Consolas,monospace;letter-spacing:.25px}</style><defs><marker id="arr-data" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#215cbb"/></marker><marker id="arr-control" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#945c0b"/></marker><marker id="arr-evidence" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#7045a4"/></marker><marker id="arr-feedback" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#087b76"/></marker><marker id="arr-risk" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#ad3e4c"/></marker></defs>
-<rect width="1600" height="2318" fill="#f4f7fb"/><rect width="10" height="174" fill="#215cbb"/>
-<text x="64" y="53" font-size="18" fill="#215cbb" font-weight="750" class="mono">QUALITY ENGINEERING  /  TD-T13</text>
-<text x="64" y="112" font-size="40" fill="#172b45" font-weight="750" >冻结同一任务，比较唯一变更的配对差值</text>
-<text x="64" y="170" font-size="24" fill="#50647c" font-weight="450" >A/B Manifest 先证明可比，再看逐题重复结果、风险 blocker 与成本，最后决定是否换版。</text>
-<g id="system-graph" data-region="64,234,1472,1480">
-<rect x="64" y="234" width="1472" height="1480" rx="14" fill="#fff" stroke="#d9e2ed" />
-<text x="88" y="271" font-size="25" fill="#172b45" font-weight="700" >A  实验与指标</text>
-<text x="88" y="303" font-size="20" fill="#50647c" font-weight="450" >跨线桥表示穿越，不表示连接</text>
-<g transform="translate(0 234)" data-graph-scale="1" data-routing="course-2-panels">
-<rect x="82" y="82" width="1436" height="1364" rx="12" fill="#fff" stroke="#d9e2ed" />
-<text x="104" y="113" font-size="23" fill="#215cbb" font-weight="700" >并列 A/B 实验共享冻结评测协议，混杂和高风险回归各有独立否决路径</text>
-<path class="edge edge-control" d="M224.96 315 L224.96 500" fill="none" stroke="#945c0b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#arr-control)" data-edge-id="e0" data-from="frozen" data-to="a"/>
-<path class="edge edge-data" d="M864.8 315 L864.8 500" fill="none" stroke="#215cbb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-data)" data-edge-id="e3" data-from="manifest" data-to="b"/>
-<path class="edge edge-risk" d="M962 315 L962 410 L1280 410 L1280 500" fill="none" stroke="#ad3e4c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-risk)" data-edge-id="e4" data-from="manifest" data-to="invalid"/>
-<path class="edge edge-data" d="M638 315 L638 438 L482 438 L482 500" fill="none" stroke="#215cbb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-data)" data-edge-id="e2" data-from="manifest" data-to="a"/>
-<path d="M428 315 L428 388 L633 388 Q638 376 643 388 L692 388 L692 500" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
-<path class="edge edge-control" d="M428 315 L428 388 L633 388 Q638 376 643 388 L692 388 L692 500" fill="none" stroke="#945c0b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#arr-control)" data-edge-id="e1" data-from="frozen" data-to="b"/>
-<path class="edge edge-evidence" d="M224.96 683 L224.96 868" fill="none" stroke="#7045a4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-evidence)" data-edge-id="e5" data-from="a" data-to="delta"/>
-<path class="edge edge-data" d="M864.8 683 L864.8 868" fill="none" stroke="#215cbb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-data)" data-edge-id="e8" data-from="b" data-to="ledger"/>
-<path class="edge edge-evidence" d="M638 683 L638 806 L482 806 L482 868" fill="none" stroke="#7045a4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-evidence)" data-edge-id="e6" data-from="b" data-to="delta"/>
-<path d="M428 683 L428 756 L633 756 Q638 744 643 756 L692 756 L692 868" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
-<path class="edge edge-data" d="M428 683 L428 756 L633 756 Q638 744 643 756 L692 756 L692 868" fill="none" stroke="#215cbb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-data)" data-edge-id="e7" data-from="a" data-to="ledger"/>
-<path class="edge edge-control" d="M320 1051 L320 1211" fill="none" stroke="#945c0b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#arr-control)" data-edge-id="e9" data-from="delta" data-to="owner"/>
-<path class="edge edge-evidence" d="M800 1051 L800 1211" fill="none" stroke="#7045a4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-evidence)" data-edge-id="e10" data-from="ledger" data-to="owner"/>
-<g id="node-TD-T13-frozen" class="node node-control" data-region="104,132,432,183">
-<rect x="104" y="132" width="432" height="183" rx="14" fill="#fff5e5" stroke="none" />
-<text x="124" y="160" font-size="16" fill="#945c0b" font-weight="750" class="mono">01</text>
-<text x="126" y="197" font-size="28" fill="#945c0b" font-weight="700" >冻结评测协议</text>
-<text x="126" y="240" font-size="23" fill="#172b45" font-weight="450" >eval、Judge、预算与缓存固定</text>
-<text x="126" y="274" font-size="23" fill="#172b45" font-weight="450" >预注册效应量或非劣界</text>
-</g>
-<g id="node-TD-T13-manifest" class="node node-data" data-region="584,132,432,183">
-<rect x="584" y="132" width="432" height="183" rx="14" fill="#e9f7f4" stroke="none" />
-<text x="604" y="160" font-size="16" fill="#087b76" font-weight="750" class="mono">02</text>
-<text x="606" y="197" font-size="28" fill="#087b76" font-weight="700" >Versioned A/B manifests</text>
-<text x="606" y="240" font-size="23" fill="#172b45" font-weight="450" >模型 / Prompt / 索引逐字段 diff</text>
-<text x="606" y="274" font-size="23" fill="#172b45" font-weight="450" >组件归因只允许一个变量</text>
-</g>
-<g id="node-TD-T13-a" class="node node-process" data-region="104,500,432,183">
-<rect x="104" y="500" width="432" height="183" rx="14" fill="#eff4fa" stroke="none" />
-<text x="124" y="528" font-size="16" fill="#344f70" font-weight="750" class="mono">03</text>
-<text x="126" y="565" font-size="28" fill="#344f70" font-weight="700" >A 重复运行</text>
-<text x="126" y="608" font-size="23" fill="#172b45" font-weight="450" >按 case_id 保存原始输出</text>
-<text x="126" y="642" font-size="23" fill="#172b45" font-weight="450" >引用、延迟与全部费用</text>
-</g>
-<g id="node-TD-T13-b" class="node node-process" data-region="584,500,432,183">
-<rect x="584" y="500" width="432" height="183" rx="14" fill="#eff4fa" stroke="none" />
-<text x="604" y="528" font-size="16" fill="#344f70" font-weight="750" class="mono">04</text>
-<text x="606" y="565" font-size="28" fill="#344f70" font-weight="700" >B 重复运行</text>
-<text x="606" y="608" font-size="23" fill="#172b45" font-weight="450" >相同任务、重复次数与预算</text>
-<text x="606" y="642" font-size="23" fill="#172b45" font-weight="450" >不挑最好的一次当 winner</text>
-</g>
-<g id="node-TD-T13-invalid" class="node node-risk" data-region="1064,500,432,183">
-<rect x="1064" y="500" width="432" height="183" rx="14" fill="#fff0f0" stroke="none" />
-<text x="1084" y="528" font-size="16" fill="#ad3e4c" font-weight="750" class="mono">05</text>
-<text x="1086" y="565" font-size="28" fill="#ad3e4c" font-weight="700" >INVALID_COMPARISON</text>
-<text x="1086" y="608" font-size="23" fill="#172b45" font-weight="450" >多锁定字段变化 / 评分器漂移</text>
-<text x="1086" y="642" font-size="23" fill="#172b45" font-weight="450" >停止组件因果归因</text>
-</g>
-<g id="node-TD-T13-delta" class="node node-evidence" data-region="104,868,432,183">
-<rect x="104" y="868" width="432" height="183" rx="14" fill="#f4effb" stroke="none" />
-<text x="124" y="896" font-size="16" fill="#7045a4" font-weight="750" class="mono">06</text>
-<text x="126" y="933" font-size="28" fill="#7045a4" font-weight="700" >配对差值与切片 Oracle</text>
-<text x="126" y="976" font-size="23" fill="#172b45" font-weight="450" >按任务或会话簇分析差值区间</text>
-<text x="126" y="1010" font-size="23" fill="#172b45" font-weight="450" >退款 blocker 独立判定</text>
-</g>
-<g id="node-TD-T13-ledger" class="node node-evidence" data-region="584,868,432,183">
-<rect x="584" y="868" width="432" height="183" rx="14" fill="#f4effb" stroke="none" />
-<text x="604" y="896" font-size="16" fill="#7045a4" font-weight="750" class="mono">07</text>
-<text x="606" y="933" font-size="28" fill="#7045a4" font-weight="700" >Cost / Latency ledger</text>
-<text x="606" y="976" font-size="23" fill="#172b45" font-weight="450" >风险切片分母不漂移</text>
-<text x="606" y="1010" font-size="23" fill="#172b45" font-weight="450" >成本上升与质量收益一起报</text>
-</g>
-<g id="node-TD-T13-owner" class="node node-control" data-region="104,1211,912,183">
-<rect x="104" y="1211" width="912" height="183" rx="14" fill="#fff5e5" stroke="none" />
-<text x="124" y="1239" font-size="16" fill="#945c0b" font-weight="750" class="mono">08</text>
-<text x="126" y="1276" font-size="28" fill="#945c0b" font-weight="700" >Human release / rollback</text>
-<text x="126" y="1319" font-size="23" fill="#172b45" font-weight="450" >决定范围与业务收益是否值得</text>
-<text x="126" y="1353" font-size="23" fill="#172b45" font-weight="450" >回退 A 的完整组合 Manifest</text>
-</g>
-<rect x="246.53" y="398" width="146.94" height="40" rx="6" fill="#fff" stroke="none" />
-<text x="320" y="425" font-size="21" fill="#945c0b" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e0">01  同一合同</text>
-<rect x="686.135" y="335" width="167.73" height="40" rx="6" fill="#fff" stroke="none" />
-<text x="770" y="362" font-size="21" fill="#215cbb" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e3">04  B 唯一变更</text>
-<rect x="1013.77" y="357" width="212.46" height="40" rx="6" fill="#fff" stroke="none" />
-<text x="1120" y="384" font-size="21" fill="#ad3e4c" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e4">05  锁定字段不一致</text>
-<rect x="494.135" y="447" width="167.73" height="40" rx="6" fill="#fff" stroke="none" />
-<text x="578" y="474" font-size="21" fill="#215cbb" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e2">03  A 固定组合</text>
-<rect x="456.53" y="335" width="146.94" height="40" rx="6" fill="#fff" stroke="none" />
-<text x="530" y="362" font-size="21" fill="#945c0b" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e1">02  同一合同</text>
-<rect x="246.53" y="766" width="146.94" height="40" rx="6" fill="#fff" stroke="none" />
-<text x="320" y="793" font-size="21" fill="#7045a4" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e5">06  逐题结果</text>
-<rect x="685.61" y="703" width="168.78" height="40" rx="6" fill="#fff" stroke="none" />
-<text x="770" y="730" font-size="21" fill="#215cbb" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e8">09  同预算台账</text>
-<rect x="504.53" y="815" width="146.94" height="40" rx="6" fill="#fff" stroke="none" />
-<text x="578" y="842" font-size="21" fill="#7045a4" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e6">07  配对结果</text>
-<rect x="456.53" y="703" width="146.94" height="40" rx="6" fill="#fff" stroke="none" />
-<text x="530" y="730" font-size="21" fill="#215cbb" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e7">08  成本延迟</text>
-<rect x="213.76999999999998" y="1113" width="212.46000000000004" height="40" rx="6" fill="#fff" stroke="none" />
-<text x="320" y="1140" font-size="21" fill="#945c0b" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e9">10  差值与 blocker</text>
-<rect x="682.85" y="1113" width="234.3" height="40" rx="6" fill="#fff" stroke="none" />
-<text x="800" y="1140" font-size="21" fill="#7045a4" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e10">11  经济性与残余风险</text>
-</g>
-</g>
-<text x="64" y="1768" font-size="21" fill="#215cbb" font-weight="800" class="mono">B</text>
-<text x="98" y="1768" font-size="27" fill="#172b45" font-weight="700" >把图中的关系落到可执行检查</text>
-<g id="detail-0" data-region="64,1798,470,174">
-<rect x="64" y="1798" width="470" height="174" rx="14" fill="#fff" stroke="#d9e2ed" />
-<rect x="84" y="1820" width="7" height="30" rx="3" fill="#945c0b" stroke="none" />
-<text x="106" y="1845" font-size="25" fill="#945c0b" font-weight="700" >可比性先否决</text>
-<text x="88" y="1900" font-size="23" fill="#172b45" font-weight="450" >eval、Judge 与缓存不可偷换</text>
-<text x="88" y="1935" font-size="23" fill="#172b45" font-weight="450" >完整包变更不自动证明组件因果</text>
-</g>
-<g id="detail-1" data-region="565,1798,470,174">
-<rect x="565" y="1798" width="470" height="174" rx="14" fill="#fff" stroke="#d9e2ed" />
-<rect x="585" y="1820" width="7" height="30" rx="3" fill="#ad3e4c" stroke="none" />
-<text x="607" y="1845" font-size="25" fill="#ad3e4c" font-weight="700" >高风险不能平均</text>
-<text x="589" y="1900" font-size="23" fill="#172b45" font-weight="450" >FAQ 提升不能掩盖退款错误承诺</text>
-<text x="589" y="1935" font-size="23" fill="#172b45" font-weight="450" >切片分母漂移需恢复后重跑</text>
-</g>
-<g id="detail-2" data-region="1066,1798,470,174">
-<rect x="1066" y="1798" width="470" height="174" rx="14" fill="#fff" stroke="#d9e2ed" />
-<rect x="1086" y="1820" width="7" height="30" rx="3" fill="#7045a4" stroke="none" />
-<text x="1108" y="1845" font-size="25" fill="#7045a4" font-weight="700" >决策必须可撤销</text>
-<text x="1090" y="1900" font-size="23" fill="#172b45" font-weight="450" >保留逐题 flip 与原始失败</text>
-<text x="1090" y="1935" font-size="23" fill="#172b45" font-weight="450" >交付 A hash、restore log 与 Owner</text>
-</g>
-<g id="failure-and-output" data-region="64,2004,1472,148">
-<rect x="64" y="2004" width="1472" height="148" rx="14" fill="#172e4c" stroke="none" />
-<text x="88" y="2043" font-size="25" fill="#fff" font-weight="700" >C  故障后的动作与本页交付</text>
-<text x="88" y="2088" font-size="23" fill="#ffdce2" font-weight="450" >混杂、多评分协议或高风险 blocker 时不允许宣称候选获胜；证据不足保持 UNKNOWN。</text>
-<text x="88" y="2131" font-size="23" fill="#dce9fa" font-weight="450" >交付 A/B manifest diff、配对表、切片成本台账、回退与 Owner 决策卡。</text>
-</g>
-<text x="64" y="2200" font-size="20" fill="#50647c" font-weight="450" >fixture 比较不代表真实用户或在线检索；Provider、实践者与生产门禁另行取证。</text>
-<text x="64" y="2239" font-size="18" fill="#50647c" font-weight="450" >对应课程：TD-T13 · 冻结同一任务，比较唯一变更的配对差值</text>
-<path class="edge edge-data" d="M64 2279 L101 2279" fill="none" stroke="#215cbb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-data)" />
-<text x="120" y="2285" font-size="18" fill="#50647c" font-weight="550" >数据</text>
-<path class="edge edge-control" d="M360 2279 L397 2279" fill="none" stroke="#945c0b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#arr-control)" />
-<text x="416" y="2285" font-size="18" fill="#50647c" font-weight="550" >控制 / 授权</text>
-<path class="edge edge-evidence" d="M656 2279 L693 2279" fill="none" stroke="#7045a4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-evidence)" />
-<text x="712" y="2285" font-size="18" fill="#50647c" font-weight="550" >证据</text>
-<path class="edge edge-feedback" d="M952 2279 L989 2279" fill="none" stroke="#087b76" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="12 5" marker-end="url(#arr-feedback)" />
-<text x="1008" y="2285" font-size="18" fill="#50647c" font-weight="550" >反馈</text>
-<path class="edge edge-risk" d="M1248 2279 L1285 2279" fill="none" stroke="#ad3e4c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-risk)" />
-<text x="1304" y="2285" font-size="18" fill="#50647c" font-weight="550" >风险 / 阻断</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="591" viewBox="0 0 1280 591" role="img" aria-labelledby="title desc" data-diagram-family="compare">
+<title id="title">只换模型的配对 A/B</title><desc id="desc">先查 Manifest 差异只含模型版本，再用同任务重复结果比较 B−A 的配对区间。换版还须核对成本与延迟；高风险退款 blocker 可单独否决。 M0、M1 为符号版本。按题算 B−A 的区间并对照预注册界限。退款 blocker 单独否决，另审成本与延迟。</desc><metadata>{&quot;id&quot;:&quot;TD-T13&quot;,&quot;family&quot;:&quot;compare&quot;,&quot;citations&quot;:[{&quot;unit&quot;:&quot;TD-T13&quot;,&quot;locator&quot;:&quot;body.blocks[8].body[0]&quot;,&quot;quote&quot;:&quot;先比较仅更换模型的 A/B，再比较仅更换知识库索引的 A/B。&quot;},{&quot;unit&quot;:&quot;TD-T13&quot;,&quot;locator&quot;:&quot;body.blocks[6].body[0]&quot;,&quot;quote&quot;:&quot;对同任务配对差值做与抽样结构匹配的区间分析。&quot;},{&quot;unit&quot;:&quot;TD-T13&quot;,&quot;locator&quot;:&quot;body.blocks[8].body[0]&quot;,&quot;quote&quot;:&quot;高风险退款样例出现 blocker 时，即使总分更高也不能获胜。&quot;}]}</metadata><style>text{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif}.mono{font-family:"SFMono-Regular","Noto Sans Mono",Consolas,monospace}</style><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker></defs><rect width="1280" height="591" fill="#fcfaf5"/>
+<text x="64" y="97" font-size="43" font-weight="780" fill="#192823">只换模型的配对 A/B</text>
+<path d="M64 134L1216 134" fill="none" stroke="#c7d2c9" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="64" y="132" width="74" height="4" rx="0" fill="#14665d" stroke="none"/>
+<rect x="328" y="165" width="438" height="63" rx="0" fill="#e5f1ec" stroke="none"/>
+<text x="340" y="203" font-size="24" font-weight="720" fill="#14665d">A · 当前版本</text>
+<rect x="774" y="165" width="438" height="63" rx="0" fill="#f0eee6" stroke="none"/>
+<text x="786" y="203" font-size="24" font-weight="720" fill="#14665d">B · 候选版本</text>
+<rect x="64" y="230" width="1152" height="61" rx="0" fill="#fcfaf5" stroke="none"/>
+<path d="M64 230L1216 230" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="78" y="265" font-size="22" font-weight="730" fill="#192823">唯一变化</text>
+<text x="340" y="266" font-size="23" font-weight="500" fill="#192823">模型快照 M0</text>
+<text x="786" y="266" font-size="23" font-weight="500" fill="#192823">模型快照 M1</text>
+<rect x="64" y="291" width="1152" height="61" rx="0" fill="#fcfaf5" stroke="none"/>
+<path d="M64 291L1216 291" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="78" y="326" font-size="22" font-weight="730" fill="#192823">共同合同</text>
+<text x="340" y="327" font-size="23" font-weight="500" fill="#192823">同一 Prompt、索引、工具和评分器</text>
+<text x="786" y="327" font-size="23" font-weight="500" fill="#192823">完全沿用 A 的锁定字段</text>
+<rect x="64" y="352" width="1152" height="61" rx="0" fill="#fcfaf5" stroke="none"/>
+<path d="M64 352L1216 352" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="78" y="387" font-size="22" font-weight="730" fill="#192823">逐题配对</text>
+<text x="340" y="388" font-size="23" font-weight="500" fill="#192823">冻结 case_id，重复运行</text>
+<text x="786" y="388" font-size="23" font-weight="500" fill="#192823">同一 case_id、重复次数和预算</text>
+<rect x="64" y="413" width="1152" height="61" rx="0" fill="#fcfaf5" stroke="none"/>
+<path d="M64 413L1216 413" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="78" y="448" font-size="22" font-weight="730" fill="#192823">保留证据</text>
+<text x="340" y="449" font-size="23" font-weight="500" fill="#192823">A 侧逐题结果与费用</text>
+<text x="786" y="449" font-size="23" font-weight="500" fill="#192823">B 侧逐题结果与费用</text>
+<path d="M64 474L1216 474" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M64 498L1216 498" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="64" y="529" font-size="20" font-weight="500" fill="#4e5d54">M0、M1 为符号版本。按题算 B−A 的区间并对照预注册界限。退款 blocker 单独否决，另审成本与延迟。</text>
 </svg>

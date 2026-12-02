@@ -1,0 +1,104 @@
+{
+  "id": "TD-QP03",
+  "title": "run-42 临时环境",
+  "question": "run-42 怎样隔离，靠什么确认回收？",
+  "inference": "创建、运行和清理各用独立身份。回收前上传工件，回收后核查残留和审计。",
+  "family": "boundary",
+  "layout": {
+    "zones": [
+      [
+        "平台",
+        "创建与清理分权",
+        [
+          [
+            "Provisioner",
+            "按模板创建"
+          ],
+          [
+            "Cleaner",
+            "停止或到期按 owner/run 清理"
+          ]
+        ]
+      ],
+      [
+        "run-42 namespace",
+        "本次 MR 专用",
+        [
+          [
+            "Runner",
+            "仅创建本区测试 Job，禁读 Secret"
+          ],
+          [
+            "配额 / 网络策略",
+            "超额拒绝，出入默认拒绝"
+          ],
+          [
+            "Job TTL",
+            "回收已完成 Job"
+          ]
+        ]
+      ],
+      [
+        "受控证据",
+        "按环境 ID 关联",
+        [
+          [
+            "测试工件",
+            "JUnit 与摘要"
+          ],
+          [
+            "回收核验",
+            "回执、残留清单和审计"
+          ]
+        ]
+      ]
+    ],
+    "links": [
+      [
+        0,
+        1,
+        "按归属操作"
+      ],
+      [
+        1,
+        2,
+        "仅放行至受控制品库的上传，回收前完成"
+      ],
+      [
+        0,
+        2,
+        "保存清理结果"
+      ]
+    ]
+  },
+  "why": "框划出平台身份、run-42 资源和受控取证区。上传是按需允许的跨界路径，Job TTL 画在运行区，平台清理器负责按标签回收环境。旧图将 RBAC、配额和 Job 拆成阶段卡并用长折线接回收节点，读者要沿线推断哪些约束属于 namespace。",
+  "note": "真实集群隔离与回收为 NOT_RUN。",
+  "color": "teal",
+  "citations": [
+    {
+      "unit": "TD-QP03",
+      "locator": "body.blocks[17].body[0]",
+      "quote": "cleaner 只能删除带 owner/run 标签的资源"
+    },
+    {
+      "unit": "TD-QP03",
+      "locator": "body.blocks[8].body[1]",
+      "quote": "Job 设置 ttlSecondsAfterFinished，namespace 同时由 MR close/merge stop、cleanup worker 和过期扫描兜底。"
+    },
+    {
+      "unit": "TD-QP03",
+      "locator": "body.blocks[17].body[1]",
+      "quote": "环境只有在 artifact 上传、资源回收和审计闭环后才完成。"
+    },
+    {
+      "unit": "TD-QP03",
+      "locator": "body.blocks[17].body[0]",
+      "quote": "runner 只能创建本 namespace 的测试 Job"
+    },
+    {
+      "unit": "TD-QP03",
+      "locator": "body.blocks[8].body[1]",
+      "quote": "NetworkPolicy 默认拒绝 ingress/egress，再按被测服务、DNS、artifact store 需要添加最小 allow policy"
+    }
+  ]
+}

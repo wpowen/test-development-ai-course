@@ -27,34 +27,31 @@
     {
       "visual_id": "career-role-comparison",
       "kind": "comparison",
-      "purpose": "对照三类工作对象，避免把质量评估、能力实现与发布决定混成一项工作",
+      "purpose": "退款规则或上线风险有争议时，测试、研发和发布负责人各该做什么？",
       "rendered_path": "visuals/career-role-comparison.svg",
       "editable_path": "visuals/career-visual-source.json",
-      "sha256": "7a2eeb0434dc43629d07c20ca84bac2ff9197e67dde80e47fa3dadbda351b69f",
-      "alt_text": "三类角色怎样分担质量责任。按风险和证据区分传统测试、AI测试开发与AI开发；共享工程底座，最终风险接受由具名责任人承担。 对照三类工作对象，避免把质量评估、能力实现与发布决定混成一项工作",
-      "caption": "按风险和证据区分传统测试、AI测试开发与AI开发；共享工程底座，最终风险接受由具名责任人承担。 静态设计与 fixture 不证明个人能力、职级、晋升、就业或薪资；真实学习与组织效果 NOT_RUN，组织映射 INTERNAL-UNKNOWN。",
+      "sha256": "b31728c2552d863147a966e639f80b8d4314177338b323c275934e6e3b0b2331",
+      "alt_text": "发布决定由谁承担。测试开发独立提交风险与可复现证据，业务负责人裁决规则，研发说明实现，发布负责人决定是否接受剩余风险。",
+      "caption": "测试开发独立提交风险与可复现证据，业务负责人裁决规则，研发说明实现，发布负责人决定是否接受剩余风险。 AI 可生成用例和归集证据。实际决定权以组织授权为准。",
       "not_proof": "静态设计与 fixture 不证明个人能力、职级、晋升、就业或薪资；真实学习与组织效果 NOT_RUN，组织映射 INTERNAL-UNKNOWN。",
       "source_refs": [
         "AI测试工程师发展.md:L18-L70"
       ],
       "nodes": [
-        "传统软件测试",
-        "AI 测试开发",
-        "AI 开发",
-        "共同工程底座",
-        "独立质量证据",
-        "发布责任人"
+        "产品／业务",
+        "研发／架构",
+        "测试开发",
+        "发布负责人",
+        "运行负责人"
       ],
       "relationships": [
-        "共同工程底座→传统软件测试：支撑方法与工具",
-        "共同工程底座→AI 测试开发：支撑数据与评测",
-        "共同工程底座→AI 开发：支撑工程实现",
-        "AI 开发→AI 测试开发：提供被测能力与版本",
-        "传统软件测试→独立质量证据：软件控制证据",
-        "AI 测试开发→独立质量证据：AI 风险证据",
-        "独立质量证据→发布责任人：支撑具名决定"
+        "产品／业务 · 职责或决定权：裁决退款规则、例外和适用范围 · 可交接的证据：获批准的规则与裁决记录",
+        "研发／架构 · 职责或决定权：解释接口、状态和失败恢复 · 可交接的证据：带版本的技术方案",
+        "测试开发 · 职责或决定权：核对独立判据，指出阻断项 · 可交接的证据：可复现报告、剩余风险",
+        "发布负责人 · 职责或决定权：具名决定放行或接受例外 · 可交接的证据：放行决定、回滚条件",
+        "运行负责人 · 职责或决定权：准备回滚与生产响应 · 可交接的证据：可执行的恢复方案"
       ],
-      "rendering_layout": "comparison",
+      "rendering_layout": "matrix",
       "body_refs": [
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/career-development-original.md",
@@ -71,40 +68,37 @@
           "locator": "TD-F01 / summary",
           "quote": "从真实研发流程出发，先说清测试开发负责什么，再练习阅读需求和技术文档、选择测试方法、建立独立判断依据、整理发布证据，并完成一次可运行的入场自测。"
         }
-      ]
+      ],
+      "title": "发布决定由谁承担"
     },
     {
       "visual_id": "career-capability-mindmap",
       "kind": "mindmap",
-      "purpose": "由五类能力追问“产出什么、能发现何种失败、谁会消费证据”",
+      "purpose": "面对分类、检索、生成、决策和执行，什么时候某个指标才有意义？",
       "rendered_path": "visuals/career-capability-mindmap.svg",
       "editable_path": "visuals/career-visual-source.json",
-      "sha256": "71457d8dbfea0f5dfbc4746c06e6213f3a238ece32e9bca9c2ebfe848f82c4bf",
-      "alt_text": "五维能力汇入同一证据中心。来源五维是知识范围，不是能力评分；每支都要交付工件、故障证据与独立复评，才能支持具体任务决定。 由五类能力追问“产出什么、能发现何种失败、谁会消费证据”",
-      "caption": "来源五维是知识范围，不是能力评分；每支都要交付工件、故障证据与独立复评，才能支持具体任务决定。 静态设计与 fixture 不证明个人能力、职级、晋升、就业或薪资；真实学习与组织效果 NOT_RUN，组织映射 INTERNAL-UNKNOWN。",
+      "sha256": "7f8875f8e8e5ed990d2152bd6b4669d96b2358b930ff09c58a089fe347e0d5a0",
+      "alt_text": "指标跟着任务和判据走。任务族决定要检验的行为，独立判据决定能算哪项指标。高风险切片单独看分母与失败成本。",
+      "caption": "任务族决定要检验的行为，独立判据决定能算哪项指标。高风险切片单独看分母与失败成本。 在 Metric Card 记录总体、分母、风险切片与失败后的动作。",
       "not_proof": "静态设计与 fixture 不证明个人能力、职级、晋升、就业或薪资；真实学习与组织效果 NOT_RUN，组织映射 INTERNAL-UNKNOWN。",
       "source_refs": [
         "AI测试工程师发展.md:L78-L218"
       ],
       "nodes": [
-        "AI/ML 测试知识",
-        "测试专业能力",
-        "AI 特有测试能力",
-        "技术工程能力",
-        "协作与业务理解",
-        "证据中心",
-        "项目决定与缺口"
+        "分类",
+        "检索",
+        "生成",
+        "业务决策",
+        "Agent 执行"
       ],
       "relationships": [
-        "AI/ML 测试知识→证据中心：行为与风险工件",
-        "测试专业能力→证据中心：检测依据与用例",
-        "AI 特有测试能力→证据中心：数据与评测证据",
-        "技术工程能力→证据中心：可重放工程工件",
-        "协作与业务理解→证据中心：业务与协作证据",
-        "证据中心→项目决定与缺口：独立复评后限定主张",
-        "项目决定与缺口→证据中心：下一工件与复评"
+        "分类 · 先具备的判据：明确标签 · 可用指标或检查：Precision／Recall／F1 · 容易漏掉的错误：高风险类别被总体分掩盖",
+        "检索 · 先具备的判据：相关性标注 · 可用指标或检查：Recall@k／nDCG · 容易漏掉的错误：漏召回或排序差",
+        "生成 · 先具备的判据：变形关系或不变量 · 可用指标或检查：属性检查 · 容易漏掉的错误：文字相似但事实错",
+        "业务决策 · 先具备的判据：独立业务规则 · 可用指标或检查：规则符合率 · 容易漏掉的错误：金额决定误放行",
+        "Agent 执行 · 先具备的判据：单次核业务终态；同任务可重复 k 次 · 可用指标或检查：任务成功率；k 次全成才计入 pass^k · 容易漏掉的错误：步骤绿但任务失败"
       ],
-      "rendering_layout": "layers",
+      "rendering_layout": "matrix",
       "body_refs": [
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/career-development-original.md",
@@ -121,38 +115,38 @@
           "locator": "TD-F05 / summary",
           "quote": "用任务、人口、失败成本和 Oracle 选择指标；避免把 F1、Recall@k、ROUGE、延迟或 QPS 当成万能答案。"
         }
-      ]
+      ],
+      "title": "指标跟着任务和判据走"
     },
     {
       "visual_id": "career-capability-allocation",
       "kind": "pie",
-      "purpose": "SOURCE-EXAMPLE：来源五项权重合计100%；组织采用需另有 policy 与 owner",
+      "purpose": "图上的 30%、25% 和 5% 对谁成立？",
       "rendered_path": "visuals/career-capability-allocation.svg",
       "editable_path": "visuals/career-visual-source.json",
-      "sha256": "21a754095414ad73c33e2e0ec76051630ef3e48dca963c760f703fba58dc0e94",
-      "alt_text": "五维权重只保留来源示例。30/25/25/15/5保留来源结构的比较功能，单位为百分比；它不是组织晋升政策或任何人的能力测量。 SOURCE-EXAMPLE：来源五项权重合计100%；组织采用需另有 policy 与 owner",
-      "caption": "30/25/25/15/5保留来源结构的比较功能，单位为百分比；它不是组织晋升政策或任何人的能力测量。 静态设计与 fixture 不证明个人能力、职级、晋升、就业或薪资；真实学习与组织效果 NOT_RUN，组织映射 INTERNAL-UNKNOWN。",
+      "sha256": "34f9de137b1eb2aee131ee1b3d483fdc29a86f979b83f6d1b580cc32c2834008",
+      "alt_text": "能力权重只描述这一份来源。总计 100% 的五段是来源作者的权重示例。用于组织评价时，必须另外确认组织来源、负责人和适用版本。",
+      "caption": "总计 100% 的五段是来源作者的权重示例。用于组织评价时，必须另外确认组织来源、负责人和适用版本。 未配置 source_ref、owner 或 version，组织映射保持 INTERNAL-UNKNOWN。",
       "not_proof": "静态设计与 fixture 不证明个人能力、职级、晋升、就业或薪资；真实学习与组织效果 NOT_RUN，组织映射 INTERNAL-UNKNOWN。",
       "source_refs": [
         "AI测试工程师发展.md:L210-L218"
       ],
       "nodes": [
-        "来源示例",
-        "岗位适用范围",
-        "组织内部来源",
-        "组织 owner 审批",
-        "组织参数化适配器",
-        "缺来源即停止"
+        "来源示例 · 合计 100%",
+        "AI/ML 测试知识",
+        "测试专业能力",
+        "AI 特有测试能力",
+        "技术工程能力",
+        "软技能与综合素质"
       ],
       "relationships": [
-        "来源示例→岗位适用范围：解释来源适用范围",
-        "岗位适用范围→组织参数化适配器：提供分类结构",
-        "组织内部来源→组织 owner 审批：内部政策证据",
-        "组织 owner 审批→组织参数化适配器：审批实际参数",
-        "组织内部来源→缺来源即停止：缺失或过期",
-        "组织参数化适配器→缺来源即停止：未获审批不可用于定级"
+        "AI/ML 测试知识 · 30%",
+        "测试专业能力 · 25%",
+        "AI 特有测试能力 · 25%",
+        "技术工程能力 · 15%",
+        "软技能与综合素质 · 5%"
       ],
-      "rendering_layout": "donut",
+      "rendering_layout": "proportion",
       "body_refs": [
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/career-development-original.md",
@@ -174,43 +168,37 @@
           "locator": "TD-C04 / summary",
           "quote": "学习如何把公共责任状态映射到具体组织的 band、岗位名称和阈值；没有组织来源时保持 INTERNAL-UNKNOWN。"
         }
-      ]
+      ],
+      "title": "能力权重只描述这一份来源"
     },
     {
       "visual_id": "career-evidence-lifecycle",
       "kind": "lifecycle",
-      "purpose": "“AI生成得更快”只有在检测力、复核成本与返工均纳入后才可形成有限主张",
+      "purpose": "AI 很快写出一批退款用例，哪些证据才够判断它省了总工时？",
       "rendered_path": "visuals/career-evidence-lifecycle.svg",
       "editable_path": "visuals/career-visual-source.json",
-      "sha256": "ef71f937946c6cc3a76d88d1305948beb1182f097329f9285c1f81e88eb698ce",
-      "alt_text": "能力主张必须经故障与复评。证据生命周期从可检验主张开始，经原始工件、故障反证与独立评审回到下一轮；AI生成测试提效需同任务对照。 “AI生成得更快”只有在检测力、复核成本与返工均纳入后才可形成有限主张",
-      "caption": "证据生命周期从可检验主张开始，经原始工件、故障反证与独立评审回到下一轮；AI生成测试提效需同任务对照。 静态设计与 fixture 不证明个人能力、职级、晋升、就业或薪资；真实学习与组织效果 NOT_RUN，组织映射 INTERNAL-UNKNOWN。",
+      "sha256": "cda0f04cd7c9523fe57ca748f8c7db1b53aace9ac21b426446658039093268f1",
+      "alt_text": "AI 写测试的净提效对照。人工与 AI 共用需求、判据与缺陷集。检测力达标后，用包括复核与返工的净工时差及区间检验预注册的改进门槛。",
+      "caption": "人工与 AI 共用需求、判据与缺陷集。检测力达标后，用包括复核与返工的净工时差及区间检验预注册的改进门槛。 采用条件为检测力达标，且净工时差的区间支持达到预注册的最小实际改进。仅覆盖这次离线对照条件。",
       "not_proof": "静态设计与 fixture 不证明个人能力、职级、晋升、就业或薪资；真实学习与组织效果 NOT_RUN，组织映射 INTERNAL-UNKNOWN。",
       "source_refs": [
         "AI测试工程师发展.md:L1335-L1490"
       ],
       "nodes": [
-        "能力主张",
-        "证据引用",
-        "故障 / 变异",
-        "独立评审",
-        "限定范围工作应用",
-        "反馈复评",
-        "UNKNOWN / 回退"
+        "共同任务",
+        "检测力",
+        "可采纳产出",
+        "净工时与成本",
+        "最终价值"
       ],
       "relationships": [
-        "能力主张→证据引用：主张绑定工件",
-        "证据引用→故障 / 变异：检验检测力",
-        "故障 / 变异→独立评审：失败与修复收据",
-        "独立评审→限定范围工作应用：接受范围",
-        "限定范围工作应用→反馈复评：质量、成本与实际反馈",
-        "反馈复评→能力主张：更新下一轮主张",
-        "证据引用→UNKNOWN / 回退：引用缺失或不可打开",
-        "故障 / 变异→UNKNOWN / 回退：变异未被检出",
-        "独立评审→UNKNOWN / 回退：分歧未闭合",
-        "UNKNOWN / 回退→反馈复评：定位下一最小工件"
+        "共同任务 · 人工基线：同版需求、风险与 Oracle · AI 候选：同任务、同验收；同人或交叉设计",
+        "检测力 · 人工基线：记录同组缺陷的检出率 · AI 候选：运行同组 Mutation，比对漏检",
+        "可采纳产出 · 人工基线：编译、执行，交同一复核人 · AI 候选：按同一标准复核，记录采纳数",
+        "净工时与成本 · 人工基线：编写、复核及修订 · AI 候选：所有候选均计生成、复核、修改和丢弃；另记模型开销",
+        "最终价值 · 人工基线：新增独立缺陷作为基线 · AI 候选：比对新增缺陷与重复覆盖"
       ],
-      "rendering_layout": "evidence",
+      "rendering_layout": "compare",
       "body_refs": [
         {
           "path": "content/modules/career-evolution.ts",
@@ -232,42 +220,35 @@
           "locator": "TD-T26 / summary",
           "quote": "建立 baseline/control 与 AI candidate 对照，用编译、运行、Mutation、人工接受率、时间、成本和缺陷产出来验证真正提效。"
         }
-      ]
+      ],
+      "title": "AI 写测试的净提效对照"
     },
     {
       "visual_id": "career-responsibility-ladder",
       "kind": "ladder",
-      "purpose": "退款 fixture 从跟做、独立设计到跨团队复用和治理带教的证据阶梯",
+      "purpose": "同一个人会跑退款用例，也能设计权限用例，怎么判断他在不同领域能负责到哪一步？",
       "rendered_path": "visuals/career-responsibility-ladder.svg",
       "editable_path": "visuals/career-visual-source.json",
-      "sha256": "ef4d80f81a1b9dd87b22c5dece0146e76d3b656cd0d5ffcb6c8c21ca6081caa6",
-      "alt_text": "责任范围用工件与决定权证明。四态描述可承担的责任范围；更广的工作量不自动授予裁决权，组织 band 与年限另需内部适配。 退款 fixture 从跟做、独立设计到跨团队复用和治理带教的证据阶梯",
-      "caption": "四态描述可承担的责任范围；更广的工作量不自动授予裁决权，组织 band 与年限另需内部适配。 静态设计与 fixture 不证明个人能力、职级、晋升、就业或薪资；真实学习与组织效果 NOT_RUN，组织映射 INTERNAL-UNKNOWN。",
+      "sha256": "c1e686674676ad83e1a6ece88f5b949d02e2328f0af88b5b8262c46cb0bf9747",
+      "alt_text": "决定权对应哪种责任证据。每个能力域独立定位。跟做留执行记录，设计留方法理由，裁决留授权和署名，治理要看到规则被采用。",
+      "caption": "每个能力域独立定位。跟做留执行记录，设计留方法理由，裁决留授权和署名，治理要看到规则被采用。 每项状态绑定至少两份工件并由他人复核。组织职级由内部具名负责人确认。",
       "not_proof": "静态设计与 fixture 不证明个人能力、职级、晋升、就业或薪资；真实学习与组织效果 NOT_RUN，组织映射 INTERNAL-UNKNOWN。",
       "source_refs": [
         "AI测试工程师发展.md:L552-L857"
       ],
       "nodes": [
-        "指导下完成",
-        "独立范围负责",
-        "系统与跨团队杠杆",
-        "战略治理与培养",
-        "决定权与失败代价",
-        "独立 Reviewer",
-        "组织职级适配"
+        "跟做",
+        "设计",
+        "裁决",
+        "治理"
       ],
       "relationships": [
-        "指导下完成→独立范围负责：新增独立设计与反证工件",
-        "独立范围负责→系统与跨团队杠杆：新增跨团队复用证据",
-        "系统与跨团队杠杆→战略治理与培养：新增规则与培养证据",
-        "决定权与失败代价→独立 Reviewer：按授权范围核验",
-        "指导下完成→独立 Reviewer：跟做工件",
-        "独立范围负责→独立 Reviewer：独立负责工件",
-        "系统与跨团队杠杆→独立 Reviewer：复用工件",
-        "战略治理与培养→独立 Reviewer：治理工件",
-        "独立 Reviewer→组织职级适配：仅提供责任证据"
+        "跟做 · 可承担的决定：按批准方案执行并解释 · 可复核工件或事实：退款运行记录与缺陷单",
+        "设计 · 可承担的决定：选择风险切片、方法与独立判据 · 可复核工件或事实：权限策略、Oracle、坏版打红的回执",
+        "裁决 · 可承担的决定：在授权内处理放行争议 · 可复核工件或事实：署名决定、补偿控制和执行记录",
+        "治理 · 可承担的决定：定义团队据以决策的规则 · 可复核工件或事实：门禁或评审规范、实际采用证据"
       ],
-      "rendering_layout": "layers",
+      "rendering_layout": "matrix",
       "body_refs": [
         {
           "path": "content/modules/career-evolution.ts",
@@ -284,39 +265,38 @@
           "locator": "TD-C02 / summary",
           "quote": "把职业成长从年限和头衔改写为四种可观察的责任状态，并为每个状态绑定决策权、工件、故障和复评者。"
         }
-      ]
+      ],
+      "title": "决定权对应哪种责任证据"
     },
     {
       "visual_id": "career-evidence-radar",
       "kind": "radar",
-      "purpose": "每轴比较可打开的当前工件与目标任务要求；单位为证据状态，未提供输入一律 UNKNOWN",
+      "purpose": "我只有提示词和最终回答，怎样把「会做 RAG 测试」改成可复验的计划？",
       "rendered_path": "visuals/career-evidence-radar.svg",
       "editable_path": "visuals/career-visual-source.json",
-      "sha256": "22ac1043b8230268319d927a7ce851eefc2d6461fa56db427669bea6d9110a6e",
-      "alt_text": "五维证据与目标逐项对照。来源雷达只有职级示例等级，没有当前学习者测量；改用五维定性证据矩阵，不画虚构数值轮廓。 每轴比较可打开的当前工件与目标任务要求；单位为证据状态，未提供输入一律 UNKNOWN",
-      "caption": "来源雷达只有职级示例等级，没有当前学习者测量；改用五维定性证据矩阵，不画虚构数值轮廓。 静态设计与 fixture 不证明个人能力、职级、晋升、就业或薪资；真实学习与组织效果 NOT_RUN，组织映射 INTERNAL-UNKNOWN。",
+      "sha256": "7d9881fa8fe49c08eddd880dbb48984c20ef144c94495047933ee55d4802ddf6",
+      "alt_text": "一条可复评的 RAG 能力主张。把宽泛自评拆成可检验的主张。原始证据缺失时保持 UNKNOWN，把缺口连到下一件可重放工件和复评人。",
+      "caption": "把宽泛自评拆成可检验的主张。原始证据缺失时保持 UNKNOWN，把缺口连到下一件可重放工件和复评人。 课内示例。复评人和日期由学习者按任务填写。",
       "not_proof": "静态设计与 fixture 不证明个人能力、职级、晋升、就业或薪资；真实学习与组织效果 NOT_RUN，组织映射 INTERNAL-UNKNOWN。",
       "source_refs": [
         "AI测试工程师发展.md:L584-L630"
       ],
       "nodes": [
-        "AI/ML",
-        "测试方法",
-        "AI Eval",
-        "工程交付",
-        "业务协作",
-        "任务 owner 定义目标",
-        "差距与下一工件"
+        "自评表中的一条 RAG 主张",
+        "claim",
+        "evidence_refs",
+        "gap_route",
+        "next_artifact",
+        "reviewer／review_date"
       ],
       "relationships": [
-        "AI/ML→差距与下一工件：核对当前与目标",
-        "测试方法→差距与下一工件：核对当前与目标",
-        "AI Eval→差距与下一工件：核对当前与目标",
-        "工程交付→差距与下一工件：核对当前与目标",
-        "业务协作→差距与下一工件：核对当前与目标",
-        "任务 owner 定义目标→差距与下一工件：确认任务要求"
+        "claim · 能区分检索漏召回与生成无依据 · 限定被测任务",
+        "evidence_refs · [] · 只有提示词与最终回答，保持 UNKNOWN",
+        "gap_route · 在同一 RAG 用例补检索故障 · 按风险弄清测试入口",
+        "next_artifact · 输入、独立判据及故障回执 · 复现故障并核对首错",
+        "reviewer／review_date · 具名同行与约定日期 · 据工件重新判断责任范围"
       ],
-      "rendering_layout": "comparison",
+      "rendering_layout": "annotation",
       "body_refs": [
         {
           "path": "content/modules/career-evolution-deep.ts",
@@ -368,43 +348,36 @@
           "locator": "TD-C03 / summary",
           "quote": "把自评表变成可复验的 JSON：每个能力主张都绑定证据、缺口路由、下一件工件和复评日期。"
         }
-      ]
+      ],
+      "title": "一条可复评的 RAG 能力主张"
     },
     {
       "visual_id": "career-evidence-gantt",
       "kind": "gantt",
-      "purpose": "单位为顺序证据窗口；不按条长、日历坐标或百分比暗示实际进度",
+      "purpose": "转向 AI 评测的示例计划里，30、60、90 天各交什么，卡住时往哪退？",
       "rendered_path": "visuals/career-evidence-gantt.svg",
       "editable_path": "visuals/career-visual-source.json",
-      "sha256": "b933dd0aed51eb474c0ee3164f39db568b606d174a89a2a7ec9692551be6f92c",
-      "alt_text": "三个证据窗口各有退出条件。用A/B/C窗口对比基线、故障和复评交付；课程30/60/90天是可编辑规划示例，不是测得工期或晋升时钟。 单位为顺序证据窗口；不按条长、日历坐标或百分比暗示实际进度",
-      "caption": "用A/B/C窗口对比基线、故障和复评交付；课程30/60/90天是可编辑规划示例，不是测得工期或晋升时钟。 静态设计与 fixture 不证明个人能力、职级、晋升、就业或薪资；真实学习与组织效果 NOT_RUN，组织映射 INTERNAL-UNKNOWN。",
+      "sha256": "7150ba7a092ff29f2fd08782546bb4b86852a423ea8e3f2040f070fd05c2bc5c",
+      "alt_text": "三次按工件验收的学习检查。每次检查都有工件和退出判据。切片缺样本就补，故障未检出就回退到判据，复评分歧升级给具名负责人。",
+      "caption": "每次检查都有工件和退出判据。切片缺样本就补，故障未检出就回退到判据，复评分歧升级给具名负责人。 日期由任务与 reviewer 调整。示意只表达计划顺序。",
       "not_proof": "静态设计与 fixture 不证明个人能力、职级、晋升、就业或薪资；真实学习与组织效果 NOT_RUN，组织映射 INTERNAL-UNKNOWN。",
       "source_refs": [
         "AI测试工程师发展.md:L858-L1250"
       ],
       "nodes": [
-        "窗口 A：定基线",
-        "窗口 B：做故障",
-        "窗口 C：交付复评",
-        "owner 配置窗口",
-        "停止 / 回退 / 升级",
-        "证据出口",
-        "下一轮计划"
+        "可编辑的计划检查点（按顺序）",
+        "起点",
+        "第 30 天",
+        "第 60 天",
+        "第 90 天"
       ],
       "relationships": [
-        "owner 配置窗口→窗口 A：定基线：定义窗口 A",
-        "owner 配置窗口→窗口 B：做故障：定义窗口 B",
-        "owner 配置窗口→窗口 C：交付复评：定义窗口 C",
-        "窗口 A：定基线→证据出口：基线工件",
-        "窗口 B：做故障→证据出口：故障与修复收据",
-        "窗口 C：交付复评→证据出口：独立复评记录",
-        "窗口 B：做故障→停止 / 回退 / 升级：故障未被检出",
-        "窗口 C：交付复评→停止 / 回退 / 升级：分歧未闭合",
-        "证据出口→下一轮计划：按新增证据更新",
-        "停止 / 回退 / 升级→下一轮计划：保留失败并重排"
+        "起点 · 定位责任范围 · 保留既有作品与当前测试缺口",
+        "第 30 天 · 数据切片与指标卡 · 高风险语言未覆盖，停下补样本",
+        "第 60 天 · RAG 检索故障与回执 · Mutation 未打红，回到 Oracle 设计",
+        "第 90 天 · 独立 Oracle 与跨页复评 · 分歧未收敛，交导师／业务 owner"
       ],
-      "rendering_layout": "comparison",
+      "rendering_layout": "timeline",
       "body_refs": [
         {
           "path": "content/modules/career-evolution.ts",
@@ -416,40 +389,37 @@
           "locator": "careerWave6Expansion / TD-C03",
           "quote": "60 天若 mutation 未打红，选择“回退到 Oracle 设计”"
         }
-      ]
+      ],
+      "title": "三次按工件验收的学习检查"
     },
     {
       "visual_id": "career-background-paths",
       "kind": "path",
-      "purpose": "先诊断已有证据，再选最小先修；资源有检查日期、限制和 fallback",
+      "purpose": "基础、工具或判断依据有缺口时，哪条资源路径能让我交出作品？",
       "rendered_path": "visuals/career-background-paths.svg",
       "editable_path": "visuals/career-visual-source.json",
-      "sha256": "e6569745976b8825ee20fb3ec1e8b5c6541f4dfba7683cc20e1f6554fc5bfbe7",
-      "alt_text": "不同起点汇入同一完成条件。测试、开发与零基础只改变先修顺序；都须交付同一可复核项目、故障证据和责任边界，不能按月份保证达标。 先诊断已有证据，再选最小先修；资源有检查日期、限制和 fallback",
-      "caption": "测试、开发与零基础只改变先修顺序；都须交付同一可复核项目、故障证据和责任边界，不能按月份保证达标。 静态设计与 fixture 不证明个人能力、职级、晋升、就业或薪资；真实学习与组织效果 NOT_RUN，组织映射 INTERNAL-UNKNOWN。",
+      "sha256": "ca9940bfac2551cf8edae0c1ef9fa218351b3c1d32ff9bbf91a8e263a47723d1",
+      "alt_text": "按眼前缺口选下一项资源。先查自己卡在哪种工作，再选资源与最小工件。每条资源要可复查，失效时走预先写好的替代路径。",
+      "caption": "先查自己卡在哪种工作，再选资源与最小工件。每条资源要可复查，失效时走预先写好的替代路径。 资源条目写用途、检查日期、限制、替代路径与出口工件。",
       "not_proof": "静态设计与 fixture 不证明个人能力、职级、晋升、就业或薪资；真实学习与组织效果 NOT_RUN，组织映射 INTERNAL-UNKNOWN。",
       "source_refs": [
         "AI测试工程师发展.md:L1256-L1288"
       ],
       "nodes": [
-        "测试背景",
-        "开发背景",
-        "零基础",
-        "缺口诊断与先修",
-        "版本化资源入口",
-        "共同可运行项目",
-        "责任证据与复评"
+        "我现在卡在哪里",
+        "Python／测试基础未验证",
+        "懂概念，跑不通实例",
+        "工具会用，判不了对错",
+        "资源过期或不适用"
       ],
       "relationships": [
-        "测试背景→缺口诊断与先修：先确认已有证据",
-        "开发背景→缺口诊断与先修：先确认已有证据",
-        "零基础→缺口诊断与先修：诊断基础先修",
-        "缺口诊断与先修→版本化资源入口：按缺口路由",
-        "版本化资源入口→共同可运行项目：资源绑定出口工件",
-        "共同可运行项目→责任证据与复评：独立复评与收据",
-        "责任证据与复评→缺口诊断与先修：未满足则补下件工件"
+        "我现在卡在哪里 · 先确认已有工件，按当前任务选择资源",
+        "Python／测试基础未验证 · 先做基础练习，交一个可运行 pytest",
+        "懂概念，跑不通实例 · 选可运行开源示例，留最小重放记录",
+        "工具会用，判不了对错 · 补规范与评测方法，交一张 Metric Card",
+        "资源过期或不适用 · 核对版本与限制，改走 fallback，保留出口工件"
       ],
-      "rendering_layout": "flow",
+      "rendering_layout": "decision",
       "body_refs": [
         {
           "path": "docs/svg-redesign-2026-10-26/body-sources/career-development-original.md",
@@ -466,38 +436,35 @@
           "locator": "TD-R01 / summary",
           "quote": "把书籍、课程、平台、框架和论文整理成带版本、检查日期、用途、限制与替代路径的资源索引。"
         }
-      ]
+      ],
+      "title": "按眼前缺口选下一项资源"
     },
     {
       "visual_id": "career-priority-quadrant",
       "kind": "quadrant",
-      "purpose": "坐标仅表示低/高的定性类别；象限卡位置是分类示意，不是个人测量点",
+      "purpose": "当前有多个能力缺口，哪项现在补、哪项维持、哪项可以暂缓？",
       "rendered_path": "visuals/career-priority-quadrant.svg",
       "editable_path": "visuals/career-visual-source.json",
-      "sha256": "a729f0dfe8d948520e897a0c98f55e337d82199eb736839cc0d4299c85af97a3",
-      "alt_text": "重要性与证据决定下一步。任务重要性由 owner 定义，证据成熟度由可复核工件定义；象限安排学习动作，不给人或职级打分。 坐标仅表示低/高的定性类别；象限卡位置是分类示意，不是个人测量点",
-      "caption": "任务重要性由 owner 定义，证据成熟度由可复核工件定义；象限安排学习动作，不给人或职级打分。 静态设计与 fixture 不证明个人能力、职级、晋升、就业或薪资；真实学习与组织效果 NOT_RUN，组织映射 INTERNAL-UNKNOWN。",
+      "sha256": "2703c33d34f1b5688ada84716dbea2a239f4083a941ed07721b47b16e1aaf7fb",
+      "alt_text": "任务重要性决定补证优先级。由当前任务负责人定重要性，用可复核工件定证据强弱。任务更重要且证据弱时先补最小工件。",
+      "caption": "由当前任务负责人定重要性，用可复核工件定证据强弱。任务更重要且证据弱时先补最小工件。 任务重要性尚未确认时待定位。证据缺失时能力结论为 UNKNOWN。",
       "not_proof": "静态设计与 fixture 不证明个人能力、职级、晋升、就业或薪资；真实学习与组织效果 NOT_RUN，组织映射 INTERNAL-UNKNOWN。",
       "source_refs": [
         "AI测试工程师发展.md:L1355-L1393"
       ],
       "nodes": [
-        "任务 owner",
-        "当前证据核对",
+        "证据强弱（弱 → 强）",
         "优先补齐",
-        "保持优势",
+        "维护关键证据",
         "暂缓",
-        "分享与复用"
+        "按范围复用"
       ],
       "relationships": [
-        "任务 owner→优先补齐：重要性高",
-        "当前证据核对→优先补齐：证据低或缺失",
-        "任务 owner→保持优势：重要性高",
-        "当前证据核对→保持优势：已有可核对证据",
-        "任务 owner→暂缓：当前任务重要性低",
-        "当前证据核对→暂缓：证据仍缺失",
-        "任务 owner→分享与复用：当前任务重要性低",
-        "当前证据核对→分享与复用：已有可复用证据"
+        "证据强弱（弱 → 强） · 当前任务重要性（低 → 高）",
+        "优先补齐 · 补最小工件，约独立复评",
+        "维护关键证据 · 随版本重跑，保留复评记录",
+        "暂缓 · 登记触发条件与再看日期",
+        "按范围复用 · 共享工件，说明适用限制"
       ],
       "rendering_layout": "quadrant",
       "body_refs": [
@@ -511,14 +478,15 @@
           "locator": "career-priority-quadrant / caption",
           "quote": "重要性由当前任务 owner 定义，成熟度由证据而非自信定义"
         }
-      ]
+      ],
+      "title": "任务重要性决定补证优先级"
     }
   ],
   "evidence_boundary": "Static design evidence only; learner comprehension, practitioner validity, employment and promotion outcomes are NOT_RUN.",
   "renderer": {
     "version": "2.0.0",
-    "entrypoint": "scripts/visuals/build.mjs",
-    "design_specs": "scripts/visuals/specs/materials.mjs",
+    "entrypoint": "scripts/visuals/prepare-semantic.mjs",
+    "design_specs": "docs/svg-redesign-2026-12-02/designs",
     "source_bound": true
   }
 }

@@ -6,7 +6,7 @@
 
 ## 先看看课程
 
-当前提供 **13 个模块、103 页课文**，配有逐页架构图、案例、练习和随课下载物料。点击下面的截图，可以直接打开对应页面。
+当前提供 **13 个模块、103 页课文**，配有按课题绘制的图解、案例、练习和下载资料。点击下面的截图，可以直接打开对应页面。
 
 ### 课程总览：选择适合自己的起点
 
@@ -18,7 +18,7 @@
 
 ### 课页阅读：学方法，也留下能复用的产物
 
-每页给出学习目标、案例与反例、练习和完成检查。架构图可以放大查看；遇到不熟悉的术语，可以直接打开解释。支持的 Python 命令可在浏览器中运行，随课物料也可以下载到本地练习。
+每页给出学习目标、案例与反例、练习和完成检查。图解可放大，也可展开读图文字版。遇到不熟悉的术语，可以直接打开解释。支持的 Python 命令可在浏览器中运行，随课物料也可以下载到本地练习。
 
 [![首课阅读器：课程目录、学习目标、架构图与本页导航](docs/images/course-reader.png)](https://wpowen.github.io/test-development-ai-course/#TD-F01)
 
@@ -83,7 +83,7 @@ python3 -m http.server 8080 --directory dist-github-pages
 
 ## 开发与内容维护
 
-- [SVG 图片维护](scripts/visuals/README.md)：126 个正式图形资源的正文绑定、生成与渲染检查；[全图重绘交付记录](docs/svg-redesign-2026-10-26/DELIVERY.md)。
+- [SVG 图片维护](scripts/visuals/README.md)：126 个图形资源的正文绑定、生成与渲染检查。[新版课程图设计与发布记录](docs/svg-redesign-2026-12-02/DELIVERY.md)。
 - [维护说明](docs/MAINTAINING.md)：目录结构、公开仓库检查、完整工程验证与发布方式。
 - [报告问题或提出改进](https://github.com/wpowen/test-development-ai-course/issues)：请附课页编号、问题描述，以及涉及实验时的复现步骤。
 

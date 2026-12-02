@@ -1,0 +1,104 @@
+{
+  "id": "TD-T24",
+  "title": "Waiver 到期自动阻断",
+  "question": "临时接受的风险什么时候重新阻断，触发回滚后怎样确认恢复？",
+  "inference": "具名审批只能在有效期内临时放行，原失败仍保留。到期未续签自动恢复阻断。触发回滚时恢复整包已知良好 Manifest，事故回归通过后才能关闭。",
+  "family": "state",
+  "color": "plum",
+  "layout": {
+    "states": [
+      [
+        "blocked",
+        "已阻断",
+        "失败和影响切片已留档",
+        "risk"
+      ],
+      [
+        "active",
+        "临时放行",
+        "保留原失败，补偿控制生效",
+        "neutral"
+      ],
+      [
+        "expired",
+        "到期阻断",
+        "Waiver 已失效",
+        "risk"
+      ],
+      [
+        "verify",
+        "回滚待复验",
+        "完整已知良好 Manifest 已恢复",
+        "neutral"
+      ],
+      [
+        "closed",
+        "事故关闭",
+        "事故回归通过并纳入监测",
+        "good"
+      ]
+    ],
+    "rows": [
+      [
+        "blocked",
+        "active",
+        "expired"
+      ],
+      [
+        "verify",
+        "closed"
+      ]
+    ],
+    "transitions": [
+      [
+        "blocked",
+        "active",
+        "仅可豁免项，具名审批并设到期",
+        "normal"
+      ],
+      [
+        "blocked",
+        "verify",
+        "阻断风险，立即恢复整包",
+        "risk"
+      ],
+      [
+        "active",
+        "expired",
+        "到期未续签",
+        "risk"
+      ],
+      [
+        "active",
+        "verify",
+        "命中回滚触发器，恢复整包",
+        "risk"
+      ],
+      [
+        "verify",
+        "closed",
+        "事故回归通过并固化",
+        "normal"
+      ]
+    ]
+  },
+  "why": "状态名对应门禁或恢复的读回，边上写明人签与自动失效的条件。旧图把 Waiver 和到期 Gate 放在七节点恢复图的同一卡，读者需沿长图查找失效后的去向。",
+  "note": "图示为运行时合同，本页证据来自合成 Runbook。",
+  "citations": [
+    {
+      "unit": "TD-T24",
+      "locator": "body.blocks[12].body[1]",
+      "quote": "到期未续签自动阻断"
+    },
+    {
+      "unit": "TD-T24",
+      "locator": "body.blocks[12].body[1]",
+      "quote": "回滚需恢复完整 manifest 与索引/Prompt/模型快照，并重跑事故 regression"
+    },
+    {
+      "unit": "TD-T24",
+      "locator": "body.blocks[9].body[0]",
+      "quote": "阻断风险先回滚再调查。只有具名 owner 可以批准临时 waiver"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "id": "TD-AG-01",
+  "title": "Judge 的自动评分门槛",
+  "question": "校准出现分歧时，先改评分标准，还是停用 Judge？",
+  "inference": "先核对人工标注的一致性。人人达标后，用仲裁金标和换序探针校准 Judge。人机一致性或偏差未过线时回退人审。",
+  "family": "decision",
+  "layout": {
+    "root": [
+      "本版 Judge 能自动评分吗？",
+      "固定版本，至少两人独立标注"
+    ],
+    "branches": [
+      [
+        "人人一致性未达标",
+        "修 rubric、仲裁争议，再校准",
+        "risk"
+      ],
+      [
+        "人人达标，Judge κ 未达标或换序翻转超线",
+        "停用自动评分，回退人审",
+        "risk"
+      ],
+      [
+        "无已知红线，样本量低于合同要求",
+        "记为证据不足",
+        "neutral"
+      ],
+      [
+        "校准达标，证据充分",
+        "由负责人按 Judge Card 限定使用范围",
+        "good"
+      ]
+    ]
+  },
+  "why": "旧图把人人分歧的修复画成从分歧矩阵绕回评分依据的长虚线，停用条件又分布在分歧出口和页脚。按校准判据分支，让读者逐项对上需修订的对象与评分权限。",
+  "note": "过期政策由确定性规则阻断。门槛按场景预声明。",
+  "color": "plum",
+  "citations": [
+    {
+      "unit": "TD-AG-01",
+      "locator": "body.blocks[18].bullets[0]",
+      "quote": "至少两名独立标注员建立人人一致性"
+    },
+    {
+      "unit": "TD-AG-01",
+      "locator": "body.blocks[6].body[1]",
+      "quote": "若 Judge 对顺序交换给出不同胜负，先冻结自动评分"
+    },
+    {
+      "unit": "TD-AG-01",
+      "locator": "body.blocks[18].bullets[2]",
+      "quote": "κ 跌破场景阈值即回退人审"
+    },
+    {
+      "unit": "TD-AG-01",
+      "locator": "body.blocks[14].table.caption",
+      "quote": "第四类必须由确定性规则兜底"
+    }
+  ]
+}

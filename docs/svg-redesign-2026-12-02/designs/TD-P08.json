@@ -1,0 +1,68 @@
+{
+  "id": "TD-P08",
+  "title": "错误码变更使旧回执失效",
+  "question": "已发货取消的错误码由 409 改为 422，原先的 PASS 何时失效，新的收据何时能送审？",
+  "inference": "沿变更来源、需求、风险、Oracle 与用例查到受影响的运行收据并置为 STALE；按新契约回归和记录未选理由，Evidence Pack 只形成供具名发布人裁决的候选。",
+  "family": "timeline",
+  "layout": {
+    "axis": "错误码变更的证据交接顺序",
+    "stops": [
+      [
+        "契约版本变化",
+        "409 → 422",
+        "Change Set 记录已发货拒绝",
+        "neutral"
+      ],
+      [
+        "传播影响",
+        "重算 Impact Set",
+        "客户端解析、契约用例、Oracle",
+        "neutral"
+      ],
+      [
+        "命中旧收据",
+        "受影响 PASS 转 STALE",
+        "旧结果退出候选",
+        "risk"
+      ],
+      [
+        "重跑相关用例",
+        "绑定新版本的收据",
+        "保留未选项与理由",
+        "neutral"
+      ],
+      [
+        "汇总并送审",
+        "RELEASE_CANDIDATE",
+        "呈现未知、剩余风险与回滚责任",
+        "neutral"
+      ],
+      [
+        "具名裁决",
+        "发布 owner 决定 Go / No-Go",
+        "待签署时保持阻断",
+        "risk"
+      ]
+    ]
+  },
+  "why": "单一接口变更贯穿每个证据交接点，突出旧收据何时失效及新收据的适用版本。旧图将 Change Set、证据、签字与事故回灌排成长链，缺少具体 409→422 影响对象。",
+  "note": "离线课程场景，按证据交接顺序示意。",
+  "color": "blue",
+  "citations": [
+    {
+      "unit": "TD-P08",
+      "locator": "body.blocks[13].body[0]",
+      "quote": "影响分析必须沿 source→requirement→risk→oracle→case→result 传播，使受影响证据变 stale。"
+    },
+    {
+      "unit": "TD-P08",
+      "locator": "body.blocks[14].table.rows[0][0]",
+      "quote": "409→422"
+    },
+    {
+      "unit": "TD-P08",
+      "locator": "body.blocks[8].body[0]",
+      "quote": "离线课程只输出 RELEASE_CANDIDATE；真实 Go/No-Go 仍需要具名责任人。"
+    }
+  ]
+}

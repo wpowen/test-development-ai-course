@@ -1,161 +1,62 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="3056" viewBox="0 0 1600 3056" role="img" aria-labelledby="title desc" data-redraw-version="2">
-<title id="title">五维能力汇入同一证据中心</title><desc id="desc">来源五维是知识范围，不是能力评分；每支都要交付工件、故障证据与独立复评，才能支持具体任务决定。 由五类能力追问“产出什么、能发现何种失败、谁会消费证据” 静态设计与 fixture 不证明个人能力、职级、晋升、就业或薪资；真实学习与组织效果 NOT_RUN，组织映射 INTERNAL-UNKNOWN。</desc><metadata data-source-ref="docs/svg-redesign-2026-10-26/body-sources/career-development-original.md#1.1 / 能力维度框架;content/modules/career-evolution.ts#TD-C03 / action;docs/svg-redesign-2026-10-26/body-sources/material-pages.json#TD-F05 / summary">{&quot;version&quot;:&quot;2.0.0&quot;,&quot;id&quot;:&quot;career-capability-mindmap&quot;,&quot;pageIds&quot;:[&quot;TD-F05&quot;,&quot;TD-C03&quot;],&quot;primaryPageIds&quot;:[&quot;TD-F05&quot;],&quot;layout&quot;:&quot;layers&quot;,&quot;sourceRefs&quot;:[{&quot;path&quot;:&quot;docs/svg-redesign-2026-10-26/body-sources/career-development-original.md&quot;,&quot;locator&quot;:&quot;1.1 / 能力维度框架&quot;,&quot;quote&quot;:&quot;5大维度&quot;},{&quot;path&quot;:&quot;content/modules/career-evolution.ts&quot;,&quot;locator&quot;:&quot;TD-C03 / action&quot;,&quot;quote&quot;:&quot;evidence_refs、gap_route、next_artifact、reviewer 和 maturity&quot;},{&quot;path&quot;:&quot;docs/svg-redesign-2026-10-26/body-sources/material-pages.json&quot;,&quot;locator&quot;:&quot;TD-F05 / summary&quot;,&quot;quote&quot;:&quot;用任务、人口、失败成本和 Oracle 选择指标；避免把 F1、Recall@k、ROUGE、延迟或 QPS 当成万能答案。&quot;}],&quot;supplementalSources&quot;:[],&quot;nodes&quot;:[{&quot;id&quot;:&quot;ml&quot;,&quot;title&quot;:&quot;AI/ML 测试知识&quot;},{&quot;id&quot;:&quot;testing&quot;,&quot;title&quot;:&quot;测试专业能力&quot;},{&quot;id&quot;:&quot;unique&quot;,&quot;title&quot;:&quot;AI 特有测试能力&quot;},{&quot;id&quot;:&quot;engineering&quot;,&quot;title&quot;:&quot;技术工程能力&quot;},{&quot;id&quot;:&quot;business&quot;,&quot;title&quot;:&quot;协作与业务理解&quot;},{&quot;id&quot;:&quot;evidence&quot;,&quot;title&quot;:&quot;证据中心&quot;},{&quot;id&quot;:&quot;decision&quot;,&quot;title&quot;:&quot;项目决定与缺口&quot;}],&quot;edges&quot;:[{&quot;from&quot;:&quot;ml&quot;,&quot;to&quot;:&quot;evidence&quot;,&quot;label&quot;:&quot;行为与风险工件&quot;,&quot;kind&quot;:&quot;evidence&quot;},{&quot;from&quot;:&quot;testing&quot;,&quot;to&quot;:&quot;evidence&quot;,&quot;label&quot;:&quot;检测依据与用例&quot;,&quot;kind&quot;:&quot;evidence&quot;},{&quot;from&quot;:&quot;unique&quot;,&quot;to&quot;:&quot;evidence&quot;,&quot;label&quot;:&quot;数据与评测证据&quot;,&quot;kind&quot;:&quot;evidence&quot;},{&quot;from&quot;:&quot;engineering&quot;,&quot;to&quot;:&quot;evidence&quot;,&quot;label&quot;:&quot;可重放工程工件&quot;,&quot;kind&quot;:&quot;evidence&quot;},{&quot;from&quot;:&quot;business&quot;,&quot;to&quot;:&quot;evidence&quot;,&quot;label&quot;:&quot;业务与协作证据&quot;,&quot;kind&quot;:&quot;evidence&quot;},{&quot;from&quot;:&quot;evidence&quot;,&quot;to&quot;:&quot;decision&quot;,&quot;label&quot;:&quot;独立复评后限定主张&quot;,&quot;kind&quot;:&quot;control&quot;},{&quot;from&quot;:&quot;decision&quot;,&quot;to&quot;:&quot;evidence&quot;,&quot;label&quot;:&quot;下一工件与复评&quot;,&quot;kind&quot;:&quot;feedback&quot;}]}</metadata>
-<style>text{font-family:'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',system-ui,sans-serif}.mono{font-family:'SFMono-Regular',Consolas,monospace;letter-spacing:.25px}</style><defs><marker id="arr-data" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#215cbb"/></marker><marker id="arr-control" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#945c0b"/></marker><marker id="arr-evidence" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#7045a4"/></marker><marker id="arr-feedback" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#087b76"/></marker><marker id="arr-risk" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#ad3e4c"/></marker></defs>
-<rect width="1600" height="3056" fill="#f4f7fb"/><rect width="10" height="174" fill="#215cbb"/>
-<text x="64" y="53" font-size="18" fill="#215cbb" font-weight="750" class="mono">QUALITY ENGINEERING  /  career-capability-mindmap</text>
-<text x="64" y="112" font-size="40" fill="#172b45" font-weight="750" >五维能力汇入同一证据中心</text>
-<text x="64" y="170" font-size="24" fill="#50647c" font-weight="450" >来源五维是知识范围，不是能力评分；每支都要交付工件、故障证据与独立复评，才能支持具体任务决定。</text>
-<g id="system-graph" data-region="64,234,1472,2183">
-<rect x="64" y="234" width="1472" height="2183" rx="14" fill="#fff" stroke="#d9e2ed" />
-<text x="88" y="276" font-size="20" fill="#215cbb" font-weight="800" class="mono">A</text>
-<text x="122" y="276" font-size="25" fill="#172b45" font-weight="700" >由五类能力追问“产出什么、能发现何种失败、谁会消费证据”</text>
-<text x="88" y="311" font-size="18" fill="#50647c" font-weight="550" >同号为同一连线；跨线桥表示穿越，不表示连接</text>
-<g transform="translate(88 340)" data-graph-scale="1" data-routing="outer-rails">
-<path d="M451 307 L451 371 L84 371 L84 1179 L612 1179 L612 1261" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
-<path class="edge edge-evidence" d="M451 307 L451 371 L84 371 L84 1179 L612 1179 L612 1261" fill="none" stroke="#7045a4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-evidence)" data-edge-id="e0" data-from="ml" data-to="evidence"/>
-<path d="M981 273 L981 371 L1356 371 L1356 1193 L765 1193 L765 1261" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
-<path class="edge edge-evidence" d="M981 273 L981 371 L1356 371 L1356 1193 L765 1193 L765 1261" fill="none" stroke="#7045a4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-evidence)" data-edge-id="e1" data-from="testing" data-to="evidence"/>
-<path d="M714 656 L714 720 L1362 720 L1362 1207 L770 1207 Q765 1195 760 1207 L714 1207 L714 1261" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
-<path class="edge edge-evidence" d="M714 656 L714 720 L1362 720 L1362 1207 L770 1207 Q765 1195 760 1207 L714 1207 L714 1261" fill="none" stroke="#7045a4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-evidence)" data-edge-id="e2" data-from="unique" data-to="evidence"/>
-<path d="M451 1039 L451 1103 L77 1103 L77 1221 L607 1221 Q612 1209 617 1221 L663 1221 L663 1261" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
-<path class="edge edge-evidence" d="M451 1039 L451 1103 L77 1103 L77 1221 L607 1221 Q612 1209 617 1221 L663 1221 L663 1261" fill="none" stroke="#7045a4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-evidence)" data-edge-id="e3" data-from="engineering" data-to="evidence"/>
-<path d="M981 1005 L981 1103 L1351 1103 Q1356 1091 1361 1103 L1368 1103 L1368 1235 L816 1235 L816 1261" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
-<path class="edge edge-evidence" d="M981 1005 L981 1103 L1351 1103 Q1356 1091 1361 1103 L1368 1103 L1368 1235 L816 1235 L816 1261" fill="none" stroke="#7045a4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-evidence)" data-edge-id="e4" data-from="business" data-to="evidence"/>
-<path d="M663 1492 L663 1570 L70 1570 L70 1646 L663 1646 L663 1672" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
-<path class="edge edge-control" d="M663 1492 L663 1570 L70 1570 L70 1646 L663 1646 L663 1672" fill="none" stroke="#945c0b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#arr-control)" data-edge-id="e5" data-from="evidence" data-to="decision"/>
-<path d="M765 1672 L765 1570 L1374 1570 L1374 1506 L765 1506 L765 1492" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
-<path class="edge edge-feedback" d="M765 1672 L765 1570 L1374 1570 L1374 1506 L765 1506 L765 1492" fill="none" stroke="#087b76" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="12 5" marker-end="url(#arr-feedback)" data-edge-id="e6" data-from="decision" data-to="evidence"/>
-<g id="node-ml" class="node node-process" data-region="274,76,354,231">
-<rect x="274" y="76" width="354" height="231" rx="14" fill="#eff4fa" stroke="none" />
-<rect x="292" y="93" width="36" height="25" rx="7" fill="#fff" stroke="none" />
-<text x="299" y="111" font-size="15" fill="#344f70" font-weight="750" class="mono">01</text>
-<text x="296" y="152" font-size="28" fill="#344f70" font-weight="700" >AI/ML 测试知识</text>
-<text x="296" y="195" font-size="23" fill="#172b45" font-weight="450" >模型行为与局限 / LLM、</text>
-<text x="296" y="229" font-size="23" fill="#172b45" font-weight="450" >RAG</text>
-<text x="296" y="263" font-size="23" fill="#172b45" font-weight="450" >工件：任务与风险切片</text>
-</g>
-<g id="node-testing" class="node node-process" data-region="804,76,354,197">
-<rect x="804" y="76" width="354" height="197" rx="14" fill="#eff4fa" stroke="none" />
-<rect x="822" y="93" width="36" height="25" rx="7" fill="#fff" stroke="none" />
-<text x="829" y="111" font-size="15" fill="#344f70" font-weight="750" class="mono">02</text>
-<text x="826" y="152" font-size="28" fill="#344f70" font-weight="700" >测试专业能力</text>
-<text x="826" y="195" font-size="23" fill="#172b45" font-weight="450" >设计方法 / 策略 / 自动化</text>
-<text x="826" y="229" font-size="23" fill="#172b45" font-weight="450" >工件：独立 Oracle 与用例</text>
-</g>
-<g id="node-unique" class="node node-process" data-region="537,459,354,197">
-<rect x="537" y="459" width="354" height="197" rx="14" fill="#eff4fa" stroke="none" />
-<rect x="555" y="476" width="36" height="25" rx="7" fill="#fff" stroke="none" />
-<text x="562" y="494" font-size="15" fill="#344f70" font-weight="750" class="mono">03</text>
-<text x="559" y="535" font-size="28" fill="#344f70" font-weight="700" >AI 特有测试能力</text>
-<text x="559" y="578" font-size="23" fill="#172b45" font-weight="450" >数据、鲁棒、公平与实验</text>
-<text x="559" y="612" font-size="23" fill="#172b45" font-weight="450" >工件：切片及漂移评估</text>
-</g>
-<g id="node-engineering" class="node node-process" data-region="274,808,354,231">
-<rect x="274" y="808" width="354" height="231" rx="14" fill="#eff4fa" stroke="none" />
-<rect x="292" y="825" width="36" height="25" rx="7" fill="#fff" stroke="none" />
-<text x="299" y="843" font-size="15" fill="#344f70" font-weight="750" class="mono">04</text>
-<text x="296" y="884" font-size="28" fill="#344f70" font-weight="700" >技术工程能力</text>
-<text x="296" y="927" font-size="23" fill="#172b45" font-weight="450" >Python / 数据 / 流水线</text>
-<text x="296" y="961" font-size="23" fill="#172b45" font-weight="450" >工件：可重放 runner 与</text>
-<text x="296" y="995" font-size="23" fill="#172b45" font-weight="450" >manifest</text>
-</g>
-<g id="node-business" class="node node-process" data-region="804,808,354,197">
-<rect x="804" y="808" width="354" height="197" rx="14" fill="#eff4fa" stroke="none" />
-<rect x="822" y="825" width="36" height="25" rx="7" fill="#fff" stroke="none" />
-<text x="829" y="843" font-size="15" fill="#344f70" font-weight="750" class="mono">05</text>
-<text x="826" y="884" font-size="28" fill="#344f70" font-weight="700" >协作与业务理解</text>
-<text x="826" y="927" font-size="23" fill="#172b45" font-weight="450" >需求、错误成本与沟通</text>
-<text x="826" y="961" font-size="23" fill="#172b45" font-weight="450" >工件：责任与失败成本记录</text>
-</g>
-<g id="node-evidence" class="node node-evidence" data-region="537,1261,354,231">
-<rect x="537" y="1261" width="354" height="231" rx="14" fill="#f4effb" stroke="none" />
-<rect x="555" y="1278" width="36" height="25" rx="7" fill="#fff" stroke="none" />
-<text x="562" y="1296" font-size="15" fill="#7045a4" font-weight="750" class="mono">06</text>
-<text x="559" y="1337" font-size="28" fill="#7045a4" font-weight="700" >证据中心</text>
-<text x="559" y="1380" font-size="23" fill="#172b45" font-weight="450" >artifact / fault /</text>
-<text x="559" y="1414" font-size="23" fill="#172b45" font-weight="450" >evidence_ref</text>
-<text x="559" y="1448" font-size="23" fill="#172b45" font-weight="450" >版本 / reviewer / 复评日期</text>
-</g>
-<g id="node-decision" class="node node-control" data-region="537,1672,354,231">
-<rect x="537" y="1672" width="354" height="231" rx="14" fill="#fff5e5" stroke="none" />
-<rect x="555" y="1689" width="36" height="25" rx="7" fill="#fff" stroke="none" />
-<text x="562" y="1707" font-size="15" fill="#945c0b" font-weight="750" class="mono">07</text>
-<text x="559" y="1748" font-size="28" fill="#945c0b" font-weight="700" >项目决定与缺口</text>
-<text x="559" y="1791" font-size="23" fill="#172b45" font-weight="450" >支持哪个任务与责任范围</text>
-<text x="559" y="1825" font-size="23" fill="#172b45" font-weight="450" >缺证据则 UNKNOWN + 下一</text>
-<text x="559" y="1859" font-size="23" fill="#172b45" font-weight="450" >工件</text>
-</g>
-<rect x="106.61" y="333" width="166.78" height="76" rx="6" fill="#fff" stroke="none" />
-<text x="190" y="362" font-size="21" fill="#7045a4" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e0">01  行为与风险</text>
-<text x="190" y="394" font-size="21" fill="#7045a4" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e0">工件</text>
-<text x="616" y="1251" font-size="18" fill="#7045a4" font-weight="750" class="edge-end-label" data-edge-id="e0" stroke="#fff" stroke-width="4" paint-order="stroke">01</text>
-<rect x="1162.61" y="333" width="166.78" height="76" rx="6" fill="#fff" stroke="none" />
-<text x="1246" y="362" font-size="21" fill="#7045a4" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e1">02  检测依据与</text>
-<text x="1246" y="394" font-size="21" fill="#7045a4" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e1">用例</text>
-<text x="769" y="1251" font-size="18" fill="#7045a4" font-weight="750" class="edge-end-label" data-edge-id="e1" stroke="#fff" stroke-width="4" paint-order="stroke">02</text>
-<rect x="1162.61" y="682" width="166.78" height="76" rx="6" fill="#fff" stroke="none" />
-<text x="1246" y="711" font-size="21" fill="#7045a4" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e2">03  数据与评测</text>
-<text x="1246" y="743" font-size="21" fill="#7045a4" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e2">证据</text>
-<text x="718" y="1251" font-size="18" fill="#7045a4" font-weight="750" class="edge-end-label" data-edge-id="e2" stroke="#fff" stroke-width="4" paint-order="stroke">03</text>
-<rect x="106.61" y="1065" width="166.78" height="76" rx="6" fill="#fff" stroke="none" />
-<text x="190" y="1094" font-size="21" fill="#7045a4" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e3">04  可重放工程</text>
-<text x="190" y="1126" font-size="21" fill="#7045a4" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e3">工件</text>
-<text x="667" y="1251" font-size="18" fill="#7045a4" font-weight="750" class="edge-end-label" data-edge-id="e3" stroke="#fff" stroke-width="4" paint-order="stroke">04</text>
-<rect x="1162.61" y="1065" width="166.78" height="76" rx="6" fill="#fff" stroke="none" />
-<text x="1246" y="1094" font-size="21" fill="#7045a4" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e4">05  业务与协作</text>
-<text x="1246" y="1126" font-size="21" fill="#7045a4" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e4">证据</text>
-<text x="820" y="1251" font-size="18" fill="#7045a4" font-weight="750" class="edge-end-label" data-edge-id="e4" stroke="#fff" stroke-width="4" paint-order="stroke">05</text>
-<rect x="95.69" y="1532" width="188.62" height="76" rx="6" fill="#fff" stroke="none" />
-<text x="190" y="1561" font-size="21" fill="#945c0b" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e5">06  独立复评后限</text>
-<text x="190" y="1593" font-size="21" fill="#945c0b" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e5">定主张</text>
-<text x="667" y="1662" font-size="18" fill="#945c0b" font-weight="750" class="edge-end-label" data-edge-id="e5" stroke="#fff" stroke-width="4" paint-order="stroke">06</text>
-<rect x="1162.61" y="1532" width="166.78" height="76" rx="6" fill="#fff" stroke="none" />
-<text x="1246" y="1561" font-size="21" fill="#087b76" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e6">07  下一工件与</text>
-<text x="1246" y="1593" font-size="21" fill="#087b76" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e6">复评</text>
-<text x="769" y="1514" font-size="18" fill="#087b76" font-weight="750" class="edge-end-label" data-edge-id="e6" stroke="#fff" stroke-width="4" paint-order="stroke">07</text>
-</g>
-</g>
-<text x="64" y="2471" font-size="21" fill="#215cbb" font-weight="800" class="mono">B</text>
-<text x="98" y="2471" font-size="27" fill="#172b45" font-weight="700" >把图中的关系落到可执行检查</text>
-<g id="detail-0" data-region="64,2501,470,209">
-<rect x="64" y="2501" width="470" height="209" rx="14" fill="#fff" stroke="#d9e2ed" />
-<rect x="84" y="2523" width="7" height="30" rx="3" fill="#7045a4" stroke="none" />
-<text x="106" y="2548" font-size="25" fill="#7045a4" font-weight="700" >先任务再选指标</text>
-<text x="88" y="2603" font-size="23" fill="#172b45" font-weight="450" >分类、检索、生成、决策、执行</text>
-<text x="88" y="2638" font-size="23" fill="#172b45" font-weight="450" >Oracle 可得性决定测量方式</text>
-</g>
-<g id="detail-1" data-region="565,2501,470,209">
-<rect x="565" y="2501" width="470" height="209" rx="14" fill="#fff" stroke="#d9e2ed" />
-<rect x="585" y="2523" width="7" height="30" rx="3" fill="#ad3e4c" stroke="none" />
-<text x="607" y="2548" font-size="25" fill="#ad3e4c" font-weight="700" >工件需能证伪</text>
-<text x="589" y="2603" font-size="23" fill="#172b45" font-weight="450" >故障或变异必须能打红</text>
-<text x="589" y="2638" font-size="23" fill="#172b45" font-weight="450" >课程完成数不是能力证明</text>
-</g>
-<g id="detail-2" data-region="1066,2501,470,209">
-<rect x="1066" y="2501" width="470" height="209" rx="14" fill="#fff" stroke="#d9e2ed" />
-<rect x="1086" y="2523" width="7" height="30" rx="3" fill="#7045a4" stroke="none" />
-<text x="1108" y="2548" font-size="25" fill="#7045a4" font-weight="700" >与正文的连接</text>
-<text x="1090" y="2603" font-size="23" fill="#172b45" font-weight="450" >五维用于组织缺口，不作权重门禁</text>
-<text x="1090" y="2638" font-size="23" fill="#172b45" font-weight="450" >Metric Card 仍需分母、owner 与</text>
-<text x="1090" y="2673" font-size="23" fill="#172b45" font-weight="450" >动作</text>
-</g>
-<g id="failure-and-output" data-region="64,2742,1472,148">
-<rect x="64" y="2742" width="1472" height="148" rx="14" fill="#172e4c" stroke="none" />
-<text x="88" y="2781" font-size="25" fill="#fff" font-weight="700" >C  故障后的动作与本页交付</text>
-<text x="88" y="2826" font-size="23" fill="#ffdce2" font-weight="450" >只列工具或自评形容词而无 evidence_ref 时，保留 UNKNOWN 并路由到最小工件。</text>
-<text x="88" y="2869" font-size="23" fill="#dce9fa" font-weight="450" >交付五维知识到工件、故障、reviewer 与项目决定的证据地图。</text>
-</g>
-<text x="64" y="2938" font-size="20" fill="#50647c" font-weight="450" >静态设计与 fixture 不证明个人能力、职级、晋升、就业或薪资；真实学习与组织效果 NOT_RUN，组织映射 INTERNAL-UNKNOWN。</text>
-<text x="64" y="2977" font-size="18" fill="#50647c" font-weight="450" >对应课程：TD-F05 · 五维能力汇入同一证据中心</text>
-<path class="edge edge-data" d="M64 3017 L101 3017" fill="none" stroke="#215cbb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-data)" />
-<text x="120" y="3023" font-size="18" fill="#50647c" font-weight="550" >数据</text>
-<path class="edge edge-control" d="M360 3017 L397 3017" fill="none" stroke="#945c0b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#arr-control)" />
-<text x="416" y="3023" font-size="18" fill="#50647c" font-weight="550" >控制 / 授权</text>
-<path class="edge edge-evidence" d="M656 3017 L693 3017" fill="none" stroke="#7045a4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-evidence)" />
-<text x="712" y="3023" font-size="18" fill="#50647c" font-weight="550" >证据</text>
-<path class="edge edge-feedback" d="M952 3017 L989 3017" fill="none" stroke="#087b76" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="12 5" marker-end="url(#arr-feedback)" />
-<text x="1008" y="3023" font-size="18" fill="#50647c" font-weight="550" >反馈</text>
-<path class="edge edge-risk" d="M1248 3017 L1285 3017" fill="none" stroke="#ad3e4c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-risk)" />
-<text x="1304" y="3023" font-size="18" fill="#50647c" font-weight="550" >风险 / 阻断</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="718" viewBox="0 0 1280 718" role="img" aria-labelledby="title desc" data-diagram-family="matrix">
+<title id="title">指标跟着任务和判据走</title><desc id="desc">任务族决定要检验的行为，独立判据决定能算哪项指标。高风险切片单独看分母与失败成本。 在 Metric Card 记录总体、分母、风险切片与失败后的动作。</desc><metadata>{&quot;id&quot;:&quot;career-capability-mindmap&quot;,&quot;family&quot;:&quot;matrix&quot;,&quot;citations&quot;:[{&quot;unit&quot;:&quot;TD-F05&quot;,&quot;locator&quot;:&quot;body.blocks[5].body[0]&quot;,&quot;quote&quot;:&quot;指标在什么条件下才有意义&quot;},{&quot;unit&quot;:&quot;TD-F05&quot;,&quot;locator&quot;:&quot;body.blocks[5].table.rows[4][1]&quot;,&quot;quote&quot;:&quot;有业务终态时用任务成功率与 pass^k&quot;},{&quot;unit&quot;:&quot;TD-F05&quot;,&quot;locator&quot;:&quot;body.blocks[15].bullets[1]&quot;,&quot;quote&quot;:&quot;总体是什么、失败成本哪侧更贵、Oracle 是否独立&quot;}]}</metadata><style>text{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif}.mono{font-family:"SFMono-Regular","Noto Sans Mono",Consolas,monospace}</style><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker></defs><rect width="1280" height="718" fill="#fcfaf5"/>
+<text x="64" y="97" font-size="43" font-weight="780" fill="#192823">指标跟着任务和判据走</text>
+<path d="M64 134L1216 134" fill="none" stroke="#c7d2c9" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="64" y="132" width="74" height="4" rx="0" fill="#14665d" stroke="none"/>
+<rect x="64" y="165" width="1152" height="65" rx="5" fill="#192923" stroke="none"/>
+<text x="318" y="203" font-size="24" font-weight="720" fill="#ffffff">先具备的判据</text>
+<text x="622.67" y="203" font-size="24" font-weight="720" fill="#ffffff">可用指标或检查</text>
+<text x="927.33" y="203" font-size="24" font-weight="720" fill="#ffffff">容易漏掉的错误</text>
+<rect x="64" y="230" width="1152" height="94" rx="0" fill="#ffffff" stroke="none"/>
+<path d="M64 230L1216 230" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="78" y="265" font-size="22" font-weight="730" fill="#192823">分类</text>
+<path d="M302 231L302 324" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="318" y="266" font-size="23" font-weight="500" fill="#192823">明确标签</text>
+<path d="M606.67 231L606.67 324" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="622.67" y="266" font-size="23" font-weight="500" fill="#192823">Precision／Recall</text>
+<text x="622.67" y="299" font-size="23" font-weight="500" fill="#192823">／F1</text>
+<path d="M911.33 231L911.33 324" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="927.33" y="266" font-size="23" font-weight="500" fill="#192823">高风险类别被总体分掩盖</text>
+<rect x="64" y="324" width="1152" height="61" rx="0" fill="#f3f5ef" stroke="none"/>
+<path d="M64 324L1216 324" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="78" y="359" font-size="22" font-weight="730" fill="#192823">检索</text>
+<path d="M302 325L302 385" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="318" y="360" font-size="23" font-weight="500" fill="#192823">相关性标注</text>
+<path d="M606.67 325L606.67 385" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="622.67" y="360" font-size="23" font-weight="500" fill="#192823">Recall@k／nDCG</text>
+<path d="M911.33 325L911.33 385" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="927.33" y="360" font-size="23" font-weight="500" fill="#192823">漏召回或排序差</text>
+<rect x="64" y="385" width="1152" height="61" rx="0" fill="#ffffff" stroke="none"/>
+<path d="M64 385L1216 385" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="78" y="420" font-size="22" font-weight="730" fill="#192823">生成</text>
+<path d="M302 386L302 446" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="318" y="421" font-size="23" font-weight="500" fill="#192823">变形关系或不变量</text>
+<path d="M606.67 386L606.67 446" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="622.67" y="421" font-size="23" font-weight="500" fill="#192823">属性检查</text>
+<path d="M911.33 386L911.33 446" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="927.33" y="421" font-size="23" font-weight="500" fill="#192823">文字相似但事实错</text>
+<rect x="64" y="446" width="1152" height="61" rx="0" fill="#f3f5ef" stroke="none"/>
+<path d="M64 446L1216 446" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="78" y="481" font-size="22" font-weight="730" fill="#192823">业务决策</text>
+<path d="M302 447L302 507" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="318" y="482" font-size="23" font-weight="500" fill="#192823">独立业务规则</text>
+<path d="M606.67 447L606.67 507" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="622.67" y="482" font-size="23" font-weight="500" fill="#192823">规则符合率</text>
+<path d="M911.33 447L911.33 507" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="927.33" y="482" font-size="23" font-weight="500" fill="#192823">金额决定误放行</text>
+<rect x="64" y="507" width="1152" height="94" rx="0" fill="#ffffff" stroke="none"/>
+<path d="M64 507L1216 507" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="78" y="542" font-size="22" font-weight="730" fill="#192823">Agent 执行</text>
+<path d="M302 508L302 601" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="318" y="543" font-size="23" font-weight="500" fill="#192823">单次核业务终态；同任务</text>
+<text x="318" y="576" font-size="23" font-weight="500" fill="#192823">可重复 k 次</text>
+<path d="M606.67 508L606.67 601" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="622.67" y="543" font-size="23" font-weight="500" fill="#192823">任务成功率；k 次全成才</text>
+<text x="622.67" y="576" font-size="23" font-weight="500" fill="#192823">计入 pass^k</text>
+<path d="M911.33 508L911.33 601" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="927.33" y="543" font-size="23" font-weight="500" fill="#192823">步骤绿但任务失败</text>
+<path d="M64 601L1216 601" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M64 625L1216 625" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="64" y="656" font-size="20" font-weight="500" fill="#4e5d54">在 Metric Card 记录总体、分母、风险切片与失败后的动作。</text>
 </svg>

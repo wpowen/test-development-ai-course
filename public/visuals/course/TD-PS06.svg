@@ -1,172 +1,84 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="2698" viewBox="0 0 1600 2698" role="img" aria-labelledby="title desc" data-redraw-version="2">
-<title id="title">生命周期被打断，库存仍只入账一次</title><desc id="desc">客户端恢复与服务端幂等共同保护扫描状态；界面恢复不能替代库存账本对账。 Android 扫码收货从本地队列、进程中断到重放与库存确认 未连接设备时不宣称兼容性；模拟器结果不能升级为真机或生产验证。</desc><metadata data-source-ref="docs/svg-redesign-2026-10-26/body-sources/course-1.json#TD-PS06 / 场景：仓库收货不能丢扫描状态;docs/svg-redesign-2026-10-26/body-sources/course-1.json#TD-PS06 / 重放 Android 生命周期且不重复入账">{&quot;version&quot;:&quot;2.0.0&quot;,&quot;id&quot;:&quot;TD-PS06&quot;,&quot;pageIds&quot;:[&quot;TD-PS06&quot;],&quot;primaryPageIds&quot;:[&quot;TD-PS06&quot;],&quot;layout&quot;:&quot;state&quot;,&quot;sourceRefs&quot;:[{&quot;path&quot;:&quot;docs/svg-redesign-2026-10-26/body-sources/course-1.json&quot;,&quot;locator&quot;:&quot;TD-PS06 / 场景：仓库收货不能丢扫描状态&quot;,&quot;quote&quot;:&quot;服务端以幂等 receipt_id 作为独立 Oracle&quot;},{&quot;path&quot;:&quot;docs/svg-redesign-2026-10-26/body-sources/course-1.json&quot;,&quot;locator&quot;:&quot;TD-PS06 / 重放 Android 生命周期且不重复入账&quot;,&quot;quote&quot;:&quot;权限拒绝不创建记录&quot;}],&quot;supplementalSources&quot;:[],&quot;nodes&quot;:[{&quot;id&quot;:&quot;permission&quot;,&quot;title&quot;:&quot;相机权限检查&quot;},{&quot;id&quot;:&quot;scan&quot;,&quot;title&quot;:&quot;扫描状态已保存&quot;},{&quot;id&quot;:&quot;queue&quot;,&quot;title&quot;:&quot;离线本地队列&quot;},{&quot;id&quot;:&quot;interrupt&quot;,&quot;title&quot;:&quot;旋转 / 后台 / 回收&quot;},{&quot;id&quot;:&quot;restore&quot;,&quot;title&quot;:&quot;恢复或安全终止&quot;},{&quot;id&quot;:&quot;sync&quot;,&quot;title&quot;:&quot;库存 API 同步&quot;},{&quot;id&quot;:&quot;ledger&quot;,&quot;title&quot;:&quot;库存账本 Oracle&quot;},{&quot;id&quot;:&quot;logs&quot;,&quot;title&quot;:&quot;设备与服务证据&quot;}],&quot;edges&quot;:[{&quot;from&quot;:&quot;permission&quot;,&quot;to&quot;:&quot;scan&quot;,&quot;label&quot;:&quot;获授权后扫描&quot;,&quot;kind&quot;:&quot;control&quot;},{&quot;from&quot;:&quot;scan&quot;,&quot;to&quot;:&quot;queue&quot;,&quot;label&quot;:&quot;持久化输入&quot;,&quot;kind&quot;:&quot;data&quot;},{&quot;from&quot;:&quot;queue&quot;,&quot;to&quot;:&quot;sync&quot;,&quot;label&quot;:&quot;网络恢复&quot;,&quot;kind&quot;:&quot;data&quot;},{&quot;from&quot;:&quot;queue&quot;,&quot;to&quot;:&quot;interrupt&quot;,&quot;label&quot;:&quot;注入生命周期故障&quot;,&quot;kind&quot;:&quot;risk&quot;},{&quot;from&quot;:&quot;interrupt&quot;,&quot;to&quot;:&quot;restore&quot;,&quot;label&quot;:&quot;恢复契约&quot;,&quot;kind&quot;:&quot;control&quot;},{&quot;from&quot;:&quot;restore&quot;,&quot;to&quot;:&quot;queue&quot;,&quot;label&quot;:&quot;恢复待同步项&quot;,&quot;kind&quot;:&quot;feedback&quot;,&quot;routeSide&quot;:&quot;left&quot;},{&quot;from&quot;:&quot;sync&quot;,&quot;to&quot;:&quot;ledger&quot;,&quot;label&quot;:&quot;核对真实入账&quot;,&quot;kind&quot;:&quot;evidence&quot;},{&quot;from&quot;:&quot;interrupt&quot;,&quot;to&quot;:&quot;logs&quot;,&quot;label&quot;:&quot;客户端故障现场&quot;,&quot;kind&quot;:&quot;evidence&quot;},{&quot;from&quot;:&quot;sync&quot;,&quot;to&quot;:&quot;logs&quot;,&quot;label&quot;:&quot;服务端关联证据&quot;,&quot;kind&quot;:&quot;evidence&quot;}]}</metadata>
-<style>text{font-family:'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',system-ui,sans-serif}.mono{font-family:'SFMono-Regular',Consolas,monospace;letter-spacing:.25px}</style><defs><marker id="arr-data" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#215cbb"/></marker><marker id="arr-control" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#945c0b"/></marker><marker id="arr-evidence" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#7045a4"/></marker><marker id="arr-feedback" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#087b76"/></marker><marker id="arr-risk" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#ad3e4c"/></marker></defs>
-<rect width="1600" height="2698" fill="#f4f7fb"/><rect width="10" height="174" fill="#215cbb"/>
-<text x="64" y="53" font-size="18" fill="#215cbb" font-weight="750" class="mono">QUALITY ENGINEERING  /  TD-PS06</text>
-<text x="64" y="112" font-size="40" fill="#172b45" font-weight="750" >生命周期被打断，库存仍只入账一次</text>
-<text x="64" y="170" font-size="24" fill="#50647c" font-weight="450" >客户端恢复与服务端幂等共同保护扫描状态；界面恢复不能替代库存账本对账。</text>
-<g id="system-graph" data-region="64,234,1472,1860">
-<rect x="64" y="234" width="1472" height="1860" rx="14" fill="#fff" stroke="#d9e2ed" />
-<text x="88" y="276" font-size="20" fill="#215cbb" font-weight="800" class="mono">A</text>
-<text x="122" y="276" font-size="25" fill="#172b45" font-weight="700" >Android 扫码收货从本地队列、进程中断到重放与库存确认</text>
-<text x="88" y="311" font-size="18" fill="#50647c" font-weight="550" >同号为同一连线；跨线桥表示穿越，不表示连接</text>
-<g transform="translate(88 340)" data-graph-scale="1" data-routing="outer-rails">
-<path d="M451 273 L451 337 L930 337 L930 273" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
-<path class="edge edge-control" d="M451 273 L451 337 L930 337 L930 273" fill="none" stroke="#945c0b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#arr-control)" data-edge-id="e0" data-from="permission" data-to="scan"/>
-<path d="M1032 273 L1032 321 L1362 321 L1362 413 L451 413 L451 439" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
-<path class="edge edge-data" d="M1032 273 L1032 321 L1362 321 L1362 413 L451 413 L451 439" fill="none" stroke="#215cbb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-data)" data-edge-id="e1" data-from="scan" data-to="queue"/>
-<path d="M374.5 636 L374.5 698 L84 698 L84 854 L451 854 L451 894" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
-<path class="edge edge-data" d="M374.5 636 L374.5 698 L84 698 L84 854 L451 854 L451 894" fill="none" stroke="#215cbb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-data)" data-edge-id="e2" data-from="queue" data-to="sync"/>
-<path d="M451 636 L451 714 L904.5 714 L904.5 636" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
-<path class="edge edge-risk" d="M451 636 L451 714 L904.5 714 L904.5 636" fill="none" stroke="#ad3e4c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-risk)" data-edge-id="e3" data-from="queue" data-to="interrupt"/>
-<path d="M981 636 L981 698 L1052.5 698 Q1057.5 686 1062.5 698 L1368 698 L1368 868 L1361 868 Q1356 856 1351 868 L1032 868 L1032 894" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
-<path class="edge edge-control" d="M981 636 L981 698 L1052.5 698 Q1057.5 686 1062.5 698 L1368 698 L1368 868 L1361 868 Q1356 856 1351 868 L1032 868 L1032 894" fill="none" stroke="#945c0b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#arr-control)" data-edge-id="e4" data-from="interrupt" data-to="restore"/>
-<path d="M930 894 L930 762 L77 762 L77 650 L369.5 650 Q374.5 638 379.5 650 L446 650 Q451 638 456 650 L527.5 650 L527.5 636" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
-<path class="edge edge-feedback" d="M930 894 L930 762 L77 762 L77 650 L369.5 650 Q374.5 638 379.5 650 L446 650 Q451 638 456 650 L527.5 650 L527.5 636" fill="none" stroke="#087b76" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="12 5" marker-end="url(#arr-feedback)" data-edge-id="e5" data-from="restore" data-to="queue"/>
-<path d="M400 1091 L400 1139 L70 1139 L70 1295 L451 1295 L451 1349" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
-<path class="edge edge-evidence" d="M400 1091 L400 1139 L70 1139 L70 1295 L451 1295 L451 1349" fill="none" stroke="#7045a4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-evidence)" data-edge-id="e6" data-from="sync" data-to="ledger"/>
-<path d="M1057.5 636 L1057.5 778 L1356 778 L1356 1309 L1032 1309 L1032 1349" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
-<path class="edge edge-evidence" d="M1057.5 636 L1057.5 778 L1356 778 L1356 1309 L1032 1309 L1032 1349" fill="none" stroke="#7045a4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-evidence)" data-edge-id="e7" data-from="interrupt" data-to="logs"/>
-<path d="M502 1091 L502 1219 L63 1219 L63 1323 L446 1323 Q451 1311 456 1323 L930 1323 L930 1349" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
-<path class="edge edge-evidence" d="M502 1091 L502 1219 L63 1219 L63 1323 L446 1323 Q451 1311 456 1323 L930 1323 L930 1349" fill="none" stroke="#7045a4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-evidence)" data-edge-id="e8" data-from="sync" data-to="logs"/>
-<g id="node-permission" class="node node-control" data-region="274,76,354,197">
-<rect x="274" y="76" width="354" height="197" rx="14" fill="#fff5e5" stroke="none" />
-<rect x="292" y="93" width="36" height="25" rx="7" fill="#fff" stroke="none" />
-<text x="299" y="111" font-size="15" fill="#945c0b" font-weight="750" class="mono">01</text>
-<text x="296" y="152" font-size="28" fill="#945c0b" font-weight="700" >相机权限检查</text>
-<text x="296" y="195" font-size="23" fill="#172b45" font-weight="450" >首次拒绝、再次请求与撤销</text>
-<text x="296" y="229" font-size="23" fill="#172b45" font-weight="450" >拒绝不创建库存记录</text>
-</g>
-<g id="node-scan" class="node node-data" data-region="804,76,354,197">
-<rect x="804" y="76" width="354" height="197" rx="14" fill="#e9f7f4" stroke="none" />
-<rect x="822" y="93" width="36" height="25" rx="7" fill="#fff" stroke="none" />
-<text x="829" y="111" font-size="15" fill="#087b76" font-weight="750" class="mono">02</text>
-<text x="826" y="152" font-size="28" fill="#087b76" font-weight="700" >扫描状态已保存</text>
-<text x="826" y="195" font-size="23" fill="#172b45" font-weight="450" >条码与 receipt_id 可恢复</text>
-<text x="826" y="229" font-size="23" fill="#172b45" font-weight="450" >同步绑定可观察 Idling 状态</text>
-</g>
-<g id="node-queue" class="node node-data" data-region="274,439,354,197">
-<rect x="274" y="439" width="354" height="197" rx="14" fill="#e9f7f4" stroke="none" />
-<rect x="292" y="456" width="36" height="25" rx="7" fill="#fff" stroke="none" />
-<text x="299" y="474" font-size="15" fill="#087b76" font-weight="750" class="mono">03</text>
-<text x="296" y="515" font-size="28" fill="#087b76" font-weight="700" >离线本地队列</text>
-<text x="296" y="558" font-size="23" fill="#172b45" font-weight="450" >离线写入持久化并去重</text>
-<text x="296" y="592" font-size="23" fill="#172b45" font-weight="450" >界面出现不代表同步结束</text>
-</g>
-<g id="node-interrupt" class="node node-risk" data-region="804,439,354,197">
-<rect x="804" y="439" width="354" height="197" rx="14" fill="#fff0f0" stroke="none" />
-<rect x="822" y="456" width="36" height="25" rx="7" fill="#fff" stroke="none" />
-<text x="829" y="474" font-size="15" fill="#ad3e4c" font-weight="750" class="mono">04</text>
-<text x="826" y="515" font-size="28" fill="#ad3e4c" font-weight="700" >旋转 / 后台 / 回收</text>
-<text x="826" y="558" font-size="23" fill="#172b45" font-weight="450" >中途切网或进程被杀</text>
-<text x="826" y="592" font-size="23" fill="#172b45" font-weight="450" >保留恢复或安全终止语义</text>
-</g>
-<g id="node-restore" class="node node-control" data-region="804,894,354,197">
-<rect x="804" y="894" width="354" height="197" rx="14" fill="#fff5e5" stroke="none" />
-<rect x="822" y="911" width="36" height="25" rx="7" fill="#fff" stroke="none" />
-<text x="829" y="929" font-size="15" fill="#945c0b" font-weight="750" class="mono">05</text>
-<text x="826" y="970" font-size="28" fill="#945c0b" font-weight="700" >恢复或安全终止</text>
-<text x="826" y="1013" font-size="23" fill="#172b45" font-weight="450" >状态可解释，不丢扫描结果</text>
-<text x="826" y="1047" font-size="23" fill="#172b45" font-weight="450" >权限降级不得转云端上传</text>
-</g>
-<g id="node-sync" class="node node-process" data-region="274,894,354,197">
-<rect x="274" y="894" width="354" height="197" rx="14" fill="#eff4fa" stroke="none" />
-<rect x="292" y="911" width="36" height="25" rx="7" fill="#fff" stroke="none" />
-<text x="299" y="929" font-size="15" fill="#344f70" font-weight="750" class="mono">06</text>
-<text x="296" y="970" font-size="28" fill="#344f70" font-weight="700" >库存 API 同步</text>
-<text x="296" y="1013" font-size="23" fill="#172b45" font-weight="450" >重放使用同一 receipt_id</text>
-<text x="296" y="1047" font-size="23" fill="#172b45" font-weight="450" >等待上传后的业务状态</text>
-</g>
-<g id="node-ledger" class="node node-evidence" data-region="274,1349,354,197">
-<rect x="274" y="1349" width="354" height="197" rx="14" fill="#f4effb" stroke="none" />
-<rect x="292" y="1366" width="36" height="25" rx="7" fill="#fff" stroke="none" />
-<text x="299" y="1384" font-size="15" fill="#7045a4" font-weight="750" class="mono">07</text>
-<text x="296" y="1425" font-size="28" fill="#7045a4" font-weight="700" >库存账本 Oracle</text>
-<text x="296" y="1468" font-size="23" fill="#172b45" font-weight="450" >同一 receipt_id 只入账一次</text>
-<text x="296" y="1502" font-size="23" fill="#172b45" font-weight="450" >联网恢复后库存守恒</text>
-</g>
-<g id="node-logs" class="node node-evidence" data-region="804,1349,354,231">
-<rect x="804" y="1349" width="354" height="231" rx="14" fill="#f4effb" stroke="none" />
-<rect x="822" y="1366" width="36" height="25" rx="7" fill="#fff" stroke="none" />
-<text x="829" y="1384" font-size="15" fill="#7045a4" font-weight="750" class="mono">08</text>
-<text x="826" y="1425" font-size="28" fill="#7045a4" font-weight="700" >设备与服务证据</text>
-<text x="826" y="1468" font-size="23" fill="#172b45" font-weight="450" >logcat、设备配置与服务</text>
-<text x="826" y="1502" font-size="23" fill="#172b45" font-weight="450" >Trace</text>
-<text x="826" y="1536" font-size="23" fill="#172b45" font-weight="450" >按机型及推理后端分层</text>
-</g>
-<rect x="643.53" y="299" width="144.94" height="76" rx="6" fill="#fff" stroke="none" />
-<text x="716" y="328" font-size="21" fill="#945c0b" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e0">01  获授权后</text>
-<text x="716" y="360" font-size="21" fill="#945c0b" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e0">扫描</text>
-<text x="934" y="295" font-size="18" fill="#945c0b" font-weight="750" class="edge-end-label" data-edge-id="e0" stroke="#fff" stroke-width="4" paint-order="stroke">01</text>
-<rect x="1162.61" y="299" width="166.78" height="44" rx="6" fill="#fff" stroke="none" />
-<text x="1246" y="328" font-size="21" fill="#215cbb" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e1">02  持久化输入</text>
-<text x="455" y="429" font-size="18" fill="#215cbb" font-weight="750" class="edge-end-label" data-edge-id="e1" stroke="#fff" stroke-width="4" paint-order="stroke">02</text>
-<rect x="117.53" y="676" width="144.94" height="44" rx="6" fill="#fff" stroke="none" />
-<text x="190" y="705" font-size="21" fill="#215cbb" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e2">03  网络恢复</text>
-<text x="455" y="884" font-size="18" fill="#215cbb" font-weight="750" class="edge-end-label" data-edge-id="e2" stroke="#fff" stroke-width="4" paint-order="stroke">03</text>
-<rect x="632.61" y="676" width="166.78" height="76" rx="6" fill="#fff" stroke="none" />
-<text x="716" y="705" font-size="21" fill="#ad3e4c" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e3">04  注入生命周</text>
-<text x="716" y="737" font-size="21" fill="#ad3e4c" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e3">期故障</text>
-<text x="908.5" y="658" font-size="18" fill="#ad3e4c" font-weight="750" class="edge-end-label" data-edge-id="e3" stroke="#fff" stroke-width="4" paint-order="stroke">04</text>
-<rect x="1173.53" y="676" width="144.94" height="44" rx="6" fill="#fff" stroke="none" />
-<text x="1246" y="705" font-size="21" fill="#945c0b" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e4">05  恢复契约</text>
-<text x="1036" y="884" font-size="18" fill="#945c0b" font-weight="750" class="edge-end-label" data-edge-id="e4" stroke="#fff" stroke-width="4" paint-order="stroke">05</text>
-<rect x="95.69" y="740" width="188.62" height="44" rx="6" fill="#fff" stroke="none" />
-<text x="190" y="769" font-size="21" fill="#087b76" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e5">06  恢复待同步项</text>
-<text x="531.5" y="658" font-size="18" fill="#087b76" font-weight="750" class="edge-end-label" data-edge-id="e5" stroke="#fff" stroke-width="4" paint-order="stroke">06</text>
-<rect x="95.69" y="1117" width="188.62" height="44" rx="6" fill="#fff" stroke="none" />
-<text x="190" y="1146" font-size="21" fill="#7045a4" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e6">07  核对真实入账</text>
-<text x="455" y="1339" font-size="18" fill="#7045a4" font-weight="750" class="edge-end-label" data-edge-id="e6" stroke="#fff" stroke-width="4" paint-order="stroke">07</text>
-<rect x="1162.61" y="740" width="166.78" height="76" rx="6" fill="#fff" stroke="none" />
-<text x="1246" y="769" font-size="21" fill="#7045a4" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e7">08  客户端故障</text>
-<text x="1246" y="801" font-size="21" fill="#7045a4" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e7">现场</text>
-<text x="1036" y="1339" font-size="18" fill="#7045a4" font-weight="750" class="edge-end-label" data-edge-id="e7" stroke="#fff" stroke-width="4" paint-order="stroke">08</text>
-<rect x="106.61" y="1181" width="166.78" height="76" rx="6" fill="#fff" stroke="none" />
-<text x="190" y="1210" font-size="21" fill="#7045a4" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e8">09  服务端关联</text>
-<text x="190" y="1242" font-size="21" fill="#7045a4" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e8">证据</text>
-<text x="934" y="1339" font-size="18" fill="#7045a4" font-weight="750" class="edge-end-label" data-edge-id="e8" stroke="#fff" stroke-width="4" paint-order="stroke">09</text>
-</g>
-</g>
-<text x="64" y="2148" font-size="21" fill="#215cbb" font-weight="800" class="mono">B</text>
-<text x="98" y="2148" font-size="27" fill="#172b45" font-weight="700" >把图中的关系落到可执行检查</text>
-<g id="detail-0" data-region="64,2178,470,174">
-<rect x="64" y="2178" width="470" height="174" rx="14" fill="#fff" stroke="#d9e2ed" />
-<rect x="84" y="2200" width="7" height="30" rx="3" fill="#ad3e4c" stroke="none" />
-<text x="106" y="2225" font-size="25" fill="#ad3e4c" font-weight="700" >主动构造中断</text>
-<text x="88" y="2280" font-size="23" fill="#172b45" font-weight="450" >扫描中旋转、切后台、杀进程与切网</text>
-<text x="88" y="2315" font-size="23" fill="#172b45" font-weight="450" >分别核对输入、队列与恢复终态</text>
-</g>
-<g id="detail-1" data-region="565,2178,470,174">
-<rect x="565" y="2178" width="470" height="174" rx="14" fill="#fff" stroke="#d9e2ed" />
-<rect x="585" y="2200" width="7" height="30" rx="3" fill="#945c0b" stroke="none" />
-<text x="607" y="2225" font-size="25" fill="#945c0b" font-weight="700" >同步条件要看状态</text>
-<text x="589" y="2280" font-size="23" fill="#172b45" font-weight="450" >组件测 ViewModel，UI 等 Idling</text>
-<text x="589" y="2315" font-size="23" fill="#172b45" font-weight="450" >业务未完成时不能凭控件出现断言</text>
-</g>
-<g id="detail-2" data-region="1066,2178,470,174">
-<rect x="1066" y="2178" width="470" height="174" rx="14" fill="#fff" stroke="#d9e2ed" />
-<rect x="1086" y="2200" width="7" height="30" rx="3" fill="#7045a4" stroke="none" />
-<text x="1108" y="2225" font-size="25" fill="#7045a4" font-weight="700" >设备差异留证据</text>
-<text x="1090" y="2280" font-size="23" fill="#172b45" font-weight="450" >APK、API level、权限、网络与机型</text>
-<text x="1090" y="2315" font-size="23" fill="#172b45" font-weight="450" >推理后端、模型版本及未测组合明示</text>
-</g>
-<g id="failure-and-output" data-region="64,2384,1472,148">
-<rect x="64" y="2384" width="1472" height="148" rx="14" fill="#172e4c" stroke="none" />
-<text x="88" y="2423" font-size="25" fill="#fff" font-weight="700" >C  故障后的动作与本页交付</text>
-<text x="88" y="2468" font-size="23" fill="#ffdce2" font-weight="450" >重复入账、状态既不恢复也不安全终止，或权限缺失转云端时阻断。</text>
-<text x="88" y="2511" font-size="23" fill="#dce9fa" font-weight="450" >交付生命周期与权限矩阵、离线重放结果、账本及设备失败包。</text>
-</g>
-<text x="64" y="2580" font-size="20" fill="#50647c" font-weight="450" >未连接设备时不宣称兼容性；模拟器结果不能升级为真机或生产验证。</text>
-<text x="64" y="2619" font-size="18" fill="#50647c" font-weight="450" >对应课程：TD-PS06 · 生命周期被打断，库存仍只入账一次</text>
-<path class="edge edge-data" d="M64 2659 L101 2659" fill="none" stroke="#215cbb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-data)" />
-<text x="120" y="2665" font-size="18" fill="#50647c" font-weight="550" >数据</text>
-<path class="edge edge-control" d="M360 2659 L397 2659" fill="none" stroke="#945c0b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#arr-control)" />
-<text x="416" y="2665" font-size="18" fill="#50647c" font-weight="550" >控制 / 授权</text>
-<path class="edge edge-evidence" d="M656 2659 L693 2659" fill="none" stroke="#7045a4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-evidence)" />
-<text x="712" y="2665" font-size="18" fill="#50647c" font-weight="550" >证据</text>
-<path class="edge edge-feedback" d="M952 2659 L989 2659" fill="none" stroke="#087b76" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="12 5" marker-end="url(#arr-feedback)" />
-<text x="1008" y="2665" font-size="18" fill="#50647c" font-weight="550" >反馈</text>
-<path class="edge edge-risk" d="M1248 2659 L1285 2659" fill="none" stroke="#ad3e4c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-risk)" />
-<text x="1304" y="2665" font-size="18" fill="#50647c" font-weight="550" >风险 / 阻断</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1186" viewBox="0 0 1280 1186" role="img" aria-labelledby="title desc" data-diagram-family="state">
+<title id="title">扫码收货的持久状态</title><desc id="desc">重建界面时恢复持久待同步项或安全终止；独立账本按原 receipt_id 恰好确认一条才算入账。同键出现多条判失败，权限拒绝应无记录。 无账本记录时仍待核。恢复失败时安全终止，权限缺失时禁止云端替代。</desc><metadata>{&quot;id&quot;:&quot;TD-PS06&quot;,&quot;family&quot;:&quot;state&quot;,&quot;citations&quot;:[{&quot;unit&quot;:&quot;TD-PS06&quot;,&quot;locator&quot;:&quot;body.blocks[14].body[2]&quot;,&quot;quote&quot;:&quot;权限拒绝不创建记录；旋转/后台/进程恢复状态可解释；同一 receipt_id 只入账一次&quot;},{&quot;unit&quot;:&quot;TD-PS06&quot;,&quot;locator&quot;:&quot;body.blocks[6].table.rows[3][1]&quot;,&quot;quote&quot;:&quot;验证离线写入的持久化、去重与恢复联网后的同步&quot;},{&quot;unit&quot;:&quot;TD-PS06&quot;,&quot;locator&quot;:&quot;body.blocks[20].body[0]&quot;,&quot;quote&quot;:&quot;权限被拒时不得改用云端推理作为替代&quot;},{&quot;unit&quot;:&quot;TD-PS06&quot;,&quot;locator&quot;:&quot;body.blocks[9].body[0]&quot;,&quot;quote&quot;:&quot;服务端以幂等 receipt_id 作为独立 Oracle。&quot;}]}</metadata><style>text{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif}.mono{font-family:"SFMono-Regular","Noto Sans Mono",Consolas,monospace}</style><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker></defs><rect width="1280" height="1186" fill="#fcfaf5"/>
+<text x="64" y="97" font-size="43" font-weight="780" fill="#192823">扫码收货的持久状态</text>
+<path d="M64 134L1216 134" fill="none" stroke="#c7d2c9" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="64" y="132" width="74" height="4" rx="0" fill="#14665d" stroke="none"/>
+<text x="79" y="187" font-size="22" font-weight="740" fill="#14665d">当前状态</text>
+<text x="404" y="187" font-size="22" font-weight="740" fill="#14665d">触发与条件</text>
+<text x="921" y="187" font-size="22" font-weight="740" fill="#14665d">到达状态</text>
+<path d="M64 213L1216 213" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="72" y="220" width="294" height="93" rx="22" fill="#f3f5ef" stroke="#14665d"/>
+<text x="90" y="253" font-size="25" font-weight="750" fill="#14665d">待扫码</text>
+<text x="90" y="286" font-size="20" font-weight="500" fill="#192823">待核相机权限</text>
+<rect x="914" y="220" width="294" height="93" rx="22" fill="#f8e9e4" stroke="#964033"/>
+<text x="932" y="253" font-size="25" font-weight="750" fill="#964033">权限拒绝</text>
+<text x="932" y="286" font-size="20" font-weight="500" fill="#192823">零收货记录</text>
+<text x="640" y="245" font-size="22" font-weight="640" fill="#964033" text-anchor="middle">权限拒绝</text>
+<path d="M394 295L887 295" fill="none" stroke="#964033" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M64 320L1216 320" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="72" y="327" width="294" height="93" rx="22" fill="#f3f5ef" stroke="#14665d"/>
+<text x="90" y="360" font-size="25" font-weight="750" fill="#14665d">待扫码</text>
+<text x="90" y="393" font-size="20" font-weight="500" fill="#192823">待核相机权限</text>
+<rect x="914" y="327" width="294" height="93" rx="22" fill="#f3f5ef" stroke="#14665d"/>
+<text x="932" y="360" font-size="25" font-weight="750" fill="#14665d">持久待同步</text>
+<text x="932" y="393" font-size="20" font-weight="500" fill="#192823">本地持久队列</text>
+<text x="640" y="352" font-size="22" font-weight="640" fill="#14665d" text-anchor="middle">授权扫码，持久化</text>
+<path d="M394 402L887 402" fill="none" stroke="#14665d" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M64 427L1216 427" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="72" y="434" width="294" height="93" rx="22" fill="#f3f5ef" stroke="#14665d"/>
+<text x="90" y="467" font-size="25" font-weight="750" fill="#14665d">持久待同步</text>
+<text x="90" y="500" font-size="20" font-weight="500" fill="#192823">本地持久队列</text>
+<rect x="914" y="434" width="294" height="93" rx="22" fill="#f3f5ef" stroke="#14665d"/>
+<text x="932" y="467" font-size="25" font-weight="750" fill="#14665d">持久待同步</text>
+<text x="932" y="500" font-size="20" font-weight="500" fill="#192823">本地持久队列</text>
+<text x="640" y="459" font-size="22" font-weight="640" fill="#14665d" text-anchor="middle">重建后恢复队列</text>
+<path d="M394 509L887 509" fill="none" stroke="#14665d" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
+<path d="M64 534L1216 534" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="72" y="541" width="294" height="93" rx="22" fill="#f3f5ef" stroke="#14665d"/>
+<text x="90" y="574" font-size="25" font-weight="750" fill="#14665d">持久待同步</text>
+<text x="90" y="607" font-size="20" font-weight="500" fill="#192823">本地持久队列</text>
+<rect x="914" y="541" width="294" height="93" rx="22" fill="#f3f5ef" stroke="#14665d"/>
+<text x="932" y="574" font-size="25" font-weight="750" fill="#14665d">同步中</text>
+<text x="932" y="607" font-size="20" font-weight="500" fill="#192823">原 receipt_id</text>
+<text x="640" y="566" font-size="22" font-weight="640" fill="#14665d" text-anchor="middle">网络可用</text>
+<path d="M394 616L887 616" fill="none" stroke="#14665d" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M64 641L1216 641" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="72" y="648" width="294" height="93" rx="22" fill="#f3f5ef" stroke="#14665d"/>
+<text x="90" y="681" font-size="25" font-weight="750" fill="#14665d">同步中</text>
+<text x="90" y="714" font-size="20" font-weight="500" fill="#192823">原 receipt_id</text>
+<rect x="914" y="648" width="294" height="93" rx="22" fill="#f3f5ef" stroke="#14665d"/>
+<text x="932" y="681" font-size="25" font-weight="750" fill="#14665d">持久待同步</text>
+<text x="932" y="714" font-size="20" font-weight="500" fill="#192823">本地持久队列</text>
+<text x="640" y="673" font-size="22" font-weight="640" fill="#14665d" text-anchor="middle">中断后保留</text>
+<path d="M394 723L887 723" fill="none" stroke="#14665d" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
+<path d="M64 748L1216 748" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="72" y="755" width="294" height="93" rx="22" fill="#f3f5ef" stroke="#14665d"/>
+<text x="90" y="788" font-size="25" font-weight="750" fill="#14665d">同步中</text>
+<text x="90" y="821" font-size="20" font-weight="500" fill="#192823">原 receipt_id</text>
+<rect x="914" y="755" width="294" height="93" rx="22" fill="#e5f1ec" stroke="#14665d"/>
+<text x="932" y="788" font-size="25" font-weight="750" fill="#14665d">已入账</text>
+<text x="932" y="821" font-size="20" font-weight="500" fill="#192823">原 ID 恰好一笔</text>
+<text x="640" y="780" font-size="22" font-weight="640" fill="#14665d" text-anchor="middle">账本按原 receipt_id 确认一条</text>
+<path d="M394 830L887 830" fill="none" stroke="#14665d" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M64 855L1216 855" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="72" y="862" width="294" height="93" rx="22" fill="#e5f1ec" stroke="#14665d"/>
+<text x="90" y="895" font-size="25" font-weight="750" fill="#14665d">已入账</text>
+<text x="90" y="928" font-size="20" font-weight="500" fill="#192823">原 ID 恰好一笔</text>
+<rect x="914" y="862" width="294" height="93" rx="22" fill="#e5f1ec" stroke="#14665d"/>
+<text x="932" y="895" font-size="25" font-weight="750" fill="#14665d">已入账</text>
+<text x="932" y="928" font-size="20" font-weight="500" fill="#192823">原 ID 恰好一笔</text>
+<text x="640" y="887" font-size="22" font-weight="640" fill="#14665d" text-anchor="middle">重投无新增</text>
+<path d="M394 937L887 937" fill="none" stroke="#14665d" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
+<path d="M64 962L1216 962" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="72" y="969" width="294" height="93" rx="22" fill="#f3f5ef" stroke="#14665d"/>
+<text x="90" y="1002" font-size="25" font-weight="750" fill="#14665d">同步中</text>
+<text x="90" y="1035" font-size="20" font-weight="500" fill="#192823">原 receipt_id</text>
+<rect x="914" y="969" width="294" height="93" rx="22" fill="#f8e9e4" stroke="#964033"/>
+<text x="932" y="1002" font-size="25" font-weight="750" fill="#964033">对账失败</text>
+<text x="932" y="1035" font-size="20" font-weight="500" fill="#192823">原 ID 重复入账</text>
+<text x="640" y="994" font-size="22" font-weight="640" fill="#964033" text-anchor="middle">账本发现同 ID 多条</text>
+<path d="M394 1044L887 1044" fill="none" stroke="#964033" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M64 1093L1216 1093" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="64" y="1124" font-size="20" font-weight="500" fill="#4e5d54">无账本记录时仍待核。恢复失败时安全终止，权限缺失时禁止云端替代。</text>
 </svg>

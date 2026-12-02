@@ -1,161 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="2712" viewBox="0 0 1600 2712" role="img" aria-labelledby="title desc" data-redraw-version="2">
-<title id="title">候选注册绑定 Lineage、封存集与回滚目标</title><desc id="desc">新模型必须有完整版本链和独立验收；Holdout 污染或关键切片失败不能被均分提升抵消。 训练快照与封存评测两条证据支流，在独立 Owner 决策前闭合 0→1→0 只验证合成工程合同；真实训练、许可审查、模型收益与生产读回 NOT_RUN。</desc><metadata data-source-ref="docs/svg-redesign-2026-10-26/body-sources/course-2.json#TD-X602 / TD-X602 Fault（退出 1）：让目标故障被点名;docs/svg-redesign-2026-10-26/body-sources/course-2.json#TD-X602 / 新模型上线后不如预期时按什么顺序查">{&quot;version&quot;:&quot;2.0.0&quot;,&quot;id&quot;:&quot;TD-X602&quot;,&quot;pageIds&quot;:[&quot;TD-X602&quot;],&quot;primaryPageIds&quot;:[&quot;TD-X602&quot;],&quot;layout&quot;:&quot;evidence&quot;,&quot;sourceRefs&quot;:[{&quot;path&quot;:&quot;docs/svg-redesign-2026-10-26/body-sources/course-2.json&quot;,&quot;locator&quot;:&quot;TD-X602 / TD-X602 Fault（退出 1）：让目标故障被点名&quot;,&quot;quote&quot;:&quot;Fault 取消版本固定并把训练样本混入 holdout&quot;},{&quot;path&quot;:&quot;docs/svg-redesign-2026-10-26/body-sources/course-2.json&quot;,&quot;locator&quot;:&quot;TD-X602 / 新模型上线后不如预期时按什么顺序查&quot;,&quot;quote&quot;:&quot;模型文件、Prompt、检索索引必须成组回滚&quot;}],&quot;supplementalSources&quot;:[],&quot;nodes&quot;:[{&quot;id&quot;:&quot;purpose&quot;,&quot;title&quot;:&quot;批准目的&quot;},{&quot;id&quot;:&quot;lineage&quot;,&quot;title&quot;:&quot;数据 lineage&quot;},{&quot;id&quot;:&quot;snapshot&quot;,&quot;title&quot;:&quot;基座 / 代码 / 超参快照&quot;},{&quot;id&quot;:&quot;holdout&quot;,&quot;title&quot;:&quot;封存 Holdout&quot;},{&quot;id&quot;:&quot;comparison&quot;,&quot;title&quot;:&quot;候选与现网切片比较&quot;},{&quot;id&quot;:&quot;rollback&quot;,&quot;title&quot;:&quot;具体回滚版本组合&quot;},{&quot;id&quot;:&quot;owner&quot;,&quot;title&quot;:&quot;独立 Owner&quot;},{&quot;id&quot;:&quot;decision&quot;,&quot;title&quot;:&quot;注册 / BLOCKED / 回滚&quot;}],&quot;edges&quot;:[{&quot;from&quot;:&quot;purpose&quot;,&quot;to&quot;:&quot;lineage&quot;,&quot;label&quot;:&quot;批准数据用途&quot;,&quot;kind&quot;:&quot;data&quot;},{&quot;from&quot;:&quot;purpose&quot;,&quot;to&quot;:&quot;snapshot&quot;,&quot;label&quot;:&quot;固定训练配置&quot;,&quot;kind&quot;:&quot;data&quot;},{&quot;from&quot;:&quot;lineage&quot;,&quot;to&quot;:&quot;comparison&quot;,&quot;label&quot;:&quot;候选来源证据&quot;,&quot;kind&quot;:&quot;evidence&quot;},{&quot;from&quot;:&quot;snapshot&quot;,&quot;to&quot;:&quot;comparison&quot;,&quot;label&quot;:&quot;版本与可复现性&quot;,&quot;kind&quot;:&quot;evidence&quot;},{&quot;from&quot;:&quot;holdout&quot;,&quot;to&quot;:&quot;comparison&quot;,&quot;label&quot;:&quot;独立封存评测&quot;,&quot;kind&quot;:&quot;control&quot;},{&quot;from&quot;:&quot;comparison&quot;,&quot;to&quot;:&quot;owner&quot;,&quot;label&quot;:&quot;逐切片证据与 blocker&quot;,&quot;kind&quot;:&quot;evidence&quot;},{&quot;from&quot;:&quot;rollback&quot;,&quot;to&quot;:&quot;owner&quot;,&quot;label&quot;:&quot;可执行恢复收据&quot;,&quot;kind&quot;:&quot;evidence&quot;},{&quot;from&quot;:&quot;owner&quot;,&quot;to&quot;:&quot;decision&quot;,&quot;label&quot;:&quot;独立具名决策&quot;,&quot;kind&quot;:&quot;control&quot;},{&quot;from&quot;:&quot;holdout&quot;,&quot;to&quot;:&quot;decision&quot;,&quot;label&quot;:&quot;污染则旧结论作废&quot;,&quot;kind&quot;:&quot;risk&quot;},{&quot;from&quot;:&quot;lineage&quot;,&quot;to&quot;:&quot;decision&quot;,&quot;label&quot;:&quot;版本 / 许可缺失&quot;,&quot;kind&quot;:&quot;risk&quot;}]}</metadata>
-<style>text{font-family:'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',system-ui,sans-serif}.mono{font-family:'SFMono-Regular',Consolas,monospace;letter-spacing:.25px}</style><defs><marker id="arr-data" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#215cbb"/></marker><marker id="arr-control" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#945c0b"/></marker><marker id="arr-evidence" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#7045a4"/></marker><marker id="arr-feedback" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#087b76"/></marker><marker id="arr-risk" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#ad3e4c"/></marker></defs>
-<rect width="1600" height="2712" fill="#f4f7fb"/><rect width="10" height="174" fill="#215cbb"/>
-<text x="64" y="53" font-size="18" fill="#215cbb" font-weight="750" class="mono">QUALITY ENGINEERING  /  TD-X602</text>
-<text x="64" y="112" font-size="40" fill="#172b45" font-weight="750" >候选注册绑定 Lineage、封存集与回滚目标</text>
-<text x="64" y="170" font-size="24" fill="#50647c" font-weight="450" >新模型必须有完整版本链和独立验收；Holdout 污染或关键切片失败不能被均分提升抵消。</text>
-<g id="system-graph" data-region="64,234,1472,1874">
-<rect x="64" y="234" width="1472" height="1874" rx="14" fill="#fff" stroke="#d9e2ed" />
-<text x="88" y="276" font-size="20" fill="#215cbb" font-weight="800" class="mono">A</text>
-<text x="122" y="276" font-size="25" fill="#172b45" font-weight="700" >训练快照与封存评测两条证据支流，在独立 Owner 决策前闭合</text>
-<text x="88" y="311" font-size="18" fill="#50647c" font-weight="550" >证据谱系</text>
-<g transform="translate(145.79999999999995 350) scale(1)" data-graph-scale="1" data-routing="dot">
-<path class="edge edge-data" d="M328 231 C328 236.56999999999994 179.94 319.77 141.19 345.6600000000001" fill="none" stroke="#215cbb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-data)" data-edge-id="e0" data-from="purpose" data-to="lineage"/>
-<path class="edge edge-data" d="M416 231 C416 329.03999999999996 595.33 257.22 610.04 341.3299999999999" fill="none" stroke="#215cbb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-data)" data-edge-id="e1" data-from="purpose" data-to="snapshot"/>
-<path class="edge edge-evidence" d="M132 584 C132 639.8 200.4 600.48 251 624 C264.68 630.3599999999999 354.55 673.39 379.55 696.5" fill="none" stroke="#7045a4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-evidence)" data-edge-id="e2" data-from="lineage" data-to="comparison"/>
-<path class="edge edge-evidence" d="M611 584 C611 593.5 494.44 670.03 463.48 697.34" fill="none" stroke="#7045a4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-evidence)" data-edge-id="e3" data-from="snapshot" data-to="comparison"/>
-<path class="edge edge-control" d="M1000 566 C1000 626.25 805.93 649.46 748 666 C703.94 678.58 554.94 659.7 529.66 694.65" fill="none" stroke="#945c0b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#arr-control)" data-edge-id="e4" data-from="holdout" data-to="comparison"/>
-<path class="edge edge-evidence" d="M386 971 C386 1009.56 429.27 992.31 463 1011 C476.48 1018.47 569.45 1060.42 595.33 1083.45" fill="none" stroke="#7045a4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-evidence)" data-edge-id="e5" data-from="comparison" data-to="owner"/>
-<path class="edge edge-evidence" d="M892 971 C892 977.89 804.92 1049.48 799 1053 C758.47 1077.1399999999999 700.96 1047.45 691.38 1081.58" fill="none" stroke="#7045a4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-evidence)" data-edge-id="e6" data-from="rollback" data-to="owner"/>
-<path class="edge edge-control" d="M602 1289 C602 1325.96 576.62 1341.17 597 1372 C619.4 1405.88 676.94 1374.82 688.83 1400.3899999999999" fill="none" stroke="#945c0b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#arr-control)" data-edge-id="e7" data-from="owner" data-to="decision"/>
-<path class="edge edge-risk" d="M1088 566 C1088 746 1141.4 798.8 1089 971 C1076.22 1012.98 1059.51 1017.3 1034 1053 C1020.57 1071.79 799.89 1339.74 765.49 1401.12" fill="none" stroke="#ad3e4c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-risk)" data-edge-id="e8" data-from="holdout" data-to="decision"/>
-<path class="edge edge-risk" d="M220 584 C220 914.01 164.52 1124.45 450 1290 C600.36 1377.19 820.83 1240.59 830.66 1400.5" fill="none" stroke="#ad3e4c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-risk)" data-edge-id="e9" data-from="lineage" data-to="decision"/>
-<g id="node-purpose" class="node node-input" data-region="196,0,354,231">
-<rect x="196" y="0" width="354" height="231" rx="14" fill="#edf3ff" stroke="none" />
-<rect x="214" y="17" width="36" height="25" rx="7" fill="#fff" stroke="none" />
-<text x="221" y="35" font-size="15" fill="#215cbb" font-weight="750" class="mono">01</text>
-<text x="218" y="76" font-size="28" fill="#215cbb" font-weight="700" >批准目的</text>
-<text x="218" y="119" font-size="23" fill="#172b45" font-weight="450" >业务问题、成功标准与停止</text>
-<text x="218" y="153" font-size="23" fill="#172b45" font-weight="450" >条件</text>
-<text x="218" y="187" font-size="23" fill="#172b45" font-weight="450" >候选默认未被接受</text>
-</g>
-<g id="node-lineage" class="node node-data" data-region="0,353,354,231">
-<rect x="0" y="353" width="354" height="231" rx="14" fill="#e9f7f4" stroke="none" />
-<rect x="18" y="370" width="36" height="25" rx="7" fill="#fff" stroke="none" />
-<text x="25" y="388" font-size="15" fill="#087b76" font-weight="750" class="mono">02</text>
-<text x="22" y="429" font-size="28" fill="#087b76" font-weight="700" >数据 lineage</text>
-<text x="22" y="472" font-size="23" fill="#172b45" font-weight="450" >来源、许可、清洗与快照</text>
-<text x="22" y="506" font-size="23" fill="#172b45" font-weight="450" >版本</text>
-<text x="22" y="540" font-size="23" fill="#172b45" font-weight="450" >采样规则不能事后猜补</text>
-</g>
-<g id="node-snapshot" class="node node-data" data-region="434,353,354,231">
-<rect x="434" y="353" width="354" height="231" rx="14" fill="#e9f7f4" stroke="none" />
-<rect x="452" y="370" width="36" height="25" rx="7" fill="#fff" stroke="none" />
-<text x="459" y="388" font-size="15" fill="#087b76" font-weight="750" class="mono">03</text>
-<text x="456" y="429" font-size="28" fill="#087b76" font-weight="700" >基座 / 代码 / 超参快照</text>
-<text x="456" y="472" font-size="23" fill="#172b45" font-weight="450" >基座 hash、Git SHA、环境</text>
-<text x="456" y="506" font-size="23" fill="#172b45" font-weight="450" >与种子</text>
-<text x="456" y="540" font-size="23" fill="#172b45" font-weight="450" >训练和推理版本都可定位</text>
-</g>
-<g id="node-holdout" class="node node-control" data-region="868,370,354,197">
-<rect x="868" y="370" width="354" height="197" rx="14" fill="#fff5e5" stroke="none" />
-<rect x="886" y="387" width="36" height="25" rx="7" fill="#fff" stroke="none" />
-<text x="893" y="405" font-size="15" fill="#945c0b" font-weight="750" class="mono">04</text>
-<text x="890" y="446" font-size="28" fill="#945c0b" font-weight="700" >封存 Holdout</text>
-<text x="890" y="489" font-size="23" fill="#172b45" font-weight="450" >未参与训练和调参</text>
-<text x="890" y="523" font-size="23" fill="#172b45" font-weight="450" >固定版本、协议与开封记录</text>
-</g>
-<g id="node-comparison" class="node node-evidence" data-region="281,706,354,265">
-<rect x="281" y="706" width="354" height="265" rx="14" fill="#f4effb" stroke="none" />
-<rect x="299" y="723" width="36" height="25" rx="7" fill="#fff" stroke="none" />
-<text x="306" y="741" font-size="15" fill="#7045a4" font-weight="750" class="mono">05</text>
-<text x="303" y="782" font-size="28" fill="#7045a4" font-weight="700" >候选与现网切片比较</text>
-<text x="303" y="825" font-size="23" fill="#172b45" font-weight="450" >同任务配对 delta 与差值</text>
-<text x="303" y="859" font-size="23" fill="#172b45" font-weight="450" >区间</text>
-<text x="303" y="893" font-size="23" fill="#172b45" font-weight="450" >拒答、安全 blocker 单独</text>
-<text x="303" y="927" font-size="23" fill="#172b45" font-weight="450" >报告</text>
-</g>
-<g id="node-rollback" class="node node-control" data-region="715,706,354,265">
-<rect x="715" y="706" width="354" height="265" rx="14" fill="#fff5e5" stroke="none" />
-<rect x="733" y="723" width="36" height="25" rx="7" fill="#fff" stroke="none" />
-<text x="740" y="741" font-size="15" fill="#945c0b" font-weight="750" class="mono">06</text>
-<text x="737" y="782" font-size="28" fill="#945c0b" font-weight="700" >具体回滚版本组合</text>
-<text x="737" y="825" font-size="23" fill="#172b45" font-weight="450" >模型、Prompt、索引同时</text>
-<text x="737" y="859" font-size="23" fill="#172b45" font-weight="450" >保留</text>
-<text x="737" y="893" font-size="23" fill="#172b45" font-weight="450" >注册前验证 rollback</text>
-<text x="737" y="927" font-size="23" fill="#172b45" font-weight="450" >readiness</text>
-</g>
-<g id="node-owner" class="node node-process" data-region="470,1093,354,197">
-<rect x="470" y="1093" width="354" height="197" rx="14" fill="#eff4fa" stroke="none" />
-<rect x="488" y="1110" width="36" height="25" rx="7" fill="#fff" stroke="none" />
-<text x="495" y="1128" font-size="15" fill="#344f70" font-weight="750" class="mono">07</text>
-<text x="492" y="1169" font-size="28" fill="#344f70" font-weight="700" >独立 Owner</text>
-<text x="492" y="1212" font-size="23" fill="#172b45" font-weight="450" >独立于训练方执行验收</text>
-<text x="492" y="1246" font-size="23" fill="#172b45" font-weight="450" >逐项接受允许的业务取舍</text>
-</g>
-<g id="node-decision" class="node node-control" data-region="586,1412,354,270">
-<rect x="586" y="1412" width="354" height="270" rx="14" fill="#fff5e5" stroke="none" />
-<rect x="604" y="1429" width="36" height="25" rx="7" fill="#fff" stroke="none" />
-<text x="611" y="1447" font-size="15" fill="#945c0b" font-weight="750" class="mono">08</text>
-<text x="608" y="1488" font-size="28" fill="#945c0b" font-weight="700" >注册 / BLOCKED /</text>
-<text x="608" y="1527" font-size="28" fill="#945c0b" font-weight="700" >回滚</text>
-<text x="608" y="1570" font-size="23" fill="#172b45" font-weight="450" >lineage 缺失或污染先阻断</text>
-<text x="608" y="1604" font-size="23" fill="#172b45" font-weight="450" >切片失败不以总分或成本</text>
-<text x="608" y="1638" font-size="23" fill="#172b45" font-weight="450" >折抵</text>
-</g>
-<rect x="264.6" y="271" width="156" height="42" rx="6" fill="#fff" stroke="none" />
-<text x="342.6" y="299" font-size="21" fill="#215cbb" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e0">批准数据用途</text>
-<rect x="590.72" y="271" width="156" height="42" rx="6" fill="#fff" stroke="none" />
-<text x="668.72" y="299" font-size="21" fill="#215cbb" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e1">固定训练配置</text>
-<rect x="332.04" y="624" width="156" height="42" rx="6" fill="#fff" stroke="none" />
-<text x="410.04" y="652" font-size="21" fill="#7045a4" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e2">候选来源证据</text>
-<rect x="560.86" y="624" width="177" height="42" rx="6" fill="#fff" stroke="none" />
-<text x="649.36" y="652" font-size="21" fill="#7045a4" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e3">版本与可复现性</text>
-<rect x="921.76" y="624" width="156" height="42" rx="6" fill="#fff" stroke="none" />
-<text x="999.76" y="652" font-size="21" fill="#945c0b" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e4">独立封存评测</text>
-<rect x="546.2" y="1011" width="243" height="42" rx="6" fill="#fff" stroke="none" />
-<text x="667.7" y="1039" font-size="21" fill="#7045a4" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e5">逐切片证据与 blocker</text>
-<rect x="847.72" y="1011" width="177" height="42" rx="6" fill="#fff" stroke="none" />
-<text x="936.22" y="1039" font-size="21" fill="#7045a4" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e6">可执行恢复收据</text>
-<rect x="597" y="1330" width="156" height="42" rx="6" fill="#fff" stroke="none" />
-<text x="675" y="1358" font-size="21" fill="#945c0b" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e7">独立具名决策</text>
-<rect x="1068.7" y="1011" width="199" height="42" rx="6" fill="#fff" stroke="none" />
-<text x="1168.2" y="1039" font-size="21" fill="#ad3e4c" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e8">污染则旧结论作废</text>
-<rect x="240.73000000000002" y="1011" width="182" height="42" rx="6" fill="#fff" stroke="none" />
-<text x="331.73" y="1039" font-size="21" fill="#ad3e4c" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e9">版本 / 许可缺失</text>
-</g>
-</g>
-<text x="64" y="2162" font-size="21" fill="#215cbb" font-weight="800" class="mono">B</text>
-<text x="98" y="2162" font-size="27" fill="#172b45" font-weight="700" >把图中的关系落到可执行检查</text>
-<g id="detail-0" data-region="64,2192,470,174">
-<rect x="64" y="2192" width="470" height="174" rx="14" fill="#fff" stroke="#d9e2ed" />
-<rect x="84" y="2214" width="7" height="30" rx="3" fill="#ad3e4c" stroke="none" />
-<text x="106" y="2239" font-size="25" fill="#ad3e4c" font-weight="700" >本页故障怎样注入</text>
-<text x="88" y="2294" font-size="23" fill="#172b45" font-weight="450" >取消版本固定并混入训练样本</text>
-<text x="88" y="2329" font-size="23" fill="#172b45" font-weight="450" >lineage 与 holdout 门禁同时红</text>
-</g>
-<g id="detail-1" data-region="565,2192,470,174">
-<rect x="565" y="2192" width="470" height="174" rx="14" fill="#fff" stroke="#d9e2ed" />
-<rect x="585" y="2214" width="7" height="30" rx="3" fill="#945c0b" stroke="none" />
-<text x="607" y="2239" font-size="25" fill="#945c0b" font-weight="700" >修复不是抹去污染</text>
-<text x="589" y="2294" font-size="23" fill="#172b45" font-weight="450" >恢复版本并重建封存评测</text>
-<text x="589" y="2329" font-size="23" fill="#172b45" font-weight="450" >不能删污染样本后沿用旧结论</text>
-</g>
-<g id="detail-2" data-region="1066,2192,470,174">
-<rect x="1066" y="2192" width="470" height="174" rx="14" fill="#fff" stroke="#d9e2ed" />
-<rect x="1086" y="2214" width="7" height="30" rx="3" fill="#7045a4" stroke="none" />
-<text x="1108" y="2239" font-size="25" fill="#7045a4" font-weight="700" >回滚必须是组合</text>
-<text x="1090" y="2294" font-size="23" fill="#172b45" font-weight="450" >模型、Prompt 与索引成组恢复</text>
-<text x="1090" y="2329" font-size="23" fill="#172b45" font-weight="450" >保留旧版本和演练读回收据</text>
-</g>
-<g id="failure-and-output" data-region="64,2398,1472,148">
-<rect x="64" y="2398" width="1472" height="148" rx="14" fill="#172e4c" stroke="none" />
-<text x="88" y="2437" font-size="25" fill="#fff" font-weight="700" >C  故障后的动作与本页交付</text>
-<text x="88" y="2482" font-size="23" fill="#ffdce2" font-weight="450" >数据许可或版本断链、Holdout 污染、关键 blocker 或回滚不可执行时不注册。</text>
-<text x="88" y="2525" font-size="23" fill="#dce9fa" font-weight="450" >交付模型更新 Manifest、候选比较、污染门禁与具体回滚验收记录。</text>
-</g>
-<text x="64" y="2594" font-size="20" fill="#50647c" font-weight="450" >0→1→0 只验证合成工程合同；真实训练、许可审查、模型收益与生产读回 NOT_RUN。</text>
-<text x="64" y="2633" font-size="18" fill="#50647c" font-weight="450" >对应课程：TD-X602 · 候选注册绑定 Lineage、封存集与回滚目标</text>
-<path class="edge edge-data" d="M64 2673 L101 2673" fill="none" stroke="#215cbb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-data)" />
-<text x="120" y="2679" font-size="18" fill="#50647c" font-weight="550" >数据</text>
-<path class="edge edge-control" d="M360 2673 L397 2673" fill="none" stroke="#945c0b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#arr-control)" />
-<text x="416" y="2679" font-size="18" fill="#50647c" font-weight="550" >控制 / 授权</text>
-<path class="edge edge-evidence" d="M656 2673 L693 2673" fill="none" stroke="#7045a4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-evidence)" />
-<text x="712" y="2679" font-size="18" fill="#50647c" font-weight="550" >证据</text>
-<path class="edge edge-feedback" d="M952 2673 L989 2673" fill="none" stroke="#087b76" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="12 5" marker-end="url(#arr-feedback)" />
-<text x="1008" y="2679" font-size="18" fill="#50647c" font-weight="550" >反馈</text>
-<path class="edge edge-risk" d="M1248 2673 L1285 2673" fill="none" stroke="#ad3e4c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-risk)" />
-<text x="1304" y="2679" font-size="18" fill="#50647c" font-weight="550" >风险 / 阻断</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="678" viewBox="0 0 1280 678" role="img" aria-labelledby="title desc" data-diagram-family="boundary">
+<title id="title">模型候选的验收与成组回滚</title><desc id="desc">候选须绑定训练谱系，并通过独立封存集的关键切片评估。版本断链、封存污染、切片 blocker 或回滚未验证时阻断注册。回退目标绑定模型、Prompt 与索引。</desc><metadata>{&quot;id&quot;:&quot;TD-X602&quot;,&quot;family&quot;:&quot;boundary&quot;,&quot;citations&quot;:[{&quot;unit&quot;:&quot;TD-X602&quot;,&quot;locator&quot;:&quot;body.blocks[8].body[0]&quot;,&quot;quote&quot;:&quot;任何污染或版本断链直接阻断。&quot;},{&quot;unit&quot;:&quot;TD-X602&quot;,&quot;locator&quot;:&quot;body.blocks[16].table.caption&quot;,&quot;quote&quot;:&quot;模型文件、Prompt、检索索引必须成组回滚&quot;},{&quot;unit&quot;:&quot;TD-X602&quot;,&quot;locator&quot;:&quot;body.blocks[18].table.rows[0][1]&quot;,&quot;quote&quot;:&quot;任一切片 blocker FAIL 或回滚演练成功率 &lt; 100% 时阻断注册&quot;}]}</metadata><style>text{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif}.mono{font-family:"SFMono-Regular","Noto Sans Mono",Consolas,monospace}</style><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker></defs><rect width="1280" height="678" fill="#fcfaf5"/>
+<text x="64" y="97" font-size="43" font-weight="780" fill="#192823">模型候选的验收与成组回滚</text>
+<path d="M64 134L1216 134" fill="none" stroke="#c7d2c9" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="64" y="132" width="74" height="4" rx="0" fill="#14665d" stroke="none"/>
+<rect x="64" y="165" width="371.33" height="352" rx="5" fill="#f5f1e7" stroke="#6a632e" stroke-dasharray="6 4"/>
+<text x="80" y="200" font-size="25" font-weight="760" fill="#6a632e">训练记录</text>
+<text x="80" y="233" font-size="20" font-weight="500" fill="#4e5d54">训练方交付版本证据</text>
+<path d="M80 260L419.33 260" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="82" y="289" font-size="23" font-weight="740" fill="#192823">数据快照</text>
+<text x="82" y="320" font-size="20" font-weight="500" fill="#4e5d54">来源、许可、清洗与划分</text>
+<path d="M80 341L419.33 341" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="82" y="370" font-size="23" font-weight="740" fill="#192823">训练指纹</text>
+<text x="82" y="401" font-size="20" font-weight="500" fill="#4e5d54">基座、代码、超参、环境与种子</text>
+<rect x="454.33" y="165" width="371.33" height="352" rx="5" fill="#e5f1ec" stroke="#14665d"/>
+<text x="470.33" y="200" font-size="25" font-weight="760" fill="#14665d">封存验收</text>
+<text x="470.33" y="233" font-size="20" font-weight="500" fill="#4e5d54">独立负责人掌握 Holdout</text>
+<path d="M470.33 260L809.67 260" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="472.33" y="289" font-size="23" font-weight="740" fill="#192823">评估集</text>
+<text x="472.33" y="320" font-size="20" font-weight="500" fill="#4e5d54">未用于训练或调参，留开封记录</text>
+<path d="M470.33 341L809.67 341" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="472.33" y="370" font-size="23" font-weight="740" fill="#192823">同任务对比</text>
+<text x="472.33" y="401" font-size="20" font-weight="500" fill="#4e5d54">候选与冻结基座用同一协议逐切片</text>
+<text x="472.33" y="430" font-size="20" font-weight="500" fill="#4e5d54">比较</text>
+<rect x="844.67" y="165" width="371.33" height="352" rx="5" fill="#f1f5ee" stroke="#14665d"/>
+<text x="860.67" y="200" font-size="25" font-weight="760" fill="#14665d">注册决定</text>
+<text x="860.67" y="233" font-size="20" font-weight="500" fill="#4e5d54">全部守卫通过后才可决定</text>
+<path d="M860.67 260L1200 260" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="862.67" y="289" font-size="23" font-weight="740" fill="#192823">注册</text>
+<text x="862.67" y="320" font-size="20" font-weight="500" fill="#4e5d54">谱系完整、Holdout 未污染、切片</text>
+<text x="862.67" y="349" font-size="20" font-weight="500" fill="#4e5d54">无 blocker 且回滚演练通过。缺</text>
+<text x="862.67" y="378" font-size="20" font-weight="500" fill="#4e5d54">一即阻断。</text>
+<path d="M860.67 399L1200 399" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="862.67" y="428" font-size="23" font-weight="740" fill="#192823">回滚</text>
+<text x="862.67" y="459" font-size="20" font-weight="500" fill="#4e5d54">模型、Prompt、索引成组恢复</text>
+<text x="72" y="558" font-size="21" font-weight="700" fill="#14665d">训练记录</text>
+<path d="M282 554L314 554" fill="none" stroke="#14665d" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="326" y="558" font-size="21" font-weight="700" fill="#14665d">封存验收</text>
+<text x="486" y="559" font-size="22" font-weight="500" fill="#192823">交候选及完整训练谱系</text>
+<text x="72" y="602" font-size="21" font-weight="700" fill="#14665d">封存验收</text>
+<path d="M282 598L314 598" fill="none" stroke="#14665d" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="326" y="602" font-size="21" font-weight="700" fill="#14665d">注册决定</text>
+<text x="486" y="603" font-size="22" font-weight="500" fill="#192823">交独立评估与切片结论</text>
 </svg>

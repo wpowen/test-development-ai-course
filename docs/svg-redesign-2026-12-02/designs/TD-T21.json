@@ -1,0 +1,67 @@
+{
+  "id": "TD-T21",
+  "title": "历史分数要回到一份 Run Manifest",
+  "question": "半年后要解释一次 AI 评测，怎样找回当时的输入、模型和判分规则？",
+  "inference": "以 run_id 绑定代码、输入、依赖与 Scorer 的实际版本，再关联发布决定。完整账本提供重放所需的定位，能否重放仍须验证。",
+  "family": "annotation",
+  "layout": {
+    "artifact": "Run Manifest · 同一评测 run_id",
+    "records": [
+      [
+        "Code",
+        "应用 SHA / 评测 SHA",
+        "定位两侧实现",
+        "neutral"
+      ],
+      [
+        "Prompt / Input / Schema",
+        "模板 hash、输入构造、输出契约",
+        "还原请求形状",
+        "neutral"
+      ],
+      [
+        "Dataset / Split",
+        "数据快照、划分及 Holdout 标记",
+        "找回原样本",
+        "neutral"
+      ],
+      [
+        "Knowledge / Tool",
+        "索引快照、分块、工具描述 hash",
+        "还原证据和工具表面",
+        "neutral"
+      ],
+      [
+        "Model / Runtime",
+        "解析后的版本、采样、环境",
+        "别名不足以重放",
+        "risk"
+      ],
+      [
+        "Scorer / 聚合",
+        "版本、阈值、汇总规则",
+        "确认分数的尺度",
+        "neutral"
+      ]
+    ]
+  },
+  "why": "把各版本依据贴在一份评测清单上，评审可按字段直接核对易漏的别名解析与判分聚合。旧 SVG 将多组版本编号后汇入 Manifest，单对象字段要沿标号收集。",
+  "note": "字段为示意。发布决定引用本次 Run Manifest。",
+  "citations": [
+    {
+      "unit": "TD-T21",
+      "locator": "body.blocks[8].body[0]",
+      "quote": "代码 commit 连接 Prompt、Input、Schema、Dataset、Knowledge snapshot、Tool schema、Model snapshot、Scorer 和 Runtime。"
+    },
+    {
+      "unit": "TD-T21",
+      "locator": "body.blocks[4].table.rows[5][1]",
+      "quote": "记录判分器版本与聚合方式"
+    },
+    {
+      "unit": "TD-T21",
+      "locator": "body.blocks[6].body[1]",
+      "quote": "T21-2 必须实际执行重放验证"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "id": "TD-FP01",
+  "title": "退款评审 Prompt 包",
+  "question": "把退款评审交给同事复跑，包与收据各要写什么？",
+  "inference": "把权限、任务、版本化材料、输出结构、独立判定和负控制写成可组装的合同。到账时限没有权威依据时留 Unknown；用固定 Manifest 重跑，Receipt 如实记录是否调用模型。",
+  "family": "annotation",
+  "layout": {
+    "artifact": "Prompt Package｜退款需求评审",
+    "records": [
+      [
+        "System / Task",
+        "仅用给定材料",
+        "只评测试入口",
+        "neutral"
+      ],
+      [
+        "Input / Context",
+        "版本、locator、到账待确认",
+        "保留 Unknown",
+        "neutral"
+      ],
+      [
+        "Schema",
+        "decision、stop_state",
+        "定义字段与状态",
+        "neutral"
+      ],
+      [
+        "Eval / Mutation",
+        "单独删 source_ref",
+        "expected 固定；独立拒绝",
+        "risk"
+      ],
+      [
+        "Manifest",
+        "版本、顺序、hash",
+        "绑定包定义",
+        "good"
+      ],
+      [
+        "Receipt",
+        "provider=none",
+        "模型调用 NOT_RUN",
+        "neutral"
+      ]
+    ]
+  },
+  "why": "从同一退款评审工件定位定义、判据和运行收据，用一个缺引用负控制说明检测力。旧图将 Manifest 与 Receipt 合并在一个节点，读者需自行区分包版本和实际执行。",
+  "note": "合成退款材料。业务冲突由具名 owner 裁决。",
+  "color": "plum",
+  "citations": [
+    {
+      "unit": "TD-FP01",
+      "locator": "body.blocks[5].body[0]",
+      "quote": "Manifest/Receipt 则回答究竟组合了哪个版本、是否真的调用了模型。"
+    },
+    {
+      "unit": "TD-FP01",
+      "locator": "body.blocks[18].body[4]",
+      "quote": "每次只改一个字段，不能在 fault 阶段同步改变 expected，否则就失去检测力。"
+    },
+    {
+      "unit": "TD-FP01",
+      "locator": "body.blocks[18].body[1]",
+      "quote": "到账时限是 Unknown"
+    },
+    {
+      "unit": "TD-FP01",
+      "locator": "body.blocks[18].body[5]",
+      "quote": "provider=none、model_status=NOT_RUN"
+    }
+  ]
+}

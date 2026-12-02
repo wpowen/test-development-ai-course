@@ -1,0 +1,55 @@
+{
+  "id": "TD-T06",
+  "title": "同一测试击中退款守卫",
+  "question": "AI 生成的用例在正常实现上全绿，怎样证明它能发现已激活商品被自动退款？",
+  "inference": "用同一 case 和独立 expected 测批准实现与守卫反转实现。只有实际决策和预期在目标断言处分歧，才能把该变异判为 KILLED。",
+  "family": "compare",
+  "layout": {
+    "columns": [
+      "批准实现",
+      "守卫反转实现"
+    ],
+    "rows": [
+      [
+        "输入",
+        "C-ACTIVATED",
+        "C-ACTIVATED"
+      ],
+      [
+        "独立 expected",
+        "MANUAL_REVIEW",
+        "MANUAL_REVIEW"
+      ],
+      [
+        "读回 actual",
+        "MANUAL_REVIEW",
+        "AUTO_REFUND"
+      ],
+      [
+        "检测回执",
+        "用例 PASS",
+        "用例 FAIL，变异 KILLED"
+      ]
+    ]
+  },
+  "why": "横向对齐同一用例的 expected 与 actual，变化只出现在实现一侧。旧图把两个 Runner、Oracle 与 Reviewer 连在一起，关键退款决策值未直接配对。",
+  "note": "原值来自离线收据。未走到目标路径记 NO_COVERAGE，无关超时保留 UNKNOWN 或工具错误。",
+  "color": "rust",
+  "citations": [
+    {
+      "unit": "TD-T06",
+      "locator": "body.blocks[8].body[0]",
+      "quote": "目标用例必须因为 actual 与 independent expected 不同而 KILLED，不能因为无关超时而变红。"
+    },
+    {
+      "unit": "TD-T06",
+      "locator": "body.blocks[4].body[0]",
+      "quote": "Baseline 证明测试在正常代码上是绿的，Mutation 证明它在被破坏的代码上会红。"
+    },
+    {
+      "unit": "TD-T06",
+      "locator": "body.blocks[5].table.rows[2][2]",
+      "quote": "先补覆盖，再谈检测力"
+    }
+  ]
+}

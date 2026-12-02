@@ -1,0 +1,67 @@
+{
+  "id": "TD-X101",
+  "title": "同一制品的合并证据",
+  "question": "依赖升级同时改到网络边界时，测试全绿之外，还要查看哪些合并证据？",
+  "inference": "把代码侧的敏感路径和依赖方向，与同一提交制品的成分、来源、签名及发现处置对齐。来源无法验证应失败，critical 无具名责任人应阻断。",
+  "family": "trace",
+  "layout": {
+    "case": "一次依赖升级｜同一 Commit / Diff 与构建制品",
+    "observations": [
+      [
+        "敏感 Diff",
+        "变更与信任边界",
+        "确认权限配置和网络改动",
+        "neutral"
+      ],
+      [
+        "架构检查",
+        "模块依赖图",
+        "检出循环和越层",
+        "neutral"
+      ],
+      [
+        "制品成分",
+        "同版本 SBOM",
+        "查直接、传递成分",
+        "neutral"
+      ],
+      [
+        "来源与签名",
+        "同一制品的验证记录",
+        "未签名或来源未知 → FAIL",
+        "risk"
+      ],
+      [
+        "扫描与处置",
+        "发现、具名 owner、例外到期",
+        "critical 无 owner → BLOCKED",
+        "risk"
+      ]
+    ]
+  },
+  "why": "共享提交与制品身份，将成分清单、出处验证和规则裁决放在可独立追溯的观察面。旧图让 SBOM 沿箭头通向来源与签名，容易把列出成分读成已验证出处。",
+  "note": "故障对照来自合成依赖。真实构建覆盖、误报与私有成分仍需查证。",
+  "color": "rust",
+  "citations": [
+    {
+      "unit": "TD-X101",
+      "locator": "body.blocks[9].body[0]",
+      "quote": "一次依赖升级同时改变传递依赖和网络访问边界。"
+    },
+    {
+      "unit": "TD-X101",
+      "locator": "body.blocks[11].table.rows[1][0]",
+      "quote": "未签名或来源未知"
+    },
+    {
+      "unit": "TD-X101",
+      "locator": "body.blocks[11].table.rows[2][0]",
+      "quote": "critical 无 owner"
+    },
+    {
+      "unit": "TD-X101",
+      "locator": "body.blocks[15].body[1]",
+      "quote": "扫描结果能回到 commit/SBOM"
+    }
+  ]
+}

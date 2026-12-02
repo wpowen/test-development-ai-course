@@ -1,0 +1,65 @@
+{
+  "id": "TD-AP03",
+  "title": "任务 Trace 要闭合到终态",
+  "question": "缺什么时无法判断退款任务办完了？",
+  "inference": "同一任务只挂一个根。通过 parent_id 回查工具尝试，并与独立账本对数。缺 finalize 时业务终态保持 UNKNOWN。",
+  "family": "hierarchy",
+  "color": "indigo",
+  "layout": {
+    "root": [
+      "invoke_agent · 一个 Task Root",
+      "同一 task_id 与 trace_id"
+    ],
+    "groups": [
+      [
+        "根下的 Span",
+        [
+          [
+            "queue.wait",
+            "单列排队"
+          ],
+          [
+            "generation",
+            "逐次生成与版本"
+          ],
+          [
+            "tool / retry",
+            "每次尝试各留 Span"
+          ],
+          [
+            "handoff",
+            "保留人工升级"
+          ]
+        ]
+      ],
+      [
+        "根上的事件",
+        [
+          [
+            "task.finalize",
+            "缺失时终态 UNKNOWN"
+          ]
+        ]
+      ]
+    ]
+  },
+  "why": "树枝只表达归属，终态单列为根上的事件，账本留在树外作为核对依据。旧图把子 Span、根事件与外部对账都放在同一网络，需逐条辨读线义。",
+  "note": "保留 parent_id、工具 schema hash 和脱敏状态。工具尝试数须和独立账本一致。",
+  "citations": [
+    {
+      "unit": "TD-AP03",
+      "locator": "body.blocks[4].body[0]",
+      "quote": "一个任务一个根，排队、生成、工具尝试各自成子 span，终态作为事件落在根上。"
+    },
+    {
+      "unit": "TD-AP03",
+      "locator": "body.blocks[24].body[0]",
+      "quote": "tool attempt 必须与 ledger 调用数相等"
+    },
+    {
+      "unit": "TD-AP03",
+      "locator": "body.blocks[24].body[0]",
+      "quote": "terminal 缺失时只能报告 UNKNOWN"
+    }
+  ]
+}

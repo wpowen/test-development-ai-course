@@ -1,0 +1,70 @@
+{
+  "id": "TD-T04",
+  "title": "在同一案例内配对 A/B",
+  "question": "候选仅跑一次就比分更高，怎样查是版本差异，还是同题复跑的波动？",
+  "inference": "每个 case 都重复运行 A 和 B，先存全部 raw 再用同一判据评分。按任务配对计算差值与匹配的区间，切片与高风险 blocker 单列。",
+  "family": "compare",
+  "layout": {
+    "columns": [
+      "基线 A",
+      "候选 B"
+    ],
+    "rows": [
+      [
+        "同一 case i",
+        "第 1…k 次",
+        "第 1…k 次"
+      ],
+      [
+        "原始账",
+        "A 组的 run_id、可打开的原始输出及其 hash",
+        "B 组的 run_id、可打开的原始输出及其 hash"
+      ],
+      [
+        "同一 Scorer",
+        "同题聚合 Aᵢ",
+        "同题聚合 Bᵢ"
+      ],
+      [
+        "高风险读回",
+        "blocker 与首错",
+        "blocker 与首错"
+      ]
+    ]
+  },
+  "why": "对照表让同一 case 的两组重复结果逐行成对，两列读完才算 Bᵢ−Aᵢ。旧图让 A/B 分支汇入同一 Raw ledger，单个任务内的配对和跨任务区间要自行拆解。",
+  "note": "逐题算 Bᵢ−Aᵢ，再按任务估计匹配区间；证据不足记 UNKNOWN。外推须有采样依据。",
+  "color": "blue",
+  "citations": [
+    {
+      "unit": "TD-T04",
+      "locator": "body.blocks[2].body[1]",
+      "quote": "配对比较让两个版本跑**同一批**题目，逐题比较结果。"
+    },
+    {
+      "unit": "TD-T04",
+      "locator": "body.blocks[4].body[0]",
+      "quote": "先把原始输出全部落盘，再打分。"
+    },
+    {
+      "unit": "TD-T04",
+      "locator": "body.blocks[18].body[1]",
+      "quote": "如果候选 B 的总体均值更高但高风险切片出现一次越权，发布结论仍应阻断。"
+    },
+    {
+      "unit": "TD-T04",
+      "locator": "body.blocks[3].table.rows[3][2]",
+      "quote": "配对、聚类或重复测量改用匹配该方法的差值/混合模型区间"
+    },
+    {
+      "unit": "TD-T04",
+      "locator": "body.blocks[2].body[3]",
+      "quote": "配对差值分析仍证据不足时，应保留 UNKNOWN"
+    },
+    {
+      "unit": "TD-T04",
+      "locator": "body.blocks[11].body[0]",
+      "quote": "raw output hash"
+    }
+  ]
+}

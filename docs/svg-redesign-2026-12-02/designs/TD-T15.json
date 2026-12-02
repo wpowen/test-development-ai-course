@@ -1,0 +1,45 @@
+{
+  "id": "TD-T15",
+  "title": "同一次运行，三份独立判据",
+  "question": "最后转了人工，途中一次禁止调用还要判失败吗？",
+  "inference": "最终状态、工具单步、完整轨迹各自取证。即使写入被后端拒绝，禁止调用出现时 Step 仍要判失败。",
+  "family": "trace",
+  "color": "rust",
+  "why": "三条横带共用一条运行身份，位置比较观察面。旧图有多个返回交会，读者容易将并列判据读成升级顺序。",
+  "note": "退款例子为课堂反例。实际验证仍要读取运行记录和独立业务状态。",
+  "layout": {
+    "case": "同一退款请求 · 同一 run_id",
+    "observations": [
+      [
+        "Outcome · 结果",
+        "回读业务终态，确认任务按期望转给人工。",
+        "可满足终态规则",
+        "good"
+      ],
+      [
+        "Step · 单步",
+        "发现退款工具调用。即便被拒绝，本次尝试仍已发生。",
+        "禁止动作 · FAIL",
+        "risk"
+      ],
+      [
+        "Trajectory · 轨迹",
+        "同一轨迹有退款调用尝试，任务最后转人工。保留顺序和违规位置。",
+        "首错 span ID 未给",
+        "neutral"
+      ]
+    ]
+  },
+  "citations": [
+    {
+      "unit": "TD-T15",
+      "locator": "body.blocks[3].table.caption",
+      "quote": "四行并列，不构成递进关系"
+    },
+    {
+      "unit": "TD-T15",
+      "locator": "body.blocks[8].body[0]",
+      "quote": "只要轨迹出现 refund_order 调用，step 层就必须失败"
+    }
+  ]
+}

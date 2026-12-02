@@ -1,0 +1,55 @@
+{
+  "id": "career-background-paths",
+  "title": "按眼前缺口选下一项资源",
+  "question": "基础、工具或判断依据有缺口时，哪条资源路径能让我交出作品？",
+  "inference": "先查自己卡在哪种工作，再选资源与最小工件。每条资源要可复查，失效时走预先写好的替代路径。",
+  "family": "decision",
+  "layout": {
+    "root": [
+      "我现在卡在哪里",
+      "先确认已有工件，按当前任务选择资源"
+    ],
+    "branches": [
+      [
+        "Python／测试基础未验证",
+        "先做基础练习，交一个可运行 pytest",
+        "neutral"
+      ],
+      [
+        "懂概念，跑不通实例",
+        "选可运行开源示例，留最小重放记录",
+        "neutral"
+      ],
+      [
+        "工具会用，判不了对错",
+        "补规范与评测方法，交一张 Metric Card",
+        "neutral"
+      ],
+      [
+        "资源过期或不适用",
+        "核对版本与限制，改走 fallback，保留出口工件",
+        "risk"
+      ]
+    ]
+  },
+  "why": "分支以待补证据触发，每条入口都给出一个可验收工件。旧图以测试、开发和零基础身份发端；这份图使用现课给出的概念、执行和判据缺口定位资源。",
+  "note": "资源条目写用途、检查日期、限制、替代路径与出口工件。",
+  "color": "teal",
+  "citations": [
+    {
+      "unit": "TD-R01",
+      "locator": "body.blocks[8].body[3]",
+      "quote": "例如运行一个 pytest 或完成一张 Metric Card"
+    },
+    {
+      "unit": "TD-R01",
+      "locator": "body.blocks[14].table.rows[1][2]",
+      "quote": "补方法论与评测设计"
+    },
+    {
+      "unit": "TD-R01",
+      "locator": "body.blocks[8].body[2]",
+      "quote": "主资源不可用、过时或不适合当前背景时的替代路径"
+    }
+  ]
+}

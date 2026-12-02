@@ -1,0 +1,89 @@
+{
+  "id": "TD-PS10",
+  "title": "熔断状态与安全退出",
+  "question": "模型和工具连续超时时，什么条件允许探测恢复，订单助手怎样安全退出？",
+  "inference": "连续失败达到阈值才开熔断，等待后用有限探测决定恢复或继续断开。请求各状态共享 deadline 与重试预算；过载可独立拒绝或只读降级，再核对零写入。",
+  "family": "state",
+  "layout": {
+    "states": [
+      [
+        "closed",
+        "CLOSED",
+        "正常依赖调用",
+        "neutral"
+      ],
+      [
+        "open",
+        "OPEN",
+        "停止正常依赖调用",
+        "risk"
+      ],
+      [
+        "half",
+        "HALF_OPEN",
+        "有限恢复探测",
+        "neutral"
+      ]
+    ],
+    "rows": [
+      [
+        "closed",
+        "open"
+      ],
+      [
+        "half"
+      ]
+    ],
+    "transitions": [
+      [
+        "closed",
+        "open",
+        "连续失败达阈值",
+        "risk"
+      ],
+      [
+        "open",
+        "half",
+        "等待窗口结束，允许探测",
+        "normal"
+      ],
+      [
+        "half",
+        "closed",
+        "探测符合恢复条件",
+        "return"
+      ],
+      [
+        "half",
+        "open",
+        "探测失败",
+        "risk"
+      ]
+    ]
+  },
+  "why": "状态只属于熔断器；共享预算约束调用，拒绝和只读则是任务出口。旧图把连续失败与触及上限合并为打开熔断的边，易将单次任务预算耗尽当熔断触发。",
+  "note": "每次请求传播总 deadline 与共享重试预算，任一耗尽即停止继续尝试。过载可拒绝或只读降级，核对零写入。",
+  "color": "rust",
+  "citations": [
+    {
+      "unit": "TD-PS10",
+      "locator": "body.blocks[7].table.rows[2][1]",
+      "quote": "连续失败达阈值"
+    },
+    {
+      "unit": "TD-PS10",
+      "locator": "body.blocks[2].body[3]",
+      "quote": "熔断的状态机（关闭 / 打开 / 半开）"
+    },
+    {
+      "unit": "TD-PS10",
+      "locator": "body.blocks[14].body[2]",
+      "quote": "总链 deadline 有界；call amplification 不超过预算；过载拒绝零写副作用；恢复窗口队列与错误率回到基线。"
+    },
+    {
+      "unit": "TD-PS10",
+      "locator": "body.blocks[9].body[0]",
+      "quote": "关闭写工具或返回只读解释"
+    }
+  ]
+}

@@ -1,78 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1493" viewBox="0 0 1600 1493" role="img" aria-labelledby="title desc" data-redraw-version="2">
-<title id="title">五维权重只保留来源示例</title><desc id="desc">30/25/25/15/5保留来源结构的比较功能，单位为百分比；它不是组织晋升政策或任何人的能力测量。 SOURCE-EXAMPLE：来源五项权重合计100%；组织采用需另有 policy 与 owner 静态设计与 fixture 不证明个人能力、职级、晋升、就业或薪资；真实学习与组织效果 NOT_RUN，组织映射 INTERNAL-UNKNOWN。</desc><metadata data-source-ref="docs/svg-redesign-2026-10-26/body-sources/career-development-original.md#1.1 / 能力占比图;docs/svg-redesign-2026-10-26/body-sources/career-development-original.md#1.1 / 能力占比图;content/modules/career-evolution.ts#TD-C04 / expected;docs/svg-redesign-2026-10-26/body-sources/material-pages.json#TD-C04 / summary">{&quot;version&quot;:&quot;2.0.0&quot;,&quot;id&quot;:&quot;career-capability-allocation&quot;,&quot;pageIds&quot;:[&quot;TD-C04&quot;],&quot;primaryPageIds&quot;:[&quot;TD-C04&quot;],&quot;layout&quot;:&quot;donut&quot;,&quot;sourceRefs&quot;:[{&quot;path&quot;:&quot;docs/svg-redesign-2026-10-26/body-sources/career-development-original.md&quot;,&quot;locator&quot;:&quot;1.1 / 能力占比图&quot;,&quot;quote&quot;:&quot;\&quot;AI/ML测试知识\&quot; : 30&quot;},{&quot;path&quot;:&quot;docs/svg-redesign-2026-10-26/body-sources/career-development-original.md&quot;,&quot;locator&quot;:&quot;1.1 / 能力占比图&quot;,&quot;quote&quot;:&quot;\&quot;软技能与综合素质\&quot; : 5&quot;},{&quot;path&quot;:&quot;content/modules/career-evolution.ts&quot;,&quot;locator&quot;:&quot;TD-C04 / expected&quot;,&quot;quote&quot;:&quot;未配置 source_ref/owner/version 时，输出保持 INTERNAL-UNKNOWN&quot;},{&quot;path&quot;:&quot;docs/svg-redesign-2026-10-26/body-sources/material-pages.json&quot;,&quot;locator&quot;:&quot;TD-C04 / summary&quot;,&quot;quote&quot;:&quot;学习如何把公共责任状态映射到具体组织的 band、岗位名称和阈值；没有组织来源时保持 INTERNAL-UNKNOWN。&quot;}],&quot;supplementalSources&quot;:[],&quot;nodes&quot;:[{&quot;id&quot;:&quot;source&quot;,&quot;title&quot;:&quot;来源示例&quot;},{&quot;id&quot;:&quot;scope&quot;,&quot;title&quot;:&quot;岗位适用范围&quot;},{&quot;id&quot;:&quot;policy&quot;,&quot;title&quot;:&quot;组织内部来源&quot;},{&quot;id&quot;:&quot;owner&quot;,&quot;title&quot;:&quot;组织 owner 审批&quot;},{&quot;id&quot;:&quot;adapter&quot;,&quot;title&quot;:&quot;组织参数化适配器&quot;},{&quot;id&quot;:&quot;unknown&quot;,&quot;title&quot;:&quot;缺来源即停止&quot;}],&quot;edges&quot;:[{&quot;from&quot;:&quot;source&quot;,&quot;to&quot;:&quot;scope&quot;,&quot;label&quot;:&quot;解释来源适用范围&quot;,&quot;kind&quot;:&quot;data&quot;},{&quot;from&quot;:&quot;scope&quot;,&quot;to&quot;:&quot;adapter&quot;,&quot;label&quot;:&quot;提供分类结构&quot;,&quot;kind&quot;:&quot;data&quot;},{&quot;from&quot;:&quot;policy&quot;,&quot;to&quot;:&quot;owner&quot;,&quot;label&quot;:&quot;内部政策证据&quot;,&quot;kind&quot;:&quot;evidence&quot;},{&quot;from&quot;:&quot;owner&quot;,&quot;to&quot;:&quot;adapter&quot;,&quot;label&quot;:&quot;审批实际参数&quot;,&quot;kind&quot;:&quot;control&quot;},{&quot;from&quot;:&quot;policy&quot;,&quot;to&quot;:&quot;unknown&quot;,&quot;label&quot;:&quot;缺失或过期&quot;,&quot;kind&quot;:&quot;risk&quot;},{&quot;from&quot;:&quot;adapter&quot;,&quot;to&quot;:&quot;unknown&quot;,&quot;label&quot;:&quot;未获审批不可用于定级&quot;,&quot;kind&quot;:&quot;control&quot;}]}</metadata>
-<style>text{font-family:'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',system-ui,sans-serif}.mono{font-family:'SFMono-Regular',Consolas,monospace;letter-spacing:.25px}</style><defs><marker id="arr-data" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#215cbb"/></marker><marker id="arr-control" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#945c0b"/></marker><marker id="arr-evidence" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#7045a4"/></marker><marker id="arr-feedback" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#087b76"/></marker><marker id="arr-risk" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#ad3e4c"/></marker></defs>
-<rect width="1600" height="1493" fill="#f4f7fb"/><rect width="10" height="174" fill="#215cbb"/>
-<text x="64" y="53" font-size="18" fill="#215cbb" font-weight="750" class="mono">QUALITY ENGINEERING  /  career-capability-allocation</text>
-<text x="64" y="112" font-size="40" fill="#172b45" font-weight="750" >五维权重只保留来源示例</text>
-<text x="64" y="170" font-size="24" fill="#50647c" font-weight="450" >30/25/25/15/5保留来源结构的比较功能，单位为百分比；它不是组织晋升政策或任何人的能力测量。</text>
-<g id="source-weights" data-region="64,234,1472,620">
-<rect x="64" y="234" width="1472" height="620" rx="14" fill="#fff" stroke="#d9e2ed" />
-<text x="88" y="280" font-size="26" fill="#172b45" font-weight="700" >SOURCE-EXAMPLE：来源五项权重合计100%；组织采用需另有 policy 与 owner</text>
-<circle cx="400" cy="544" r="156" fill="none" stroke="#215cbb" stroke-width="70" stroke-dasharray="294.05307237600465 686.1238355440107" stroke-dashoffset="0" transform="rotate(-90 400 544)"/>
-<circle cx="400" cy="544" r="156" fill="none" stroke="#344f70" stroke-width="70" stroke-dasharray="245.04422698000383 735.1326809400116" stroke-dashoffset="-294.05307237600465" transform="rotate(-90 400 544)"/>
-<circle cx="400" cy="544" r="156" fill="none" stroke="#7045a4" stroke-width="70" stroke-dasharray="245.04422698000383 735.1326809400116" stroke-dashoffset="-539.0972993560085" transform="rotate(-90 400 544)"/>
-<circle cx="400" cy="544" r="156" fill="none" stroke="#087b76" stroke-width="70" stroke-dasharray="147.02653618800232 833.1503717320131" stroke-dashoffset="-784.1415263360124" transform="rotate(-90 400 544)"/>
-<circle cx="400" cy="544" r="156" fill="none" stroke="#945c0b" stroke-width="70" stroke-dasharray="49.00884539600077 931.1680625240147" stroke-dashoffset="-931.1680625240147" transform="rotate(-90 400 544)"/>
-<text x="400" y="537" font-size="32" fill="#172b45" font-weight="700" text-anchor="middle">来源示例</text>
-<text x="400" y="580" font-size="18" fill="#50647c" font-weight="600" text-anchor="middle" class="mono">SOURCE-EXAMPLE</text>
-<rect x="736" y="343" width="20" height="20" rx="5" fill="#215cbb" stroke="none" />
-<text x="774" y="362" font-size="25" fill="#172b45" font-weight="650" >AI/ML测试知识</text>
-<text x="1410" y="362" font-size="28" fill="#215cbb" font-weight="750" text-anchor="end">30%</text>
-<rect x="736" y="418" width="20" height="20" rx="5" fill="#344f70" stroke="none" />
-<text x="774" y="437" font-size="25" fill="#172b45" font-weight="650" >测试专业能力</text>
-<text x="1410" y="437" font-size="28" fill="#344f70" font-weight="750" text-anchor="end">25%</text>
-<rect x="736" y="493" width="20" height="20" rx="5" fill="#7045a4" stroke="none" />
-<text x="774" y="512" font-size="25" fill="#172b45" font-weight="650" >AI特有测试能力</text>
-<text x="1410" y="512" font-size="28" fill="#7045a4" font-weight="750" text-anchor="end">25%</text>
-<rect x="736" y="568" width="20" height="20" rx="5" fill="#087b76" stroke="none" />
-<text x="774" y="587" font-size="25" fill="#172b45" font-weight="650" >技术工程能力</text>
-<text x="1410" y="587" font-size="28" fill="#087b76" font-weight="750" text-anchor="end">15%</text>
-<rect x="736" y="643" width="20" height="20" rx="5" fill="#945c0b" stroke="none" />
-<text x="774" y="662" font-size="25" fill="#172b45" font-weight="650" >软技能与综合素质</text>
-<text x="1410" y="662" font-size="28" fill="#945c0b" font-weight="750" text-anchor="end">5%</text>
-<text x="88" y="802" font-size="22" fill="#50647c" font-weight="450" >30 / 25 / 25 / 15 / 5 是来源示例；组织权重、适用岗位与 Owner 未确认时保持 INTERNAL-UNKNOWN。</text>
-</g>
-<text x="64" y="908" font-size="21" fill="#215cbb" font-weight="800" class="mono">B</text>
-<text x="98" y="908" font-size="27" fill="#172b45" font-weight="700" >把图中的关系落到可执行检查</text>
-<g id="detail-0" data-region="64,938,470,209">
-<rect x="64" y="938" width="470" height="209" rx="14" fill="#fff" stroke="#d9e2ed" />
-<rect x="84" y="960" width="7" height="30" rx="3" fill="#7045a4" stroke="none" />
-<text x="106" y="985" font-size="25" fill="#7045a4" font-weight="700" >五项合计100%</text>
-<text x="88" y="1040" font-size="23" fill="#172b45" font-weight="450" >只表示来源作者的能力分配示例</text>
-<text x="88" y="1075" font-size="23" fill="#172b45" font-weight="450" >不是时间投入或考试分数</text>
-</g>
-<g id="detail-1" data-region="565,938,470,209">
-<rect x="565" y="938" width="470" height="209" rx="14" fill="#fff" stroke="#d9e2ed" />
-<rect x="585" y="960" width="7" height="30" rx="3" fill="#945c0b" stroke="none" />
-<text x="607" y="985" font-size="25" fill="#945c0b" font-weight="700" >真实组织需补</text>
-<text x="589" y="1040" font-size="23" fill="#172b45" font-weight="450" >policy / owner / version / 生效日</text>
-<text x="589" y="1075" font-size="23" fill="#172b45" font-weight="450" >阈值还需分母与适用岗位</text>
-</g>
-<g id="detail-2" data-region="1066,938,470,209">
-<rect x="1066" y="938" width="470" height="209" rx="14" fill="#fff" stroke="#d9e2ed" />
-<rect x="1086" y="960" width="7" height="30" rx="3" fill="#ad3e4c" stroke="none" />
-<text x="1108" y="985" font-size="25" fill="#ad3e4c" font-weight="700" >教学边界</text>
-<text x="1090" y="1040" font-size="23" fill="#172b45" font-weight="450" >来源示例可比较，不能据此定级</text>
-<text x="1090" y="1075" font-size="23" fill="#172b45" font-weight="450" >无内部证据保持 INTERNAL-</text>
-<text x="1090" y="1110" font-size="23" fill="#172b45" font-weight="450" >UNKNOWN</text>
-</g>
-<g id="failure-and-output" data-region="64,1179,1472,148">
-<rect x="64" y="1179" width="1472" height="148" rx="14" fill="#172e4c" stroke="none" />
-<text x="88" y="1218" font-size="25" fill="#fff" font-weight="700" >C  故障后的动作与本页交付</text>
-<text x="88" y="1263" font-size="23" fill="#ffdce2" font-weight="450" >未获内部来源与具名 owner 批准时，不得把示例权重用于职级、薪酬或晋升。</text>
-<text x="88" y="1306" font-size="23" fill="#dce9fa" font-weight="450" >交付带来源标识的环图及组织参数化入口。</text>
-</g>
-<text x="64" y="1375" font-size="20" fill="#50647c" font-weight="450" >静态设计与 fixture 不证明个人能力、职级、晋升、就业或薪资；真实学习与组织效果 NOT_RUN，组织映射 INTERNAL-UNKNOWN。</text>
-<text x="64" y="1414" font-size="18" fill="#50647c" font-weight="450" >对应课程：TD-C04 · 五维权重只保留来源示例</text>
-<path class="edge edge-data" d="M64 1454 L101 1454" fill="none" stroke="#215cbb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-data)" />
-<text x="120" y="1460" font-size="18" fill="#50647c" font-weight="550" >数据</text>
-<path class="edge edge-control" d="M360 1454 L397 1454" fill="none" stroke="#945c0b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#arr-control)" />
-<text x="416" y="1460" font-size="18" fill="#50647c" font-weight="550" >控制 / 授权</text>
-<path class="edge edge-evidence" d="M656 1454 L693 1454" fill="none" stroke="#7045a4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-evidence)" />
-<text x="712" y="1460" font-size="18" fill="#50647c" font-weight="550" >证据</text>
-<path class="edge edge-feedback" d="M952 1454 L989 1454" fill="none" stroke="#087b76" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="12 5" marker-end="url(#arr-feedback)" />
-<text x="1008" y="1460" font-size="18" fill="#50647c" font-weight="550" >反馈</text>
-<path class="edge edge-risk" d="M1248 1454 L1285 1454" fill="none" stroke="#ad3e4c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-risk)" />
-<text x="1304" y="1460" font-size="18" fill="#50647c" font-weight="550" >风险 / 阻断</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="587" viewBox="0 0 1280 587" role="img" aria-labelledby="title desc" data-diagram-family="proportion">
+<title id="title">能力权重只描述这一份来源</title><desc id="desc">总计 100% 的五段是来源作者的权重示例。用于组织评价时，必须另外确认组织来源、负责人和适用版本。 未配置 source_ref、owner 或 version，组织映射保持 INTERNAL-UNKNOWN。</desc><metadata>{&quot;id&quot;:&quot;career-capability-allocation&quot;,&quot;family&quot;:&quot;proportion&quot;,&quot;citations&quot;:[{&quot;unit&quot;:&quot;TD-C04&quot;,&quot;locator&quot;:&quot;body.architecture.visual.alt&quot;,&quot;quote&quot;:&quot;30/25/25/15/5&quot;},{&quot;unit&quot;:&quot;TD-C04&quot;,&quot;locator&quot;:&quot;body.blocks[8].expected&quot;,&quot;quote&quot;:&quot;未配置 source_ref/owner/version 时，输出保持 INTERNAL-UNKNOWN&quot;}]}</metadata><style>text{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif}.mono{font-family:"SFMono-Regular","Noto Sans Mono",Consolas,monospace}</style><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker></defs><rect width="1280" height="587" fill="#fcfaf5"/>
+<text x="64" y="97" font-size="43" font-weight="780" fill="#192823">能力权重只描述这一份来源</text>
+<path d="M64 134L1216 134" fill="none" stroke="#c7d2c9" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="64" y="132" width="74" height="4" rx="0" fill="#14665d" stroke="none"/>
+<rect x="64" y="165" width="345.6" height="84" rx="0" fill="#14665d" stroke="none"/>
+<text x="236.8" y="213" font-size="26" font-weight="740" fill="#ffffff" text-anchor="middle">30%</text>
+<rect x="409.6" y="165" width="288" height="84" rx="0" fill="#3e7194" stroke="none"/>
+<text x="553.6" y="213" font-size="26" font-weight="740" fill="#ffffff" text-anchor="middle">25%</text>
+<rect x="697.6" y="165" width="288" height="84" rx="0" fill="#4f5b93" stroke="none"/>
+<text x="841.6" y="213" font-size="26" font-weight="740" fill="#ffffff" text-anchor="middle">25%</text>
+<rect x="985.6" y="165" width="172.8" height="84" rx="0" fill="#79516e" stroke="none"/>
+<text x="1072" y="213" font-size="26" font-weight="740" fill="#ffffff" text-anchor="middle">15%</text>
+<rect x="1158.4" y="165" width="57.6" height="84" rx="0" fill="#a66542" stroke="none"/>
+<text x="1187.2" y="207" font-size="20" font-weight="740" fill="#ffffff" text-anchor="middle">5%</text>
+<circle cx="72" cy="299" r="7" fill="#14665d" stroke="none" stroke-width="2"/>
+<text x="92" y="304" font-size="23" font-weight="650" fill="#192823">AI/ML 测试知识  30%</text>
+<circle cx="662" cy="299" r="7" fill="#3e7194" stroke="none" stroke-width="2"/>
+<text x="682" y="304" font-size="23" font-weight="650" fill="#192823">测试专业能力  25%</text>
+<circle cx="72" cy="351" r="7" fill="#4f5b93" stroke="none" stroke-width="2"/>
+<text x="92" y="356" font-size="23" font-weight="650" fill="#192823">AI 特有测试能力  25%</text>
+<circle cx="662" cy="351" r="7" fill="#79516e" stroke="none" stroke-width="2"/>
+<text x="682" y="356" font-size="23" font-weight="650" fill="#192823">技术工程能力  15%</text>
+<circle cx="72" cy="403" r="7" fill="#a66542" stroke="none" stroke-width="2"/>
+<text x="92" y="408" font-size="23" font-weight="650" fill="#192823">软技能与综合素质  5%</text>
+<text x="64" y="461" font-size="21" font-weight="500" fill="#4e5d54">来源示例 · 合计 100%</text>
+<path d="M64 494L1216 494" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="64" y="525" font-size="20" font-weight="500" fill="#4e5d54">未配置 source_ref、owner 或 version，组织映射保持 INTERNAL-UNKNOWN。</text>
 </svg>

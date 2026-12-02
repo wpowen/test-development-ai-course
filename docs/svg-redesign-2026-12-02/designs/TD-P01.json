@@ -1,0 +1,60 @@
+{
+  "id": "TD-P01",
+  "title": "同一订单状态，两条相反规则",
+  "question": "订单已经发货，两份文档都在说「能不能取消」，该信哪条？",
+  "inference": "并排保留两条规则及来源。发生冲突先阻断生成，由产品负责人裁决并将结果写回新版本。",
+  "family": "compare",
+  "color": "rust",
+  "why": "同一个状态下只有判断和依据相反，逐项对照能直接暴露冲突。旧图把两份文档很快汇入 Gate，读者要自行在连线之间找到矛盾。",
+  "note": "教学示例。表中的冲突标记先拦住下游；具名裁决和新版本必须另有记录。",
+  "layout": {
+    "columns": [
+      "PRD-v3#R17 · 产品需求",
+      "TECH-a13f#S04 · 旧技术方案"
+    ],
+    "rows": [
+      [
+        "同一测试对象",
+        "订单状态 = SHIPPED",
+        "订单状态 = SHIPPED"
+      ],
+      [
+        "规则含义",
+        "已支付未发货可取消。已发货禁止取消。",
+        "旧版仍允许已发货订单取消。"
+      ],
+      [
+        "未裁决时",
+        "保留 PRD 段落、版本与负责人",
+        "同时保留 TECH 原文，标记 SOURCE_CONFLICT"
+      ],
+      [
+        "继续的条件",
+        "产品负责人确认适用规则",
+        "裁决写回新依据包后，才生成新用例"
+      ]
+    ]
+  },
+  "citations": [
+    {
+      "unit": "TD-P01",
+      "locator": "body.blocks[5].body[0]",
+      "quote": "PRD 禁止已发货订单取消，旧技术方案却仍写着 SHIPPED 可取消"
+    },
+    {
+      "unit": "TD-P01",
+      "locator": "body.blocks[9].body[1]",
+      "quote": "业务规则冲突由产品 owner 裁决"
+    },
+    {
+      "unit": "TD-P01",
+      "locator": "body.blocks[1].body[3]",
+      "quote": "裁决结果必须写回依据本身"
+    },
+    {
+      "unit": "TD-P01",
+      "locator": "body.blocks[13].body[0]",
+      "quote": "PRD-v3#R17 说已支付未发货可取消，TECH-a13f#S04 仍允许 SHIPPED"
+    }
+  ]
+}

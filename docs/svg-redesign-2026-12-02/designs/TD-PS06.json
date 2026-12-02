@@ -1,0 +1,136 @@
+{
+  "id": "TD-PS06",
+  "title": "扫码收货的持久状态",
+  "question": "旋转或回收进程后，怎样证明同一笔扫码只入账一次？",
+  "inference": "重建界面时恢复持久待同步项或安全终止；独立账本按原 receipt_id 恰好确认一条才算入账。同键出现多条判失败，权限拒绝应无记录。",
+  "family": "state",
+  "layout": {
+    "states": [
+      [
+        "ready",
+        "待扫码",
+        "待核相机权限",
+        "neutral"
+      ],
+      [
+        "denied",
+        "权限拒绝",
+        "零收货记录",
+        "risk"
+      ],
+      [
+        "queued",
+        "持久待同步",
+        "本地持久队列",
+        "neutral"
+      ],
+      [
+        "sending",
+        "同步中",
+        "原 receipt_id",
+        "neutral"
+      ],
+      [
+        "posted",
+        "已入账",
+        "原 ID 恰好一笔",
+        "good"
+      ],
+      [
+        "duplicate",
+        "对账失败",
+        "原 ID 重复入账",
+        "risk"
+      ]
+    ],
+    "rows": [
+      [
+        "ready",
+        "denied"
+      ],
+      [
+        "queued",
+        "sending"
+      ],
+      [
+        "posted",
+        "duplicate"
+      ]
+    ],
+    "transitions": [
+      [
+        "ready",
+        "denied",
+        "权限拒绝",
+        "risk"
+      ],
+      [
+        "ready",
+        "queued",
+        "授权扫码，持久化",
+        "normal"
+      ],
+      [
+        "queued",
+        "queued",
+        "重建后恢复队列",
+        "return"
+      ],
+      [
+        "queued",
+        "sending",
+        "网络可用",
+        "normal"
+      ],
+      [
+        "sending",
+        "queued",
+        "中断后保留",
+        "return"
+      ],
+      [
+        "sending",
+        "posted",
+        "账本按原 receipt_id 确认一条",
+        "normal"
+      ],
+      [
+        "posted",
+        "posted",
+        "重投无新增",
+        "return"
+      ],
+      [
+        "sending",
+        "duplicate",
+        "账本发现同 ID 多条",
+        "risk"
+      ]
+    ]
+  },
+  "why": "跟踪的是一笔收货记录的状态，生命周期事件只作用于已有持久项。旧图把旋转、后台、进程回收和库存账本排作节点，动作与持久状态容易混读。",
+  "note": "无账本记录时仍待核。恢复失败时安全终止，权限缺失时禁止云端替代。",
+  "color": "teal",
+  "citations": [
+    {
+      "unit": "TD-PS06",
+      "locator": "body.blocks[14].body[2]",
+      "quote": "权限拒绝不创建记录；旋转/后台/进程恢复状态可解释；同一 receipt_id 只入账一次"
+    },
+    {
+      "unit": "TD-PS06",
+      "locator": "body.blocks[6].table.rows[3][1]",
+      "quote": "验证离线写入的持久化、去重与恢复联网后的同步"
+    },
+    {
+      "unit": "TD-PS06",
+      "locator": "body.blocks[20].body[0]",
+      "quote": "权限被拒时不得改用云端推理作为替代"
+    },
+    {
+      "unit": "TD-PS06",
+      "locator": "body.blocks[9].body[0]",
+      "quote": "服务端以幂等 receipt_id 作为独立 Oracle。"
+    }
+  ]
+}

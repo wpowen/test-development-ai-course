@@ -1,0 +1,88 @@
+{
+  "id": "TD-M11",
+  "title": "单次调用正常，任务仍可能超时",
+  "question": "每个工具调用看起来都没超限，为什么用户仍等不到 Agent 完成？",
+  "inference": "单次调用可能符合局部预算，任务终态仍可能超过总截止。用同一任务 Trace 对齐队列、生成、尝试和终态。",
+  "family": "interval",
+  "layout": {
+    "ticks": [
+      "任务到达",
+      "开始执行",
+      "模型返回",
+      "工具首尝试结束",
+      "重试结束",
+      "任务截止",
+      "检查任务终态"
+    ],
+    "spans": [
+      [
+        0,
+        6,
+        "任务级端到端等待",
+        "main"
+      ],
+      [
+        0,
+        1,
+        "入队等待",
+        "secondary"
+      ],
+      [
+        1,
+        2,
+        "模型步骤",
+        "secondary"
+      ],
+      [
+        2,
+        3,
+        "工具首次尝试",
+        "secondary"
+      ],
+      [
+        3,
+        4,
+        "工具重试",
+        "secondary"
+      ],
+      [
+        4,
+        6,
+        "编排与终态读回",
+        "secondary"
+      ],
+      [
+        5,
+        6,
+        "终态已晚于任务截止",
+        "risk"
+      ]
+    ],
+    "axis": "串行超时案例的事件顺序（区间长度仅示意）"
+  },
+  "why": "用跨任务的总等待条和各子区间直观说明重试如何延长等待，最右端保留业务终态。旧图集中呈现工作负载、指标树和八站学习路线，任务级与调用级口径的反例留在辅助文字里。",
+  "note": "工具尝试可以各自符合局部预算。并行任务的总等待按任务起止测量。",
+  "color": "indigo",
+  "citations": [
+    {
+      "unit": "TD-M11",
+      "locator": "body.logic[0]",
+      "quote": "指标必须按任务、步骤、调用建成三层树"
+    },
+    {
+      "unit": "TD-M11",
+      "locator": "body.linked_pages[1].summary",
+      "quote": "排队、首 Token、逐 Token、工具、重试和编排"
+    },
+    {
+      "unit": "TD-M11",
+      "locator": "body.linked_pages[2].summary",
+      "quote": "一条 task 一个根 Trace"
+    },
+    {
+      "unit": "TD-M11",
+      "locator": "body.linked_pages[5].summary",
+      "quote": "纳入一个总 deadline/retry budget"
+    }
+  ]
+}

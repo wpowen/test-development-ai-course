@@ -1,0 +1,76 @@
+{
+  "id": "TD-AP02",
+  "title": "用户等待沿关键路径计时",
+  "question": "模型已开始输出，为什么这条任务仍可能卡在工具上？",
+  "inference": "按一条任务的到达和终态计用户等待。模型与工具重叠时，重叠段在用户等待里只计一次，继续查终态在等哪条依赖。",
+  "family": "interval",
+  "color": "blue",
+  "layout": {
+    "ticks": [
+      "任务到达",
+      "开始处理",
+      "并发启动",
+      "首 Token",
+      "输出结束",
+      "工具回执",
+      "任务终态"
+    ],
+    "spans": [
+      [
+        0,
+        6,
+        "用户可见总等待",
+        "main"
+      ],
+      [
+        0,
+        1,
+        "排队",
+        "secondary"
+      ],
+      [
+        0,
+        3,
+        "用户等首 Token（TTFT）",
+        "secondary"
+      ],
+      [
+        3,
+        4,
+        "首 Token 后生成窗口",
+        "secondary"
+      ],
+      [
+        2,
+        5,
+        "工具等待",
+        "risk"
+      ]
+    ],
+    "axis": "同一任务的事件示意，刻度仅表示顺序"
+  },
+  "why": "同一轴上的交叠显示模型先输出结束时工具仍可能在关键路径。旧图按编号罗列测量点，读者看不到哪些观测时间重叠。",
+  "note": "TPOT 按首 Token 后的生成观测。重试、退避及编排空隙单列，缺段记 UNKNOWN。",
+  "citations": [
+    {
+      "unit": "TD-AP02",
+      "locator": "body.blocks[2].body[0]",
+      "quote": "模型生成与工具调用经常并行，把并行段相加会重复计数"
+    },
+    {
+      "unit": "TD-AP02",
+      "locator": "body.blocks[1].table.rows[0][1]",
+      "quote": "从用户发出任务，到第一次看到模型开始输出的时间"
+    },
+    {
+      "unit": "TD-AP02",
+      "locator": "body.blocks[28].body[0]",
+      "quote": "观测不到的阶段保持 UNKNOWN，不以平均数补齐。"
+    },
+    {
+      "unit": "TD-AP02",
+      "locator": "body.blocks[7].body[0]",
+      "quote": "TPOT/ITL 描述首 Token 后的生成节奏"
+    }
+  ]
+}

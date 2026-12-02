@@ -1,0 +1,83 @@
+{
+  "id": "TD-B01",
+  "title": "榜单分数需要七段记录",
+  "question": "同一个模型出现在两个榜单里，要核对哪些记录才好解释分差？",
+  "inference": "同一模型的分差可以来自任务、样本、协议、运行环境、判分或聚合。先把报告回链到固定的配置和逐题账本，口径一致才有可解释的横比。",
+  "family": "hierarchy",
+  "color": "blue",
+  "layout": {
+    "root": [
+      "一份 Benchmark 报告",
+      "拒答分母缺失，两榜不可比"
+    ],
+    "groups": [
+      [
+        "考什么",
+        [
+          [
+            "任务定义",
+            "受测能力与任务版本"
+          ],
+          [
+            "数据集",
+            "来源、划分及版本"
+          ]
+        ]
+      ],
+      [
+        "怎么考",
+        [
+          [
+            "协议",
+            "Prompt、重试和答案抽取"
+          ],
+          [
+            "执行环境",
+            "模型快照、Harness、配置哈希"
+          ],
+          [
+            "Scorer",
+            "判对规则及其版本"
+          ]
+        ]
+      ],
+      [
+        "怎么报",
+        [
+          [
+            "聚合",
+            "逐题原账、分母与切片"
+          ],
+          [
+            "报告",
+            "样本量、匹配的区间及限制"
+          ]
+        ]
+      ]
+    ]
+  },
+  "why": "三枝用同一种包含关系清点报告可回查的七处。旧图把报告读数留在长链后端，核对某一份分数的出处要逐卡追读。",
+  "note": "公开高分本身无法支持内部退款权限验收。",
+  "citations": [
+    {
+      "unit": "TD-B01",
+      "locator": "body.blocks[12].body[0]",
+      "quote": "从 task、dataset、protocol、model/harness、scorer、aggregation、report 七段逐项取证"
+    },
+    {
+      "unit": "TD-B01",
+      "locator": "body.blocks[2].body[3]",
+      "quote": "报分数至少要提供模型版本 + harness 版本 + 配置文件哈希 + n + 与抽样结构匹配的区间。"
+    },
+    {
+      "unit": "TD-B01",
+      "locator": "body.blocks[7].body[0]",
+      "quote": "公开总分无法回答退款权限是否安全。"
+    },
+    {
+      "unit": "TD-B01",
+      "locator": "body.blocks[12].body[0]",
+      "quote": "scorer 没有记录拒答分母时，结论只能 INCOMPARABLE"
+    }
+  ]
+}

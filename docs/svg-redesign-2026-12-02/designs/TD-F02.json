@@ -1,0 +1,62 @@
+{
+  "id": "TD-F02",
+  "title": "退款回答出错的版本回查",
+  "question": "昨天能答对、今天答错了，同一个退款问题应先查到哪里？",
+  "inference": "先按运行 Manifest 比对可见模型快照、实际 Prompt 与上下文、知识库和工具、运行配置，再沿 Trace 证伪变化假设。未公开的训练与后训练细节保持 UNKNOWN。",
+  "family": "annotation",
+  "layout": {
+    "artifact": "同一退款问题｜两次运行的 Manifest 对照",
+    "records": [
+      [
+        "model",
+        "模型快照、解码设置",
+        "浮动别名使归因待补证",
+        "risk"
+      ],
+      [
+        "prompt / context",
+        "Prompt hash、实际入模上下文",
+        "核对指令换版或静默截断",
+        "neutral"
+      ],
+      [
+        "knowledge / tool schema",
+        "索引版本、工具描述 hash",
+        "核对未命中与契约变化",
+        "neutral"
+      ],
+      [
+        "runtime",
+        "部署配置、调用 Trace",
+        "定位重试、超时或批处理变化",
+        "neutral"
+      ],
+      [
+        "训练来源",
+        "未公开 → UNKNOWN",
+        "记录供应商可见边界",
+        "neutral"
+      ]
+    ]
+  },
+  "why": "每条字段批注直接连接一个可证伪的归因问题，沿实际运行回查可控层。旧图由模型、输入和工具汇入同一 Manifest 节点，未在图中展开用于排查的具体字段。",
+  "note": "比较评测结论时还应固定 dataset 与 Scorer 版本。",
+  "color": "blue",
+  "citations": [
+    {
+      "unit": "TD-F02",
+      "locator": "body.blocks[7].body[0]",
+      "quote": "没有 model snapshot、Prompt hash 和完整上下文，任何根因判断都只是猜测。"
+    },
+    {
+      "unit": "TD-F02",
+      "locator": "body.blocks[9].body[0]",
+      "quote": "每份报告引用 model、prompt、dataset、knowledge、tool schema、scorer、runtime 和时间。"
+    },
+    {
+      "unit": "TD-F02",
+      "locator": "body.blocks[7].body[1]",
+      "quote": "基础模型训练数据与后训练细节没有公开时，应标 `UNKNOWN`"
+    }
+  ]
+}

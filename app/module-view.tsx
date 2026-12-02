@@ -16,6 +16,8 @@ import { moduleOverviews } from "../content/module-overviews";
 import { publicModules, type TutorialPage } from "../content/course";
 import type { GlossaryEntry } from "../content/glossary";
 import { GlossaryText } from "./glossary-interaction";
+import { CourseVisual } from "./course-visual";
+import { getReaderDiagram } from "./reader-diagram";
 
 type Props = {
   module: (typeof publicModules)[number];
@@ -30,6 +32,7 @@ export function ModuleOverviewView({ module, pages, onOpenPage, onOpenPath, onOp
   if (!overview) return null;
 
   const byId = new Map(pages.map((page) => [page.id, page]));
+  const diagram = getReaderDiagram(overview.panorama.src);
 
   return (
     <main className="reader reader-wide module-view">
@@ -46,18 +49,14 @@ export function ModuleOverviewView({ module, pages, onOpenPage, onOpenPath, onOp
 
         <section className="module-panorama">
           <p className="eyebrow">全景：架构与流程</p>
-          <figure className="course-visual">
-            <a
-              href={overview.panorama.src}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={`打开高清原图：${overview.panorama.alt}`}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element -- 与页面级架构图一致，本地静态 SVG 直接加载，保留浏览器原生缩放 */}
-              <img src={overview.panorama.src} alt={overview.panorama.alt} loading="lazy" decoding="async" />
-            </a>
-            <figcaption><GlossaryText text={module.subtitle} onOpen={onOpenTerm} /> 手机端可在图内左右滑动，点击图片可打开高清原图。</figcaption>
-          </figure>
+          {diagram && <p className="diagram-question"><GlossaryText text={diagram.question} onOpen={onOpenTerm} /></p>}
+          <CourseVisual
+            key={module.id}
+            visualSrc={overview.panorama.src}
+            visualAlt={overview.panorama.alt}
+            diagram={diagram}
+            fallbackCaption={<GlossaryText text={module.subtitle} onOpen={onOpenTerm} />}
+          />
         </section>
 
         <section className="module-logic">

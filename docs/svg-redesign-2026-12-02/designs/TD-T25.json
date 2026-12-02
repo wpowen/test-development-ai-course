@@ -1,0 +1,84 @@
+{
+  "id": "TD-T25",
+  "title": "退款课例的 RC 抽查",
+  "question": "怎样复核追踪门禁？",
+  "inference": "先核对包内哈希，再沿风险查独立判据。固定 expected 复跑 0/1/0，确认追踪缺口被拦。",
+  "family": "hierarchy",
+  "layout": {
+    "root": [
+      "追踪不全时门禁失败",
+      "TD-T25 离线夹具"
+    ],
+    "groups": [
+      [
+        "依据与判据",
+        [
+          [
+            "追踪矩阵",
+            "需求、风险、用例与 owner"
+          ],
+          [
+            "独立 Oracle",
+            "expected 保持 true"
+          ]
+        ]
+      ],
+      [
+        "故障检出",
+        [
+          [
+            "运行回执",
+            "基线 0 · 故障 1 · 修复 0"
+          ],
+          [
+            "故障字段",
+            "capstone_trace_complete=false"
+          ]
+        ]
+      ],
+      [
+        "交付范围",
+        [
+          [
+            "包闭包",
+            "引用入包，ZIP 成员与公开文件哈希一致"
+          ],
+          [
+            "成熟度",
+            "PASS-FIXTURE RC"
+          ]
+        ]
+      ]
+    ]
+  },
+  "why": "树枝表示支持同一离线判定的依据、回执与交付条件。运行顺序只留在已有三阶段收据的标签里。旧图用七张架构卡和长折线从 PRD 连到 CI 与 RC，读者需到下方卡片另找 expected 不变这一复跑条件。",
+  "note": "真实模型、集成、从业者评审、发布和生产为 NOT_RUN。",
+  "color": "rust",
+  "citations": [
+    {
+      "unit": "TD-T25",
+      "locator": "body.blocks[15].body[0]",
+      "quote": "每个节点必须能打开当前文件、显示 owner 和 hash"
+    },
+    {
+      "unit": "TD-T25",
+      "locator": "body.blocks[11].body[1]",
+      "quote": "1 必须显示 `capstone_trace_complete=false` 导致 FAIL"
+    },
+    {
+      "unit": "TD-T25",
+      "locator": "body.blocks[12].body[1]",
+      "quote": "先验证 artifact/hash closure，再运行 baseline 0"
+    },
+    {
+      "unit": "TD-T25",
+      "locator": "body.blocks[12].body[1]",
+      "quote": "最后在不改 expected 的情况下 repair 回 0。"
+    },
+    {
+      "unit": "TD-T25",
+      "locator": "body.blocks[3].table.rows[4][1]",
+      "quote": "引用的每个文件都在包内且哈希一致"
+    }
+  ]
+}

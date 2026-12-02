@@ -1,0 +1,66 @@
+{
+  "id": "TD-QP04",
+  "title": "Jira 回写超时后的对账",
+  "question": "同一事件重放时，回执没到，Jira 缺陷要再建吗？",
+  "inference": "先按 fingerprint 回读。已创建就核对审计并补回执，确认未创建的动作才按重试预算补做。",
+  "family": "trace",
+  "layout": {
+    "case": "同一 CloudEvent 的 Jira 创建动作",
+    "observations": [
+      [
+        "Inbox",
+        "命中 source + event_id",
+        "已记账，重投不重复受理",
+        "neutral"
+      ],
+      [
+        "Outbox",
+        "fingerprint 对应一条创建意图",
+        "发送意图待对账",
+        "neutral"
+      ],
+      [
+        "适配器回执",
+        "创建响应丢失",
+        "回读前远端状态为 UNKNOWN",
+        "risk"
+      ],
+      [
+        "Jira 业务事实",
+        "按 fingerprint 找到 issue key",
+        "核对账本与审计，补回执",
+        "good"
+      ]
+    ]
+  },
+  "why": "同列观察面回答同一动作各有哪类证据。用最后一格的远端事实解释为何应补回执。旧图将 Inbox、Outbox 和 DLQ 放进一张卡，回执和回读共用反馈线，响应丢失时难以看出哪条记录仍缺、哪项业务动作已经发生。",
+  "note": "课程超时场景示意。真实投递与 Jira 回写为 NOT_RUN。",
+  "color": "plum",
+  "citations": [
+    {
+      "unit": "TD-QP04",
+      "locator": "body.blocks[17].body[0]",
+      "quote": "Inbox 记录 event id 已收到，Outbox 记录一次发送意图，adapter receipt 可能晚到。"
+    },
+    {
+      "unit": "TD-QP04",
+      "locator": "body.blocks[2].body[2]",
+      "quote": "记录每个动作的独立状态，重放时只补未完成的。"
+    },
+    {
+      "unit": "TD-QP04",
+      "locator": "body.blocks[10].table.rows[0][2]",
+      "quote": "按 fingerprint 回读并幂等补偿"
+    },
+    {
+      "unit": "TD-QP04",
+      "locator": "body.blocks[25].body[0]",
+      "quote": "只有远端业务 key、审计和账本一致，才可把副作用标记为完成。"
+    },
+    {
+      "unit": "TD-QP04",
+      "locator": "body.blocks[17].body[0]",
+      "quote": "同一 CloudEvent 因网络超时被重放两次"
+    }
+  ]
+}

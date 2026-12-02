@@ -1,0 +1,126 @@
+{
+  "id": "TD-AG-04",
+  "title": "从人工修改后的状态恢复",
+  "question": "退款任务喊停后，人改了金额再交回，Agent 何时能继续？",
+  "inference": "写前停止须验证零副作用，写后须核验回滚或明确转人工。交回时，Agent 按人工修改后的状态重新核对计划与授权。",
+  "family": "state",
+  "layout": {
+    "states": [
+      [
+        "run",
+        "Agent 执行中",
+        "工具边界核验授权",
+        "neutral"
+      ],
+      [
+        "pre",
+        "写前已停",
+        "账本零副作用",
+        "good"
+      ],
+      [
+        "post",
+        "写后已停",
+        "账本保留已发生写入",
+        "risk"
+      ],
+      [
+        "human",
+        "人工接管",
+        "查已做、已写和待办",
+        "neutral"
+      ],
+      [
+        "end",
+        "任务终止",
+        "保留人工决定",
+        "neutral"
+      ],
+      [
+        "resume",
+        "恢复执行",
+        "使用人工改后的金额",
+        "good"
+      ]
+    ],
+    "rows": [
+      [
+        "run"
+      ],
+      [
+        "pre",
+        "post"
+      ],
+      [
+        "human"
+      ],
+      [
+        "end",
+        "resume"
+      ]
+    ],
+    "transitions": [
+      [
+        "run",
+        "pre",
+        "停止在写前生效",
+        "normal"
+      ],
+      [
+        "run",
+        "post",
+        "停止在写后生效",
+        "risk"
+      ],
+      [
+        "pre",
+        "human",
+        "凭零副作用回执移交",
+        "normal"
+      ],
+      [
+        "post",
+        "human",
+        "核验回滚或标记不可回滚",
+        "normal"
+      ],
+      [
+        "human",
+        "end",
+        "人工拒绝继续",
+        "normal"
+      ],
+      [
+        "human",
+        "resume",
+        "脏状态已处置，人交回后复核新状态与授权",
+        "return"
+      ]
+    ]
+  },
+  "why": "旧图同时把审计人、动作与状态画成节点，写前停止只连审计，接管和恢复条件要从其他箭头补读。状态机让两类停态汇入人工持有控制权，再由人的决定和状态读回确定出口。",
+  "note": "退款演练。记录确认人、时间和状态。",
+  "color": "rust",
+  "citations": [
+    {
+      "unit": "TD-AG-04",
+      "locator": "body.blocks[8].body[0]",
+      "quote": "前者必须无副作用，后者必须可回滚或转人工"
+    },
+    {
+      "unit": "TD-AG-04",
+      "locator": "body.blocks[3].table.rows[3][1]",
+      "quote": "不可回滚部分被显式标记"
+    },
+    {
+      "unit": "TD-AG-04",
+      "locator": "body.blocks[6].body[0]",
+      "quote": "修改金额后交回和恢复旧计划"
+    },
+    {
+      "unit": "TD-AG-04",
+      "locator": "body.blocks[14].table.rows[3][2]",
+      "quote": "Agent 不得继续执行缓存的旧计划"
+    }
+  ]
+}

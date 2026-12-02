@@ -1,0 +1,61 @@
+{
+  "id": "TD-P02",
+  "title": "整数填对了，退款时限还没有依据",
+  "question": "字段类型正确，为什么业务测试仍不能消费这份契约？",
+  "inference": "逐字段查来源、下游用途和缺失后果。退款时限无来源时保留 UNKNOWN，依赖它的门禁暂停。",
+  "family": "annotation",
+  "color": "plum",
+  "why": "把可检查的字段和右边的消费说明对齐。旧流程只把 JSON 放在 Schema 与语义检查之间，难以追踪单字段。",
+  "note": "摘自课程演练。结构检查和语义检查分别留痕，例子不构成真实退款政策。",
+  "layout": {
+    "artifact": "Requirement Contract · 教学摘录",
+    "records": [
+      [
+        "actors",
+        "BUYER",
+        "权限用例据此检查非订单所有者能否取消。",
+        "good"
+      ],
+      [
+        "preconditions",
+        "PAID + NOT_SHIPPED",
+        "边界用例检查同一操作在发货后是否拒绝。",
+        "good"
+      ],
+      [
+        "side_effects",
+        "refund.requested",
+        "执行者回读退款事件和重复副作用。",
+        "neutral"
+      ],
+      [
+        "refund_timeout_hours",
+        "24（无来源）",
+        "PRD 未给时限，字段保持 UNKNOWN。依赖时限的性能门禁标 BLOCKED，由需求负责人补依据。",
+        "risk"
+      ]
+    ]
+  },
+  "citations": [
+    {
+      "unit": "TD-P02",
+      "locator": "body.blocks[12].body[0]",
+      "quote": "把 refund_timeout_hours 填成 24，格式和类型都正确，但原始 PRD 没有该时限"
+    },
+    {
+      "unit": "TD-P02",
+      "locator": "body.blocks[9].bullets[0]",
+      "quote": "结构门禁 PASS_SCHEMA 与语义门禁 PASS_SEMANTIC 分别执行并分别留痕"
+    },
+    {
+      "unit": "TD-P02",
+      "locator": "body.blocks[15].body[0]",
+      "quote": "actors=BUYER 产生非所有者 403"
+    },
+    {
+      "unit": "TD-P02",
+      "locator": "body.blocks[19].body[0]",
+      "quote": "并给出 owner、close_with 和下游阻断"
+    }
+  ]
+}

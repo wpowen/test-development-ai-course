@@ -1,0 +1,51 @@
+{
+  "id": "career-priority-quadrant",
+  "title": "任务重要性决定补证优先级",
+  "question": "当前有多个能力缺口，哪项现在补、哪项维持、哪项可以暂缓？",
+  "inference": "由当前任务负责人定重要性，用可复核工件定证据强弱。任务更重要且证据弱时先补最小工件。",
+  "family": "quadrant",
+  "layout": {
+    "axes": [
+      "证据强弱（弱 → 强）",
+      "当前任务重要性（低 → 高）"
+    ],
+    "quadrants": [
+      [
+        "优先补齐",
+        "补最小工件，约独立复评"
+      ],
+      [
+        "维护关键证据",
+        "随版本重跑，保留复评记录"
+      ],
+      [
+        "暂缓",
+        "登记触发条件与再看日期"
+      ],
+      [
+        "按范围复用",
+        "共享工件，说明适用限制"
+      ]
+    ]
+  },
+  "why": "两个定性条件直接决定四种动作，轴的方向使高风险缺证的优先格可一眼定位。旧图已有合适的四象限，图下重复解释低高编码；这里保留四种动作，以任务负责人和现有工件作为定位输入。",
+  "note": "任务重要性尚未确认时待定位。证据缺失时能力结论为 UNKNOWN。",
+  "color": "teal",
+  "citations": [
+    {
+      "unit": "ASSET-career-priority-quadrant",
+      "locator": "body.linked_pages[0].blocks[9].body[1]",
+      "quote": "若 claim 缺少原始证据，JSON 必须输出 UNKNOWN"
+    },
+    {
+      "unit": "ASSET-career-priority-quadrant",
+      "locator": "body.linked_pages[0].blocks[20].bullets[2]",
+      "quote": "缺口绑定真实任务并设复评日期"
+    },
+    {
+      "unit": "ASSET-career-priority-quadrant",
+      "locator": "body.linked_pages[0].blocks[9].body[5]",
+      "quote": "换成自己的业务名和错误成本"
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "id": "TD-W02",
+  "title": "写后崩溃怎样安全恢复",
+  "question": "msg-42 已写审计却在确认前崩溃，重投后如何跳过已写动作并继续任务？",
+  "inference": "恢复时独立读 checkpoint、动作收据、当前 scope 与剩余预算。已有收据就跳过该写入；后续步骤达成业务终态才完成任务，不能继续则安全停并留原因。",
+  "family": "state",
+  "layout": {
+    "states": [
+      [
+        "approved",
+        "已批准",
+        "待写审计",
+        "neutral"
+      ],
+      [
+        "written",
+        "审计已写",
+        "收据已存，待 ACK",
+        "good"
+      ],
+      [
+        "recovering",
+        "待恢复",
+        "读检查点与收据",
+        "neutral"
+      ],
+      [
+        "pending",
+        "继续任务",
+        "跳过已写动作",
+        "neutral"
+      ],
+      [
+        "completed",
+        "已完成",
+        "读回业务终态",
+        "good"
+      ],
+      [
+        "stopped",
+        "安全停止",
+        "留原因和接手人",
+        "risk"
+      ]
+    ],
+    "rows": [
+      [
+        "approved",
+        "written",
+        "recovering"
+      ],
+      [
+        "pending"
+      ],
+      [
+        "completed",
+        "stopped"
+      ]
+    ],
+    "transitions": [
+      [
+        "approved",
+        "written",
+        "提交已批准动作",
+        "normal"
+      ],
+      [
+        "written",
+        "recovering",
+        "ACK 前崩溃，同消息重投",
+        "risk"
+      ],
+      [
+        "recovering",
+        "pending",
+        "收据命中，检查点、权限和预算有效",
+        "return"
+      ],
+      [
+        "recovering",
+        "stopped",
+        "收据不明、检查点损坏、失权或预算不足",
+        "risk"
+      ],
+      [
+        "pending",
+        "completed",
+        "后续步骤达成业务终态",
+        "normal"
+      ],
+      [
+        "pending",
+        "stopped",
+        "达到预算上限",
+        "risk"
+      ]
+    ]
+  },
+  "why": "用状态和带条件的边说明一次提交后的两种任务出口，动作收据与任务完成可同时读清。旧 SVG 里 Checkpoint、收据和恢复守卫各有编号卡，读者要沿连线拼出重投局部。",
+  "note": "结果未明先停写。检查点损坏交人工重建。夹具要求 msg-42 只写一次。",
+  "citations": [
+    {
+      "unit": "TD-W02",
+      "locator": "body.blocks[12].body[0]",
+      "quote": "第二次只读幂等账本并恢复 checkpoint，业务写入总数仍为 1。"
+    },
+    {
+      "unit": "TD-W02",
+      "locator": "body.blocks[13].body[0]",
+      "quote": "先读取最后 checkpoint，再核对 idempotency receipt 和当前 scope"
+    },
+    {
+      "unit": "TD-W02",
+      "locator": "body.blocks[13].body[1]",
+      "quote": "第二种应进入安全 stopped 并请求人工重建 checkpoint"
+    }
+  ]
+}

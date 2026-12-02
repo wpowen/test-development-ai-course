@@ -1,0 +1,56 @@
+{
+  "id": "TD-AP05",
+  "title": "容量取首个失守前一档",
+  "question": "达标任务吞吐还在上涨，为什么容量卡要停在前一档？",
+  "inference": "逐档固定条件并在稳态查 SLO。示例中 80 任务/分时吞吐继续上涨，但 p95 首次超预算，因此容量候选是前一合格档 60 任务/分。",
+  "family": "timeline",
+  "color": "rust",
+  "layout": {
+    "stops": [
+      [
+        "20",
+        "基线",
+        "goodput 18 · p95 5.2",
+        "neutral"
+      ],
+      [
+        "40",
+        "稳定",
+        "goodput 37 · p95 6.8",
+        "neutral"
+      ],
+      [
+        "60",
+        "容量候选",
+        "goodput 55 · p95 7.8",
+        "good"
+      ],
+      [
+        "80",
+        "p95 首次越线",
+        "goodput 62 · p95 11",
+        "risk"
+      ]
+    ],
+    "axis": "加压顺序 · 档位和 goodput 以任务/分计，p95 以秒计（上限 8）"
+  },
+  "why": "沿共同的负载档位并读 goodput 与 p95，达标产出还在增加时也能识别尾延迟越线。旧图用节点顺次讲解首失败和前一档，二者缺少可并读的台阶证据。",
+  "note": "数字为课内合成示例。容量卡绑定负载、版本、硬件与稳态时长，单变量复跑确认瓶颈。",
+  "citations": [
+    {
+      "unit": "TD-AP05",
+      "locator": "body.blocks[24].body[0]",
+      "quote": "示例 60 级 goodput=55、p95=7.8 秒，80 级 goodput=62、p95=11 秒"
+    },
+    {
+      "unit": "TD-AP05",
+      "locator": "body.blocks[7].body[0]",
+      "quote": "当 latency/quality/cost 任一 gate 首次失败，前一稳定阶梯才是当前夹具的可持续点。"
+    },
+    {
+      "unit": "TD-AP05",
+      "locator": "body.blocks[28].body[0]",
+      "quote": "并附 workload、版本、硬件、稳定时长和单变量瓶颈证据"
+    }
+  ]
+}

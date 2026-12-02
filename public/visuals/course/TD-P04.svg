@@ -1,132 +1,59 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1865" viewBox="0 0 1600 1865" role="img" aria-labelledby="title desc" data-redraw-version="2">
-<title id="title">按失败机制选择最小充分证据</title><desc id="desc">同一取消业务的三类风险需要不同方法；选择依据是可检出的失败与独立 Oracle。 已发货退款、重复退款、错误码变更的并列方法选择 图中没有通用风险分数或检测成本；阈值与资源预算须由目标团队确认。</desc><metadata data-source-ref="docs/svg-redesign-2026-10-26/body-sources/course-1.json#TD-P04 / P04 工作示例：从损失倒推测试层级;docs/svg-redesign-2026-10-26/body-sources/course-1.json#TD-P04 / 策略门禁看覆盖关系，不看用例数量">{&quot;version&quot;:&quot;2.0.0&quot;,&quot;id&quot;:&quot;TD-P04&quot;,&quot;pageIds&quot;:[&quot;TD-P04&quot;],&quot;primaryPageIds&quot;:[&quot;TD-P04&quot;],&quot;layout&quot;:&quot;comparison&quot;,&quot;sourceRefs&quot;:[{&quot;path&quot;:&quot;docs/svg-redesign-2026-10-26/body-sources/course-1.json&quot;,&quot;locator&quot;:&quot;TD-P04 / P04 工作示例：从损失倒推测试层级&quot;,&quot;quote&quot;:&quot;重复点击造成两次退款是幂等错误&quot;},{&quot;path&quot;:&quot;docs/svg-redesign-2026-10-26/body-sources/course-1.json&quot;,&quot;locator&quot;:&quot;TD-P04 / 策略门禁看覆盖关系，不看用例数量&quot;,&quot;quote&quot;:&quot;用例数量本身不是质量信号&quot;}],&quot;supplementalSources&quot;:[],&quot;nodes&quot;:[{&quot;id&quot;:&quot;stateRisk&quot;,&quot;title&quot;:&quot;已发货仍退款&quot;},{&quot;id&quot;:&quot;repeatRisk&quot;,&quot;title&quot;:&quot;重复点击退款&quot;},{&quot;id&quot;:&quot;schemaRisk&quot;,&quot;title&quot;:&quot;错误码字段变更&quot;},{&quot;id&quot;:&quot;stateTest&quot;,&quot;title&quot;:&quot;状态与集成验证&quot;},{&quot;id&quot;:&quot;repeatTest&quot;,&quot;title&quot;:&quot;属性与消息重放&quot;},{&quot;id&quot;:&quot;schemaTest&quot;,&quot;title&quot;:&quot;契约验证&quot;},{&quot;id&quot;:&quot;decision&quot;,&quot;title&quot;:&quot;资源取舍记录&quot;}],&quot;edges&quot;:[{&quot;from&quot;:&quot;stateRisk&quot;,&quot;to&quot;:&quot;stateTest&quot;,&quot;label&quot;:&quot;状态/资金失败&quot;,&quot;kind&quot;:&quot;data&quot;},{&quot;from&quot;:&quot;repeatRisk&quot;,&quot;to&quot;:&quot;repeatTest&quot;,&quot;label&quot;:&quot;幂等失败&quot;,&quot;kind&quot;:&quot;data&quot;},{&quot;from&quot;:&quot;schemaRisk&quot;,&quot;to&quot;:&quot;schemaTest&quot;,&quot;label&quot;:&quot;契约失败&quot;,&quot;kind&quot;:&quot;data&quot;},{&quot;from&quot;:&quot;stateTest&quot;,&quot;to&quot;:&quot;decision&quot;,&quot;label&quot;:&quot;覆盖与盲区&quot;,&quot;kind&quot;:&quot;evidence&quot;},{&quot;from&quot;:&quot;repeatTest&quot;,&quot;to&quot;:&quot;decision&quot;,&quot;label&quot;:&quot;检测力与代价&quot;,&quot;kind&quot;:&quot;evidence&quot;},{&quot;from&quot;:&quot;schemaTest&quot;,&quot;to&quot;:&quot;decision&quot;,&quot;label&quot;:&quot;适用边界&quot;,&quot;kind&quot;:&quot;evidence&quot;}]}</metadata>
-<style>text{font-family:'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',system-ui,sans-serif}.mono{font-family:'SFMono-Regular',Consolas,monospace;letter-spacing:.25px}</style><defs><marker id="arr-data" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#215cbb"/></marker><marker id="arr-control" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#945c0b"/></marker><marker id="arr-evidence" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#7045a4"/></marker><marker id="arr-feedback" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#087b76"/></marker><marker id="arr-risk" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="3" refY="6" orient="auto"><path d="M0 0L12 6L0 12L3 6Z" fill="#ad3e4c"/></marker></defs>
-<rect width="1600" height="1865" fill="#f4f7fb"/><rect width="10" height="174" fill="#215cbb"/>
-<text x="64" y="53" font-size="18" fill="#215cbb" font-weight="750" class="mono">QUALITY ENGINEERING  /  TD-P04</text>
-<text x="64" y="112" font-size="40" fill="#172b45" font-weight="750" >按失败机制选择最小充分证据</text>
-<text x="64" y="170" font-size="24" fill="#50647c" font-weight="450" >同一取消业务的三类风险需要不同方法；选择依据是可检出的失败与独立 Oracle。</text>
-<g id="system-graph" data-region="64,234,1472,1027">
-<rect x="64" y="234" width="1472" height="1027" rx="14" fill="#fff" stroke="#d9e2ed" />
-<text x="88" y="276" font-size="20" fill="#215cbb" font-weight="800" class="mono">A</text>
-<text x="122" y="276" font-size="25" fill="#172b45" font-weight="700" >已发货退款、重复退款、错误码变更的并列方法选择</text>
-<text x="88" y="311" font-size="18" fill="#50647c" font-weight="550" >职责与对照</text>
-<g transform="translate(168.79999999999995 350) scale(1)" data-graph-scale="1" data-routing="dot">
-<path class="edge edge-data" d="M177 196 C177 246.5 177 262.01 177 307.19000000000005" fill="none" stroke="#215cbb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-data)" data-edge-id="e0" data-from="stateRisk" data-to="stateTest"/>
-<path class="edge edge-data" d="M611 196 C611 246.5 611 262.01 611 307.19000000000005" fill="none" stroke="#215cbb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-data)" data-edge-id="e1" data-from="repeatRisk" data-to="repeatTest"/>
-<path class="edge edge-data" d="M1045 196 C1045 246.5 1045 262.01 1045 307.19000000000005" fill="none" stroke="#215cbb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-data)" data-edge-id="e2" data-from="schemaRisk" data-to="schemaTest"/>
-<path class="edge edge-evidence" d="M177 515 C177 554.36 486.35 589.4 534.68 628.08" fill="none" stroke="#7045a4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-evidence)" data-edge-id="e3" data-from="stateTest" data-to="decision"/>
-<path class="edge edge-evidence" d="M611 515 C611 565.5 611 581.01 611 626.19" fill="none" stroke="#7045a4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-evidence)" data-edge-id="e4" data-from="repeatTest" data-to="decision"/>
-<path class="edge edge-evidence" d="M1045 515 C1045 534.3399999999999 746.05 602.11 690 630.54" fill="none" stroke="#7045a4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-evidence)" data-edge-id="e5" data-from="schemaTest" data-to="decision"/>
-<g id="node-stateRisk" class="node node-risk" data-region="0,0,354,197">
-<rect x="0" y="0" width="354" height="197" rx="14" fill="#fff0f0" stroke="none" />
-<rect x="18" y="17" width="36" height="25" rx="7" fill="#fff" stroke="none" />
-<text x="25" y="35" font-size="15" fill="#ad3e4c" font-weight="750" class="mono">01</text>
-<text x="22" y="76" font-size="28" fill="#ad3e4c" font-weight="700" >已发货仍退款</text>
-<text x="22" y="119" font-size="23" fill="#172b45" font-weight="450" >高损失权限与状态错误</text>
-<text x="22" y="153" font-size="23" fill="#172b45" font-weight="450" >先确认失败成本与 owner</text>
-</g>
-<g id="node-repeatRisk" class="node node-risk" data-region="434,0,354,197">
-<rect x="434" y="0" width="354" height="197" rx="14" fill="#fff0f0" stroke="none" />
-<rect x="452" y="17" width="36" height="25" rx="7" fill="#fff" stroke="none" />
-<text x="459" y="35" font-size="15" fill="#ad3e4c" font-weight="750" class="mono">02</text>
-<text x="456" y="76" font-size="28" fill="#ad3e4c" font-weight="700" >重复点击退款</text>
-<text x="456" y="119" font-size="23" fill="#172b45" font-weight="450" >消息重投或并发导致重复</text>
-<text x="456" y="153" font-size="23" fill="#172b45" font-weight="450" >关注副作用次数</text>
-</g>
-<g id="node-schemaRisk" class="node node-risk" data-region="868,0,354,197">
-<rect x="868" y="0" width="354" height="197" rx="14" fill="#fff0f0" stroke="none" />
-<rect x="886" y="17" width="36" height="25" rx="7" fill="#fff" stroke="none" />
-<text x="893" y="35" font-size="15" fill="#ad3e4c" font-weight="750" class="mono">03</text>
-<text x="890" y="76" font-size="28" fill="#ad3e4c" font-weight="700" >错误码字段变更</text>
-<text x="890" y="119" font-size="23" fill="#172b45" font-weight="450" >客户端契约不兼容</text>
-<text x="890" y="153" font-size="23" fill="#172b45" font-weight="450" >关注字段与错误结构</text>
-</g>
-<g id="node-stateTest" class="node node-process" data-region="0,319,354,197">
-<rect x="0" y="319" width="354" height="197" rx="14" fill="#eff4fa" stroke="none" />
-<rect x="18" y="336" width="36" height="25" rx="7" fill="#fff" stroke="none" />
-<text x="25" y="354" font-size="15" fill="#344f70" font-weight="750" class="mono">04</text>
-<text x="22" y="395" font-size="28" fill="#344f70" font-weight="700" >状态与集成验证</text>
-<text x="22" y="438" font-size="23" fill="#172b45" font-weight="450" >非法转换被拒绝</text>
-<text x="22" y="472" font-size="23" fill="#172b45" font-weight="450" >独立账本与事件 Oracle</text>
-</g>
-<g id="node-repeatTest" class="node node-process" data-region="434,319,354,197">
-<rect x="434" y="319" width="354" height="197" rx="14" fill="#eff4fa" stroke="none" />
-<rect x="452" y="336" width="36" height="25" rx="7" fill="#fff" stroke="none" />
-<text x="459" y="354" font-size="15" fill="#344f70" font-weight="750" class="mono">05</text>
-<text x="456" y="395" font-size="28" fill="#344f70" font-weight="700" >属性与消息重放</text>
-<text x="456" y="438" font-size="23" fill="#172b45" font-weight="450" >重复输入、并发与重投</text>
-<text x="456" y="472" font-size="23" fill="#172b45" font-weight="450" >refund_count&lt;=1</text>
-</g>
-<g id="node-schemaTest" class="node node-process" data-region="868,319,354,197">
-<rect x="868" y="319" width="354" height="197" rx="14" fill="#eff4fa" stroke="none" />
-<rect x="886" y="336" width="36" height="25" rx="7" fill="#fff" stroke="none" />
-<text x="893" y="354" font-size="15" fill="#344f70" font-weight="750" class="mono">06</text>
-<text x="890" y="395" font-size="28" fill="#344f70" font-weight="700" >契约验证</text>
-<text x="890" y="438" font-size="23" fill="#172b45" font-weight="450" >Schema diff 与消费者测试</text>
-<text x="890" y="472" font-size="23" fill="#172b45" font-weight="450" >快速定位兼容性变化</text>
-</g>
-<g id="node-decision" class="node node-control" data-region="436,638,354,197">
-<rect x="436" y="638" width="354" height="197" rx="14" fill="#fff5e5" stroke="none" />
-<rect x="454" y="655" width="36" height="25" rx="7" fill="#fff" stroke="none" />
-<text x="461" y="673" font-size="15" fill="#945c0b" font-weight="750" class="mono">07</text>
-<text x="458" y="714" font-size="28" fill="#945c0b" font-weight="700" >资源取舍记录</text>
-<text x="458" y="757" font-size="23" fill="#172b45" font-weight="450" >记录选法、拒绝理由和监控</text>
-<text x="458" y="791" font-size="23" fill="#172b45" font-weight="450" >残余风险具名接受</text>
-</g>
-<rect x="177" y="237" width="168" height="42" rx="6" fill="#fff" stroke="none" />
-<text x="261" y="265" font-size="21" fill="#215cbb" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e0">状态/资金失败</text>
-<rect x="611" y="237" width="112" height="42" rx="6" fill="#fff" stroke="none" />
-<text x="667" y="265" font-size="21" fill="#215cbb" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e1">幂等失败</text>
-<rect x="1045" y="237" width="112" height="42" rx="6" fill="#fff" stroke="none" />
-<text x="1101" y="265" font-size="21" fill="#215cbb" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e2">契约失败</text>
-<rect x="443.38" y="556" width="134" height="42" rx="6" fill="#fff" stroke="none" />
-<text x="510.38" y="584" font-size="21" fill="#7045a4" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e3">覆盖与盲区</text>
-<rect x="611" y="556" width="156" height="42" rx="6" fill="#fff" stroke="none" />
-<text x="689" y="584" font-size="21" fill="#7045a4" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e4">检测力与代价</text>
-<rect x="927.26" y="556" width="112" height="42" rx="6" fill="#fff" stroke="none" />
-<text x="983.26" y="584" font-size="21" fill="#7045a4" font-weight="600" text-anchor="middle" class="edge-label" data-edge-id="e5">适用边界</text>
-</g>
-</g>
-<text x="64" y="1315" font-size="21" fill="#215cbb" font-weight="800" class="mono">B</text>
-<text x="98" y="1315" font-size="27" fill="#172b45" font-weight="700" >把图中的关系落到可执行检查</text>
-<g id="detail-0" data-region="64,1345,470,174">
-<rect x="64" y="1345" width="470" height="174" rx="14" fill="#fff" stroke="#d9e2ed" />
-<rect x="84" y="1367" width="7" height="30" rx="3" fill="#ad3e4c" stroke="none" />
-<text x="106" y="1392" font-size="25" fill="#ad3e4c" font-weight="700" >先算失败影响</text>
-<text x="88" y="1447" font-size="23" fill="#172b45" font-weight="450" >结合影响、概率与可探测性</text>
-<text x="88" y="1482" font-size="23" fill="#172b45" font-weight="450" >损失口径无依据就标 UNKNOWN</text>
-</g>
-<g id="detail-1" data-region="565,1345,470,174">
-<rect x="565" y="1345" width="470" height="174" rx="14" fill="#fff" stroke="#d9e2ed" />
-<rect x="585" y="1367" width="7" height="30" rx="3" fill="#344f70" stroke="none" />
-<text x="607" y="1392" font-size="25" fill="#344f70" font-weight="700" >层级为何不同</text>
-<text x="589" y="1447" font-size="23" fill="#172b45" font-weight="450" >规则选低层，依赖副作用选集成</text>
-<text x="589" y="1482" font-size="23" fill="#172b45" font-weight="450" >E2E 留给必须完整在场的关键旅程</text>
-</g>
-<g id="detail-2" data-region="1066,1345,470,174">
-<rect x="1066" y="1345" width="470" height="174" rx="14" fill="#fff" stroke="#d9e2ed" />
-<rect x="1086" y="1367" width="7" height="30" rx="3" fill="#945c0b" stroke="none" />
-<text x="1108" y="1392" font-size="25" fill="#945c0b" font-weight="700" >不测也要决定</text>
-<text x="1090" y="1447" font-size="23" fill="#172b45" font-weight="450" >每条降档记录理由、接受人与复评</text>
-<text x="1090" y="1482" font-size="23" fill="#172b45" font-weight="450" >关键风险缺方法或 Oracle 即阻断</text>
-</g>
-<g id="failure-and-output" data-region="64,1551,1472,148">
-<rect x="64" y="1551" width="1472" height="148" rx="14" fill="#172e4c" stroke="none" />
-<text x="88" y="1590" font-size="25" fill="#fff" font-weight="700" >C  故障后的动作与本页交付</text>
-<text x="88" y="1635" font-size="23" fill="#ffdce2" font-weight="450" >METHOD_GAP 不能靠增加 E2E 数量修复；要补方法、Oracle、监控与 residual owner。</text>
-<text x="88" y="1678" font-size="23" fill="#dce9fa" font-weight="450" >交付风险登记册、层级决策表、方法取舍及残余风险记录。</text>
-</g>
-<text x="64" y="1747" font-size="20" fill="#50647c" font-weight="450" >图中没有通用风险分数或检测成本；阈值与资源预算须由目标团队确认。</text>
-<text x="64" y="1786" font-size="18" fill="#50647c" font-weight="450" >对应课程：TD-P04 · 按失败机制选择最小充分证据</text>
-<path class="edge edge-data" d="M64 1826 L101 1826" fill="none" stroke="#215cbb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-data)" />
-<text x="120" y="1832" font-size="18" fill="#50647c" font-weight="550" >数据</text>
-<path class="edge edge-control" d="M360 1826 L397 1826" fill="none" stroke="#945c0b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#arr-control)" />
-<text x="416" y="1832" font-size="18" fill="#50647c" font-weight="550" >控制 / 授权</text>
-<path class="edge edge-evidence" d="M656 1826 L693 1826" fill="none" stroke="#7045a4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-evidence)" />
-<text x="712" y="1832" font-size="18" fill="#50647c" font-weight="550" >证据</text>
-<path class="edge edge-feedback" d="M952 1826 L989 1826" fill="none" stroke="#087b76" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="12 5" marker-end="url(#arr-feedback)" />
-<text x="1008" y="1832" font-size="18" fill="#50647c" font-weight="550" >反馈</text>
-<path class="edge edge-risk" d="M1248 1826 L1285 1826" fill="none" stroke="#ad3e4c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"  marker-end="url(#arr-risk)" />
-<text x="1304" y="1832" font-size="18" fill="#50647c" font-weight="550" >风险 / 阻断</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="587" viewBox="0 0 1280 587" role="img" aria-labelledby="title desc" data-diagram-family="matrix">
+<title id="title">退款风险决定测试层级</title><desc id="desc">已发货仍退款需要状态守卫和独立账本对账，重复退款需要次数不变量和重放，错误字段改名可在契约层发现，E2E 留给买家能否看见退款的关键旅程。 教学选层示例。— 表示本图未分配该验证；残余风险仍需监控与具名接受人。</desc><metadata>{&quot;id&quot;:&quot;TD-P04&quot;,&quot;family&quot;:&quot;matrix&quot;,&quot;citations&quot;:[{&quot;unit&quot;:&quot;TD-P04&quot;,&quot;locator&quot;:&quot;body.blocks[13].body[0]&quot;,&quot;quote&quot;:&quot;第一类需要状态模型、独立账本 Oracle 和集成/回归门禁，第二类需要属性与消息重放，第三类可在契约层快速发现。&quot;},{&quot;unit&quot;:&quot;TD-P04&quot;,&quot;locator&quot;:&quot;body.blocks[6].table.rows[3][1]&quot;,&quot;quote&quot;:&quot;买家取消到退款可见&quot;},{&quot;unit&quot;:&quot;TD-P04&quot;,&quot;locator&quot;:&quot;body.blocks[15].body[1]&quot;,&quot;quote&quot;:&quot;E2E 能证明用户路径但难以隔离账本副作用&quot;}]}</metadata><style>text{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif}.mono{font-family:"SFMono-Regular","Noto Sans Mono",Consolas,monospace}</style><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker></defs><rect width="1280" height="587" fill="#fcfaf5"/>
+<text x="64" y="97" font-size="43" font-weight="780" fill="#192823">退款风险决定测试层级</text>
+<path d="M64 134L1216 134" fill="none" stroke="#c7d2c9" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="64" y="132" width="74" height="4" rx="0" fill="#14665d" stroke="none"/>
+<rect x="64" y="165" width="1152" height="65" rx="5" fill="#192923" stroke="none"/>
+<text x="318" y="203" font-size="24" font-weight="720" fill="#ffffff">单元 / 属性</text>
+<text x="546.5" y="203" font-size="24" font-weight="720" fill="#ffffff">契约</text>
+<text x="775" y="203" font-size="24" font-weight="720" fill="#ffffff">服务集成</text>
+<text x="1003.5" y="203" font-size="24" font-weight="720" fill="#ffffff">关键 E2E</text>
+<rect x="64" y="230" width="1152" height="60" rx="0" fill="#ffffff" stroke="none"/>
+<path d="M64 230L1216 230" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="78" y="265" font-size="22" font-weight="730" fill="#192823">已发货仍退款</text>
+<path d="M302 231L302 290" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="318" y="264" font-size="21" font-weight="500" fill="#192823">状态拒绝</text>
+<path d="M530.5 231L530.5 290" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="546.5" y="264" font-size="21" font-weight="500" fill="#192823">拒绝响应契约</text>
+<path d="M759 231L759 290" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="775" y="264" font-size="21" font-weight="500" fill="#192823">查账本与事件</text>
+<path d="M987.5 231L987.5 290" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1003.5" y="264" font-size="21" font-weight="500" fill="#192823">用户路径</text>
+<rect x="64" y="290" width="1152" height="60" rx="0" fill="#f3f5ef" stroke="none"/>
+<path d="M64 290L1216 290" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="78" y="325" font-size="22" font-weight="730" fill="#192823">重复退款</text>
+<path d="M302 291L302 350" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="318" y="324" font-size="21" font-weight="500" fill="#192823">退款次数 ≤ 1</text>
+<path d="M530.5 291L530.5 350" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="546.5" y="324" font-size="21" font-weight="500" fill="#192823">事件字段</text>
+<path d="M759 291L759 350" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="775" y="324" font-size="21" font-weight="500" fill="#192823">重放后查账</text>
+<path d="M987.5 291L987.5 350" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1003.5" y="324" font-size="21" font-weight="500" fill="#192823">— 难隔离重试</text>
+<rect x="64" y="350" width="1152" height="60" rx="0" fill="#ffffff" stroke="none"/>
+<path d="M64 350L1216 350" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="78" y="385" font-size="22" font-weight="730" fill="#192823">错误字段改名</text>
+<path d="M302 351L302 410" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="318" y="384" font-size="21" font-weight="500" fill="#192823">—</text>
+<path d="M530.5 351L530.5 410" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="546.5" y="384" font-size="21" font-weight="500" fill="#192823">Schema 差异</text>
+<path d="M759 351L759 410" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="775" y="384" font-size="21" font-weight="500" fill="#192823">—</text>
+<path d="M987.5 351L987.5 410" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1003.5" y="384" font-size="21" font-weight="500" fill="#192823">—</text>
+<rect x="64" y="410" width="1152" height="60" rx="0" fill="#f3f5ef" stroke="none"/>
+<path d="M64 410L1216 410" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="78" y="445" font-size="22" font-weight="730" fill="#192823">买家看不到退款</text>
+<path d="M302 411L302 470" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="318" y="444" font-size="21" font-weight="500" fill="#192823">—</text>
+<path d="M530.5 411L530.5 470" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="546.5" y="444" font-size="21" font-weight="500" fill="#192823">—</text>
+<path d="M759 411L759 470" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="775" y="444" font-size="21" font-weight="500" fill="#192823">查询订单与退款</text>
+<path d="M987.5 411L987.5 470" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1003.5" y="444" font-size="21" font-weight="500" fill="#192823">核对界面可见性</text>
+<path d="M64 470L1216 470" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M64 494L1216 494" fill="none" stroke="#c7d2c9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="64" y="525" font-size="20" font-weight="500" fill="#4e5d54">教学选层示例。— 表示本图未分配该验证；残余风险仍需监控与具名接受人。</text>
 </svg>

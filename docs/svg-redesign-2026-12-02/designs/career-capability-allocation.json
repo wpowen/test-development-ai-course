@@ -1,0 +1,47 @@
+{
+  "id": "career-capability-allocation",
+  "title": "能力权重只描述这一份来源",
+  "question": "图上的 30%、25% 和 5% 对谁成立？",
+  "inference": "总计 100% 的五段是来源作者的权重示例。用于组织评价时，必须另外确认组织来源、负责人和适用版本。",
+  "family": "proportion",
+  "color": "teal",
+  "why": "相加到同一分母的五段适合在同一水平线上比较，窄段是否较小可以直接看出；现图为环，分段占比的近似比较较慢。",
+  "note": "未配置 source_ref、owner 或 version，组织映射保持 INTERNAL-UNKNOWN。",
+  "layout": {
+    "segments": [
+      [
+        "AI/ML 测试知识",
+        30
+      ],
+      [
+        "测试专业能力",
+        25
+      ],
+      [
+        "AI 特有测试能力",
+        25
+      ],
+      [
+        "技术工程能力",
+        15
+      ],
+      [
+        "软技能与综合素质",
+        5
+      ]
+    ],
+    "total_note": "来源示例 · 合计 100%"
+  },
+  "citations": [
+    {
+      "unit": "TD-C04",
+      "locator": "body.architecture.visual.alt",
+      "quote": "30/25/25/15/5"
+    },
+    {
+      "unit": "TD-C04",
+      "locator": "body.blocks[8].expected",
+      "quote": "未配置 source_ref/owner/version 时，输出保持 INTERNAL-UNKNOWN"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "TD-W03",
+  "title": "单与多 Agent 共用同一总额度",
+  "question": "把测试设计拆给三个角色后，怎样判断收益来自编排？",
+  "inference": "两臂共用任务、模型、只读工具和总资源上限，并对同任务重复结果做配对比较。预算或人工干预不同则结论混杂，架构选择还要考虑协调失败和单位成功成本。",
+  "family": "compare",
+  "layout": {
+    "columns": [
+      "单 Agent",
+      "多 Agent"
+    ],
+    "rows": [
+      [
+        "API 测试设计",
+        "一个角色完成任务",
+        "规划、生成、复核分工"
+      ],
+      [
+        "资源怎么给",
+        "一个 Agent 使用整组额度",
+        "全组分摊同一额度"
+      ],
+      [
+        "共同合同",
+        "锁定模型、工具、任务和总预算",
+        "完全沿用单 Agent 的合同"
+      ],
+      [
+        "如何取证",
+        "重复运行，留结果、延迟及成本",
+        "同 case_id 配对，另记重复工作和互等"
+      ]
+    ]
+  },
+  "why": "整组资源上限和组内分配可直接并排，角色增加带来的协调负担也有独立观察位。旧 SVG 已给两条实验臂，但重复试验和协作成本卡在两分区复用，等额对照需要跨区阅读。",
+  "note": "两臂锁定总 Token、时间、重试和人工额度。任一不等则混杂，差异在噪声内记 UNKNOWN。",
+  "citations": [
+    {
+      "unit": "TD-W03",
+      "locator": "body.blocks[8].body[0]",
+      "quote": "多 Agent 必须共享与单 Agent 相同总 Token 和工具权限"
+    },
+    {
+      "unit": "TD-W03",
+      "locator": "body.blocks[8].body[1]",
+      "quote": "同模型、总 Token、工具、任务、重试和人工干预下比较成功率分布、blocker、延迟、coordination failure 与 unit-success cost。"
+    },
+    {
+      "unit": "TD-W03",
+      "locator": "body.blocks[9].body[0]",
+      "quote": "任一预算、工具或干预不一致即 confounded"
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { access, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -9,6 +10,7 @@ import vm from "node:vm";
 
 import { catalogPages, pages, publicModules, releaseScope } from "../content/course.ts";
 import { moduleOverviews } from "../content/module-overviews.ts";
+import { semanticDiagrams } from "../content/diagram-presentation.ts";
 
 const siteRoot = fileURLToPath(new URL("..", import.meta.url));
 const html = await readFile(new URL("../dist-github-pages/index.html", import.meta.url), "utf8");
@@ -18,6 +20,23 @@ const staticModulesText = await Promise.all(
   publicModules.map((module) => readFile(new URL(`../dist-github-pages/course-modules/${module.id}.json`, import.meta.url), "utf8")),
 ).then((modules) => modules.join("\n"));
 const courseSource = await readFile(new URL("../content/course.ts", import.meta.url), "utf8");
+
+function assertReviewedDiagram(diagram, visual) {
+  const assetPath = visual.src.split(/[?#]/, 1)[0].replace(/^\.?\//, "");
+  const reviewed = semanticDiagrams[assetPath];
+  assert.ok(reviewed, assetPath);
+  assert.deepEqual(diagram, {
+    src: assetPath + "?v=" + reviewed.sha256.slice(0, 12),
+    title: reviewed.title,
+    question: reviewed.question,
+    alt: reviewed.title + "。" + reviewed.inference,
+    caption: [reviewed.inference, reviewed.note].filter(Boolean).join(" "),
+    ordered: reviewed.ordered,
+    rows: reviewed.rows.map((row) => row.map((phrase, index) =>
+      index > 0 && !/[。？！；：，、]$/.test(row[index - 1]) ? "，" + phrase : phrase,
+    ).join("")),
+  }, assetPath);
+}
 
 function validateMaterials(...args) {
   return spawnSync("python3", ["scripts/validate-material-archives.py", "--skip-labs", ...args], {
@@ -69,12 +88,23 @@ test("static GitHub Pages export contains the professional curriculum", async ()
       await assert.rejects(access(new URL(`../dist-github-pages/visuals/modules/${moduleId}.svg`, import.meta.url)));
       continue;
     }
-    assert.deepEqual(staticIndex.moduleOverviews[moduleId], overview);
-    const moduleData = JSON.parse(await readFile(new URL(`../dist-github-pages/course-modules/${moduleId}.json`, import.meta.url), "utf8"));
+    const { diagram, ...canonicalOverview } = staticIndex.moduleOverviews[moduleId];
+    assert.deepEqual(canonicalOverview, overview);
+    assertReviewedDiagram(diagram, overview.panorama);
+    const modulePayload = await readFile(new URL(`../dist-github-pages/course-modules/${moduleId}.json`, import.meta.url), "utf8");
+    assert.equal(staticIndex.moduleVersions[moduleId], createHash("sha256").update(modulePayload).digest("hex").slice(0, 12));
+    const moduleData = JSON.parse(modulePayload);
     assert.ok(moduleData.pages.length > 0);
+    for (const page of moduleData.pages) {
+      const canonical = pages.find((item) => item.id === page.id);
+      assert.ok(canonical, page.id);
+      assert.deepEqual(page.architecture, canonical.architecture);
+      if (canonical.architecture?.visual) assertReviewedDiagram(page.diagram, canonical.architecture.visual);
+    }
   }
   assert.doesNotMatch(html, /TD-M13|TD-AI-00|TD-AI-06|TD-AI-07|进入 Agent 测试入门/);
-  assert.match(html, /course-modules\//);
+  assert.ok(html.includes('fetch("course-modules/"+moduleId+".json?v="+DATA.moduleVersions[moduleId])'));
+  assert.match(html, /<details class=diagram-reading><summary>读图文字版<\/summary>/);
   assert.match(html, /glossary\.json/);
   assert.match(html, /data-reference="glossary"/);
   assert.doesNotMatch(html, /data-reference="design"/);

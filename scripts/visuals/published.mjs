@@ -1,11 +1,16 @@
 /** CI readback of the reviewed, promoted files; no rendering runtime needed. */
 import assert from 'node:assert/strict';
 import {readFile,readdir} from 'node:fs/promises';
+import {existsSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {resolve} from 'node:path';
 import {projectRoot,reviewRoot} from './paths.mjs';
 import {bindSpec} from './binding.mjs';
 import './body-inputs.mjs';
+if(existsSync(resolve(projectRoot,'docs/svg-redesign-2026-12-02/published-release.json'))){
+ const {checkSemanticPublished}=await import('./semantic-published.mjs');
+ await checkSemanticPublished(projectRoot);
+}else{
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const dir=resolve(projectRoot,'docs/svg-redesign-2026-10-26');
 const receipt=JSON.parse(await readFile(resolve(dir,'published-release.json'),'utf8'));
@@ -45,3 +50,4 @@ for(const v of manifest.visuals){
  for(const ref of v.sourceRefs){const text=await readFile(resolve(projectRoot,ref.path),'utf8');assert.ok(text.includes(ref.quote)||text.replaceAll('\\"','"').includes(ref.quote),`Body reference missing: ${v.id}`);}
 }
 console.log('Published visual gate PASS: 126 reviewed SVGs, 133 promoted files, current specs and body references.');
+}
