@@ -10,6 +10,8 @@ import { CourseVisual } from "./course-visual";
 import { TdP03DeepVisual } from "./td-p03-deep-visual";
 import { TdA03Workbench, TdAg00Workbench, TdAp06Workbench } from "./flagship-workbenches";
 import { EXTRA_FLAGSHIP_WORKBENCHES } from "./flagship-workbenches-extra";
+import { LifecycleStageArchitectureCard } from "./lifecycle-architecture";
+import { LIFECYCLE_STAGE_BY_PAGE_ID } from "../content/lifecycle-architectures";
 import { VisualWorkbench, getVisualDesignForSrc } from "./visual-workbench";
 import { getCuratedPage } from "../content/curated";
 import { getReaderDiagram } from "./reader-diagram";
@@ -403,6 +405,14 @@ export default function Home() {
             ) : Object.hasOwn(EXTRA_FLAGSHIP_WORKBENCHES, current.id) ? (
               <>
                 {EXTRA_FLAGSHIP_WORKBENCHES[current.id]()}
+                {diagram && <details className="diagram-reading">
+                  <summary>读图文字版</summary>
+                  <ul>{diagram.rows.map((row, index) => <li key={index}>{row}</li>)}</ul>
+                </details>}
+              </>
+            ) : Object.hasOwn(LIFECYCLE_STAGE_BY_PAGE_ID, current.id) ? (
+              <>
+                <LifecycleStageArchitectureCard pageId={current.id} onOpenPage={setHash} onOpenModule={setHash} />
                 {diagram && <details className="diagram-reading">
                   <summary>读图文字版</summary>
                   <ul>{diagram.rows.map((row, index) => <li key={index}>{row}</li>)}</ul>
