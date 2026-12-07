@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { getLearnerTechnicalBlockPresentation, pages, publicModules, releaseScope, sourceNotes } from "../content/course.ts";
 import { getCuratedPage } from "../content/curated/index.ts";
 import { visualDesignsByPath } from "../content/visual-designs.ts";
-import { LIFECYCLE_MASTER_SVG, LIFECYCLE_STAGE_ARCHITECTURES, LIFECYCLE_STAGE_BY_PAGE_ID } from "../content/lifecycle-architectures.ts";
+import { ALL_MODULE_ARCHITECTURES, STAGE_ARCH_BY_PAGE_ID } from "../content/module-architectures/index.ts";
 import { glossary, glossaryCategories } from "../content/glossary.ts";
 import { hasSpecificGlossaryDetails, sharedPageGlossarySources, specificGlossarySources } from "../content/glossary-presentation.ts";
 import { moduleOverviews } from "../content/module-overviews.ts";
@@ -34,7 +34,7 @@ const publicPages = pages.map((rawPage) => {
     ...page,
     diagram: getReaderDiagram(page.architecture?.visual?.src),
     visualDesign: lookupVisualDesign(page.architecture?.visual?.src),
-    lifecycleStage: LIFECYCLE_STAGE_BY_PAGE_ID[page.id],
+    lifecycleStage: STAGE_ARCH_BY_PAGE_ID[page.id],
     blocks: page.blocks.map((block, blockIndex) => ({
       ...block,
       technicalPresentation: getLearnerTechnicalBlockPresentation(block),
@@ -89,13 +89,20 @@ const indexPayload = JSON.stringify({
   .replaceAll("<", "\\u003c")
   .replaceAll("\u2028", "\\u2028")
   .replaceAll("\u2029", "\\u2029");
-const lifecyclePayload = JSON.stringify({
-  masterSvg: LIFECYCLE_MASTER_SVG,
-  stages: LIFECYCLE_STAGE_ARCHITECTURES,
-})
-  .replaceAll("<", "\\u003c")
-  .replaceAll("\u2028", "\\u2028")
-  .replaceAll("\u2029", "\\u2029");
+const moduleArchPayloads = new Map(
+  ALL_MODULE_ARCHITECTURES.map((pack) => [
+    pack.moduleId,
+    JSON.stringify({
+      moduleId: pack.moduleId,
+      moduleName: pack.moduleName,
+      masterSvg: pack.masterSvg,
+      stages: pack.stages,
+    })
+      .replaceAll("<", "\\u003c")
+      .replaceAll("\u2028", "\\u2028")
+      .replaceAll("\u2029", "\\u2029"),
+  ])
+);
 const glossaryPayload = JSON.stringify({
   glossary: glossary.map((entry) => ({
     ...entry,
@@ -175,9 +182,9 @@ const pathOverviewHtml = `<section class="hero-banner" aria-label="课程简介"
 const staticPathProjection = `function renderPathOverview(){document.getElementById("tutorial-content").innerHTML=${JSON.stringify(pathOverviewHtml).replaceAll('<', '\\u003c')};renderPageToc()}`;
 const staticModuleNavigation = String.raw`function renderNav(){const q=document.getElementById("tutorial-search").value.trim().toLowerCase();const current=currentId();const done=completed();let out="";for(const m of DATA.modules){const group=DATA.pages.filter(p=>p.moduleId===m.id&&(readerJobFilter==="all"||p.readerJob===readerJobFilter)&&(!q||(p.id+" "+p.title+" "+p.summary+" "+p.artifact).toLowerCase().includes(q)));if(!group.length)continue;out+="<section><button data-id=\""+esc(m.id)+"\" class=\"module-overview "+(m.id===current?"active":"")+"\"><span><b>"+esc(m.title)+"</b><small>"+esc(m.subtitle)+"</small></span><i>模块全景 · "+group.length+" 页</i></button>"+group.map(p=>"<button data-id=\""+esc(p.id)+"\" class=\""+(p.id===current?"active":"")+"\"><span class=num>"+String(p.display_number).padStart(2,"0")+"</span><span><b>"+esc(p.title)+"</b><small>"+esc(readerJobLabels[p.readerJob]||p.type)+" · "+statusLabel[p.status]+"</small></span><i class=\"dot "+(done.includes(p.id)?"done":p.status)+"\"></i></button>").join("")+"</section>"}document.getElementById("course-nav").innerHTML=out;document.querySelectorAll("#course-nav button").forEach(b=>b.onclick=()=>go(b.dataset.id));document.querySelectorAll("#reference-nav button").forEach(b=>{b.classList.toggle("active",b.dataset.reference===current);b.onclick=()=>go(b.dataset.reference)});document.querySelectorAll("#document-job-nav button").forEach(b=>b.classList.toggle("active",b.dataset.readerJob===readerJobFilter))}`;
 
-const staticModuleProjection = String.raw`let lifecycleCache=null;async function loadLifecycle(){if(lifecycleCache)return lifecycleCache;const r=await fetch("lifecycle-architectures.json");if(!r.ok)return null;lifecycleCache=await r.json();return lifecycleCache}
-function bindLifecycleMaster(lc){if(!lc)return;const host=document.getElementById("lc-master-host");if(!host)return;let active=lc.stages[1]?.pageId||lc.stages[0]?.pageId;const draw=()=>{const cur=lc.stages.find(s=>s.pageId===active)||lc.stages[0];host.innerHTML='<div class=lc-master><div class=lc-svg-box>'+lc.masterSvg+'</div><div class=lc-explorer><div class=lc-explorer-head><div><span class=lc-kicker>STAGE-BY-STAGE ARCHITECTURE</span><h3>逐阶段精细架构图（点击切换查看每一站的工程架构）</h3></div><button type=button class=lc-open-btn data-go="'+esc(cur.pageId)+'">进入 '+esc(cur.pageId)+' 课页实战 →</button></div><div class=lc-stage-strip>'+lc.stages.map(s=>'<button type=button data-lc-pick="'+esc(s.pageId)+'" class="'+(s.pageId===cur.pageId?"active":"")+'"><span>'+esc(s.stageCode)+'</span><b>'+esc(s.name)+'</b><small>'+esc(s.pageId)+'</small></button>').join("")+'</div><div class=lc-stage-panel><div class=lc-stage-meta-grid><div class=lc-meta-item><span>上游输入</span><p>'+esc(cur.input)+'</p></div><div class=lc-meta-item><span>出口工件</span><p><strong>'+esc(cur.output)+'</strong></p></div><div class="lc-meta-item is-gate"><span>门禁阻断红线</span><p>'+esc(cur.gate)+'</p></div></div><div class=lc-svg-box>'+cur.svg+'</div><div class=lc-split-roles><div><span>AI 辅助职责</span><p>'+esc(cur.aiRole)+'</p></div><div><span>人类把关责任</span><p>'+esc(cur.humanRole)+'</p></div></div></div></div></div>';host.querySelectorAll("[data-lc-pick]").forEach(b=>b.onclick=()=>{active=b.dataset.lcPick;draw()});host.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go))};draw()}
-function renderModuleOverview(){const m=DATA.modules.find(module=>module.id===currentId());const overview=DATA.moduleOverviews[m.id];if(!overview){location.hash=DATA.defaultPageId;return}const byId=new Map(DATA.pages.filter(page=>page.moduleId===m.id).map(page=>[page.id,page]));let body="<div class=crumb>模块全景 › "+esc(m.id)+"</div><div class=meta><span>"+esc(m.id)+"</span><span>"+byId.size+" 页</span><span>"+overview.stages.length+" 个阶段</span></div><h1>"+terms(m.title)+"</h1><p class=lead>"+terms(overview.thesis)+"</p>";body+="<section class=module-panorama><div class=eyebrow>"+(m.id==="TD-M00"?"完整测试生命周期总架构 & 9 阶段详图":"全景：架构与流程")+"</div>"+(overview.diagram?"<p class=diagram-question>"+terms(overview.diagram.question)+"</p>":"")+(m.id==="TD-M00"?'<div id="lc-master-host"><p style="color:var(--muted);font-size:13px">正在加载完整测试生命周期架构图…</p></div>':renderCourseVisual(overview.panorama,m.subtitle,overview.diagram))+"</section>";body+="<section class=module-logic><h2>这个模块是怎么组织的</h2>"+overview.logic.map(paragraph=>"<p>"+terms(paragraph)+"</p>").join("")+"</section><section class=module-stages><h2>逐段导览</h2><p>可以按推荐顺序学习。直接进入某一阶段时，先看课页列出的前置要求和材料。</p><ol>"+overview.stages.map((stage,index)=>"<li><div class=stage-head><b>"+String(index+1).padStart(2,"0")+"</b><div><h3>"+terms(stage.name)+"</h3><p>"+terms(stage.question)+"</p></div></div><p class=stage-output><span>出口工件</span>"+terms(stage.output)+"</p><div class=stage-pages>"+stage.pages.map(pageId=>{const page=byId.get(pageId);return page?"<button data-go=\""+esc(pageId)+"\"><span class=num>"+String(page.display_number).padStart(2,"0")+"</span><span><b>"+esc(page.title)+"</b><small>"+esc(page.duration)+" · "+esc(page.artifact)+"</small></span></button>":""}).join("")+"</div></li>").join("")+"</ol></section><section class=module-boundary><h2>这个模块不负责什么</h2><ul>"+overview.boundary.map(item=>"<li>"+terms(item)+"</li>").join("")+"</ul></section>";document.getElementById("tutorial-content").innerHTML=body;renderPageToc();document.querySelectorAll("[data-go]").forEach(button=>button.onclick=()=>go(button.dataset.go));bindGlossaryTerms();if(m.id==="TD-M00")loadLifecycle().then(bindLifecycleMaster)}`;
+const staticModuleProjection = String.raw`const modArchCache=new Map();async function loadModArch(modId){if(modArchCache.has(modId))return modArchCache.get(modId);const r=await fetch("module-architectures/"+modId+".json");if(!r.ok)return null;const d=await r.json();modArchCache.set(modId,d);return d}
+function bindLifecycleMaster(lc){if(!lc)return;const host=document.getElementById("lc-master-host");if(!host)return;let active=lc.stages[0]?.pageId;const cols=lc.stages.length<=9?lc.stages.length:Math.ceil(lc.stages.length/2);const draw=()=>{const cur=lc.stages.find(s=>s.pageId===active)||lc.stages[0];host.innerHTML='<div class=lc-master><div class=lc-svg-box>'+lc.masterSvg+'</div><div class=lc-explorer><div class=lc-explorer-head><div><span class=lc-kicker>STAGE-BY-STAGE ARCHITECTURE · '+lc.stages.length+' STAGES</span><h3>逐阶段精细架构图（点击切换查看每一站的工程架构）</h3></div><button type=button class=lc-open-btn data-go="'+esc(cur.pageId)+'">进入 '+esc(cur.pageId)+' 课页实战 →</button></div><div class=lc-stage-strip style="grid-template-columns:repeat('+Math.min(cols,9)+',minmax(0,1fr))">'+lc.stages.map(s=>'<button type=button data-lc-pick="'+esc(s.pageId)+'" class="'+(s.pageId===cur.pageId?"active":"")+'"><span>'+esc(s.stageCode)+'</span><b>'+esc(s.name)+'</b><small>'+esc(s.pageId)+'</small></button>').join("")+'</div><div class=lc-stage-panel><div class=lc-stage-meta-grid><div class=lc-meta-item><span>上游输入</span><p>'+esc(cur.input)+'</p></div><div class=lc-meta-item><span>出口工件</span><p><strong>'+esc(cur.output)+'</strong></p></div><div class="lc-meta-item is-gate"><span>门禁阻断红线</span><p>'+esc(cur.gate)+'</p></div></div><div class=lc-svg-box>'+cur.svg+'</div><div class=lc-split-roles><div><span>AI 辅助职责</span><p>'+esc(cur.aiRole)+'</p></div><div><span>人类把关责任</span><p>'+esc(cur.humanRole)+'</p></div></div></div></div></div>';host.querySelectorAll("[data-lc-pick]").forEach(b=>b.onclick=()=>{active=b.dataset.lcPick;draw()});host.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go))};draw()}
+function renderModuleOverview(){const m=DATA.modules.find(module=>module.id===currentId());const overview=DATA.moduleOverviews[m.id];if(!overview){location.hash=DATA.defaultPageId;return}const byId=new Map(DATA.pages.filter(page=>page.moduleId===m.id).map(page=>[page.id,page]));let body="<div class=crumb>模块全景 › "+esc(m.id)+"</div><div class=meta><span>"+esc(m.id)+"</span><span>"+byId.size+" 页</span><span>"+overview.stages.length+" 个阶段</span></div><h1>"+terms(m.title)+"</h1><p class=lead>"+terms(overview.thesis)+"</p>";body+="<section class=module-panorama><div class=eyebrow>"+esc(m.title)+" · 端到端总架构 & "+byId.size+" 阶段详图</div>"+(overview.diagram?"<p class=diagram-question>"+terms(overview.diagram.question)+"</p>":"")+'<div id="lc-master-host"><p style="color:var(--muted);font-size:13px">正在加载模块端到端架构图…</p></div>'+"</section>";body+="<section class=module-logic><h2>这个模块是怎么组织的</h2>"+overview.logic.map(paragraph=>"<p>"+terms(paragraph)+"</p>").join("")+"</section><section class=module-stages><h2>逐段导览</h2><p>可以按推荐顺序学习。直接进入某一阶段时，先看课页列出的前置要求和材料。</p><ol>"+overview.stages.map((stage,index)=>"<li><div class=stage-head><b>"+String(index+1).padStart(2,"0")+"</b><div><h3>"+terms(stage.name)+"</h3><p>"+terms(stage.question)+"</p></div></div><p class=stage-output><span>出口工件</span>"+terms(stage.output)+"</p><div class=stage-pages>"+stage.pages.map(pageId=>{const page=byId.get(pageId);return page?"<button data-go=\""+esc(pageId)+"\"><span class=num>"+String(page.display_number).padStart(2,"0")+"</span><span><b>"+esc(page.title)+"</b><small>"+esc(page.duration)+" · "+esc(page.artifact)+"</small></span></button>":""}).join("")+"</div></li>").join("")+"</ol></section><section class=module-boundary><h2>这个模块不负责什么</h2><ul>"+overview.boundary.map(item=>"<li>"+terms(item)+"</li>").join("")+"</ul></section>";document.getElementById("tutorial-content").innerHTML=body;renderPageToc();document.querySelectorAll("[data-go]").forEach(button=>button.onclick=()=>go(button.dataset.go));bindGlossaryTerms();loadModArch(m.id).then(bindLifecycleMaster)}`;
 
 // 冷镜台静态壳跟线上 Pages 对齐：accent #0f766e，正文栏宽 100%。
 // --forest 只保留给旧选择器当别名，色值与 accent 相同，避免退回 #174a3a。
@@ -357,14 +364,14 @@ document.getElementById("tutorial-content").addEventListener("click",event=>{
   button.textContent=expanded?"适合屏幕":"放大图";
   if(!expanded)figure.querySelector("a").scrollLeft=0;
 });
-function renderLifecycleStageStatic(stage,diagram){
-  const stages=[["S0","TD-F01"],["S1","TD-P01"],["S2a","TD-P02"],["S2b","TD-P03"],["S3","TD-P04"],["S4","TD-P05"],["S5","TD-P06"],["S6","TD-P07"],["S7","TD-P08"]];
+function renderLifecycleStageStatic(entry,diagram){
+  const {moduleId,moduleName,stage,allStages}=entry;
   const reading=diagram&&diagram.rows?.length?'<details class=diagram-reading><summary>读图文字版</summary><'+(diagram.ordered?"ol":"ul")+'>'+diagram.rows.map(r=>"<li>"+esc(r)+"</li>").join("")+'</'+(diagram.ordered?"ol":"ul")+'></details>':"";
-  return '<div class=lc-stage-card><div class=lc-nav-bar><button type=button class=lc-back-master data-go="TD-M00">← 查看完整生命周期总架构</button><div class=lc-mini-chain>'+stages.map(([code,pid])=>'<button type=button data-go="'+pid+'" class="'+(pid===stage.pageId?"active":"")+'">'+code+'</button>').join("")+'</div></div><div class=lc-svg-box>'+stage.svg+'</div><div class=lc-stage-meta-grid><div class=lc-meta-item><span>本阶段输入</span><p>'+esc(stage.input)+'</p></div><div class=lc-meta-item><span>交付工件</span><p><strong>'+esc(stage.output)+'</strong></p></div><div class="lc-meta-item is-gate"><span>阶段门禁红线</span><p>'+esc(stage.gate)+'</p></div></div>'+reading+'</div>';
+  return '<div class=lc-stage-card><div class=lc-nav-bar><button type=button class=lc-back-master data-go="'+esc(moduleId)+'">← 查看「'+esc(moduleName)+'」总架构</button><div class=lc-mini-chain>'+allStages.map(st=>'<button type=button data-go="'+esc(st.pageId)+'" class="'+(st.pageId===stage.pageId?"active":"")+'" title="'+esc(st.stageCode+" · "+st.name)+'">'+esc(st.stageCode)+'</button>').join("")+'</div></div><div class=lc-svg-box>'+stage.svg+'</div><div class=lc-stage-meta-grid><div class=lc-meta-item><span>本阶段输入</span><p>'+esc(stage.input)+'</p></div><div class=lc-meta-item><span>交付工件</span><p><strong>'+esc(stage.output)+'</strong></p></div><div class="lc-meta-item is-gate"><span>阶段门禁红线</span><p>'+esc(stage.gate)+'</p></div></div>'+reading+'</div>';
 }
 function renderLessonArchitecture(architecture,diagram,visualDesign,lifecycleStage){
   const {visual,title,caption,nodes}=architecture;
-  let body="<section class=architecture><div class=eyebrow>"+(lifecycleStage?"阶段工程架构图":(diagram?"本课图解":"架构 / 流程"))+"</div><h2>"+terms(lifecycleStage?.title??diagram?.question??title)+"</h2>";
+  let body="<section class=architecture><div class=eyebrow>"+(lifecycleStage?"阶段工程架构图":(diagram?"本课图解":"架构 / 流程"))+"</div><h2>"+terms(lifecycleStage?.stage?.title??diagram?.question??title)+"</h2>";
   if(lifecycleStage)body+=renderLifecycleStageStatic(lifecycleStage,diagram);
   else if(visual)body+=renderCourseVisual(visual,caption,diagram,visualDesign);
   if(!diagram)body+="<div class=flow>"+nodes.map((node,index)=>"<div class=step>"+String(index+1).padStart(2,"0")+" · "+terms(node)+"</div>").join("")+"</div>";
@@ -395,9 +402,14 @@ await Promise.all(Object.keys(moduleOverviews)
   .map((moduleId) => rm(resolve(outputDir, "visuals", "modules", `${moduleId}.svg`), { force: true })));
 await mkdir(outputDir, { recursive: true });
 await mkdir(resolve(outputDir, "course-modules"), { recursive: true });
+await mkdir(resolve(outputDir, "module-architectures"), { recursive: true });
 await writeFile(resolve(outputDir, "course-index.json"), indexPayload, "utf8");
 await writeFile(resolve(outputDir, "glossary.json"), glossaryPayload, "utf8");
-await writeFile(resolve(outputDir, "lifecycle-architectures.json"), lifecyclePayload, "utf8");
+await Promise.all([...moduleArchPayloads].map(([moduleId, payload]) => writeFile(
+  resolve(outputDir, "module-architectures", `${moduleId}.json`),
+  payload,
+  "utf8",
+)));
 await Promise.all([...modulePayloads].map(([moduleId, modulePayload]) => writeFile(
   resolve(outputDir, "course-modules", `${moduleId}.json`),
   modulePayload,

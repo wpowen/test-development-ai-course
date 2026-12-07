@@ -18,7 +18,8 @@ import type { GlossaryEntry } from "../content/glossary";
 import { GlossaryText } from "./glossary-interaction";
 import { CourseVisual } from "./course-visual";
 import { VisualWorkbench, getVisualDesignForSrc } from "./visual-workbench";
-import { LifecycleMasterWorkbench } from "./lifecycle-architecture";
+import { ModuleMasterArchitectureWorkbench } from "./lifecycle-architecture";
+import { MODULE_ARCH_BY_ID } from "../content/module-architectures";
 import { getReaderDiagram } from "./reader-diagram";
 
 type Props = {
@@ -53,10 +54,10 @@ export function ModuleOverviewView({ module, pages, completed = [], onOpenPage, 
         <p className="lead"><GlossaryText text={overview.thesis} onOpen={onOpenTerm} /></p>
 
         <section className="module-panorama">
-          <p className="eyebrow">{module.id === "TD-M00" ? "完整测试生命周期总架构 & 9 阶段详图" : "全景：架构与流程"}</p>
+          <p className="eyebrow">{MODULE_ARCH_BY_ID[module.id] ? `${module.title} · 端到端总架构 & ${MODULE_ARCH_BY_ID[module.id].stages.length} 阶段详图` : "全景：架构与流程"}</p>
           {diagram && <p className="diagram-question"><GlossaryText text={diagram.question} onOpen={onOpenTerm} /></p>}
-          {module.id === "TD-M00" ? (
-            <LifecycleMasterWorkbench onOpenPage={onOpenPage} />
+          {MODULE_ARCH_BY_ID[module.id] ? (
+            <ModuleMasterArchitectureWorkbench key={module.id} moduleId={module.id} onOpenPage={onOpenPage} />
           ) : getVisualDesignForSrc(overview.panorama.src) ? (
             <VisualWorkbench key={module.id} src={overview.panorama.src} diagram={diagram} />
           ) : (

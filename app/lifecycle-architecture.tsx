@@ -1,27 +1,33 @@
 "use client";
 
 import { useState } from "react";
-import {
-  LIFECYCLE_MASTER_SVG,
-  LIFECYCLE_STAGE_ARCHITECTURES,
-  LIFECYCLE_STAGE_BY_PAGE_ID,
-} from "../content/lifecycle-architectures";
+import { MODULE_ARCH_BY_ID, STAGE_ARCH_BY_PAGE_ID } from "../content/module-architectures";
 
 /**
- * TD-M00 模块全景专属：端到端完整测试生命周期总架构 + 可交互 9 阶段专属架构浏览器
+ * 全站 13 模块通用：端到端模块总架构 SVG + 可交互逐阶段精细架构浏览器
  */
-export function LifecycleMasterWorkbench({ onOpenPage }: { onOpenPage: (pageId: string) => void }) {
-  const [selectedId, setSelectedId] = useState<string>("TD-P01");
-  const current = LIFECYCLE_STAGE_BY_PAGE_ID[selectedId] ?? LIFECYCLE_STAGE_ARCHITECTURES[0];
+export function ModuleMasterArchitectureWorkbench({
+  moduleId,
+  onOpenPage,
+}: {
+  moduleId: string;
+  onOpenPage: (pageId: string) => void;
+}) {
+  const pack = MODULE_ARCH_BY_ID[moduleId];
+  const [selectedId, setSelectedId] = useState<string>(pack?.stages[0]?.pageId ?? "");
+  if (!pack) return null;
+
+  const current = pack.stages.find((s) => s.pageId === selectedId) ?? pack.stages[0];
+  const cols = pack.stages.length <= 6 ? pack.stages.length : pack.stages.length <= 9 ? pack.stages.length : Math.ceil(pack.stages.length / 2);
 
   return (
-    <div className="lc-master" data-lifecycle-master="TD-M00">
-      <div className="lc-svg-box" dangerouslySetInnerHTML={{ __html: LIFECYCLE_MASTER_SVG }} />
+    <div className="lc-master" data-lifecycle-master={moduleId}>
+      <div className="lc-svg-box" dangerouslySetInnerHTML={{ __html: pack.masterSvg }} />
 
       <div className="lc-explorer">
         <div className="lc-explorer-head">
           <div>
-            <span className="lc-kicker">STAGE-BY-STAGE ARCHITECTURE</span>
+            <span className="lc-kicker">STAGE-BY-STAGE ARCHITECTURE · {pack.stages.length} STAGES</span>
             <h3>逐阶段精细架构图（点击切换查看每一站的工程架构）</h3>
           </div>
           <button type="button" className="lc-open-btn" onClick={() => onOpenPage(current.pageId)}>
@@ -29,8 +35,13 @@ export function LifecycleMasterWorkbench({ onOpenPage }: { onOpenPage: (pageId: 
           </button>
         </div>
 
-        <div className="lc-stage-strip" role="tablist" aria-label="切换生命周期阶段架构图">
-          {LIFECYCLE_STAGE_ARCHITECTURES.map((st) => (
+        <div
+          className="lc-stage-strip"
+          style={{ gridTemplateColumns: `repeat(${Math.min(cols, 9)}, minmax(0, 1fr))` }}
+          role="tablist"
+          aria-label={`${pack.moduleName} 阶段架构切换`}
+        >
+          {pack.stages.map((st) => (
             <button
               key={st.pageId}
               type="button"
@@ -81,9 +92,9 @@ export function LifecycleMasterWorkbench({ onOpenPage }: { onOpenPage: (pageId: 
 }
 
 /**
- * TD-M00 各课页专属：生命周期阶段坐标条 + 本阶段精细工程架构图
+ * 全站 103 课页通用：本模块阶段坐标条 + 本课专属工程架构图
  */
-export function LifecycleStageArchitectureCard({
+export function ModuleStageArchitectureCard({
   pageId,
   onOpenPage,
   onOpenModule,
@@ -92,17 +103,18 @@ export function LifecycleStageArchitectureCard({
   onOpenPage: (pageId: string) => void;
   onOpenModule: (moduleId: string) => void;
 }) {
-  const stage = LIFECYCLE_STAGE_BY_PAGE_ID[pageId];
-  if (!stage) return null;
+  const entry = STAGE_ARCH_BY_PAGE_ID[pageId];
+  if (!entry) return null;
+  const { moduleId, moduleName, stage, allStages } = entry;
 
   return (
     <div className="lc-stage-card" data-lifecycle-stage={pageId}>
       <div className="lc-nav-bar">
-        <button type="button" className="lc-back-master" onClick={() => onOpenModule("TD-M00")}>
-          ← 查看完整生命周期总架构
+        <button type="button" className="lc-back-master" onClick={() => onOpenModule(moduleId)}>
+          ← 查看「{moduleName}」总架构
         </button>
-        <div className="lc-mini-chain" aria-label="生命周期阶段定位">
-          {LIFECYCLE_STAGE_ARCHITECTURES.map((st) => (
+        <div className="lc-mini-chain" aria-label="模块阶段定位">
+          {allStages.map((st) => (
             <button
               key={st.pageId}
               type="button"
