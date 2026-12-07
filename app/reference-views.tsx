@@ -12,10 +12,12 @@ const CORE_FIRST = (a: GlossaryEntry, b: GlossaryEntry) =>
 export function GlossaryView({ onOpenPage }: { onOpenPage: (pageId: string) => void }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<string>("全部");
+  const [coreOnly, setCoreOnly] = useState(false);
 
   const filtered = useMemo(() => {
     const keyword = query.trim().toLowerCase();
     return glossary
+      .filter((entry) => !coreOnly || entry.kind === "core")
       .filter((entry) => category === "全部" || entry.category === category)
       .filter((entry) => {
         if (!keyword) return true;
@@ -25,7 +27,7 @@ export function GlossaryView({ onOpenPage }: { onOpenPage: (pageId: string) => v
       })
       .slice()
       .sort(CORE_FIRST);
-  }, [query, category]);
+  }, [query, category, coreOnly]);
 
   const coreCount = glossary.filter((entry) => entry.kind === "core").length;
 
@@ -57,6 +59,14 @@ export function GlossaryView({ onOpenPage }: { onOpenPage: (pageId: string) => v
             />
           </label>
           <div className="glossary-filters" role="group" aria-label="按分类筛选">
+            <button
+              type="button"
+              className={coreOnly ? "active" : ""}
+              onClick={() => setCoreOnly(!coreOnly)}
+              aria-pressed={coreOnly}
+            >
+              ★ 仅看 {coreCount} 条核心术语
+            </button>
             {["全部", ...glossaryCategories].map((name) => (
               <button
                 key={name}

@@ -17,21 +17,25 @@ import { publicModules, type TutorialPage } from "../content/course";
 import type { GlossaryEntry } from "../content/glossary";
 import { GlossaryText } from "./glossary-interaction";
 import { CourseVisual } from "./course-visual";
+import { VisualWorkbench, getVisualDesignForSrc } from "./visual-workbench";
 import { getReaderDiagram } from "./reader-diagram";
 
 type Props = {
   module: (typeof publicModules)[number];
   pages: TutorialPage[];
+  completed?: readonly string[];
   onOpenPage: (pageId: string) => void;
   onOpenPath: () => void;
   onOpenTerm: (entry: GlossaryEntry) => void;
 };
 
-export function ModuleOverviewView({ module, pages, onOpenPage, onOpenPath, onOpenTerm }: Props) {
+export function ModuleOverviewView({ module, pages, completed = [], onOpenPage, onOpenPath, onOpenTerm }: Props) {
   const overview = moduleOverviews[module.id];
   if (!overview) return null;
 
   const byId = new Map(pages.map((page) => [page.id, page]));
+  const completedSet = new Set(completed);
+  const doneCount = pages.filter((p) => completedSet.has(p.id)).length;
   const diagram = getReaderDiagram(overview.panorama.src);
 
   return (
@@ -43,20 +47,24 @@ export function ModuleOverviewView({ module, pages, onOpenPage, onOpenPath, onOp
           <span>{module.id}</span>
         </div>
 
-        <p className="eyebrow">{module.id} · {pages.length} 页 · {overview.stages.length} 个阶段</p>
+        <p className="eyebrow">{module.id} · {pages.length} 页 · {overview.stages.length} 个阶段 · 已完成 {doneCount}/{pages.length}</p>
         <h1><GlossaryText text={module.title} onOpen={onOpenTerm} /></h1>
         <p className="lead"><GlossaryText text={overview.thesis} onOpen={onOpenTerm} /></p>
 
         <section className="module-panorama">
           <p className="eyebrow">全景：架构与流程</p>
           {diagram && <p className="diagram-question"><GlossaryText text={diagram.question} onOpen={onOpenTerm} /></p>}
-          <CourseVisual
-            key={module.id}
-            visualSrc={overview.panorama.src}
-            visualAlt={overview.panorama.alt}
-            diagram={diagram}
-            fallbackCaption={<GlossaryText text={module.subtitle} onOpen={onOpenTerm} />}
-          />
+          {getVisualDesignForSrc(overview.panorama.src) ? (
+            <VisualWorkbench key={module.id} src={overview.panorama.src} diagram={diagram} />
+          ) : (
+            <CourseVisual
+              key={module.id}
+              visualSrc={overview.panorama.src}
+              visualAlt={overview.panorama.alt}
+              diagram={diagram}
+              fallbackCaption={<GlossaryText text={module.subtitle} onOpen={onOpenTerm} />}
+            />
+          )}
         </section>
 
         <section className="module-logic">
@@ -88,6 +96,7 @@ export function ModuleOverviewView({ module, pages, onOpenPage, onOpenPath, onOp
                       <button key={pageId} className="stage-page" onClick={() => onOpenPage(pageId)}>
                         <span className="page-number">{String(page.display_number).padStart(2, "0")}</span>
                         <span className="page-name">{page.title}<small>{page.duration} · {page.artifact}</small></span>
+                        {completedSet.has(pageId) && <span className="p03-pill tone-green">已完成</span>}
                       </button>
                     );
                   })}

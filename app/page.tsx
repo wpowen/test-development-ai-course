@@ -7,6 +7,11 @@ import { references, referencesByPage, resolveReferences, type ReferenceEntry } 
 import { GlossaryView } from "./reference-views";
 import { ModuleOverviewView } from "./module-view";
 import { CourseVisual } from "./course-visual";
+import { TdP03DeepVisual } from "./td-p03-deep-visual";
+import { TdA03Workbench, TdAg00Workbench, TdAp06Workbench } from "./flagship-workbenches";
+import { EXTRA_FLAGSHIP_WORKBENCHES } from "./flagship-workbenches-extra";
+import { VisualWorkbench, getVisualDesignForSrc } from "./visual-workbench";
+import { getCuratedPage } from "../content/curated";
 import { getReaderDiagram } from "./reader-diagram";
 import { PathOverview } from "./path-overview";
 import { GlossaryDrawer, GlossaryText } from "./glossary-interaction";
@@ -107,9 +112,11 @@ export default function Home() {
       setRailCollapsed(window.localStorage.getItem("career-ai-rail-collapsed") === "1");
     }, 0);
     window.addEventListener("hashchange", sync);
+    window.addEventListener("popstate", sync);
     return () => {
       window.clearTimeout(restoreTimer);
       window.removeEventListener("hashchange", sync);
+      window.removeEventListener("popstate", sync);
     };
   }, []);
 
@@ -135,7 +142,8 @@ export default function Home() {
     };
   }, [view, currentId]);
 
-  const current = pages.find((page) => page.id === currentId) ?? pages[0];
+  const rawCurrent = pages.find((page) => page.id === currentId) ?? pages[0];
+  const current = useMemo(() => getCuratedPage(rawCurrent), [rawCurrent]);
   const workbenchIndex = current.blocks.findIndex((item) => getLearnerTechnicalBlockPresentation(item)?.kind === "command");
   const currentIndex = pages.findIndex((page) => page.id === current.id);
   const previous = currentIndex > 0 ? pages[currentIndex - 1] : undefined;
@@ -261,10 +269,10 @@ export default function Home() {
 
       <aside id="course-sidebar" className={`sidebar ${mobileNav ? "open" : ""}`} aria-hidden={navCollapsed && !mobileNav}>
         <div className="course-summary">
-          <p className="eyebrow">当前可用版本</p>
+          <p className="eyebrow">测试开发 × AI 实战</p>
           <h2>从传统测试到 AI 质量工程</h2>
-          <p>这里的课页已通过本地内容、结构和离线实验检查；逐项深入研究、独立审阅与生产验证尚未完成。</p>
-          <div className="summary-stats"><span><b>{pages.length}</b> 可学习页面</span><span><b>{publicModules.length}</b> 已交付模块</span></div>
+          <p>面向一线测开的可操作教程：配交互图解、评审清单与浏览器离线实验台。</p>
+          <div className="summary-stats"><span><b>{pages.length}</b> 可学习页面</span><span><b>{publicModules.length}</b> 课程模块</span></div>
         </div>
         <div className="course-search">
           <label htmlFor="course-search-input">搜索课程</label>
@@ -319,6 +327,7 @@ export default function Home() {
       {view === "path" && <PathOverview
         modules={publicModules}
         pages={pages}
+        completed={completed}
         onOpenModule={setHash}
         onOpenPage={setHash}
         onOpenLab={openLab}
@@ -327,6 +336,7 @@ export default function Home() {
       {view === "module" && <ModuleOverviewView
         module={publicModules.find((item) => item.id === moduleId)!}
         pages={visiblePages.filter((page) => page.moduleId === moduleId)}
+        completed={completed}
         onOpenPage={setHash}
         onOpenPath={() => setHash(PATH_HASH)}
         onOpenTerm={openGlossaryEntry}
@@ -356,17 +366,63 @@ export default function Home() {
           <section className="why-card"><b>为什么测试开发需要这一页</b><p><GlossaryText text={current.why} onOpen={openGlossaryEntry} /></p></section>
 
           {architecture && <section className="architecture-card">
-            <p className="eyebrow">{diagram ? "本课图解" : "架构 / 流程"}</p>
-            <h2><GlossaryText text={diagram?.question ?? architecture.title} onOpen={openGlossaryEntry} /></h2>
-            {architecture.visual && <CourseVisual
-              key={current.id}
-              visualSrc={architecture.visual.src}
-              visualAlt={architecture.visual.alt}
-              diagram={diagram}
-              fallbackCaption={<GlossaryText text={architecture.caption} onOpen={openGlossaryEntry} />}
-            />}
-            {!diagram && <div className="architecture-flow">{architecture.nodes.map((node, index) => <div className="architecture-step" key={node}><b>{String(index + 1).padStart(2, "0")}</b><span><GlossaryText text={node} onOpen={openGlossaryEntry} /></span></div>)}</div>}
-            {!architecture.visual && <p><GlossaryText text={architecture.caption} onOpen={openGlossaryEntry} /></p>}
+            <p className="eyebrow">{(["TD-P03", "TD-A03", "TD-AP06", "TD-AG-00"].includes(current.id) || Object.hasOwn(EXTRA_FLAGSHIP_WORKBENCHES, current.id)) ? "资深测开深度交互工作台" : (diagram ? "本课图解" : "架构 / 流程")}</p>
+            <h2><GlossaryText text={current.id === "TD-P03" ? "技术方案评审三步看清：系统边界、故障演练与需求矩阵" : (diagram?.question ?? architecture.title)} onOpen={openGlossaryEntry} /></h2>
+            {current.id === "TD-P03" ? (
+              <>
+                <TdP03DeepVisual />
+                {diagram && <details className="diagram-reading">
+                  <summary>读图文字版（ACK 丢失幂等重投）</summary>
+                  <ol>{diagram.rows.map((row, index) => <li key={index}>{row}</li>)}</ol>
+                </details>}
+              </>
+            ) : current.id === "TD-A03" ? (
+              <>
+                <TdA03Workbench />
+                {diagram && <details className="diagram-reading">
+                  <summary>读图文字版</summary>
+                  <ul>{diagram.rows.map((row, index) => <li key={index}>{row}</li>)}</ul>
+                </details>}
+              </>
+            ) : current.id === "TD-AP06" ? (
+              <>
+                <TdAp06Workbench />
+                {diagram && <details className="diagram-reading">
+                  <summary>读图文字版</summary>
+                  <ul>{diagram.rows.map((row, index) => <li key={index}>{row}</li>)}</ul>
+                </details>}
+              </>
+            ) : current.id === "TD-AG-00" ? (
+              <>
+                <TdAg00Workbench />
+                {diagram && <details className="diagram-reading">
+                  <summary>读图文字版</summary>
+                  <ul>{diagram.rows.map((row, index) => <li key={index}>{row}</li>)}</ul>
+                </details>}
+              </>
+            ) : Object.hasOwn(EXTRA_FLAGSHIP_WORKBENCHES, current.id) ? (
+              <>
+                {EXTRA_FLAGSHIP_WORKBENCHES[current.id]()}
+                {diagram && <details className="diagram-reading">
+                  <summary>读图文字版</summary>
+                  <ul>{diagram.rows.map((row, index) => <li key={index}>{row}</li>)}</ul>
+                </details>}
+              </>
+            ) : architecture.visual && getVisualDesignForSrc(architecture.visual.src) ? (
+              <VisualWorkbench key={current.id} src={architecture.visual.src} diagram={diagram} />
+            ) : (
+              <>
+                {architecture.visual && <CourseVisual
+                  key={current.id}
+                  visualSrc={architecture.visual.src}
+                  visualAlt={architecture.visual.alt}
+                  diagram={diagram}
+                  fallbackCaption={<GlossaryText text={architecture.caption} onOpen={openGlossaryEntry} />}
+                />}
+                {!diagram && <div className="architecture-flow">{architecture.nodes.map((node, index) => <div className="architecture-step" key={node}><b>{String(index + 1).padStart(2, "0")}</b><span><GlossaryText text={node} onOpen={openGlossaryEntry} /></span></div>)}</div>}
+                {!architecture.visual && <p><GlossaryText text={architecture.caption} onOpen={openGlossaryEntry} /></p>}
+              </>
+            )}
           </section>}
 
               {current.prerequisites.length > 0 && <section className="prerequisites"><b>前置页面</b>{current.prerequisites.map((id) => {
