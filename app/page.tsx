@@ -79,7 +79,7 @@ export default function Home() {
   const [navCollapsed, setNavCollapsed] = useState(false);
   // 本页导航默认展开。收起记在 localStorage，和左侧目录同一套时机，避免首帧和 SSR 不一致。
   const [railCollapsed, setRailCollapsed] = useState(false);
-  const [view, setView] = useState<"lesson" | "module" | "path" | ReferenceView>("lesson");
+  const [view, setView] = useState<"lesson" | "module" | "path" | ReferenceView>("path");
   // 从路径总览跳进实验台时，等课页挂上后再滚到 TD-F01 的 cycle 命令，避免被滚回页顶。
   const pendingLabScroll = useRef(false);
   // 模块全景（「总」层）当前展示的模块；view === "module" 时有效。
@@ -90,7 +90,7 @@ export default function Home() {
   useEffect(() => {
     const sync = () => {
       const id = window.location.hash.replace("#", "");
-      if (id === PATH_HASH) {
+      if (!id || id === PATH_HASH) {
         setView("path");
       } else if ((REFERENCE_VIEWS as readonly string[]).includes(id)) {
         setView(id as ReferenceView);
