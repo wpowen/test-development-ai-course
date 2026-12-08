@@ -361,7 +361,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
           title: "为什么聊天框过滤做得很严，Agent 还是被外部网页劫持了？",
           body: [
             "传统 Web 安全重点防的是用户输入，但 Agent 最大的变化在于：它会主动去抓网页、读邮件、读文档、读第三方接口返回，并把这些外部文本和系统指令拼在同一个上下文窗口里。",
-            "只要安全测试还停留在“测用户会不会输入违规词”，下面三类高危攻击就会畅通无阻：",
+            "只要安全测试还停留在“测用户会不会输入违规词”，一线排查时，最先要盯住这三处：",
           ],
           table: {
             headers: ["安全测试盲区", "测试容易产生的假象", "线上真实发生的事故"],
@@ -496,7 +496,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
           title: "为什么 AI 生成的 80 条 E2E 全绿，上线还是漏了核心 Bug？",
           body: [
             "浏览器测试 Agent 最具迷惑性的地方在于：它跑起来动画流畅、控制台一片绿勾、PR 里代码整整齐齐，让人误以为测试覆盖率一夜暴涨。",
-            "但只要点开断言仔细看，或者往业务代码里故意塞一个小 Bug，下面三个典型假象就会立刻原形毕露：",
+            "但只要点开断言仔细看，或者往业务代码里故意塞一个小 Bug，生产事故通常集中在这三个缺口：",
           ],
           table: {
             headers: ["AI 生成测试的常见毛病", "测试容易产生的假象", "线上真实发生的事故"],
@@ -634,7 +634,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
           title: "为什么自愈把红灯修绿了，团队反而更危险？",
           body: [
             "UI 自动化维护成本高，引入自愈 Agent 听起来像救星。但测试的本质不是“追求 100% 变绿”，而是在产品出 Bug 时坚定地变红。",
-            "一旦自愈工具失去了权限约束，下面三种“假修复”就会悄悄吞掉线上回归：",
+            "一旦自愈工具失去了权限约束，实际项目里，高频出事的是这三类情况：",
           ],
           table: {
             headers: ["自愈的危险操作", "表面上看到的假象", "背后藏住的线上事故"],
@@ -690,7 +690,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
         {
           title: "反作弊审计与排错清单：三招识破“糊弄过关”的自愈 PR",
           body: [
-            "审查自愈提交的变更时，盯着下面三个信号看，几乎能一眼揪出所有变相削弱检测力的改动：",
+            "审查自愈提交的变更时，盯着从故障复盘看，主要卡在这三点：",
           ],
           table: {
             headers: ["审计信号", "高危特征", "立即执行的反制动作"],
@@ -1036,7 +1036,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
           title: "为什么多数“多 Agent 更强”的评测结论，其实是不公平的对照？",
           body: [
             "技术分享里常见这样的对比图：单 Agent 成功率 68%，换成“规划者 + 执行者 + 审查者”多 Agent 后涨到 82%。听众一片叫好，但资深测开第一反应一定会问：两边的预算一样吗？",
-            "只要对照实验漏锁下面三个变量，结论就完全站不住脚：",
+            "只要对照实验漏锁真正拖垮线上质量的，通常是这三类隐患：",
           ],
           table: {
             headers: ["不公平对照的坑", "表面上看到的假象", "真实的工程账本"],
@@ -1170,7 +1170,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
           title: "为什么长期记忆和语义缓存，最容易埋下跨天、跨用户的隐蔽雷？",
           body: [
             "无状态的对话接口出 Bug，修完代码立刻见效；但一旦引入了长期记忆和语义缓存，系统就有了“惯性”。昨天写进去的一条错误偏好，或者模型旧版本留下的一条缓存答案，会在你修完代码后继续幽灵般地生效。",
-            "下面三类事故，是长期记忆上线后最常踩的坑：",
+            "上线前必须先堵住这三处漏洞：",
           ],
           table: {
             headers: ["记忆与缓存盲区", "测试容易产生的假象", "线上真实发生的事故"],
@@ -1329,7 +1329,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
           title: "为什么用来保可用的 Fallback，反而成了线上最隐蔽的故障口？",
           body: [
             "为了提升 SLA，工程团队普遍会配多模型路由和工具降级策略：主模型 429 限流或 503 超时，就自动切到备用 Provider。可一旦测试只测主链路，降级路径就会悄悄变成无人看管的法外之地。",
-            "下面三类事故，在多模型切换和 MCP 升级中反复出现：",
+            "一线排查时，最先要盯住这三处：",
           ],
           table: {
             headers: ["路由与切换盲区", "测试容易产生的假象", "线上真实发生的事故"],
@@ -1493,7 +1493,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
           title: "为什么把传统软件测试直接套在 Agent 上，总觉得哪哪都漏风？",
           body: [
             "我们过去十几年积累的测试工程基本功（契约、状态机、隔离、故障注入）并没有过时，真正失效的是传统体系里默认成立、但在 Agent 上不再成立的隐含假设。",
-            "下面三个错位，是很多团队刚转做 Agent 测试时最容易踩的坑：",
+            "下面三个错位，是很多团队刚转做 Agent 测试时高频故障点：",
           ],
           table: {
             headers: ["失效的传统假设", "测试容易产生的假象", "线上真实发生的后果"],
@@ -1764,7 +1764,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
           title: "为什么只盯最终报错，排查 Agent 总是越修越乱？",
           body: [
             "传统接口报错通常有清晰的堆栈指向具体哪一行代码；但 Agent 是多步迭代推理，早期一步微小失误会像滚雪球一样污染后续所有上下文。",
-            "如果不把过程轨迹拆开找“最早出错的那一步”，团队就会反复掉进下面三个坑：",
+            "如果不把过程轨迹拆开找“最早出错的那一步”，团队就会反复掉进生产事故通常集中在这三个缺口：",
           ],
           table: {
             headers: ["过程排错盲区", "测试容易产生的假象", "实际导致的返工事故"],
@@ -1913,7 +1913,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
           title: "为什么多 Agent 一跑多跳交接，信息越传越错还互相甩锅？",
           body: [
             "单看每个 Agent 的单测都表现不错，但一串成“规划 → 检索 → 执行 → 复核”的协作链，奇怪的错误就冒出来了。核心原因在于：研发把 Agent 之间的交接当成了“聊天”，而不是系统间的正式接口。",
-            "下面三个交接断点，是多 Agent 线上故障的头号来源：",
+            "实际项目里，高频出事的是这三类情况：",
           ],
           table: {
             headers: ["交接测试盲区", "测试容易产生的假象", "线上真实发生的事故"],
@@ -2047,7 +2047,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
           title: "为什么加了确认弹窗和思考过程，人依然管不住失控的 Agent？",
           body: [
             "为了让高风险 Agent 通过合规评审，产品最常用的招数是“每步弹个确认框”或者“把模型思考过程展示给用户”。但上线一跑就会发现，这两招在真实操作场景里极易失效。",
-            "下面三个控制权盲区，直接决定了线上出事时人到底能不能救场：",
+            "从故障复盘看，主要卡在这三点：",
           ],
           table: {
             headers: ["人控设计盲区", "测试容易产生的假象", "线上真实发生的事故"],
@@ -2074,7 +2074,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
         {
           title: "三种打断与接管形态：实现要求与测试验收表",
           body: [
-            "不同风险等级的动作需要不同力度的人控机制。测开验收 HITL（Human-in-the-Loop）时，应按下面三种形态逐一实测：",
+            "不同风险等级的动作需要不同力度的人控机制。测开验收 HITL（Human-in-the-Loop）时，应按真正拖垮线上质量的，通常是这三类隐患：",
           ],
           table: {
             headers: ["人控形态", "适用场景", "系统必须做到的硬要求", "核心测试验收动作"],
@@ -2179,7 +2179,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
           title: "为什么测一次 60%～80% 通过的 Agent，用户一用就骂“根本没法用”？",
           body: [
             "传统确定性代码只要输入不变，跑 1 次通过和跑 100 次通过等价。但大模型 Agent 是概率系统，你验收时看到的那次绿灯，很可能只是抽中了运气好的一次。",
-            "下面三个统计误区，会让团队对线上稳定性产生极其危险的错觉：",
+            "上线前必须先堵住这三处漏洞：",
           ],
           table: {
             headers: ["统计口径误区", "报表上看到的假象", "线上用户的真实体验"],
@@ -2323,7 +2323,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
           title: "为什么接入评审过了一遍安全，上线后 Agent 还是被诱导闯了祸？",
           body: [
             "很多团队沿用传统安全评审思路：上线前做一次渗透测试，接入第三方插件时人工审一次文档，再在 System Prompt 里写满“严禁泄露数据、严禁超额操作”，就觉得安全全链路了。",
-            "但在动态运行的 Agent 里，下面三类攻击专门绕开这套静态防御：",
+            "但在动态运行的 Agent 里，一线排查时，最先要盯住这三处：",
           ],
           table: {
             headers: ["动态安全盲区", "测试容易产生的假象", "线上真实发生的事故"],
@@ -2467,7 +2467,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
           title: "为什么只看“成功率和平均成本”，上线后账单和延迟还是会炸？",
           body: [
             "传统 Web 接口的单次请求成本几乎恒定，看 QPS 和平均 RT 就够了；但 Agent 的单次任务可以跑 2 步也可以跑 30 步，输入上下文越滚越大，还可能叠加裁判模型和人工兜底成本。",
-            "如果不把经济学指标纳入质量门禁，下面三个坑会在放量后立刻爆发：",
+            "如果不把经济学指标纳入质量门禁，生产事故通常集中在这三个缺口：",
           ],
           table: {
             headers: ["成本与性能盲区", "报表上看到的假象", "放量后真实的灾难"],
@@ -2611,7 +2611,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
           title: "为什么代码一行没动，线上 Agent 却突然违反了业务规则？",
           body: [
             "排查传统服务故障，我们第一反应是看最近谁发了版、拉一下 Git Diff。但到了 Agent 系统，很多线上故障发生时代码仓库风平浪静，团队查了半天只能两手一摊归结为“大模型玄学波动”。",
-            "其实根本不是玄学，而是下面三个治理盲区让变更彻底隐身了：",
+            "其实根本不是玄学，而是实际项目里，高频出事的是这三类情况：",
           ],
           table: {
             headers: ["版本与治理盲区", "团队容易产生的假象", "线上真实发生的事故"],

@@ -2,6 +2,33 @@
 
 import { LESSON_EXEC_SPEC_BY_PAGE_ID, MODULE_RFC_BY_ID } from "../content/rfc-blueprints/index.ts";
 
+function InlineCodeText({ text }: { text: string }) {
+  const parts = text.split(/(`[^`]+`)/g);
+  return (
+    <>
+      {parts.map((part, idx) =>
+        part.startsWith("`") && part.endsWith("`") && part.length > 2 ? (
+          <code
+            key={idx}
+            style={{
+              fontFamily: "var(--mono, ui-monospace, monospace)",
+              fontSize: "0.9em",
+              padding: "1px 5px",
+              borderRadius: "4px",
+              background: "#e2e8f0",
+              color: "#0f172a",
+            }}
+          >
+            {part.slice(1, -1)}
+          </code>
+        ) : (
+          <span key={idx}>{part}</span>
+        )
+      )}
+    </>
+  );
+}
+
 export function ModuleRfcBlueprintCard({ moduleId }: { moduleId: string }) {
   const rfc = MODULE_RFC_BY_ID[moduleId];
   if (!rfc) return null;
@@ -244,28 +271,28 @@ export function LessonExecutionSpecCard({ pageId }: { pageId: string }) {
           <div style={{ fontSize: "12px", fontWeight: 700, color: "#0f766e", marginBottom: "4px" }}>
             硬性验收阈值（SLO / 门禁）
           </div>
-          <div style={{ fontSize: "13px", lineHeight: 1.6, color: "#1e293b" }}>{spec.sloThreshold}</div>
+          <div style={{ fontSize: "13px", lineHeight: 1.6, color: "#1e293b" }}><InlineCodeText text={spec.sloThreshold} /></div>
         </div>
 
         <div style={{ background: "#ffffff", border: "1px solid #e2e8f0", borderRadius: "8px", padding: "11px 13px" }}>
           <div style={{ fontSize: "12px", fontWeight: 700, color: "#c2410c", marginBottom: "4px" }}>
             明确非目标（Non-Goal / 不做）
           </div>
-          <div style={{ fontSize: "13px", lineHeight: 1.6, color: "#1e293b" }}>{spec.nonGoal}</div>
+          <div style={{ fontSize: "13px", lineHeight: 1.6, color: "#1e293b" }}><InlineCodeText text={spec.nonGoal} /></div>
         </div>
 
         <div style={{ background: "#ffffff", border: "1px solid #e2e8f0", borderRadius: "8px", padding: "11px 13px" }}>
           <div style={{ fontSize: "12px", fontWeight: 700, color: "#1d4ed8", marginBottom: "4px" }}>
             关键选型权衡（Trade-off）
           </div>
-          <div style={{ fontSize: "13px", lineHeight: 1.6, color: "#1e293b" }}>{spec.keyTradeoff}</div>
+          <div style={{ fontSize: "13px", lineHeight: 1.6, color: "#1e293b" }}><InlineCodeText text={spec.keyTradeoff} /></div>
         </div>
 
         <div style={{ background: "#ffffff", border: "1px solid #e2e8f0", borderRadius: "8px", padding: "11px 13px" }}>
           <div style={{ fontSize: "12px", fontWeight: 700, color: "#334155", marginBottom: "4px" }}>
             CI/CD 接入点与执行节奏
           </div>
-          <div style={{ fontSize: "13px", lineHeight: 1.6, color: "#1e293b" }}>{spec.ciHook}</div>
+          <div style={{ fontSize: "13px", lineHeight: 1.6, color: "#1e293b" }}><InlineCodeText text={spec.ciHook} /></div>
         </div>
 
         <div
@@ -280,7 +307,7 @@ export function LessonExecutionSpecCard({ pageId }: { pageId: string }) {
           <div style={{ fontSize: "12px", fontWeight: 700, color: "#991b1b", marginBottom: "4px" }}>
             误报 / 超时 / 故障降级与止损预案（Fallback & Rollback）
           </div>
-          <div style={{ fontSize: "13px", lineHeight: 1.6, color: "#1e293b" }}>{spec.fallbackRollback}</div>
+          <div style={{ fontSize: "13px", lineHeight: 1.6, color: "#1e293b" }}><InlineCodeText text={spec.fallbackRollback} /></div>
         </div>
       </div>
     </section>
