@@ -621,7 +621,7 @@ export const groupDModuleArchitectures: ModuleArchitecturePack[] = [
             ],
           },
           col3: {
-            title: "归因告警与回归闭环",
+            title: "归因告警与回归回流",
             tone: "green",
             items: [
               ["可归因率达标", "出事能迅速定界修复层"],
@@ -630,7 +630,7 @@ export const groupDModuleArchitectures: ModuleArchitecturePack[] = [
             ],
           },
           footerTitle: "可观测的终点是回归门禁而非仅仅告警",
-          footerDesc: "存在明文隐私落盘、掩盖托管模型不可见边界或线上缺陷未回流成回归用例时，闭环未达成。",
+          footerDesc: "存在明文隐私落盘、掩盖托管模型不可见边界或线上缺陷未回流成回归用例时，回流未完成。",
         }),
       },
       {
@@ -848,7 +848,7 @@ export const groupDModuleArchitectures: ModuleArchitecturePack[] = [
             tone: "green",
             items: [
               ["版本来源可核", "每条用例回溯revision"],
-              ["冲突显式挂起", "需求矛盾阻断盲目生成"],
+              ["冲突显式挂起", "需求矛盾阻断强行生成"],
               ["带范围批准单", "可审计的正式执行依据"],
             ],
           },
@@ -982,7 +982,7 @@ export const groupDModuleArchitectures: ModuleArchitecturePack[] = [
             ],
           },
           col3: {
-            title: "可审计闭环准出",
+            title: "可可审计链路准出",
             tone: "green",
             items: [
               ["重复丢失可控", "幂等生效且失败显式可见"],
@@ -1134,7 +1134,7 @@ export const groupDModuleArchitectures: ModuleArchitecturePack[] = [
           tone: "amber",
         },
         {
-          title: "复评日与过期提醒闭环",
+          title: "复评日与过期提醒机制",
           desc: "90 天自评 JSON 与学习索引均绑定明确复查日期驱动更新",
           tone: "teal",
         },
@@ -1267,7 +1267,7 @@ export const groupDModuleArchitectures: ModuleArchitecturePack[] = [
             ],
           },
           col3: {
-            title: "复评日驱动闭环",
+            title: "复评日驱动机制",
             tone: "green",
             items: [
               ["脚本校验通过", "取代人眼打勾的硬性格式"],
@@ -1364,7 +1364,7 @@ export const groupDModuleArchitectures: ModuleArchitecturePack[] = [
             items: [
               ["分母切片清晰", "杜绝模糊聚合与偷换口径"],
               ["自带区间估计", "支撑统计可靠的发布决策"],
-              ["动作闭环生效", "越界必触发调查或阻断"],
+              ["处置动作生效", "越界必触发调查或阻断"],
             ],
           },
           footerTitle: "不绑定动作与不确定性区间的指标无效",

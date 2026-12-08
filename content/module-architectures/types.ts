@@ -67,7 +67,7 @@ export type MasterNodeSpec = {
 
 /**
  * 出版级模块端到端总架构 SVG 生成器：
- * 顶层（人类责任治理 vs AI 边界） + 双排主干流（每排 3–5 节点自动均分） + 底层 3 条阻断/回归闭环。
+ * 顶层（人类责任治理 vs AI 边界） + 双排主干流（每排 3–5 节点自动均分） + 底层 3 条阻断/回归回流。
  */
 export function buildMasterArchSvg(spec: {
   prefix: string;

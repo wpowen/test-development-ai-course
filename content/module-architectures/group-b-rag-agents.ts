@@ -97,7 +97,7 @@ export const groupBModuleArchitectures: ModuleArchitecturePack[] = [
           tone: "slate",
         },
       ],
-      connectorLabel: "主干门禁通过 → 扩展维度与评测校准",
+      connectorLabel: "主干门禁通过 → 扩展场景与评测校准",
       loops: [
         {
           title: "检索漏召回流语料层",
@@ -833,7 +833,7 @@ export const groupBModuleArchitectures: ModuleArchitecturePack[] = [
           prefix: "m04-w01",
           headline: "TD-W01 · 按路径决定权识别 Workflow / Worker / Agent",
           col1: {
-            title: "四个结构判别维度",
+            title: "四个结构判别条件",
             tone: "blue",
             items: [
               ["路径由谁决定", "静态代码路由 vs 模型决策"],
@@ -949,7 +949,7 @@ export const groupBModuleArchitectures: ModuleArchitecturePack[] = [
             ],
           },
           footerTitle: "禁止在不锁定预算与工具的不公平对照下引入多 Agent 复杂度",
-          footerDesc: "必须同时报告成功率、延迟、总成本与协调故障率，拒绝拍脑袋堆叠 Agent 数量。",
+          footerDesc: "必须同时报告成功率、延迟、总成本与协调故障率，拒绝凭直觉堆叠 Agent 数量。",
         }),
       },
       {
@@ -1155,7 +1155,7 @@ export const groupBModuleArchitectures: ModuleArchitecturePack[] = [
           tone: "red",
         },
         {
-          title: "四证据环闭环监测退化",
+          title: "四证据环持续监测退化",
           desc: "环 3 影子与环 4 在线抽样实测退化窗口，反哺环 1/2 回归",
           tone: "amber",
         },
@@ -1299,7 +1299,7 @@ export const groupBModuleArchitectures: ModuleArchitecturePack[] = [
             ],
           },
           footerTitle: "只看终局失败率无法指导修复，必须定位最早出错的那一步",
-          footerDesc: "缺少 Span 规范、逐步打标或首错分布归因时，团队只能盲目改 Prompt 碰运气。",
+          footerDesc: "缺少 Span 规范、逐步打标或首错分布归因时，团队只能反复瞎改 Prompt 碰运气。",
         }),
       },
       {

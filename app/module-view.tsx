@@ -19,6 +19,7 @@ import { GlossaryText } from "./glossary-interaction";
 import { CourseVisual } from "./course-visual";
 import { VisualWorkbench, getVisualDesignForSrc } from "./visual-workbench";
 import { ModuleMasterArchitectureWorkbench } from "./lifecycle-architecture";
+import { ModuleRfcBlueprintCard } from "./rfc-blueprint";
 import { MODULE_ARCH_BY_ID } from "../content/module-architectures";
 import { getReaderDiagram } from "./reader-diagram";
 
@@ -70,6 +71,8 @@ export function ModuleOverviewView({ module, pages, completed = [], onOpenPage, 
             />
           )}
         </section>
+
+        <ModuleRfcBlueprintCard moduleId={module.id} />
 
         <section className="module-logic">
           <h2>这个模块是怎么组织的</h2>

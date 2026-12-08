@@ -62,7 +62,7 @@ export const LIFECYCLE_MASTER_SVG = wrapSvg(
   "lcm",
   960,
   566,
-  "完整测试生命周期端到端架构图：人类责任治理层、8 阶段工件交接主干流与 3 条阻断回流闭环",
+  "完整测试生命周期端到端架构图：人类责任治理层、8 阶段工件交接主干流与 3 条阻断回流机制",
   `
   <!-- Header -->
   <g class="t">
@@ -207,7 +207,7 @@ export const LIFECYCLE_MASTER_SVG = wrapSvg(
     <text x="347" y="536" font-size="10.5" fill="#78350f">S4/S5 变异存活或吞异常 → 打回重写 Oracle</text>
 
     <rect x="642" y="498" width="294" height="48" rx="8" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.2"/>
-    <text x="656" y="518" font-size="11.5" font-weight="700" fill="#0f766e">↺ 回归闭环 3：变更沿血缘传播</text>
+    <text x="656" y="518" font-size="11.5" font-weight="700" fill="#0f766e">↺ 回归回流 3：变更沿血缘传播</text>
     <text x="656" y="536" font-size="10.5" fill="#115e59">S7 变更 Diff → 旧 PASS 标 STALE → 精准重跑</text>
   </g>
 `
@@ -565,7 +565,7 @@ export const LIFECYCLE_STAGE_ARCHITECTURES: LifecycleStageMeta[] = [
           { t: "资金与重复退款", d: "并发/重投产生双倍扣款", c: "#dc2626", bg: "#fef2f2" },
           { t: "权限与非法状态", d: "已发货或非本人越权取消", c: "#d97706", bg: "#fffbeb" },
           { t: "接口与事件兼容", d: "409/422 字段变更破坏调用方", c: "#2563eb", bg: "#eff6ff" },
-          { t: "核心用户主旅程", d: "买家从取消到账务可见闭环", c: "#0f766e", bg: "#f0fdfa" },
+          { t: "核心用户主旅程", d: "买家从取消到账务可见全链路", c: "#0f766e", bg: "#f0fdfa" },
         ]
           .map(
             (r, i) => `
@@ -780,7 +780,7 @@ export const LIFECYCLE_STAGE_ARCHITECTURES: LifecycleStageMeta[] = [
     name: "执行留证与五层归因",
     pageId: "TD-P07",
     title: "Run Manifest 冻结与五层故障归因架构",
-    question: "测试跑红后，如何不靠拍脑袋甩锅“环境抖动”，而是按证据精准定位根因？",
+    question: "测试跑红后，如何不靠猜甩锅“环境抖动”，而是按证据精准定位根因？",
     input: "自动化执行结果、原始日志、Trace 与每次重试记录",
     output: "《版本化执行清单（Run Manifest）》《原始证据包》与《五层故障归因单》",
     gate: "缺少版本摘要、原始 Actual 或依赖日志时，强制标记 UNKNOWN 补证，严禁臆测根因。",

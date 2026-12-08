@@ -492,7 +492,7 @@ export const groupAModuleArchitectures: ModuleArchitecturePack[] = [
       prefix: "m02-master",
       badge: "TD-M02 · 4 阶段架构",
       title: "AI 辅助传统测试质量守门架构",
-      subtitle: "4 页闭环：变更风险溯源 → 变异验真 → 数据合同 → 证据聚类",
+      subtitle: "4 步全链路：变更风险溯源 → 变异验真 → 数据合同 → 证据聚类",
       humanLayer:
         "掌控独立 Oracle、审批测试入库、定性根因并守住 UNKNOWN 与 Mutation 红线",
       aiLayer: "提出带引用风险、测试候选与聚类假设；无权改断言或定根因",
@@ -686,7 +686,7 @@ export const groupAModuleArchitectures: ModuleArchitecturePack[] = [
           },
           footerTitle: "禁止无生成合同、无授权范围或不可复现的随机压测直接进入结论",
           footerDesc:
-            "发现的失败若未保存 seed 与回放环境、未收缩为最小反例并纳入固定回归，即判定未闭环。",
+            "发现的失败若未保存 seed 与回放环境、未收缩为最小反例并纳入固定回归，即判定未完成回流。",
         }),
       },
       {
@@ -1023,11 +1023,11 @@ export const groupAModuleArchitectures: ModuleArchitecturePack[] = [
           prefix: "m09-a05",
           headline: "S05 · TD-A05：排队、Prefill、Decode、KV 与下游五层排障",
           col1: {
-            title: "盲目调优误区",
+            title: "无数据调优误区",
             tone: "blue",
             items: [
               ["单一变慢笼统看", "混淆排队积压与模型解码变慢"],
-              ["相关性当因果", "看 GPU 偏高就盲目扩容忽略上游"],
+              ["相关性当因果", "看 GPU 偏高就直接扩容忽略上游"],
               ["脑补黑盒指标", "托管 API 无 KV 数据却强行归因"],
             ],
           },

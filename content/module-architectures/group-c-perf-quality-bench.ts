@@ -13,12 +13,12 @@ export const groupCModuleArchitectures: ModuleArchitecturePack[] = [
     moduleName: "Agent 性能与稳定性工程",
     badge: "TD-M11 · 性能与稳定性",
     masterTitle: "Agent 性能压测、容量拐点与生产 SLO 工程总架构",
-    masterSubtitle: "Workload 建模 → 分段指标/Trace → 压测容量/重试/长稳 → 生产 SLO 闭环",
+    masterSubtitle: "Workload 建模 → 分段指标/Trace → 压测容量/重试/长稳 → 生产 SLO 全链路",
     masterSvg: buildMasterArchSvg({
       prefix: "m11-master",
       badge: "TD-M11 · 性能与稳定性",
       title: "Agent 性能压测、容量拐点与生产 SLO 工程总架构",
-      subtitle: "8 阶段端到端闭环 · 拒绝网关 2xx 假绿与协调遗漏",
+      subtitle: "8 阶段端到端全链路 · 拒绝网关 2xx 假绿与协调遗漏",
       humanLayer:
         "定义业务成功判据与预算底线 · 审定容量拐点证据卡 · 签发降级终态与事故止血 Runbook",
       aiLayer:
@@ -52,7 +52,7 @@ export const groupCModuleArchitectures: ModuleArchitecturePack[] = [
         {
           code: "S4",
           pageId: "TD-AP04",
-          title: "开闭环到达率校准",
+          title: "开全链路到达率校准",
           desc: "消除协调遗漏失真",
           artifact: "到达时钟审计报告",
           tone: "amber",
@@ -253,33 +253,33 @@ export const groupCModuleArchitectures: ModuleArchitecturePack[] = [
       },
       {
         stageCode: "S4",
-        name: "开闭环到达率校准",
+        name: "开全链路到达率校准",
         pageId: "TD-AP04",
         title: "压测工具为什么会在系统变慢时少发请求，造成结果看起来更好",
         input: "固定版本 Workload、压测发压脚本、计划到达时钟与实际完成时间戳",
-        output: "《Agent 开闭环压测对照与到达时钟审计报告》",
-        gate: "容量压测误用闭环固定并发、或计划到达率与实际发压率严重偏离时报告作废",
+        output: "《Agent 开全链路压测对照与到达时钟审计报告》",
+        gate: "容量压测误用全链路固定并发、或计划到达率与实际发压率严重偏离时报告作废",
         aiRole: "辅助审计压测脚本发压模型、自动比对计划到达速率与实际完成速率偏差",
         humanRole: "区分容量压测/固定用户并发/流量回放场景、审定到达时钟校准结论",
         svg: buildStageArchSvg({
           prefix: "m11-ap04",
-          headline: "TD-AP04 · 开闭环负载模型与协调遗漏审计架构",
+          headline: "TD-AP04 · 开全链路负载模型与协调遗漏审计架构",
           col1: {
             title: "压测失真典型诱因",
             tone: "blue",
             items: [
-              ["闭环自动降速", "系统变慢时发压端顺势少发"],
+              ["全链路自动降速", "系统变慢时发压端顺势少发"],
               ["协调遗漏陷阱", "排队等待时间被统计抹平"],
               ["吞吐延迟倒挂", "越卡越少发导致报告变绿"],
               ["时钟源缺失", "只记响应不记计划到达时刻"],
             ],
           },
           col2: {
-            title: "开闭环对照与时钟校准",
+            title: "开全链路对照与时钟校准",
             tone: "amber",
             items: [
               ["开环固定到达率", "按恒定 RPS 独立发压测容量"],
-              ["闭环固定并发", "仅用于有界座席或连接池模型"],
+              ["全链路固定并发", "仅用于有界座席或连接池模型"],
               ["计划 vs 实际时钟", "记录 Scheduled 与 Actual 时间"],
               ["真实排队延迟", "将发压端积压计入总等待"],
             ],
@@ -293,7 +293,7 @@ export const groupCModuleArchitectures: ModuleArchitecturePack[] = [
               ["模型选型契约", "容量评估强制绑定开环发压"],
             ],
           },
-          footerTitle: "严禁拿闭环固定并发压测结果冒充开放流量下的容量与 P99 延迟",
+          footerTitle: "严禁拿全链路固定并发压测结果冒充开放流量下的容量与 P99 延迟",
           footerDesc: "未核验计划到达速率或存在协调遗漏失真时，压测报告视为无效，禁止用于扩容决策。",
         }),
       },
@@ -315,7 +315,7 @@ export const groupCModuleArchitectures: ModuleArchitecturePack[] = [
             tone: "blue",
             items: [
               ["只报最高 QPS", "忽略拐点后尾延迟与报错飙升"],
-              ["拍脑袋买卡", "未区分推理层还是工具层受限"],
+              ["凭经验硬拍买卡", "未区分推理层还是工具层受限"],
               ["无前提容量数", "脱离 Workload 版本谈并发"],
               ["单点信号误判", "只看 GPU 利用率漏看排队"],
             ],
@@ -372,7 +372,7 @@ export const groupCModuleArchitectures: ModuleArchitecturePack[] = [
             items: [
               ["自顶向下 Deadline", "透传剩余时间禁止超时倒挂"],
               ["统一 Retry Budget", "全局收敛总尝试次数上限"],
-              ["写操作幂等保护", "强制幂等键且禁止盲目重试"],
+              ["写操作幂等保护", "强制幂等键且禁止无依据地重试"],
               ["安全降级终态", "只读兜底、转人工或明确拒绝"],
             ],
           },
@@ -419,7 +419,7 @@ export const groupCModuleArchitectures: ModuleArchitecturePack[] = [
               ["混入异常任务", "覆盖超时取消与异常中断路径"],
               ["斜率与平台期", "区分冷启动、有界缓存与真泄漏"],
               ["多点快照差分", "Heap/FD/Session/KV 周期对比"],
-              ["资源清理率校验", "追踪会话与连接释放闭环率"],
+              ["资源清理率校验", "追踪会话与连接释放完成率"],
             ],
           },
           col3: {
@@ -437,7 +437,7 @@ export const groupCModuleArchitectures: ModuleArchitecturePack[] = [
       },
       {
         stageCode: "S8",
-        name: "生产 SLO 与事故闭环",
+        name: "生产 SLO 与事故复盘与回流",
         pageId: "TD-AP08",
         title: "Agent 上线后的告警、降级和事故复盘",
         input: "生产 Good Task 任务流、多窗口错误预算消耗速率、值班响应与止血 Runbook",
@@ -447,7 +447,7 @@ export const groupCModuleArchitectures: ModuleArchitecturePack[] = [
         humanRole: "定义面向用户症状的 Good Task SLO、演练具名止血降级并审核回归用例回流",
         svg: buildStageArchSvg({
           prefix: "m11-ap08",
-          headline: "TD-AP08 · 生产 Good Task SLO 与多窗口事故闭环架构",
+          headline: "TD-AP08 · 生产 Good Task SLO 与多窗口事故复盘与回流架构",
           col1: {
             title: "生产伪监控与告警疲劳",
             tone: "blue",
@@ -469,7 +469,7 @@ export const groupCModuleArchitectures: ModuleArchitecturePack[] = [
             ],
           },
           col3: {
-            title: "事故闭环与回流准出",
+            title: "事故复盘与回流与回流准出",
             tone: "green",
             items: [
               ["可执行 Runbook", "每条告警绑定动作与责任人"],
@@ -497,7 +497,7 @@ export const groupCModuleArchitectures: ModuleArchitecturePack[] = [
       prefix: "m05-master",
       badge: "TD-M05 · 质量体系与门禁",
       title: "AI 质量治理、CI 阻断、版本账本与渐进灰度发布总架构",
-      subtitle: "8 阶段发布治理闭环 · 让危险失败真正阻断合并与扩量",
+      subtitle: "8 阶段发布治理链路 · 让危险失败真正阻断合并与扩量",
       humanLayer:
         "签发不可变版本谱系与公平性红线 · 审批带到期日 Waiver · 主导三维权衡与整包回滚裁决",
       aiLayer:
@@ -537,7 +537,7 @@ export const groupCModuleArchitectures: ModuleArchitecturePack[] = [
           tone: "teal",
         },
       ],
-      connectorLabel: "可复现 CI 准入 → 闭环回归、权衡与线上治理",
+      connectorLabel: "可复现 CI 准入 → 全链路回归、权衡与线上治理",
       row2Title: "阶段二：故障回灌、三维权衡、漂移 Waiver 与渐进灰度",
       row2Nodes: [
         {
@@ -545,7 +545,7 @@ export const groupCModuleArchitectures: ModuleArchitecturePack[] = [
           pageId: "TD-T22",
           title: "故障转回归用例",
           desc: "脱敏 Trace 六步入 CI",
-          artifact: "最小回归用例闭环",
+          artifact: "最小回归用例回流",
           tone: "blue",
         },
         {
@@ -657,7 +657,7 @@ export const groupCModuleArchitectures: ModuleArchitecturePack[] = [
             items: [
               ["全局均值掩盖", "整体 92% 却误伤小众群体"],
               ["橡皮图章复核", "HITL 走过场没有实际改判权"],
-              ["模型自评闭环", "拿 AI 自查充当合规审计证据"],
+              ["模型自评循环", "拿 AI 自查充当合规审计证据"],
               ["申诉无反馈", "用户投诉未沉淀为改判账本"],
             ],
           },
@@ -668,7 +668,7 @@ export const groupCModuleArchitectures: ModuleArchitecturePack[] = [
               ["合法切片与伤害", "按业务伤害划分受保护群体"],
               ["最坏切片红线", "用 Worst-Group 替代总均值"],
               ["独立人工抽样", "按覆盖率抽取盲审验证样本"],
-              ["改判权与申诉闭环", "记录人工 Override 与纠偏率"],
+              ["改判权与申诉与复核机制", "记录人工 Override 与纠偏率"],
             ],
           },
           col3: {
@@ -782,13 +782,13 @@ export const groupCModuleArchitectures: ModuleArchitecturePack[] = [
         pageId: "TD-T22",
         title: "把线上出现过的 AI 故障变成自动回归用例",
         input: "生产事故 Trace、故障层定位结论、脱敏规则、最小上下文与业务 Oracle 断言",
-        output: "《线上故障转回归用例（Trace-to-Regression）闭环记录与最小用例集》",
+        output: "《线上故障转回归用例（Trace-to-Regression）回流记录与最小用例集》",
         gate: "未完成脱敏抽取、缺少可执行业务 Oracle 或未合入 CI 阻断集时禁止事故关单",
         aiRole: "辅助去噪生产 Trace、执行 PII 脱敏初筛并起草最小回归用例与断言",
         humanRole: "定位真实故障层、审核敏感信息清除与业务 Oracle 精度并确认 CI 拦截生效",
         svg: buildStageArchSvg({
           prefix: "m05-t22",
-          headline: "TD-T22 · Trace-to-Regression 六步永久防线闭环架构",
+          headline: "TD-T22 · Trace-to-Regression 六步永久防线全链路架构",
           col1: {
             title: "同类事故反复重演根因",
             tone: "blue",
@@ -842,7 +842,7 @@ export const groupCModuleArchitectures: ModuleArchitecturePack[] = [
               ["指标互相抵消", "便宜和快掩盖高危质量退化"],
               ["账单低估失真", "只算单次 Token 漏算重试损耗"],
               ["脱离固定负载", "不同题集上硬比速度与成本"],
-              ["一刀切选型", "未按任务难度做分级路由"],
+              ["单一模型通吃", "未按任务难度做分级路由"],
             ],
           },
           col2: {
@@ -850,7 +850,7 @@ export const groupCModuleArchitectures: ModuleArchitecturePack[] = [
             tone: "teal",
             items: [
               ["固定 Workload", "同口径采集质量/延迟/成本"],
-              ["三维独立门禁", "任一维度违约直接淘汰候选"],
+              ["三维独立门禁", "任一指标违约直接淘汰候选"],
               ["单位成功成本", "计入失败、重试与工具开销"],
               ["Pareto 前沿分析", "在合格候选中做透明权衡路由"],
             ],

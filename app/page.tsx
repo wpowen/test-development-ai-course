@@ -11,6 +11,7 @@ import { TdP03DeepVisual } from "./td-p03-deep-visual";
 import { TdA03Workbench, TdAg00Workbench, TdAp06Workbench } from "./flagship-workbenches";
 import { EXTRA_FLAGSHIP_WORKBENCHES } from "./flagship-workbenches-extra";
 import { ModuleStageArchitectureCard } from "./lifecycle-architecture";
+import { LessonExecutionSpecCard } from "./rfc-blueprint";
 import { STAGE_ARCH_BY_PAGE_ID } from "../content/module-architectures";
 import { VisualWorkbench, getVisualDesignForSrc } from "./visual-workbench";
 import { getCuratedPage } from "../content/curated";
@@ -366,6 +367,8 @@ export default function Home() {
           </section>
 
           <section className="why-card"><b>为什么测试开发需要这一页</b><p><GlossaryText text={current.why} onOpen={openGlossaryEntry} /></p></section>
+
+          <LessonExecutionSpecCard pageId={current.id} />
 
           {architecture && <section className="architecture-card">
             <p className="eyebrow">{(["TD-P03", "TD-A03", "TD-AP06", "TD-AG-00"].includes(current.id) || Object.hasOwn(EXTRA_FLAGSHIP_WORKBENCHES, current.id)) ? "资深测开深度交互工作台" : (diagram ? "本课图解" : "架构 / 流程")}</p>
