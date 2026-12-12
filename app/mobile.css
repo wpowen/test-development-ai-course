@@ -65,7 +65,8 @@
   .summary p, .course-summary p { font-size: 13px; line-height: 1.65; }
   .stats, .summary-stats { margin-top: 10px; }
   .side .search { margin: 12px 14px 4px; }
-  .side input, .sidebar input, .reader input, .reader select, .reader textarea { font-size: 16px; min-height: 44px; }
+  .side input, .sidebar input, .reader input, .reader select { font-size: 16px; min-height: 44px; }
+  .reader textarea { font-size: 16px; }
   .document-job-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
   .document-job-nav button, .glossary-filters button { min-height: 44px; padding: 5px 9px; font-size: 12px; border-radius: 8px; text-wrap: balance; }
   .reference-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -137,7 +138,11 @@
   .calc-controls > div { width: 100%; }
   .calc-controls button { flex: 1; min-height: 44px; font-size: 14px; }
   .table table { font-size: 13px; }
-  .code .technical-toolbar button, .browser-lab-panel button { min-height: 44px; }
+  .reader .technical-toolbar button, .reader .browser-lab-panel button { min-height: 44px; border-radius: 6px; border: 1px solid var(--line); }
+  .reader .technical-toolbar .primary-action { background: var(--accent-soft); color: #115e59; }
+  .reader .lab-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .reader .lab-tabs button { font-size: 13px; padding: 4px 2px; }
+  .reader .lab-tabs button.active { color: white; background: var(--accent); border-color: var(--accent); }
 }
 
 /* Keep each decision beside its evidence when there is room for two columns. */

@@ -44,11 +44,11 @@ export function ModuleMasterArchitectureWorkbench({
       <div className="lc-explorer">
         <div className="lc-explorer-head">
           <div>
-            <span className="lc-kicker">STAGE-BY-STAGE ARCHITECTURE · {pack.stages.length} STAGES</span>
-            <h3>逐阶段精细架构图（点击切换查看每一站的工程架构）</h3>
+            <span className="lc-kicker">分课图解 · 共 {pack.stages.length} 节课</span>
+            <h3>选一节课，查看流程和分工</h3>
           </div>
           <button type="button" className="lc-open-btn" onClick={() => onOpenPage(current.pageId)}>
-            进入 {current.pageId} 课页实战 →
+            学习 {current.pageId} →
           </button>
         </div>
 
@@ -77,15 +77,15 @@ export function ModuleMasterArchitectureWorkbench({
         <div className="lc-stage-panel">
           <div className="lc-stage-meta-grid">
             <div className="lc-meta-item">
-              <span>上游输入</span>
+              <span>准备材料</span>
               <p>{current.input}</p>
             </div>
             <div className="lc-meta-item">
-              <span>出口工件</span>
+              <span>完成后交给下一步的材料</span>
               <p><strong>{current.output}</strong></p>
             </div>
             <div className="lc-meta-item is-gate">
-              <span>门禁阻断红线</span>
+              <span>哪些情况必须暂停</span>
               <p>{current.gate}</p>
             </div>
           </div>
@@ -94,11 +94,11 @@ export function ModuleMasterArchitectureWorkbench({
 
           <div className="lc-split-roles">
             <div>
-              <span>AI 辅助职责</span>
+              <span>AI 可以协助的工作</span>
               <p>{current.aiRole}</p>
             </div>
             <div>
-              <span>人类把关责任</span>
+              <span>谁来复核</span>
               <p>{current.humanRole}</p>
             </div>
           </div>
@@ -149,15 +149,15 @@ export function ModuleStageArchitectureCard({
 
       <div className="lc-stage-meta-grid">
         <div className="lc-meta-item">
-          <span>本阶段输入</span>
+          <span>开始前准备</span>
           <p>{stage.input}</p>
         </div>
         <div className="lc-meta-item">
-          <span>交付工件</span>
+          <span>交付内容</span>
           <p><strong>{stage.output}</strong></p>
         </div>
         <div className="lc-meta-item is-gate">
-          <span>阶段门禁红线</span>
+          <span>哪些情况必须暂停</span>
           <p>{stage.gate}</p>
         </div>
       </div>

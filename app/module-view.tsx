@@ -13,7 +13,8 @@
  */
 
 import { moduleOverviews } from "../content/module-overviews";
-import { publicModules, type TutorialPage } from "../content/course";
+import type { TutorialPage } from "../content/course";
+import type { readerModule } from "../content/site";
 import type { GlossaryEntry } from "../content/glossary";
 import { GlossaryText } from "./glossary-interaction";
 import { CourseVisual } from "./course-visual";
@@ -24,7 +25,7 @@ import { MODULE_ARCH_BY_ID } from "../content/module-architectures";
 import { getReaderDiagram } from "./reader-diagram";
 
 type Props = {
-  module: (typeof publicModules)[number];
+  module: ReturnType<typeof readerModule>;
   pages: TutorialPage[];
   completed?: readonly string[];
   onOpenPage: (pageId: string) => void;
@@ -50,12 +51,12 @@ export function ModuleOverviewView({ module, pages, completed = [], onOpenPage, 
           <span>{module.id}</span>
         </div>
 
-        <p className="eyebrow">{module.id} · {pages.length} 页 · {overview.stages.length} 个导览单元 · 已完成 {doneCount}/{pages.length}</p>
+        <p className="eyebrow">{module.id} · {pages.length} 节课 · {overview.stages.length} 个学习阶段 · 已完成 {doneCount}/{pages.length}</p>
         <h1><GlossaryText text={module.title} onOpen={onOpenTerm} /></h1>
-        <p className="lead"><GlossaryText text={overview.thesis} onOpen={onOpenTerm} /></p>
+        <p className="lead"><GlossaryText text={module.subtitle} onOpen={onOpenTerm} /></p>
 
         <section className="module-panorama">
-          <p className="eyebrow">{MODULE_ARCH_BY_ID[module.id] ? `${module.title} · 端到端总架构 & ${MODULE_ARCH_BY_ID[module.id].stages.length} 阶段详图` : "全景：架构与流程"}</p>
+          <p className="eyebrow">{MODULE_ARCH_BY_ID[module.id] ? `${module.title} · 流程总览和 ${MODULE_ARCH_BY_ID[module.id].stages.length} 张分步图` : "全景：架构与流程"}</p>
           {diagram && <p className="diagram-question"><GlossaryText text={diagram.question} onOpen={onOpenTerm} /></p>}
           {MODULE_ARCH_BY_ID[module.id] ? (
             <ModuleMasterArchitectureWorkbench key={module.id} moduleId={module.id} onOpenPage={onOpenPage} />
@@ -75,14 +76,14 @@ export function ModuleOverviewView({ module, pages, completed = [], onOpenPage, 
         <ModuleRfcBlueprintCard moduleId={module.id} />
 
         <section className="module-logic">
-          <h2>这个模块是怎么组织的</h2>
+          <h2>建议先看什么</h2>
           {overview.logic.map((paragraph) => <p key={paragraph}><GlossaryText text={paragraph} onOpen={onOpenTerm} /></p>)}
         </section>
 
         <section className="module-stages">
-          <h2>逐段导览</h2>
+          <h2>按阶段选课</h2>
           <p className="section-note">
-            可以按推荐顺序学习。直接进入某一阶段时，先看课页列出的前置要求和材料。
+            每个阶段列出了要解决的问题和要交的材料。跳着学时，先检查有没有缺少前面步骤的记录。
           </p>
           <ol>
             {overview.stages.map((stage, index) => (
@@ -94,7 +95,7 @@ export function ModuleOverviewView({ module, pages, completed = [], onOpenPage, 
                     <p className="stage-question"><GlossaryText text={stage.question} onOpen={onOpenTerm} /></p>
                   </div>
                 </div>
-                <p className="stage-output"><span>出口工件</span><GlossaryText text={stage.output} onOpen={onOpenTerm} /></p>
+                <p className="stage-output"><span>完成后交给下一步的材料</span><GlossaryText text={stage.output} onOpen={onOpenTerm} /></p>
                 <div className="stage-pages">
                   {stage.pages.map((pageId) => {
                     const page = byId.get(pageId);
@@ -114,7 +115,7 @@ export function ModuleOverviewView({ module, pages, completed = [], onOpenPage, 
         </section>
 
         <section className="module-boundary">
-          <h2>这个模块不负责什么</h2>
+          <h2>本模块不涉及的内容</h2>
           <ul>{overview.boundary.map((item) => <li key={item}><GlossaryText text={item} onOpen={onOpenTerm} /></li>)}</ul>
         </section>
       </div>

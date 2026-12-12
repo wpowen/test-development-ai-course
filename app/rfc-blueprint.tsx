@@ -83,7 +83,7 @@ export function ModuleRfcBlueprintCard({ moduleId }: { moduleId: string }) {
         <InlineCodeText text={rfc.problemContext} />
       </p>
 
-      <h3>实施分工与验收口径</h3>
+      <h3>谁来实施，怎样验收</h3>
       <PlanRows rows={moduleRows(rfc)} />
       <details className="solution-list">
         <summary>市场方案与开源实现 · {comparisons[moduleId].pairs.length} 组</summary>
@@ -132,8 +132,8 @@ export function ModuleRfcBlueprintCard({ moduleId }: { moduleId: string }) {
             <tr style={{ background: "#f8fafc", borderBottom: "1px solid #cbd5e1" }}>
               <th style={{ padding: "10px 12px", color: "#334155", fontWeight: 700 }}>关键决策</th>
               <th style={{ padding: "10px 12px", color: "#0f766e", fontWeight: 700 }}>采用方案</th>
-              <th style={{ padding: "10px 12px", color: "#64748b", fontWeight: 700 }}>放弃方案</th>
-              <th style={{ padding: "10px 12px", color: "#334155", fontWeight: 700 }}>工程取舍理由</th>
+              <th style={{ padding: "10px 12px", color: "#64748b", fontWeight: 700 }}>备选方案</th>
+              <th style={{ padding: "10px 12px", color: "#334155", fontWeight: 700 }}>选择理由</th>
             </tr>
           </thead>
           <tbody>
@@ -141,8 +141,8 @@ export function ModuleRfcBlueprintCard({ moduleId }: { moduleId: string }) {
               <tr key={i} style={{ borderBottom: "1px solid #e2e8f0" }}>
                 <td style={{ padding: "10px 12px", fontWeight: 600, color: "#0f172a" }}><span className="cell-label">关键决策</span><InlineCodeText text={t.decision} /></td>
                 <td style={{ padding: "10px 12px", color: "#0f766e", fontWeight: 600 }}><span className="cell-label">采用方案</span><InlineCodeText text={t.chosen} /></td>
-                <td style={{ padding: "10px 12px", color: "#64748b" }}><span className="cell-label">放弃方案</span><InlineCodeText text={t.rejected} /></td>
-                <td style={{ padding: "10px 12px", color: "#334155", lineHeight: 1.6 }}><span className="cell-label">工程取舍理由</span><InlineCodeText text={t.rationale} /></td>
+                <td style={{ padding: "10px 12px", color: "#64748b" }}><span className="cell-label">备选方案</span><InlineCodeText text={t.rejected} /></td>
+                <td style={{ padding: "10px 12px", color: "#334155", lineHeight: 1.6 }}><span className="cell-label">选择理由</span><InlineCodeText text={t.rationale} /></td>
               </tr>
             ))}
           </tbody>
@@ -151,7 +151,7 @@ export function ModuleRfcBlueprintCard({ moduleId }: { moduleId: string }) {
 
       {/* 三阶段落地路线图 */}
       <h3 style={{ margin: "0 0 10px 0", fontSize: "16px", color: "#0f172a" }}>
-        阶段计划与准入条件
+        分阶段计划
       </h3>
       <div
         style={{
@@ -188,10 +188,10 @@ export function ModuleRfcBlueprintCard({ moduleId }: { moduleId: string }) {
               </span>
             </div>
             <p style={{ margin: "0 0 8px 0", fontSize: "13px", lineHeight: 1.6, color: "#334155" }}>
-              <strong>交付物：</strong><InlineCodeText text={rp.deliverable} />
+              <strong>要交的材料</strong> <InlineCodeText text={rp.deliverable} />
             </p>
             <p style={{ margin: 0, fontSize: "12.5px", lineHeight: 1.55, color: "#0f766e" }}>
-              <strong>准出门禁：</strong><InlineCodeText text={rp.exitGate} />
+              <strong>进入下一阶段的条件</strong> <InlineCodeText text={rp.exitGate} />
             </p>
           </div>
         ))}
@@ -215,9 +215,9 @@ export function ModuleRfcBlueprintCard({ moduleId }: { moduleId: string }) {
               color: "#1e293b",
             }}
           >
-            <div><strong style={{ color: "#991b1b" }}>风险 {i + 1}：</strong><InlineCodeText text={item.risk} /></div>
-            <div><strong style={{ color: "#334155" }}>预防措施：</strong><InlineCodeText text={item.mitigation} /></div>
-            <div><strong style={{ color: "#0f766e" }}>止损/回滚动作：</strong><InlineCodeText text={item.rollback} /></div>
+            <div><strong style={{ color: "#991b1b" }}>风险 {i + 1}</strong> <InlineCodeText text={item.risk} /></div>
+            <div><strong style={{ color: "#334155" }}>如何预防</strong> <InlineCodeText text={item.mitigation} /></div>
+            <div><strong style={{ color: "#0f766e" }}>如何恢复</strong> <InlineCodeText text={item.rollback} /></div>
           </div>
         ))}
       </div>
@@ -232,7 +232,7 @@ export function ModuleRfcBlueprintCard({ moduleId }: { moduleId: string }) {
           lineHeight: 1.6,
         }}
       >
-        <strong style={{ color: "#5eead4" }}>资源与成本预算口径：</strong>
+        <strong style={{ color: "#5eead4" }}>资源和预算</strong>{" "}
         <InlineCodeText text={rfc.costBudget} />
       </div>
     </section>

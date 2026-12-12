@@ -121,15 +121,15 @@ function phaseBlocks(pageId: string, block: TutorialBlock): TutorialBlock[] {
   const baseline = signal === "repeat_count" ? "5" : "true";
   const fault = signal === "repeat_count" ? "1" : "false";
   return (["baseline", "fault", "repair"] as const).map((phase, index) => {
-    const title = ["检查基线记录", "观察故障如何被拦截", "恢复条件并复验"][index];
+    const title = ["记录正常结果", "确认哪项检查发现了故障", "恢复输入后再测一次"][index];
     const report = `reports/${pageId}/${phase}.json`;
     const expectedExitCode = phase === "fault" ? 1 : 0;
     return {
       title: `离线实验 ${index + 1}/3 · ${title}`,
       body: [
-        phase === "baseline" ? `先运行这一条命令，在报告的 checks 中找到 ${signal}。本实验比对预置字段，项目实测还需按上方方案采集原始数据。`
-          : phase === "fault" ? `${observation}。检查 injected_mutation 指向的字段是否与失败项一致。`
-            : `脚本在新一轮中恢复基线输入。对照故障报告，核实 ${signal} 已恢复，判定规则没有放宽。`,
+        phase === "baseline" ? `运行命令，在报告的 checks 中找到 ${signal}，记下它的值。这里用的是预设数据，核验项目时要换成实际采集的记录。`
+          : phase === "fault" ? `${observation}。在报告里找到 injected_mutation，核对改动的字段和报错的字段是否一致。`
+            : `这次脚本会恢复第一轮的输入。对照三份报告，检查 ${signal} 的值是否恢复，判定规则是否保持不变。`,
       ],
       technical: { ...cmd, content: cmd.content.replace(/--phase baseline$/, `--phase ${phase}`), stepId: phase, expectedExitCode, expectedArtifacts: [report] },
       expected: `退出码 ${expectedExitCode}，${report} 中 verdict 为 ${expectedExitCode ? "FAIL" : "PASS"}，${signal} 的实际值为 ${expectedExitCode ? fault : baseline}。`,
@@ -171,11 +171,11 @@ export function withLabObservations(input: TutorialPage): TutorialPage {
     const report = cmd.expectedArtifacts.find((path) => path.includes("fault")) ?? `reports/${page.id}-fault.json`;
     return [{
       ...block,
-      title: scripted ? `规则演练 · ${observation}` : `离线实验 · 对照 ${signal} 的三轮记录`,
+      title: scripted ? `规则演练 · ${observation}` : "离线实验 · 对比正常、故障和修复三次结果",
       body: [scripted
-        ? `脚本按清单将“${observation}”这条规则标为失败。对照清单中的 target_oracle 和报告中的 oracle_results，确认其余规则未被一起改写。`
-        : `${observation} 运行后打开故障报告 ${report}，再与基线和修复记录逐项比较。`],
-      expected: `整组命令返回 0，三轮依次为 0 → 1 → 0。故障轮应能定位到 ${signal}，修复轮恢复通过。`,
+        ? `脚本会把“${observation}”这条规则标为失败。打开 ${report}，对照清单里的 target_oracle 和报告里的 oracle_results，确认只有这条规则变了。`
+        : `运行命令后，先打开故障报告 ${report}。${observation}再对照正常和修复两轮的记录，确认同一条检查在两轮中都通过了。`],
+      expected: `三轮退出码依次为 0 → 1 → 0，整组命令返回 0。中间一轮应在 ${signal} 这一项报错。如果只是命令执行失败，还不能说明测试发现了指定故障。`,
       warning: scripted ? "脚本只模拟规则状态的变化。项目验收还需在目标环境采集真实行为与副作用，按本课判据复测。" : block.warning,
     }];
   });

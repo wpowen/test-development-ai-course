@@ -6,8 +6,8 @@ import { applicationFor, comparisons } from "./comparison.ts";
 import { exercises } from "./calculation.ts";
 import type { LessonExecutionSpec, ModuleRfcBlueprint } from "./types.ts";
 
-export const moduleNote = "教学案例 · 背景数字、工期、预算和目标均为示例。立项前先测基线，确认样本、资源与签核人。";
-export const lessonNote = "下列数据用于演算。项目阈值须按实际风险和基线确认，离线实验只验证指定规则。";
+export const moduleNote = "这是教学案例。业务数据、工期、预算和目标都是示例。立项前先测出当前水平，再确认用哪些样本、需要多少资源、由谁批准。";
+export const lessonNote = "下面用示例数据演算。离线实验只检查指定规则。项目验收前，请根据实际风险和已有测试结果确定阈值。";
 
 export function moduleRows({ implementation: x }: ModuleRfcBlueprint) {
   return [["分工与签核", x.owner], ["数据流与异常分支", x.flow], ["度量与样本", x.measurement], ["交接与恢复", x.handoff]];
@@ -37,26 +37,26 @@ function lessonText(page: TutorialPage) {
   const dir = commands[0].workingDirectory.replace(/^materials\//, "");
   const archive = dir.split("/")[0];
   const command = commands[0].content;
-  const detail = command.includes("specialty_lab.py") ? `只切换预置规则“${description}”的状态。真实行为与副作用须另测。`
-    : command.includes("scripts/run_lab.py") ? `${description}。本包只检查预设字段，项目结论需要独立采集原始数据。`
+  const detail = command.includes("specialty_lab.py") ? `脚本只改变“${description}”这条规则的状态。还要在实际环境中检查系统行为和写入结果。`
+    : command.includes("scripts/run_lab.py") ? `${description}。脚本只检查预设字段。验收时还需要独立采集原始数据。`
     : description;
   const lines = [
     `### ${page.id} ${page.title}`, "", `**交付物** ${page.artifact}`, "",
     textRows(verificationRows(spec)), "", textRows(decisionRows(spec)), "",
-    `**工具接入** [${pair.vendor[0]}](${pair.vendor[1]}) 与 [${pair.repo[0]}](${pair.repo[1]})。 ${pair.application}`, "",
-    `**单项复算** ${exercise.context}`, "",
+    `**工具接入** [${pair.vendor[0]}](${pair.vendor[1]}) 与 [${pair.repo[0]}](${pair.repo[1]})。${pair.application}`, "",
+    `**换一组数据再算一次** ${exercise.context}`, "",
     ...[exercise.initial, exercise.alternate].map((value) => {
       const { decision, result } = exercise.evaluate(value);
-      return `- ${exercise.label} = ${value}，${decision}。 ${result}`;
+      return `- ${exercise.label} = ${value}，${decision}。${result}`;
     }), "",
     `**离线复验** 解压 [${archive}.zip](../materials/${archive}.zip)，进入 \`${dir}/\`。核对 \`${signal}\`。${detail}`, "",
   ];
   for (const cmd of commands) {
     const multiple = cmd.content.includes("\n");
-    const codes = multiple ? "逐行 0 → 1 → 0，第二行须命中清单指定的失败规则" : String(cmd.expectedExitCode);
-    const files = cmd.expectedArtifacts.map((file) => `\`${file}\``).join("、") || "保留三次标准输出";
-    const reports = cmd.stepId === "cycle" && cmd.expectedArtifacts.length === 1 ? " 逐轮报告见汇总中的 phases[].report。" : "";
-    lines.push("~~~sh", cmd.content, "~~~", "", `预期退出码 ${codes}。证据 ${files}。${reports}`, "");
+    const codes = multiple ? "逐行执行，退出码应依次为 0 → 1 → 0。第二条命令应触发清单指定的失败项" : `预期退出码为 ${cmd.expectedExitCode}`;
+    const files = cmd.expectedArtifacts.map((file) => `\`${file}\``).join("、");
+    const reports = cmd.stepId === "cycle" && cmd.expectedArtifacts.length === 1 ? "每轮报告的路径记在汇总文件的 `phases[].report` 中。" : "";
+    lines.push("~~~sh", cmd.content, "~~~", "", `${codes}。${files ? "打开并核对 " + files : "保留三次运行的标准输出"}。${reports}`, "");
   }
   lines.push(`**方法依据** ${methodsFor(page.id).map((s) => `[${s.title}](${s.url})`).join("、")}`, "");
   return lines.join("\n");
@@ -74,7 +74,7 @@ export function buildModulePlan(module: { id: string; title: string }, lessons: 
     "### 范围外", "", list(rfc.nonGoals), "", "## 2. 实施设计", "", textRows(moduleRows(rfc)), "",
     ...rfc.tradeoffs.flatMap((t) => [`### ${t.decision}`, "", textRows([["采用", t.chosen], ["备选", t.rejected], ["取舍", t.rationale]]), ""]),
     "### 市场方案与开源实现", "",
-    "下列能力来自产品文档与公开仓库。取舍和接入步骤是课程建议。采购或部署前，先在获准的环境中用同一批样本核对导出结果、版本、费用、许可与数据去向。", "",
+    "功能说明来自产品文档和公开仓库。选型和接入方法是课程建议。采购或部署前，先在获准的环境中用同一批样本试用两套方案，比较导出结果，再核对版本、费用、许可证和数据去向。", "",
     ...comparisons[module.id].pairs.flatMap(({ topic, vendor, repo, choice }) => [
       `#### ${topic}`, "",
       `- [${vendor[0]}](${vendor[1]}) ${vendor[2]}`,
@@ -85,16 +85,22 @@ export function buildModulePlan(module: { id: string; title: string }, lessons: 
     rfc.costBudget, "", "## 4. 风险与恢复", "",
     ...rfc.risksAndRunbook.flatMap((risk) => [`### ${risk.risk}`, "", textRows([["预防", risk.mitigation], ["处置", risk.rollback]]), ""]),
     `## 5. 逐课实施与验收（${selected.length} 项）`, "",
-    "文档中的本地链接按整套方案包的目录组织。单独下载本文件时，可在对应课页末尾的随课物料中取得实验 ZIP。", "",
-    "用 Python 3 在各自的干净解压目录中运行。若 ZIP 顶层直接是 README 和脚本，先将它们解压到与压缩包同名的目录。逐条运行，故障轮的非零码是预期结果。整组 cycle 命令应返回 0，且报告内部的基线、故障、修复依次为 0、1、0。旧报告、脚本异常或缺少预期失败项均不能作为本次证据。", "",
-    "以下实验使用合成输入。模拟规则、字段检查和性能序列都不能证明实际系统达标。接入项目时替换环境与数据来源，保留独立判据，重新采集实测结果。禁止向外部工具提交密钥、生产身份或未脱敏记录。", "",
+    "### 如何核对实验结果", "",
+    "1. 只下载了这份方案时，请到对应课程末尾的「本课资料」下载实验 ZIP。文中的相对链接适用于整套方案包。",
+    "2. 每次解压到空目录。若打开 ZIP 就能看到 README 和脚本，请把它们放进与压缩包同名的文件夹。",
+    "3. 在指定目录下用 Python 3 逐条执行命令。正常、故障、修复三轮的退出码应依次为 0、1、0。如果用一条 cycle 命令运行三轮，命令本身应返回 0。",
+    "4. 打开本次生成的报告，核对故障轮是否触发了指定的检查项。旧报告、路径错误或脚本异常都不能证明测试发现了故障。", "",
+    "实验使用模拟数据。验收真实项目时，保留独立的判断依据，换成项目环境和获准使用的数据，重新采集结果。不要向外部工具提交密钥、生产身份信息或未脱敏记录。", "",
     ...(["TD-M00", "TD-M03", "TD-M04", "TD-M07"].includes(module.id) ? [
       "### 跨模块演练 · 退款记录核对", "",
-      "将 [gate.py](../examples/refund-review/gate.py)、[plan.json](../examples/refund-review/plan.json) 和 [observed.json](../examples/refund-review/observed.json) 放在同一目录。运行 `python3 gate.py plan.json observed.json`，先确认退出码为 0。复制实测记录，把 retry 的入账项再添一笔，运行时改用副本，应得 1 和 retry/LEDGER。另取原记录副本，仅改 run_id，应得 2 和 STALE_OR_MISSING_RUN。不得更改独立预期迎合结果。", "",
+      "将 [gate.py](../examples/refund-review/gate.py)、[plan.json](../examples/refund-review/plan.json) 和 [observed.json](../examples/refund-review/observed.json) 放在同一目录。三次检查都用原来的 `plan.json`。", "",
+      "1. 运行 `python3 gate.py plan.json observed.json`，确认退出码为 0。",
+      "2. 复制 `observed.json`，在副本里给 `retry` 多添一笔入账。把命令最后的文件名换成副本，预期退出码为 1，报告出现 `retry/LEDGER`。",
+      "3. 再复制一份原始记录，只改 `run_id`。用新副本运行，预期退出码为 2，报告出现 `STALE_OR_MISSING_RUN`。", "",
     ] : []),
     ...selected.map(lessonText),
     "## 6. 项目复核记录", "",
-    "按风险项复制一行。写明数据来源、样本范围与排除规则。缺证据或样本不足时保留待核状态，不计作通过。", "",
+    "每个风险单列一行，写清原始数据来自哪里，选了哪些样本，又排除了哪些。缺少记录或样本不足时，保留“待核”。", "",
     "| 课号 / 风险 | 版本和环境 | 窗口及样本 | 预期 / 实测 | 原始记录 | 结论及理由 | 责任人与期限 |",
     "| --- | --- | --- | --- | --- | --- | --- |",
     ...selected.map((p) => `| ${p.id} | | | | | 待核 | |`), "",

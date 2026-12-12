@@ -103,7 +103,7 @@ test("the exported reader, Markdown downloads and lesson commands agree for ever
   assert.equal(careerLabs, 6);
   assert.equal(commands, 181);
   assert.equal(prompts, 104);
-  assert.ok(html.includes(String(commands) + "\\u003c/strong>\\u003cspan>可运行实验步骤"));
+  assert.ok(html.includes(String(commands) + "\\u003c/strong>\\u003cspan>实验步骤"));
 });
 
 test("the refund review checks real case identities, context, terminal state and ledger multiplicity", (t) => {

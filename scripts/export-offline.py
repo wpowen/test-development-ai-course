@@ -109,9 +109,9 @@ for expr in ["src", "diagram?.src||src", "x.href"]:
 html = html.replace(r'target=_blank rel=noreferrer href=\""+esc(asset(x.href))',r'download=\""+esc(x.href.split("/").pop())+"\" href=\""+esc(asset(x.href))')
 html = html.replace("""download href="technical-plans/'+esc(id)+'.md">""",
                     """download="'+esc(id)+'.md" href="'+esc(asset("technical-plans/"+id+".md"))+'">""")
-html = html.replace("在页面运行", "查看复跑记录").replace("可运行实验步骤", "已留档实验步骤")
-html = html.replace("浏览器离线实验台 · Technical Workbench", "离线阅读版 · 实验记录与材料")
-html = html.replace("浏览器实验首次运行需要联网加载 Python 运行时。", "本文件直接展示复跑记录。重新执行请下载实验包。")
+html = html.replace("在页面运行", "查看复跑记录")
+html = html.replace("在浏览器里做第一次实验", "离线阅读版 · 实验记录与材料")
+html = html.replace("浏览器首次运行时需要联网加载 Python。", "如需重新运行，请下载本课实验包，在本地执行命令。")
 html = html.replace("<title>", "<title>离线版 · ", 1)
 assert "fetch(" not in html and "new Worker(" not in html and "technical-plans/'+esc" not in html
 assert "showRecord(Number(" in html and 'download=\\""+esc(x.href' in html

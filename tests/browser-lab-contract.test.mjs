@@ -28,14 +28,21 @@ test("every published prompt opens its complete package instead of placeholder t
     if (block.technical?.kind === "prompt") specs.push(buildBrowserLabSpec(page.id, blockIndex, block));
   });
   assert.equal(specs.length, 104);
+  assert.equal(new Set(specs.map((spec) => spec.practice)).size, specs.length);
   for (const spec of specs) {
     assert.equal(spec.kind, "prompt");
+    assert.ok(spec.practice.includes(spec.pageId), spec.pageId);
+    assert.doesNotMatch(spec.practice, /单次任务提示词|优化诊断|undefined/);
     assert.match(spec.promptHref, /^materials\//);
     assert.match(spec.inputHref, /^materials\//);
     assert.match(spec.schemaHref, /^materials\//);
     assert.match(spec.evaluationHref, /^materials\//);
     assert.match(spec.manifestHref, /^materials\//);
   }
+  const metrics = specs.find((spec) => spec.pageId === "TD-A03");
+  for (const field of ["page_id", "claims", "unknowns", "decision"]) assert.ok(metrics.practice.includes(field));
+  assert.match(metrics.practice, /2\/3.*每秒有效吞吐.*缺的时间/);
+  assert.match(specs.find((spec) => spec.pageId === "TD-F01").practice, /九条职责记录/);
 });
 
 test("formula, diagram and pseudocode are labelled explanatory instead of broken", () => {

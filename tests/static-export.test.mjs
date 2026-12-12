@@ -11,6 +11,7 @@ import vm from "node:vm";
 import { catalogPages, pages, publicModules, releaseScope } from "../content/course.ts";
 import { moduleOverviews } from "../content/module-overviews.ts";
 import { semanticDiagrams } from "../content/diagram-presentation.ts";
+import { courseCases, learningStages, readerModule } from "../content/site.ts";
 
 const siteRoot = fileURLToPath(new URL("..", import.meta.url));
 const html = await readFile(new URL("../dist-github-pages/index.html", import.meta.url), "utf8");
@@ -20,6 +21,19 @@ const staticModulesText = await Promise.all(
   publicModules.map((module) => readFile(new URL(`../dist-github-pages/course-modules/${module.id}.json`, import.meta.url), "utf8")),
 ).then((modules) => modules.join("\n"));
 const courseSource = await readFile(new URL("../content/course.ts", import.meta.url), "utf8");
+
+test("the four case links and stage directory point to the advertised lessons and modules", () => {
+  const rendered = JSON.parse(html.match(/function renderPathOverview\(\).*?innerHTML=(.*?);renderPageToc\(\)/)[1]);
+  assert.deepEqual(staticIndex.modules, publicModules.map(readerModule));
+  assert.deepEqual(learningStages.flatMap((g) => g.moduleIds).sort(), publicModules.map((m) => m.id).sort());
+  assert.deepEqual(courseCases.map((c) => c.target), ["TD-P05", "TD-P03", "TD-A03", "TD-T16"]);
+  for (const example of courseCases) {
+    const start = rendered.indexOf(`class="pillar-card accent-${example.accent}" href="#${example.target}"`);
+    assert.ok(start >= 0 && staticIndex.pages.some((p) => p.id === example.target));
+    const card = rendered.slice(start, rendered.indexOf("</a>", start));
+    assert.ok(card.includes(example.title) && card.includes(example.desc) && card.includes(example.cta));
+  }
+});
 
 function assertReviewedDiagram(diagram, visual) {
   const assetPath = visual.src.split(/[?#]/, 1)[0].replace(/^\.?\//, "");
@@ -66,7 +80,7 @@ test("static GitHub Pages export contains the professional curriculum", async ()
   assert.match(html, /class=references-card/);
   assert.match(html, /class=block-refs/);
   assert.match(html, /不能证明/);
-  assert.match(html, /逐项深入研究、独立审阅与生产验证尚未完成/);
+  assert.match(html, /部分细节仍需深入调研，方案尚未完成独立评审和生产验证/);
   assert.doesNotMatch(html, /已经完成逐题研究|已通过逐题研究/);
   assert.match(html, /https:\/\/github\.com\/wpowen\/test-development-ai-course/);
   assert.match(html, /GitHub 源码/);

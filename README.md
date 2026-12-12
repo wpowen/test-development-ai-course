@@ -1,6 +1,6 @@
 # 测试开发 × AI
 
-面向测试开发工程师的 AI 质量工程教程。从需求分析、自动化测试到 LLM、RAG 与 Agent，围绕实际问题学习方法，并完成测试计划、评测集和质量报告。
+取消订单的接口返回了 202，退款到账了吗？模型漏答了一条规定，问题出在检索还是回答生成？这套课从这些问题讲起。你会用模拟数据复现故障，核对原始记录，再把能发现问题的检查写进测试计划。
 
 **[在线阅读](https://wpowen.github.io/test-development-ai-course/#path)** · **[从第一课开始](https://wpowen.github.io/test-development-ai-course/#TD-F01)** · **[查阅术语表](https://wpowen.github.io/test-development-ai-course/#glossary)**
 
@@ -8,31 +8,33 @@
 
 [打开技术方案评审与实施手册](docs/TECHNICAL-PLAN.md) · [产品与开源选型评审](docs/SELECTION-REVIEW.md) · [运行退款核对样例](public/examples/refund-review/)
 
-每个模块提供可编辑的 Markdown 方案。103 节课逐一说明输入、判据、算例、交付与失败处置，并给出可调整的单项复算和具体的工具接入方法。本地运行后进入模块或课页，点击“下载模块方案”。静态导出会在 `dist-github-pages/technical-plans/` 生成 13 份文件。示例阈值需由项目负责人结合实际基线确认。
+在任意一课点「下载模块方案」，就能拿到可编辑的 Markdown 文件。第 2 节讲分工和工具选型，第 5 节按课号列出命令、预期结果和故障处理方法，第 6 节是项目复核表。验收自己的系统前，先根据实际测试结果和业务风险确定阈值。
+
+本地导出后，13 份方案位于 `dist-github-pages/technical-plans/`。
 
 ## 先看看课程
 
-当前提供 **13 个模块、103 页课文**，配有按课题绘制的图解、案例、练习和下载资料。点击下面的截图，可以直接打开对应页面。
+共 **13 个模块、103 节课**。点击截图可以直接打开相应页面。
 
-### 课程总览：选择适合自己的起点
+### 选择起点
 
-已有测试或开发基础、准备开始做 AI 测试，可以从完整测试生命周期读起；正在做 RAG 或 Agent 项目，可以按模块查找方法。
+第一次接手发布评审，可以先看[谁来确认退款结果](https://wpowen.github.io/test-development-ai-course/#TD-F01)。排查知识库问答，可以直接看[检索漏掉了哪份文档](https://wpowen.github.io/test-development-ai-course/#TD-T10)。
 
 [![课程总览：课程介绍、学习建议与模块入口](docs/images/course-overview.png)](https://wpowen.github.io/test-development-ai-course/#path)
 
 [打开课程总览 →](https://wpowen.github.io/test-development-ai-course/#path)
 
-### 课页阅读：学方法，也留下能复用的产物
+### 跑一次实验
 
-每页给出学习目标、案例与反例、练习和完成检查。图解可放大，也可展开读图文字版。遇到不熟悉的术语，可以直接打开解释。支持的 Python 命令可在浏览器中运行，随课物料也可以下载到本地练习。
+打开第一课，运行实验命令。正常、故障、修复三轮的退出码应分别为 0、1、0。第二轮报错时，打开报告，查找 `human_release_owner`，确认测试发现了发布责任人缺失。
 
 [![首课阅读器：课程目录、学习目标、架构图与本页导航](docs/images/course-reader.png)](https://wpowen.github.io/test-development-ai-course/#TD-F01)
 
-[阅读第一课 →](https://wpowen.github.io/test-development-ai-course/#TD-F01) · [浏览随课物料](public/materials/)
+[阅读第一课 →](https://wpowen.github.io/test-development-ai-course/#TD-F01) · [浏览实验资料](public/materials/)
 
-### 术语查阅：从概念回到测试问题
+### 查术语
 
-术语表收录 342 个词条，可按关键词和分类查找。45 个核心术语附有原理、例子、常见误区和来源。课页术语解释它在本课中的用法，并附相关课页入口。
+术语表收录 342 个词条，可按关键词和分类查找。45 个核心术语附有原理、例子、常见误区和来源。点词条下方的课号可以回到使用这个词的地方。
 
 [![术语表：术语搜索、分类筛选与解释](docs/images/course-glossary.png)](https://wpowen.github.io/test-development-ai-course/#glossary)
 
@@ -40,9 +42,9 @@
 
 ## 能学到什么
 
-模块按站点中的学习顺序排列；点击模块名称，可查看全景和课页目录。
+点击模块名称，可查看流程图、技术方案和课程目录。
 
-| 模块 | 页数 | 学习内容 |
+| 模块 | 课数 | 学习内容 |
 | --- | ---: | --- |
 | [完整测试生命周期](https://wpowen.github.io/test-development-ai-course/#TD-M00) | 9 | 需求依据、风险、测试设计、自动化、执行与发布 |
 | [传统测试专项](https://wpowen.github.io/test-development-ai-course/#TD-M08) | 13 | 接口、Web / 移动端、数据、安全、可靠性与可观测性 |
@@ -60,12 +62,12 @@
 
 ## 怎么使用
 
-1. **系统学习**：从[第一课](https://wpowen.github.io/test-development-ai-course/#TD-F01)开始，按前置页面与模块顺序推进。
-2. **解决当前问题**：用站点左侧搜索查找需求、RAG、TTFT、Agent 等主题，或按“学会 / 完成任务 / 查证 / 理解 / 报告决策”筛选。
-3. **动手练习**：在课页中运行支持的离线实验，或展开页末的随课物料，按包内 README 在本地操作。浏览器实验首次运行需要联网加载 Python 运行时。
-4. **记录进度**：完成练习与检查项后标记课页。进度保存在当前浏览器，不会跨设备同步。
+1. **查找课程**　手机上先点「目录」，搜索需求、RAG、TTFT 或 Agent，也可以按阅读任务筛选。
+2. **运行实验**　点「在页面运行」。首次加载 Python 需要联网。想在本地复测，可以展开课末的「本课资料」，下载实验包并按 README 操作。
+3. **试用提示词**　点「打开完整 Prompt」，先看本课练习和模拟输入。要核对原始模板、输出格式或评测规则，可以切换标签。练习内容由你选择是否复制到获准使用的模型。
+4. **保存进度**　对照检查项完成练习后，点「标记本课完成」。进度只保存在当前浏览器。
 
-课程实验目前以离线夹具为基础，便于复现方法与失败案例。真实模型效果、企业集成、从业者评审和生产收益尚未完成验证；使用到具体项目时，需要结合自己的数据、环境和风险重新验证。
+课程使用模拟数据复现故障。真实模型的表现、企业系统集成和生产收益仍需在项目中验证，课程也尚未完成独立的从业者评审。
 
 ## 本地运行
 
@@ -78,7 +80,7 @@ npm ci
 npm run dev
 ```
 
-打开终端显示的本地地址。也可以导出与在线学习站一致的静态版：
+打开终端显示的本地地址。以下命令可以导出与在线学习站一致的静态版。
 
 ```bash
 npm run export:static

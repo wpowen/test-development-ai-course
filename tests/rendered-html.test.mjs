@@ -38,12 +38,12 @@ test("server-renders the test-development AI tutorial shell", async () => {
   for (const label of ["Learn · 学会", "Do · 完成任务", "Look up · 查证", "Understand · 理解", "Report / Decide · 报告决策"]) {
     assert.match(html, new RegExp(label));
   }
-  assert.match(html, /逐项深入研究、独立审阅与生产验证尚未完成/);
+  assert.match(html, /部分细节仍需深入调研，方案尚未完成独立评审和生产验证/);
   assert.doesNotMatch(html, /已经完成逐题研究|已通过逐题研究/);
   assert.doesNotMatch(html, />设计思路</);
-  assert.match(html, /进入首课 TD-F01/);
-  assert.match(html, /可运行实验步骤/);
-  assert.match(html, /下载的技术方案/);
+  assert.match(html, /从第一课开始/);
+  assert.match(html, /实验步骤/);
+  assert.match(html, /每个模块都可下载技术方案/);
   assert.doesNotMatch(html, /cdn\.tailwindcss|codex-preview|Your site is taking shape|SkeletonPreview/);
 });
 
@@ -81,7 +81,7 @@ test("the first lesson renders its execution plan, stage, workbench and reading 
   assert.match(architecture, /本课图解/);
   assert.equal(architecture.match(/<h2>(.*?)<\/h2>/s)?.[1].replace(/<[^>]*>/g, ""), diagram.question);
   assert.match(architecture, /data-lifecycle-stage="TD-F01"/);
-  assert.match(architecture, /阶段门禁红线/);
+  assert.match(architecture, /哪些情况必须暂停/);
   assert.match(architecture, /<svg\b/);
   assert.ok(architecture.includes("<li>" + getReaderDiagram(path).rows[0] + "</li>"));
   const figure = renderToStaticMarkup(createElement(CourseVisual, {
@@ -105,7 +105,7 @@ test("the first lesson renders its execution plan, stage, workbench and reading 
   assert.doesNotMatch(html, />证据与边界</);
   assert.ok(
     html.indexOf('class="completion-card"') < html.indexOf('class="materials-card"'),
-    "随课物料必须位于完成检查之后",
+    "本课资料必须位于完成检查之后",
   );
   assert.doesNotMatch(html, /未分类技术内容（不可复制）/);
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape|SkeletonPreview/);
@@ -138,7 +138,7 @@ test("cold-mirror shell keeps the locked tokens and does not reopen retired dire
   assert.match(css, /--font-plex/);
   assert.match(page, /浏览器实验台/);
   assert.match(page, /technical-workbench/);
-  assert.match(pathOverview, /进入首课/);
+  assert.match(pathOverview, /从第一课开始/);
   assert.doesNotMatch(`${css}\n${layout}\n${page}\n${pathOverview}`, /cdn\.tailwindcss|#155e4b|#0e4034|#2563eb|#d8f27a|TD-M13/);
 });
 

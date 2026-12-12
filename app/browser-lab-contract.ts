@@ -1,4 +1,5 @@
 import type { TutorialBlock } from "../content/course";
+import { practicePrompt } from "../content/curated/practice-prompts.ts";
 
 export type PythonBrowserLabSpec = {
   kind: "python";
@@ -19,6 +20,7 @@ export type PromptBrowserLabSpec = {
   kind: "prompt";
   pageId: string;
   blockIndex: number;
+  practice: string;
   version: string;
   promptHref: string;
   inputHref: string;
@@ -77,6 +79,7 @@ export function buildBrowserLabSpec(pageId: string, blockIndex: number, block: T
     kind: "prompt",
     pageId,
     blockIndex,
+    practice: practicePrompt(pageId, technical.promptPath),
     version: technical.version,
     promptHref: publicHref(technical.promptPath),
     inputHref: publicHref(technical.inputFixturePath),

@@ -44,7 +44,7 @@ function runPythonLab(spec: PythonBrowserLabSpec, onProgress: (message: string) 
 }
 
 const promptTabs = [
-  ["prompt", "Prompt"], ["input", "输入"], ["schema", "Schema"], ["evaluation", "评测"], ["manifest", "Manifest"],
+  ["practice", "本课练习"], ["input", "示例输入"], ["schema", "输出格式"], ["evaluation", "评测"], ["manifest", "清单"], ["prompt", "原始提示词"],
 ] as const;
 
 export function TechnicalWorkbench({
@@ -65,7 +65,7 @@ export function TechnicalWorkbench({
   const [result, setResult] = useState<PythonResult | null>(null);
   const [error, setError] = useState("");
   const [promptFiles, setPromptFiles] = useState<Record<string, string>>({});
-  const [activePromptTab, setActivePromptTab] = useState<(typeof promptTabs)[number][0]>("prompt");
+  const [activePromptTab, setActivePromptTab] = useState<(typeof promptTabs)[number][0]>("practice");
   const [editor, setEditor] = useState(spec.kind === "config" ? spec.content : "");
   const runPassed = spec.kind === "python" && result
     ? result.sequence_ok && result.exit_code === spec.expectedExitCode && result.artifact_checks.every((artifact) => artifact.changed)
@@ -83,8 +83,10 @@ export function TechnicalWorkbench({
         if (!response.ok) throw new Error(`${href}：HTTP ${response.status}`);
         return [key, await response.text()];
       }));
-      setPromptFiles(Object.fromEntries(entries));
-      setStatus("完整 Prompt 包已加载；修改只保存在当前页面。 ");
+      const files = Object.fromEntries(entries);
+      setPromptFiles({ ...files, practice: spec.practice + files.input });
+      setActivePromptTab("practice");
+      setStatus("练习附有模拟输入。原始提示词供核对，包内输出格式以 Schema 为准。");
     } catch (caught) { setError(caught instanceof Error ? caught.message : String(caught)); setStatus(""); }
   };
 

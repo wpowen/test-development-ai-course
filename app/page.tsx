@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { getLearnerTechnicalBlockPresentation, pages, publicModules, releaseScope } from "../content/course";
+import { getLearnerTechnicalBlockPresentation, pages as catalogPages, publicModules as catalogModules, releaseScope } from "../content/course";
 import { glossary, type GlossaryEntry } from "../content/glossary";
 import { references, referencesByPage, resolveReferences, type ReferenceEntry } from "../content/references";
 import { GlossaryView } from "./reference-views";
@@ -20,7 +20,10 @@ import { getReaderDiagram } from "./reader-diagram";
 import { PathOverview } from "./path-overview";
 import { GlossaryDrawer, GlossaryText } from "./glossary-interaction";
 import { TechnicalWorkbench } from "./technical-workbench";
-import { courseIntroduction, GITHUB_REPOSITORY_URL } from "../content/site";
+import { courseIntroduction, GITHUB_REPOSITORY_URL, readerModule } from "../content/site";
+
+const pages = catalogPages.map(getCuratedPage);
+const publicModules = catalogModules.map(readerModule);
 
 const statusLabel = (status: string) => status === "fixture-tested" ? "实验已跑" : "资料已审";
 
@@ -155,8 +158,7 @@ export default function Home({ initialView = "path" }: { initialView?: "path" | 
     };
   }, [view, currentId]);
 
-  const rawCurrent = pages.find((page) => page.id === currentId) ?? pages[0];
-  const current = useMemo(() => getCuratedPage(rawCurrent), [rawCurrent]);
+  const current = pages.find((page) => page.id === currentId) ?? pages[0];
   const workbenchIndex = current.blocks.findIndex((item) => getLearnerTechnicalBlockPresentation(item)?.kind === "command");
   const currentIndex = pages.findIndex((page) => page.id === current.id);
   const previous = currentIndex > 0 ? pages[currentIndex - 1] : undefined;
@@ -266,9 +268,9 @@ export default function Home({ initialView = "path" }: { initialView?: "path" | 
           href={GITHUB_REPOSITORY_URL}
           target="_blank"
           rel="noreferrer"
-          aria-label="在 GitHub 查看课程源码与学习物料"
+          aria-label="在 GitHub 查看课程源码与实验资料"
         >
-          <span aria-hidden="true">↗</span><b>GitHub 源码</b><small>课程与物料</small>
+          <span aria-hidden="true">↗</span><b>GitHub 源码</b><small>课程与实验</small>
         </a>
         <div className="top-progress">
           <span>已标记完成 {completed.filter((id) => pages.some((page) => page.id === id)).length}/{pages.length} 页</span>
@@ -292,7 +294,7 @@ export default function Home({ initialView = "path" }: { initialView?: "path" | 
           <p className="eyebrow">测试开发 × AI 实战</p>
           <h2>从传统测试到 AI 质量工程</h2>
           <p>{courseIntroduction.reviewBoundary}</p>
-          <div className="summary-stats"><span><b>{pages.length}</b> 可学习页面</span><span><b>{publicModules.length}</b> 课程模块</span></div>
+          <div className="summary-stats"><span><b>{pages.length}</b> 节课</span><span><b>{publicModules.length}</b> 个模块</span></div>
         </div>
         <div className="course-search">
           <label htmlFor="course-search-input">搜索课程</label>
@@ -309,7 +311,7 @@ export default function Home({ initialView = "path" }: { initialView?: "path" | 
         </nav>
         <nav className="reference-nav" aria-label="参考与实验">
           <button type="button" className="lab-entry" onClick={openLab}>
-            <b>浏览器实验台</b><small>Technical Workbench · 夹具红绿修复</small>
+            <b>浏览器实验台</b><small>运行示例，观察故障和修复结果</small>
           </button>
           <button className={view === "glossary" ? "active" : ""} onClick={() => selectFromMenu("glossary")}>
             <b>术语表</b><small>{glossary.length} 条 · 不懂的词先查这里</small>
@@ -327,7 +329,7 @@ export default function Home({ initialView = "path" }: { initialView?: "path" | 
               >
                 <h3>{group.title}</h3>
                 <p>{group.subtitle}</p>
-                <small className="nav-module-hint">全景 · {groupPages.length} 页</small>
+                <small className="nav-module-hint">目录 · {groupPages.length} 节课</small>
               </button>
               {groupPages.map((page) => <button
                 key={page.id}
@@ -379,17 +381,17 @@ export default function Home({ initialView = "path" }: { initialView?: "path" | 
           <p className="lead"><GlossaryText text={current.summary} onOpen={openGlossaryEntry} /></p>
 
           <section className="outcome-card">
-            <div><span>学完能做到</span><ul>{current.outcomes.map((item) => <li key={item}><GlossaryText text={item} onOpen={openGlossaryEntry} /></li>)}</ul></div>
-            <div><span>本页必须交付</span><strong><GlossaryText text={current.artifact} onOpen={openGlossaryEntry} /></strong><small>不是“看懂”就算完成，要留下能被下游使用和检查的工件。</small></div>
+            <div><span>学习目标</span><ul>{current.outcomes.map((item) => <li key={item}><GlossaryText text={item} onOpen={openGlossaryEntry} /></li>)}</ul></div>
+            <div><span>练习成果</span><strong><GlossaryText text={current.artifact} onOpen={openGlossaryEntry} /></strong><small>注明数据来源和判断依据，方便同事复核。</small></div>
           </section>
 
-          <section className="why-card"><b>为什么测试开发需要这一页</b><p><GlossaryText text={current.why} onOpen={openGlossaryEntry} /></p></section>
+          <section className="why-card"><b>为什么要做这项检查</b><p><GlossaryText text={current.why} onOpen={openGlossaryEntry} /></p></section>
 
           <LessonExecutionSpecCard pageId={current.id} moduleId={current.moduleId} />
 
           {architecture && <section className="architecture-card">
-            <p className="eyebrow">{(["TD-P03", "TD-A03", "TD-AP06", "TD-AG-00"].includes(current.id) || Object.hasOwn(EXTRA_FLAGSHIP_WORKBENCHES, current.id)) ? "资深测开深度交互工作台" : (diagram ? "本课图解" : "架构 / 流程")}</p>
-            <h2><GlossaryText text={current.id === "TD-P03" ? "技术方案评审三步看清：系统边界、故障演练与需求矩阵" : (diagram?.question ?? architecture.title)} onOpen={openGlossaryEntry} /></h2>
+            <p className="eyebrow">{(["TD-P03", "TD-A03", "TD-AP06", "TD-AG-00"].includes(current.id) || Object.hasOwn(EXTRA_FLAGSHIP_WORKBENCHES, current.id)) ? "动手试一试" : (diagram ? "本课图解" : "架构 / 流程")}</p>
+            <h2><GlossaryText text={current.id === "TD-P03" ? "沿着退款流程查一遍，哪些故障还没写进方案？" : (diagram?.question ?? architecture.title)} onOpen={openGlossaryEntry} /></h2>
             {current.id === "TD-P03" ? (
               <>
                 <TdP03DeepVisual />
@@ -455,7 +457,7 @@ export default function Home({ initialView = "path" }: { initialView?: "path" | 
             )}
           </section>}
 
-              {current.prerequisites.length > 0 && <section className="prerequisites"><b>前置页面</b>{current.prerequisites.map((id) => {
+              {current.prerequisites.length > 0 && <section className="prerequisites"><b>建议先读</b>{current.prerequisites.map((id) => {
                 const page = pages.find((item) => item.id === id);
                 return <button key={id} onClick={() => setHash(id)}>{id} · {page?.title}</button>;
               })}</section>}
@@ -512,32 +514,32 @@ export default function Home({ initialView = "path" }: { initialView?: "path" | 
 
               <section className="practice-card">
                 <p className="eyebrow">实操</p>
-                <h2>练习与项目替换</h2>
+                <h2>在自己的项目中试一次</h2>
                 <ol>{current.practice.map((item) => <li key={item}><GlossaryText text={item} onOpen={openGlossaryEntry} /></li>)}</ol>
               </section>
 
               <section className="completion-card">
-                <div><p className="eyebrow">完成检查</p><h2>满足这些条件，才算学完</h2></div>
+                <div><p className="eyebrow">完成检查</p><h2>做完后对照检查</h2></div>
                 <div>{current.completion.map((item) => <label key={item}><input type="checkbox" /> <span><GlossaryText text={item} onOpen={openGlossaryEntry} /></span></label>)}</div>
-                <button className={completed.includes(current.id) ? "completed" : ""} onClick={toggleComplete}>{completed.includes(current.id) ? "✓ 已标记完成" : "标记本页完成"}</button>
+                <button className={completed.includes(current.id) ? "completed" : ""} onClick={toggleComplete}>{completed.includes(current.id) ? "✓ 已标记完成" : "标记本课完成"}</button>
               </section>
 
               {current.materials && current.materials.length > 0 && <details className="materials-card">
                 <summary>
-                  <span><span className="eyebrow">随课物料</span><b>需要时再展开下载</b></span>
-                  <small>{current.materials.length} 项物料</small>
+                  <span><span className="eyebrow">本课资料</span><b>展开查看文件和下载链接</b></span>
+                  <small>{current.materials.length} 份资料</small>
                 </summary>
                 <div className="material-grid">{current.materials.map((material) => <a href={material.href} key={material.href} target="_blank" rel="noreferrer">
-                  <span>{material.kind} · {material.validation === "fixture-tested" ? "已跑夹具" : "静态复核"}</span>
+                  <span>{material.kind} · {material.validation === "fixture-tested" ? "示例已运行" : "静态复核"}</span>
                   <b>{material.title}</b>
                   <p>{material.description}</p>
-                  <i>打开 / 下载物料 →</i>
+                  <i>查看或下载 →</i>
                 </a>)}</div>
               </details>}
 
               {pageReferences.length > 0 && <section className="references-card" id="references">
                 <p className="eyebrow">来源与延伸阅读</p>
-                <h2>这一页的每条结论来自哪里</h2>
+                <h2>哪些结论有资料支持</h2>
                 <p className="references-intro">
                   版本号、许可证与最近更新时间在构建时通过 GitHub API 获取，可按记录核对。
                   每条来源都说明它支持哪些判断、有哪些限制；工具存在或规范发布，并不能证明你的系统已经满足要求。
@@ -573,7 +575,7 @@ export default function Home({ initialView = "path" }: { initialView?: "path" | 
 
               <section className="glossary-footer" id="glossary-entry">
                 <span className="eyebrow">阅读辅助</span>
-                <p>遇到不熟的词？可以查它在课里的用法。核心术语还附有例子和来源。</p>
+                <p>在术语表里查本课用词。核心术语还附有例子和来源。</p>
                 <a href="#glossary">打开术语表（{glossary.length} 条） →</a>
               </section>
 
