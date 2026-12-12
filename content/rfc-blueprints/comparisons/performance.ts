@@ -111,7 +111,7 @@ export default {
           "https://github.com/aws-powertools/powertools-lambda-python/blob/develop/aws_lambda_powertools/utilities/idempotency/base.py",
           "先持久化进行中记录，阻止并发重复执行，对已成功的重复调用读取保存的结果。",
         ],
-        choice: "下游支持幂等键时用同一业务键重试并核对保留期。自管工具可借鉴持久化去重，但要处理记录到期、进程中断及账本写入与结果保存之间的空隙，不能仅凭缓存认定退款成功。",
+        choice: "下游支持幂等键时用同一业务键重试并核对保留期。自管工具可借鉴持久化去重，但要处理记录到期、进程中断及目标系统写入与结果保存之间的空隙，不能仅凭缓存认定操作成功。",
       },
       {
         topic: "多窗口错误预算告警",
@@ -125,7 +125,7 @@ export default {
           "https://github.com/slok/sloth",
           "从 SLO 规格生成 Prometheus 记录规则与多窗口燃烧率告警，可检查生成的查询和告警分级。",
         ],
-        choice: "已有 Datadog 时可先核对短时告警。本例要求严格大于，且工单长窗为 3 天，原生条件无法完整复现。可在 Prometheus 中审查 Sloth 生成的表达式，补齐差异并维护规则回放。",
+        choice: "使用 Datadog 时先核对窗口范围、比较符和缺失值处理。若项目要求自定义长短窗口，可在 Prometheus 中审查 Sloth 生成的表达式，回放指标序列验证触发和恢复条件。",
       },
     ],
     lessons: {

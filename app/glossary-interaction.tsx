@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useRef } from "react";
-import { glossary, type GlossaryEntry } from "../content/glossary";
-import { hasSpecificGlossaryDetails, specificGlossarySources } from "../content/glossary-presentation.ts";
+import type { GlossaryEntry } from "../content/glossary";
+import { readerGlossary as glossary, hasSpecificGlossaryDetails, specificGlossarySources } from "../content/glossary-presentation.ts";
 import { buildGlossaryMatcher, findGlossaryEntry, tokenizeGlossaryText } from "./glossary-matcher";
 
 export const glossaryMatcher = buildGlossaryMatcher(glossary);
@@ -77,7 +77,6 @@ export function GlossaryDrawer({ entry, onClose, onOpen, onOpenGlossary }: Drawe
         {entry.why && <section><b>为什么测试开发要关心</b><p>{entry.why}</p></section>}
         {hasSpecificGlossaryDetails(entry) && <><section><b>它怎么工作</b><p>{entry.mechanism}</p></section>
         <section><b>测试时重点看什么</b><ul>{entry.testFocus.map((item) => <li key={item}>{item}</li>)}</ul></section>
-        <section><b>实际例子</b><p>{entry.example}</p></section>
         <section><b>常见误区</b><ul>{entry.pitfalls.map((item) => <li key={item}>{item}</li>)}</ul></section></>}
         {entry.related.length > 0 && <section><b>关联术语</b><div className="glossary-drawer-related">{entry.related.map((related) => {
           const target = findGlossaryEntry(glossaryMatcher, related);

@@ -29,7 +29,7 @@ test("each published lesson has an applied comparison and two traceable alternat
     for (const p of output) {
       const record = applicationFor(id, p.id);
       assert.deepEqual(p.application, record);
-      assert.ok(plan.includes(record.application) && plan.includes(exercises[p.id].context), p.id);
+      assert.ok(plan.includes(record.choice) && !plan.includes(exercises[p.id].context), p.id);
       instructions.add(record.application);
       lessons.add(p.id);
     }

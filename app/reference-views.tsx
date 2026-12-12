@@ -1,8 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { glossary, glossaryCategories, type GlossaryEntry } from "../content/glossary.ts";
-import { hasSpecificGlossaryDetails, sharedPageGlossarySources, specificGlossarySources } from "../content/glossary-presentation.ts";
+import { glossaryCategories, type GlossaryEntry } from "../content/glossary.ts";
+import { readerGlossary as glossary, hasSpecificGlossaryDetails, sharedPageGlossarySources, specificGlossarySources } from "../content/glossary-presentation.ts";
 
 /** 术语表不是课程页面，而是每页底部可回跳的学习参考。 */
 
@@ -37,7 +37,7 @@ export function GlossaryView({ onOpenPage }: { onOpenPage: (pageId: string) => v
         <div className="breadcrumb"><span>参考</span><span>›</span><span>术语表</span></div>
         <h1>术语表</h1>
         <p className="lead">
-          共 {glossary.length} 条，其中 {coreCount} 条是核心术语，附有机制、例子和常见误区。
+          共 {glossary.length} 条，其中 {coreCount} 条是核心术语，附有工作原理、测试要点和常见误区。
           其他词条按使用场景解释。点击专题编号可回到原文。
         </p>
 
@@ -104,7 +104,6 @@ export function GlossaryView({ onOpenPage }: { onOpenPage: (pageId: string) => v
               {hasSpecificGlossaryDetails(entry) && <div className="glossary-detail-grid">
                 <section><b>它怎么工作</b><p>{entry.mechanism}</p></section>
                 <section><b>测试开发看什么</b><ul>{entry.testFocus.map((item) => <li key={item}>{item}</li>)}</ul></section>
-                <section><b>可复用例子</b><p>{entry.example}</p></section>
                 <section><b>常见误区</b><ul>{entry.pitfalls.map((item) => <li key={item}>{item}</li>)}</ul></section>
               </div>}
               {entry.related.length > 0 && <p className="glossary-related"><b>关联词：</b>{entry.related.map((term) => <button key={term} onClick={() => setQuery(term)}>{term}</button>)}</p>}

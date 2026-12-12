@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { spawnSync } from "node:child_process";
+import { overview } from "../content/solutions/overview.ts";
 import test from "node:test";
 import { Script } from "node:vm";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -22,11 +22,18 @@ test("the shipped script parses and the directory leads to a distinct design for
 });
 
 for (const [id, design] of Object.entries(solutions)) {
-  test(id + " serves the same design, references and runnable example online and in Markdown", () => {
+  test(id + " serves the same test strategy, references and acceptance methods online and in Markdown", () => {
     const payload = read("module-architectures/" + id + ".json");
     const html = JSON.parse(payload).designHtml;
+    const published = read("plan-pages/" + id + ".json");
+    const normal = JSON.parse(published);
+    assert.equal(index.readerVersions[id], createHash("sha256").update(published).digest("hex").slice(0, 12));
+    assert.equal(normal.designHtml, html);
+    const archived = JSON.parse(read("course-modules/" + id + ".json"));
+    assert.deepEqual(normal.pages, archived.pages.map(({ id, moduleId, title, topicHtml }) => ({ id, moduleId, title, topicHtml })));
+    assert.doesNotMatch(published, /退款|订单|客服|模拟账本|R-17|离线演示|算例与结论|browserLab|executionSpec/);
     assert.equal(index.designVersions[id], createHash("sha256").update(payload).digest("hex").slice(0, 12));
-    assert.equal(html, renderToStaticMarkup(SolutionBody({ id, scriptDir: "technical-plans/" })));
+    assert.equal(html, renderToStaticMarkup(SolutionBody({ id })));
     const md = read("technical-plans/" + id + ".md");
     const primary = md.split("\n## 实施附录")[0].trim();
     assert.equal(primary, solutionMarkdown(id, design));
@@ -43,17 +50,20 @@ for (const [id, design] of Object.entries(solutions)) {
           assert.ok(block.rows.every(row => row.length === block.headers.length));
       }
     }
-    const downloads = [...html.matchAll(/download="([^"]+\.py)" href="technical-plans\/([^"]+)"/g)];
-    assert.equal(downloads.length, 1);
-    const [, filename, href] = downloads[0];
-    assert.match(filename, /^[a-z_]+\.py$/);
-    assert.equal(href, filename);
-    const code = read("technical-plans/" + filename);
-    assert.ok(primary.includes("~~~python\n" + code + "\n~~~"));
-    assert.ok(primary.includes("python3 " + filename));
-    assert.match(code, /\bassert\b/);
-    const result = spawnSync("python3", ["-I", "-"], { input: code, encoding: "utf8", timeout: 5000 });
-    assert.equal(result.status, 0, result.stderr);
-    assert.ok(result.stdout.trim(), id + " must report its decisions");
+    assert.ok(design.sections.length >= 5);
+    assert.ok(design.sections.some(s => s.blocks.some(b => typeof b === "object" && "rows" in b)));
+    assert.doesNotMatch(primary, /~~~python|模拟输入|退款|客服|订单|本例|R-17/);
   });
 }
+
+test("the overall plan is available online and offline with no fixed project or fabricated results", () => {
+  const payload = read("module-architectures/plan.json");
+  assert.equal(index.designVersions.plan, createHash("sha256").update(payload).digest("hex").slice(0, 12));
+  const html = JSON.parse(payload).designHtml;
+  assert.equal(html, renderToStaticMarkup(SolutionBody({ id: "plan" })));
+  const md = read("technical-plans/TECHNICAL-PLAN.md");
+  assert.equal(md, solutionMarkdown("总方案", overview) + "\n");
+  assert.doesNotMatch(md, /退款|客服|订单|本例|R-17/);
+  for (const { title } of overview.sections) assert.ok(html.includes(title) && md.includes(title));
+  for (const id of Object.keys(solutions)) assert.ok(html.includes('href="#' + id + '"'));
+});

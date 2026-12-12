@@ -17,12 +17,13 @@ type Props = {
   module: ReturnType<typeof readerModule>;
   pages: TutorialPage[];
   completed?: readonly string[];
+  archive: boolean;
   onOpenPage: (pageId: string) => void;
   onOpenPath: () => void;
   onOpenTerm: (entry: GlossaryEntry) => void;
 };
 
-export function ModuleOverviewView({ module, pages, completed = [], onOpenPage, onOpenPath, onOpenTerm }: Props) {
+export function ModuleOverviewView({ archive, module, pages, completed = [], onOpenPage, onOpenPath, onOpenTerm }: Props) {
   const overview = moduleOverviews[module.id];
   if (!overview) return null;
 
@@ -38,6 +39,7 @@ export function ModuleOverviewView({ module, pages, completed = [], onOpenPage, 
           <PlanHeader id={module.id} moduleId={module.id} note="" />
         </div>
         <SolutionBody key={module.id} id={module.id} />
+        {archive && <>
         <details className="design-extra">
           <summary>实施附录 · 流程图、工具对比与排期</summary>
         <section className="module-panorama">
@@ -107,6 +109,7 @@ export function ModuleOverviewView({ module, pages, completed = [], onOpenPage, 
           <ul>{overview.boundary.map((item) => <li key={item}><GlossaryText text={item} onOpen={onOpenTerm} /></li>)}</ul>
         </section>
         </details>
+        </>}
       </div>
     </main>
   );

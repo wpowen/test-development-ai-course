@@ -1,52 +1,56 @@
-"""Bundle the review documents, runnable checks and their relative references."""
+"""Package only the current plans, test methods and reusable project documents."""
+import csv
 import json
-import re
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
-from portable_materials import reader_copy
-from topic_checks import topic_report
+from check_matrix import COLUMNS
+
 
 site = Path("dist-github-pages")
+plans = site / "technical-plans"
 index = json.loads((site / "course-index.json").read_text(encoding="utf8"))
+for source in ("docs/project-template.md", "scripts/check_matrix.py"):
+    (plans / Path(source).name).write_bytes(Path(source).read_bytes())
+if (plans / "TECHNICAL-PLAN.md").read_bytes() != Path("docs/TECHNICAL-PLAN.md").read_bytes():
+    raise ValueError("同步 docs/TECHNICAL-PLAN.md 与总方案正文后再发布")
+
+with (plans / "test-matrix.csv").open(encoding="utf-8-sig", newline="") as file:
+    records = csv.DictReader(file)
+    assert records.fieldnames == COLUMNS
+    assert [(r["专项"], r["测试项"], r["测试方法"]) for r in records] == [
+        (p["moduleId"], p["id"], p["title"]) for p in index["pages"]
+    ]
+
 files = {}
-for name in ("docs/TECHNICAL-PLAN.md", "docs/SELECTION-REVIEW.md", "docs/REVISION-STANDARD.md"):
-    files[name] = Path(name).read_bytes()
-
-report = "technical-plans/RESULTS.md"
-files[report] = topic_report(site, index)
-(site / report).write_bytes(files[report])
-for page in index["pages"]:
-    for suffix in (".md", ".py"):
-        name = "technical-plans/topics/" + page["id"] + suffix
-        files[name] = (site / name).read_bytes()
-
+for name in ("TECHNICAL-PLAN.md", "project-template.md", "test-matrix.csv", "check_matrix.py"):
+    files[name] = (plans / name).read_bytes()
+for name in ("SELECTION-REVIEW.md", "REVISION-STANDARD.md"):
+    files["docs/" + name] = Path("docs", name).read_bytes()
 links = []
 for module in index["modules"]:
     mid = module["id"]
     name = "technical-plans/" + mid + ".md"
-    text = (site / name).read_text(encoding="utf8")
-    files[name] = text.encode()
-    links.append("- [" + text.splitlines()[0][2:] + "](" + name + ")")
-    script, = re.findall(r"文件名 `([a-z_]+\.py)`", text)
-    files["technical-plans/" + script] = (site / "technical-plans" / script).read_bytes()
-    for path in re.findall(r"\]\(\.\./((?:materials|examples)/[^)]+)\)", text):
-        if path not in files:
-            files[path] = reader_copy(path, (site / path).read_bytes())
+    files[name] = (site / name).read_bytes()
+    title = files[name].decode().splitlines()[0].removeprefix("# ")
+    links.extend(["## [" + title + "](" + name + ")", ""])
+    for page in index["pages"]:
+        if page["moduleId"] != mid:
+            continue
+        topic = "technical-plans/topics/" + page["id"] + ".md"
+        files[topic] = (site / topic).read_bytes()
+        links.append("- [" + page["title"] + "](" + topic + ")")
+    links.append("")
 
-for member in ("plan.json", "observed.json", "gate.py"):
-    name = "examples/refund-review/" + member
-    files["public/" + name] = files[name]
-
-files["README.md"] = ("\n".join([
-    "# 测试开发 × AI 质量工程技术方案", "",
-    "从[退款助手项目总方案](docs/TECHNICAL-PLAN.md)开始，或按问题打开专项设计。",
-    "查具体问题请打开[专题目录与复跑记录](technical-plans/RESULTS.md)。每项都有独立 Markdown 和同名 Python 文件。",
-    "脚本只用 Python 3.9 及以上版本的标准库和合成数据。原附件在 materials 目录，不能用演示结果代替业务验收。",
-    "技术评审可对照[修改计划与验收规则](docs/REVISION-STANDARD.md)。",
-    "请把整个压缩包解压到新目录，以便打开相对链接。", "", *links, "",
-])).encode()
+files["README.md"] = "\n".join([
+    "# 软件与 AI 系统通用测试方案", "",
+    "1. 阅读[测试总方案](TECHNICAL-PLAN.md)，圈定本次版本的风险和必测范围。",
+    "2. 复制[项目计划与报告模板](project-template.md)和[执行矩阵](test-matrix.csv)，登记适用范围、排除理由和负责人。",
+    "3. 按专项选择测试方法，拆分实际用例，冻结判据并记录执行结果。可用 [check_matrix.py](check_matrix.py) 检查工作表，命令见模板末尾。",
+    "4. 依据执行明细与剩余风险作出发布决定，保存批准范围、观察条件与恢复记录。", "",
+    "[工具选型](docs/SELECTION-REVIEW.md) · [方案审阅规范](docs/REVISION-STANDARD.md)", "", *links,
+]).encode()
 with ZipFile(site / "technical-plans.zip", "w") as bundle:
     for name, data in sorted(files.items()):
         bundle.writestr(ZipInfo(name), data, compress_type=ZIP_DEFLATED)
-print(f"Solution bundle: {len(links)} designs, {len(index['pages'])} topic replays, {len(files)} files")
+print(f"Packaged {len(index['modules'])} plans, {len(index['pages'])} methods, {len(files)} files")

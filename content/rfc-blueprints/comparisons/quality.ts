@@ -29,7 +29,7 @@ export default {
           "https://github.com/fairlearn/fairlearn/blob/main/fairlearn/metrics/_metric_frame.py",
           "MetricFrame 分别提供 overall 和 by_group，能在同一批标注样本上取出总体值和各组值。",
         ],
-        choice: "业务复核会上可用仪表板浏览不同组的差异。要按本例的总体与最差组之差做门禁，可用 Fairlearn 自行计算，还需维护分组授权、最低样本量和申诉记录。",
+        choice: "业务复核会上可用仪表板浏览不同组的差异。若需以总体与最差组之差作为发布条件，可用 Fairlearn 自行计算，还需维护分组授权、最低样本量和申诉记录。",
       },
       {
         topic: "回归断言与合并拦截",
@@ -127,7 +127,7 @@ export default {
           "https://github.com/confident-ai/deepeval/blob/main/docs/content/docs/%28agentic%29/metrics-tool-correctness.mdx",
           "工具正确性示例分别提供 tools_called 和 expected_tools，可配置是否考虑调用顺序。",
         ],
-        choice: "需关联已有实验记录时用 LangSmith 代码评估器。需在本地把工具轨迹做成回归样本时可用 DeepEval。权限和实际入账结果还需从独立业务规则与模拟账本取证。",
+        choice: "需关联已有实验记录时用 LangSmith 代码评估器。需在本地把工具轨迹做成回归样本时可用 DeepEval。权限和实际执行结果仍需从授权规则与目标系统记录独立核实。",
       },
     ],
     lessons: {

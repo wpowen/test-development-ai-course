@@ -10,49 +10,57 @@ import { TopicBody } from "../app/topic-view.ts";
 import { pages } from "../content/course.ts";
 import { topics } from "../content/topic-reviews/index.ts";
 import { topicScript } from "../content/topic-reviews/script.ts";
-import { buildTopicMarkdown } from "../content/topic-reviews/markdown.ts";
+import { buildTopicMarkdown } from "../content/test-methods/markdown.ts";
+import { methods } from "../content/test-methods/index.ts";
 
 const root = fileURLToPath(new URL("../dist-github-pages/", import.meta.url));
 const read = name => readFileSync(join(root, name), "utf8");
 const folder = "technical-plans/topics/";
 
-test("every catalog entry has one decision, a standalone document, an executable check and a replay record", () => {
+test("all methods have neutral scope, preparation, steps, acceptance and deliverables", () => {
   const index = JSON.parse(read("course-index.json"));
-  const report = read("technical-plans/RESULTS.md");
+  const story = /退款|客服|订单|支付渠道|账单号|R-17|本例|离线演示|模拟账本|练习任务|学习目标/;
+  assert.doesNotMatch(JSON.stringify(index.pages), story);
   const ids = pages.map(p => p.id);
-  assert.deepEqual(Object.keys(topics).sort(), [...ids].sort());
-  for (const field of ["title", "situation", "analysis", "action"]) {
-    assert.equal(new Set(Object.values(topics).map(t => t[field])).size, ids.length, field);
+  assert.deepEqual(Object.keys(methods).sort(), [...ids].sort());
+  for (const field of ["title", "scope", "setup", "criteria", "delivery"]) {
+    assert.equal(new Set(Object.values(methods).map(t => t[field])).size, ids.length, field);
   }
   for (const { id: moduleId } of index.modules) {
     const plan = read("technical-plans/" + moduleId + ".md");
     const design = JSON.parse(read("module-architectures/" + moduleId + ".json")).designHtml;
     const section = JSON.parse(read("course-modules/" + moduleId + ".json"));
-    for (const { id, title, topicHtml, labScope } of section.pages) {
-      const t = topics[id];
+    assert.doesNotMatch(plan + design, story);
+    for (const { id, title, topicHtml } of section.pages) {
+      const t = methods[id];
       const meta = index.pages.find(p => p.id === id);
       assert.equal(meta.title, t.title);
       assert.equal(title, t.title);
-      assert.equal(meta.summary, t.situation);
+      assert.equal(meta.summary, t.scope);
       assert.ok(design.includes('href="#' + id + '"'), id);
       assert.equal(topicHtml, renderToStaticMarkup(TopicBody({ id, moduleId, folder })));
       assert.equal(topicHtml.match(/<h1>(.*?)<\/h1>/s)?.[1].replace(/<[^>]*>/g, ""), t.title);
       assert.doesNotMatch(topicHtml, /学习目标|课程|本课|练习任务|学员|标记完成|课后作业/);
       const md = read(folder + id + ".md");
-      const script = read(folder + id + ".py");
+      assert.doesNotMatch(md + topicHtml, story);
       assert.equal(md, buildTopicMarkdown(id, moduleId));
-      assert.equal(script, topicScript(id, t));
-      assert.ok(md.includes("~~~python\n" + script + "~~~"), id);
-      for (const text of [t.title, t.situation, t.analysis, t.action, t.check.scope]) {
+      assert.ok(t.steps.length >= 3 && new Set(t.steps).size === t.steps.length, id);
+      for (const text of [t.title, t.scope, t.setup, ...t.steps, t.criteria, t.delivery]) {
         assert.ok(text.trim() && plan.includes(text) && md.includes(text), id + " inconsistent: " + text);
       }
-      for (const suffix of [".md", ".py"]) {
-        assert.ok(topicHtml.includes('href="' + folder + id + suffix + '"'), id);
-        assert.ok(report.includes("](topics/" + id + suffix + ")"), id);
-      }
-      assert.ok(labScope.trim() && plan.includes(labScope), id);
+      assert.ok(topicHtml.includes('href="' + folder + id + '.md"'), id);
     }
   }
+});
+
+test("historical input checks remain reproducible outside the plan package", t => {
+  const dir = workspace(t);
+  for (const [id, topic] of Object.entries(topics)) {
+    writeFileSync(join(dir, id + ".py"), topicScript(id, topic));
+  }
+  const script = 'import sys, pathlib; sys.path.insert(0,"scripts"); import topic_checks; d=pathlib.Path(sys.argv[1]); [topic_checks.exercise(p,d/"record.json") for p in d.glob("*.py")]';
+  const result = spawnSync("python3", ["-I", "-B", "-c", script, dir], { encoding: "utf8" });
+  assert.equal(result.status, 0, result.stderr);
 });
 
 function workspace(t) {
@@ -62,7 +70,7 @@ function workspace(t) {
 }
 
 function run(dir, script, ...args) {
-  const result = spawnSync("python3", ["-I", join(root, script), ...args], { cwd: dir, encoding: "utf8", timeout: 5000 });
+  const result = spawnSync("python3", ["-I", join(script.startsWith("TD-") ? dir : root, script), ...args], { cwd: dir, encoding: "utf8", timeout: 5000 });
   assert.equal(result.stderr, "", script + " " + result.stderr);
   return result;
 }
@@ -73,7 +81,9 @@ test("modified observations catch errors independently of the three packaged inp
     const sample = structuredClone(topics["TD-" + id].check.good);
     const data = typeof mutate === "function" ? (mutate(sample), sample) : mutate;
     writeFileSync(join(dir, "current.json"), JSON.stringify(data));
-    const result = run(dir, folder + "TD-" + id + ".py", "current.json");
+    const script = "TD-" + id;
+    writeFileSync(join(dir, script + ".py"), topicScript(script, topics[script]));
+    const result = run(dir, script + ".py", "current.json");
     assert.equal(result.status, expected, id + " " + result.stdout);
     assert.ok(result.stdout.startsWith(["PASS", "BLOCK", "UNKNOWN"][expected] + " "), id);
     return result.stdout;

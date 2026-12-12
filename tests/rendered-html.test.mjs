@@ -27,7 +27,7 @@ test("server-renders the test-development AI tutorial shell", async () => {
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
   const html = await response.text();
   assert.match(html, /测试开发 × AI/);
-  assert.match(html, /质量工程技术方案/);
+  assert.match(html, /软件与 AI 系统测试方案/);
   assert.match(html, />搜索方案和专题</);
   assert.match(html, /https:\/\/github\.com\/wpowen\/test-development-ai-course/);
   assert.match(html, /GitHub 源码/);
@@ -38,12 +38,12 @@ test("server-renders the test-development AI tutorial shell", async () => {
   for (const label of ["识别风险", "实施验证", "查证规则", "定位原因", "评审决策"]) {
     assert.match(html, new RegExp(label));
   }
-  assert.match(html, /方案尚未完成独立评审和生产验证/);
+  assert.match(html, /测试前确认版本、验证范围、通过条件和责任人/);
   assert.doesNotMatch(html, /已经完成逐题研究|已通过逐题研究/);
   assert.doesNotMatch(html, />设计思路</);
-  assert.match(html, /读项目总方案/);
-  assert.match(html, /实验步骤/);
-  assert.match(html, /各方案可下载 Markdown/);
+  assert.match(html, /阅读测试总方案/);
+  assert.match(html, /测试范围与执行矩阵/);
+  assert.match(html, /每份专项都可下载 Markdown/);
   assert.doesNotMatch(html, /cdn\.tailwindcss|codex-preview|Your site is taking shape|SkeletonPreview/);
 });
 
@@ -61,7 +61,12 @@ test("the first lesson renders its execution plan, stage, workbench and reading 
   assert.match(glossaryHtml, /机制/);
   assert.match(glossaryHtml, /测试开发看什么/);
   assert.match(glossaryHtml, /延伸来源/);
-  const html = renderToStaticMarkup(createElement(Home, { initialView: "lesson" }));
+  const topic = renderToStaticMarkup(createElement(Home, { initialView: "lesson" }));
+  assert.doesNotMatch(topic, /退款|订单|算例与结论|模拟输入|浏览器实验台|离线演示/);
+  for (const text of ["环境与数据准备", "测试步骤", "判定与复测", "交付记录", "下载测试方法"]) assert.ok(topic.includes(text));
+  const overall = renderToStaticMarkup(createElement(Home, { initialView: "plan" }));
+  assert.match(overall, /软件与 AI 系统通用测试方案/);
+  const html = renderToStaticMarkup(createElement(Home, { initialView: "lesson", initialArchive: true }));
   assert.match(html, /下载方案（Markdown）/);
   for (const label of ["准备输入", "独立判定", "算例与结论", "交付与复验", "方法来源与适用范围"]) {
     assert.ok(html.includes(label), label);
@@ -72,8 +77,8 @@ test("the first lesson renders its execution plan, stage, workbench and reading 
   assert.match(html, /浏览器实验台/);
   assert.match(html, /id="technical-workbench"/);
   assert.doesNotMatch(html, /cdn\.tailwindcss/);
-  assert.equal(html.match(/<h1>(.*?)<\/h1>/s)?.[1].replace(/<[^>]*>/g, ""), "退款发布单里，谁签了最后一条变更？");
-  assert.match(html, /下载 TD-F01\.py/);
+  assert.equal(html.match(/<h1>(.*?)<\/h1>/s)?.[1].replace(/<[^>]*>/g, ""), "AI 辅助测试的任务分工与审核机制");
+  assert.match(html, /下载测试方法/);
   assert.doesNotMatch(html, /学习目标|练习成果|标记本课完成/);
   assert.doesNotMatch(html, /测试开发职业责任与 AI 授权边界/);
   const path = pages[0].architecture.visual.src;
@@ -182,6 +187,6 @@ test("ships only validated public pages without empty catalog placeholders", asy
     assert.doesNotMatch(html, new RegExp(`data-page-id="${id}"`));
   }
   assert.doesNotMatch(html, /完整课程|仅提纲|待开发|仅保留知识位置|本页尚未通过逐题研究/);
-  assert.match(html, /实验已跑/);
-  assert.match(html, /资料已审/);
+  assert.doesNotMatch(html, /实验已跑|资料已审/);
+  assert.match(html, /测试总方案/);
 });

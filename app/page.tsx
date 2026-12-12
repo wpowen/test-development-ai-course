@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { getLearnerTechnicalBlockPresentation, pages as catalogPages, publicModules as catalogModules, releaseScope } from "../content/course";
-import { glossary, type GlossaryEntry } from "../content/glossary";
+import { readerGlossary as glossary } from "../content/glossary-presentation";
+import type { GlossaryEntry } from "../content/glossary";
 import { references, referencesByPage, resolveReferences, type ReferenceEntry } from "../content/references";
 import { GlossaryView } from "./reference-views";
 import { ModuleOverviewView } from "./module-view";
@@ -11,8 +12,11 @@ import { TdP03DeepVisual } from "./td-p03-deep-visual";
 import { TdA03Workbench, TdAg00Workbench, TdAp06Workbench } from "./flagship-workbenches";
 import { EXTRA_FLAGSHIP_WORKBENCHES } from "./flagship-workbenches-extra";
 import { ModuleStageArchitectureCard } from "./lifecycle-architecture";
-import { readerTopic } from "../content/topic-reviews/index";
+import { readerTopic } from "../content/test-methods/index";
 import { labScope } from "../content/rfc-blueprints/plan";
+import { SolutionBody } from "./solution-view";
+import { overview } from "../content/solutions/overview";
+import { solutionMarkdown } from "../content/solutions/markdown";
 import { TopicBody, topicSections } from "./topic-view";
 import { LessonExecutionSpecCard } from "./rfc-blueprint";
 import { STAGE_ARCH_BY_PAGE_ID } from "../content/module-architectures";
@@ -27,7 +31,6 @@ import { courseIntroduction, GITHUB_REPOSITORY_URL, readerModule } from "../cont
 const pages = catalogPages.map(getCuratedPage).map(readerTopic);
 const publicModules = catalogModules.map(readerModule);
 
-const statusLabel = (status: string) => status === "fixture-tested" ? "实验已跑" : "资料已审";
 
 const DEFAULT_PAGE_ID = pages[0]?.id ?? "";
 const PATH_HASH = "path";
@@ -64,7 +67,7 @@ const anchorText = (anchor: ReferenceEntry["anchor"]) =>
 /**
  * 术语表不是课程页面：它不参与页面深度门禁，但通过每页底部锚点提供回跳入口。
  */
-const REFERENCE_VIEWS = ["glossary"] as const;
+const REFERENCE_VIEWS = ["glossary", "plan"] as const;
 type ReferenceView = (typeof REFERENCE_VIEWS)[number];
 
 function setHash(id: string, behavior: "top" | "keep" = "top") {
@@ -80,7 +83,8 @@ function scrollToWorkbench() {
   target?.scrollIntoView({ behavior: "auto", block: "start" });
 }
 
-export default function Home({ initialView = "path" }: { initialView?: "path" | "lesson" }) {
+export default function Home({ initialView = "path", initialArchive = false }: { initialView?: "path" | "lesson" | "plan"; initialArchive?: boolean }) {
+  const [archive, setArchive] = useState(initialArchive);
   const [currentId, setCurrentId] = useState(DEFAULT_PAGE_ID);
   const [query, setQuery] = useState("");
   const [readerJob, setReaderJob] = useState<"all" | keyof typeof READER_JOB_LABELS>("all");
@@ -111,6 +115,7 @@ export default function Home({ initialView = "path" }: { initialView?: "path" | 
   useEffect(() => {
     const sync = () => {
       const id = window.location.hash.replace("#", "");
+      setArchive(new URLSearchParams(window.location.search).get("archive") === "1");
       if (!id || id === PATH_HASH) {
         setView("path");
       } else if ((REFERENCE_VIEWS as readonly string[]).includes(id)) {
@@ -258,7 +263,7 @@ export default function Home({ initialView = "path" }: { initialView?: "path" | 
         <button className="mobile-menu" onClick={() => setMobileNav(!mobileNav)} aria-controls="course-sidebar" aria-expanded={mobileNav}>{mobileNav ? "关闭" : "目录"}</button>
         <a className="brand" href={`#${PATH_HASH}`} onClick={() => setMobileNav(false)}>
           <span className="brand-mark">QE</span>
-          <span><b>测试开发 × AI</b><small>质量工程技术方案</small></span>
+          <span><b>测试开发 × AI</b><small>通用测试方案</small></span>
         </a>
         <button
           className="nav-toggle"
@@ -294,7 +299,7 @@ export default function Home({ initialView = "path" }: { initialView?: "path" | 
       {mobileNav && <button className="menu-shade" aria-label="关闭方案目录" onClick={() => setMobileNav(false)} />}
       <aside id="course-sidebar" className={`sidebar ${mobileNav ? "open" : ""}`} aria-hidden={navCollapsed && !mobileNav}>
         <div className="course-summary">
-          <p className="eyebrow">技术方案库</p>
+          <p className="eyebrow">测试方案库</p>
           <h2>测试开发 × AI</h2>
           <p>{courseIntroduction.reviewBoundary}</p>
           <div className="summary-stats"><span><b>{pages.length}</b> 个专题</span><span><b>{publicModules.length}</b> 份方案</span>{readCount > 0 && <span>已读专题 {readCount}</span>}</div>
@@ -303,7 +308,7 @@ export default function Home({ initialView = "path" }: { initialView?: "path" | 
           <label htmlFor="course-search-input">搜索方案和专题</label>
           <div className="search-box">
             <span aria-hidden="true">⌕</span>
-            <input id="course-search-input" aria-label="搜索方案和专题" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="输入退款、RAG、TTFT…" />
+            <input id="course-search-input" aria-label="搜索方案和专题" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="输入回归、RAG、TTFT…" />
           </div>
         </div>
         <details className="design-filter"><summary>按用途筛选专题</summary>
@@ -318,9 +323,10 @@ export default function Home({ initialView = "path" }: { initialView?: "path" | 
           <button type="button" onClick={() => selectFromMenu(PATH_HASH)}>
             <b>方案总览</b><small>按系统问题选方案</small>
           </button>
-          <button type="button" className="lab-entry" onClick={openLab}>
+          <button type="button" onClick={() => selectFromMenu("plan")}><b>测试总方案</b><small>风险、执行与发布条件</small></button>
+          {archive && <button type="button" className="lab-entry" onClick={openLab}>
             <b>浏览器实验台</b><small>运行示例，观察故障和修复结果</small>
-          </button>
+          </button>}
           <button className={view === "glossary" ? "active" : ""} onClick={() => selectFromMenu("glossary")}>
             <b>术语表</b><small>{glossary.length} 条 · 不懂的词先查这里</small>
           </button>
@@ -348,7 +354,7 @@ export default function Home({ initialView = "path" }: { initialView?: "path" | 
                 onClick={() => selectFromMenu(page.id)}
               >
                 <span className="page-number">{String(page.display_number).padStart(2, "0")}</span>
-                <span className="page-name">{page.title}<small>{page.documentContract ? READER_JOB_LABELS[page.documentContract.readerJob] : page.type} · {statusLabel(page.status)} · {page.id}</small></span>
+                <span className="page-name">{page.title}<small>{page.documentContract ? READER_JOB_LABELS[page.documentContract.readerJob] : page.type} · {page.id}</small></span>
                 <span className={`status-dot ${completed.includes(page.id) ? "done" : page.status}`} />
               </button>)}
               </details>
@@ -359,7 +365,15 @@ export default function Home({ initialView = "path" }: { initialView?: "path" | 
 
       {view === "path" && <PathOverview modules={publicModules} pages={pages} />}
       {view === "glossary" && <GlossaryView onOpenPage={openFromReference} />}
+      {view === "plan" && <main className="reader reader-wide"><div className="reader-inner">
+        <div className="design-topline">
+          <button className="crumb-link" onClick={() => setHash(PATH_HASH)}>← 方案目录</button>
+          <a className="rfc-download" download="TECHNICAL-PLAN.md" href={"data:text/markdown;charset=utf-8," + encodeURIComponent(solutionMarkdown("总方案", overview))}>下载总方案（Markdown）</a>
+        </div>
+        <SolutionBody id="plan" folder="https://wpowen.github.io/test-development-ai-course/technical-plans/" />
+      </div></main>}
       {view === "module" && <ModuleOverviewView
+        archive={archive}
         module={publicModules.find((item) => item.id === moduleId)!}
         pages={pages.filter((page) => page.moduleId === moduleId)}
         completed={completed}
@@ -378,7 +392,7 @@ export default function Home({ initialView = "path" }: { initialView?: "path" | 
             <span>{current.id}</span>
           </div>
           <TopicBody key={current.id} id={current.id} moduleId={current.moduleId} />
-          <details key={current.id + "-spec"} className="design-extra">
+          {archive && <><details key={current.id + "-spec"} className="design-extra">
             <summary>实施附录 · 验收条件、工具对照与独立算例</summary>
             <LessonExecutionSpecCard pageId={current.id} moduleId={current.moduleId} />
           </details>
@@ -512,10 +526,10 @@ export default function Home({ initialView = "path" }: { initialView?: "path" | 
                 </div>
               </section>})}
 
-          </details>
+          </details></>}
           <button type="button" className="topic-saved" onClick={toggleComplete}>{completed.includes(current.id) ? "取消已读标记" : "标记为已读"}</button>
 
-              {current.materials && current.materials.length > 0 && <details className="materials-card">
+              {archive && current.materials && current.materials.length > 0 && <details className="materials-card">
                 <summary>
                   <span><span className="eyebrow">配套资料</span><b>展开查看文件和下载链接</b></span>
                   <small>{current.materials.length} 份资料</small>
@@ -528,7 +542,7 @@ export default function Home({ initialView = "path" }: { initialView?: "path" | 
                 </a>)}</div>
               </details>}
 
-              {pageReferences.length > 0 && <details key={current.id + "-ref"} className="design-extra">
+              {archive && pageReferences.length > 0 && <details key={current.id + "-ref"} className="design-extra">
                 <summary>参考资料与版本依据</summary><section className="references-card" id="references">
                 <p className="eyebrow">来源与延伸阅读</p>
                 <h2>哪些结论有资料支持</h2>
@@ -567,7 +581,7 @@ export default function Home({ initialView = "path" }: { initialView?: "path" | 
 
               <section className="glossary-footer" id="glossary-entry">
                 <span className="eyebrow">阅读辅助</span>
-                <p>在术语表里查相关用词。核心术语还附有例子和来源。</p>
+                <p>查阅技术术语、判定口径和资料来源。</p>
                 <a href="#glossary">打开术语表（{glossary.length} 条） →</a>
               </section>
 

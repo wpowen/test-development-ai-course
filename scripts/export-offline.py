@@ -44,16 +44,20 @@ for row in replay["results"]:
 
 embed("glossary.json")
 embed("technical-plans.zip")
-embed("technical-plans/RESULTS.md")
+embed("technical-plans/TECHNICAL-PLAN.md")
+embed("technical-plans/test-matrix.csv")
+embed("technical-plans/project-template.md")
+embed("module-architectures/plan.json")
 for script in (site / "technical-plans").rglob("*.py"):
     embed(script.relative_to(site).as_posix())
 index = json.loads(local("course-index.json").read_text(encoding="utf8"))
 found = set()
 for module in index["modules"]:
     mid = module["id"]
+    embed("plan-pages/" + mid + ".json")
     embed("technical-plans/" + mid + ".md")
-    embed("module-architectures/" + mid + ".json")
-    embed(index["moduleOverviews"][mid]["diagram"]["src"])
+    arch = json.loads(embed("module-architectures/" + mid + ".json"))
+    embed(arch["overview"]["diagram"]["src"])
     for page in json.loads(embed("course-modules/" + mid + ".json"))["pages"]:
         embed("technical-plans/topics/" + page["id"] + ".md")
         embed(page["diagram"]["src"])

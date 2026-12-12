@@ -101,7 +101,10 @@
   max-width: 860px; margin-inline: auto; overflow-wrap: anywhere;
 }
 .topic-crumb a, .topic-crumb .crumb-link { color: #106961; text-underline-offset: 3px; }
-.topic-article h1 span { display: inline-block; max-width: 100%; vertical-align: top; }
+.method-steps { list-style: decimal; padding-inline-start: 1.6em; }
+.method-steps li { padding-left: 5px; margin-bottom: 12px; }
+.method-steps li::marker { color: #0f766e; font-weight: 700; }
+.topic-article .design-extra ul { padding-inline-start: 1.3em; list-style: disc; }
 .topic-article h2 { font-size: 20px; margin: 24px 0 8px; }
 .topic-article > pre { padding: 14px 16px; margin: 12px 0; border-radius: 8px; color: white; background: #102436; overflow-x: auto; }
 .topic-article > pre code { color: #def2ef; background: none; padding: 0; white-space: pre; font-size: 13px; }

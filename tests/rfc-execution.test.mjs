@@ -1,4 +1,4 @@
-import { topics } from "../content/topic-reviews/index.ts";
+import { methods } from "../content/test-methods/index.ts";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -87,11 +87,11 @@ test("the exported reader, Markdown downloads and lesson commands agree for ever
         const input = "/fixtures/" + page.id + "-input.json";
         assert.equal(read("materials/career-evolution-lab" + input), read("materials/career-evolution" + input));
       }
-      assert.ok(plan.includes("### " + lesson.id + " " + topics[lesson.id].title));
-      assert.ok(plan.includes(page.faultSignal) && plan.includes(page.executionSpec.verification.example));
+      assert.ok(plan.includes("### " + lesson.id + " " + methods[lesson.id].title));
+      assert.ok(!plan.includes(page.executionSpec.verification.example), lesson.id);
       for (const step of py) {
-        assert.ok(plan.includes(step.command) && plan.includes("(../" + step.archiveHref + ")"), lesson.id);
-        for (const file of step.expectedArtifacts) assert.ok(plan.includes(file), file);
+        assert.ok(!plan.includes(step.command) && existsSync(url(step.archiveHref)), lesson.id);
+        assert.ok(Array.isArray(step.expectedArtifacts) && step.expectedArtifacts.every(Boolean), lesson.id);
       }
       for (const prompt of specs.filter((s) => s.kind === "prompt")) {
         prompts++;
@@ -104,7 +104,7 @@ test("the exported reader, Markdown downloads and lesson commands agree for ever
   assert.equal(careerLabs, 6);
   assert.equal(commands, 181);
   assert.equal(prompts, 104);
-  assert.ok(html.includes(String(commands) + "\\u003c/strong>\\u003cspan> 个实验步骤"));
+  assert.ok(html.includes("if(archiveMode)"), "archived material stays separate from the default reader");
 });
 
 test("the refund review checks real case identities, context, terminal state and ledger multiplicity", (t) => {

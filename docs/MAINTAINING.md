@@ -7,8 +7,8 @@
 | `app/` | 动态阅读器、方案总览、术语解释与实验台 |
 | `content/site.ts` | 动态版与静态版共用的方案介绍及仓库链接 |
 | `content/curated/` | 阅读器采用的原始演示及实验说明，保留底层资料与版本合同 |
-| `content/topic-reviews/`、`app/topic-view.ts` | 专题正文、可替换的业务输入与判定函数，同源生成网页和下载稿 |
-| `content/solutions/`、`app/solution-view.ts` | 13 份专项方案及网页正文、可下载的 Python 判定示例 |
+| `content/test-methods/`、`app/topic-view.ts` | 方法范围、测试准备、步骤、判定与交付，同源生成网页、矩阵和下载稿 |
+| `content/solutions/`、`app/solution-view.ts` | 总方案与 13 份专项的网页正文、表格和引用 |
 | `content/rfc-blueprints/` | 模块方案、专题判据、调研来源与下载文件生成逻辑 |
 | `public/examples/refund-review/` | 独立预期与观测结果的跨模块演练 |
 | `content/course.ts` | 公开目录、页面合同与发布范围 |
@@ -22,22 +22,17 @@
 
 ## 技术方案修订
 
-审稿先用[修改计划和验收规则](REVISION-STANDARD.md)。仓库的 [review-technical-solutions](../.agents/skills/review-technical-solutions/SKILL.md) 提供排查顺序。正文和原始附件分开管理。专题在 `content/topic-reviews/TD-Mxx.ts` 用稳定 ID 登记，按 `types.ts` 提供三份输入。`script.ts` 生成能读独立文件的 Python，`scripts/topic_checks.py` 在打包时逐个重算，输出 `technical-plans/RESULTS.md`。这里的 PASS 只对应一项局部规则。
+先读[通用方案审阅规范](REVISION-STANDARD.md)与[项目审稿技能](../.agents/skills/review-technical-solutions/SKILL.md)。`content/solutions/overview.ts` 是测试总方案的正文来源。总方案有变化时，在仓库根目录执行以下命令同步 Markdown。打包会检查两者是否相同。
 
-静态站以 `#TD-QP02` 这类链接打开专题。移动端应先看到业务问题，接着是判断依据、处理与复核、下载入口。网页主文、专项附录和独立 Markdown 保持一致。`tests/topic-reviews.test.mjs` 核对三者，另用反例检验是否会误放。原演示的重置动作和新程序的判定各自验证。
+```sh
+node --input-type=module -e 'import { overview } from "./content/solutions/overview.ts"; import { solutionMarkdown } from "./content/solutions/markdown.ts"; console.log(solutionMarkdown("总方案", overview))' > docs/TECHNICAL-PLAN.md
+```
 
-技术方案从 `docs/TECHNICAL-PLAN.md` 的项目决定出发。正文只写当前方案需要解决的问题，指出谁改哪个系统、如何识别成功与失败、证据不足怎么办、哪些数据需要复查。将选型清单、旧实验和预算示例留在附录。同步核对首页入口、Markdown、脚本文件和整包下载。`tests/solutions.test.mjs` 会逐份提取脚本复跑。`scripts/package-solutions.py` 把方案和对应材料打包成 `dist-github-pages/technical-plans.zip`。
+专项与方法分开维护。每个公开专题 ID 必须对应一个测试方法。测试矩阵按公开目录和方法正文生成，判定条件取自 `criteria`，每次发布核对 CSV 与正文。模板在 `docs/project-template.md`，矩阵校验程序在 `scripts/check_matrix.py`。调整列名时同步修改导出器、校验程序和测试。
 
+`content/rfc-blueprints/comparisons/` 中的工具事实、适用条件与取舍进入选型附录。历史算例、原提示词、旧样本和模拟结果不进入测试方案与方案包。`content/topic-reviews/` 保留上一版脚本供历史回归。为维护既有图稿和实验，已有的资料浏览器可在本地加 `?archive=1` 打开，默认阅读路径不显示这些材料。历史实验通过不能作为项目验收依据。默认静态站只加载 `plan-pages/` 的专项与方法正文。术语释义由 `content/glossary-presentation.ts` 投影，不直接改动生成的术语源。
 
-[实施手册](TECHNICAL-PLAN.md)说明评审范围、联合验收案例与验收方法。修订时同时查看 `getCuratedPage` 的实际输出和对应实验清单。模块分工与专题判据在四个 `group*.ts` 中维护。外部方法的来源、核查日期、适用编号和限制在 `methods.ts` 登记。静态站与动态版共用 `plan.ts` 生成下载内容。
-
-每个专题保留可解析的正文参考，标明离线故障轮可以观察到的具体字段。变更脚本时同步文件夹、ZIP、清单摘要和示例证据。职业演进原包属于已审图稿的一部分，六个专题的配套演示使用 `career-evolution-lab`，不覆盖旧包和历史收据。
-
-导出后可运行 `python3 scripts/verify-lesson-labs.py clean-room.json`。脚本在独立临时目录运行下载包，不使用已有样例报告充当本轮证据。输出包含每一步的命令、退出码、失败项和文件摘要。浏览器中还要抽查实际运行、查看新报告和下载方案。
-
-市场对照保存在 `content/rfc-blueprints/comparisons/`，每个专题指向一个具体任务和接入动作。逐项区分替代工具、上下游协作和度量口径对照。复算逻辑在 `calculations/`，静态版和动态版共用 `app/lesson-calculator.ts`。修改后运行 `npm run test:site` 核对专题编号、引用、导出、两组示例、输入边界和离线实验。
-
-单文件版需先完成静态导出和本次复跑，再执行 `python3 scripts/export-offline.py clean-room.json output/reader.html`。导出器核对 ZIP 摘要及命令，内嵌图解、提示词、实验材料和本次记录。抽查模块下载、动手复算与故障报告。离线版在本机重新执行 Python，网页按钮展示打包时留档。
+单文件版先运行 `npm run test:site`，再运行 `python3 scripts/verify-lesson-labs.py clean-room.json` 和 `python3 scripts/export-offline.py clean-room.json output/reader.html`。抽查总方案、专项、方法和矩阵的离线下载，确认各项文件可打开。历史资源的来源记录继续单独核验。
 
 ## 公开仓库验证
 
@@ -63,7 +58,7 @@ node --test tests/rendered-html.test.mjs
 
 ## 发布与链接
 
-在线地址为 <https://wpowen.github.io/test-development-ai-course/>。方案总览用 `#path`，术语表用 `#glossary`，专项和专题直接使用稳定 ID，如 `#TD-M03`、`#TD-F01`。
+在线地址为 <https://wpowen.github.io/test-development-ai-course/>。方案目录用 `#path`，测试总方案用 `#plan`，术语表用 `#glossary`，专项和专题直接使用稳定 ID，如 `#TD-M03`、`#TD-F01`。
 
 GitHub Pages 使用 GitHub Actions 发布。`main` 分支推送或手动运行 Pages workflow 时，先执行 `npm run test:site`，再将 `dist-github-pages/` 上传并发布。PR 只运行检查。部署有自己的 `github-pages` 环境；以 workflow 成功及线上读取为发布依据。
 
@@ -71,7 +66,7 @@ GitHub Pages 使用 GitHub Actions 发布。`main` 分支推送或手动运行 P
 
 ## README 截图
 
-[手机预览](images/topics-mobile.jpg)并排展示 TD-P03、TD-T10 和 TD-QP02 三个宽度为 390 像素的页面。[桌面预览](images/topics-desktop.jpg)展示 TD-AG-02 的工具调用记录分析。用浏览器打开静态导出后截图，手机宽度预览与真机验收分别记录。上一版的[方案目录与专项预览](images/solutions-mobile.jpg)和[检索故障分析表](images/solutions-desktop.jpg)保留备查。
+[手机宽度预览](images/test-plan-mobile.jpg)包含目录、测试总方案与检索测试方法。[桌面预览](images/test-plan-desktop.jpg)展示测试总方案。用浏览器打开静态导出后截图，布局检查与真机验收分别记录。
 
 ## SVG 图片维护
 

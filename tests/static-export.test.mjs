@@ -12,7 +12,7 @@ import { catalogPages, pages, publicModules, releaseScope } from "../content/cou
 import { moduleOverviews } from "../content/module-overviews.ts";
 import { semanticDiagrams } from "../content/diagram-presentation.ts";
 import { solutions } from "../content/solutions/index.ts";
-import { courseCases, designGroups, readerModule } from "../content/site.ts";
+import { designGroups, readerModule } from "../content/site.ts";
 
 const siteRoot = fileURLToPath(new URL("..", import.meta.url));
 const html = await readFile(new URL("../dist-github-pages/index.html", import.meta.url), "utf8");
@@ -23,22 +23,17 @@ const staticModulesText = await Promise.all(
 ).then((modules) => modules.join("\n"));
 const courseSource = await readFile(new URL("../content/course.ts", import.meta.url), "utf8");
 
-test("solutions lead the directory and all four supporting case links remain accessible", () => {
+test("the directory links the general plan, all specialties and editable project documents", () => {
   const rendered = JSON.parse(html.match(/function renderPathOverview\(\).*?innerHTML=(.*?);renderPageToc\(\)/)[1]);
   assert.deepEqual(staticIndex.modules, publicModules.map(readerModule));
   assert.deepEqual(designGroups.flatMap((g) => g.moduleIds).sort(), publicModules.map((m) => m.id).sort());
-  assert.deepEqual(courseCases.map((c) => c.target), ["TD-P05", "TD-P03", "TD-A03", "TD-T16"]);
+  assert.ok(rendered.includes(`href="#plan"`));
   for (const { id } of staticIndex.modules) {
     assert.ok(rendered.includes('href="#' + id + '"'), id);
     assert.ok(rendered.includes(solutions[id].title), id);
   }
-  assert.ok(rendered.indexOf("质量工程技术方案") < rendered.indexOf("相关案例与核对资料"));
-  for (const example of courseCases) {
-    const start = rendered.indexOf(`class="design-row" href="#${example.target}"`);
-    assert.ok(start >= 0 && staticIndex.pages.some((p) => p.id === example.target));
-    const card = rendered.slice(start, rendered.indexOf("</a>", start));
-    assert.ok(card.includes(example.title) && card.includes(example.tag));
-  }
+  assert.doesNotMatch(rendered, /退款|客服|折扣|促销|订单|R-17|算例|案例|学习目标/);
+  for (const link of ["test-matrix.csv", "project-template.md", "technical-plans.zip"]) assert.ok(rendered.includes(link));
 });
 
 function assertReviewedDiagram(diagram, visual) {
@@ -77,7 +72,7 @@ test("static GitHub Pages export contains the professional curriculum", async ()
   assert.doesNotMatch(html, /firstUsablePath|专业主路径已完成|当前深度路径/);
   assert.equal(staticIndex.defaultPageId, pages[0].id);
   assert.match(html, /localStorage/);
-  assert.match(html, /输入退款、RAG、TTFT/);
+  assert.match(html, /输入回归、RAG、TTFT/);
   assert.match(html, />搜索方案和专题</);
   assert.match(html, /id="document-job-nav"/);
   assert.match(html, /readerJobFilter/);
@@ -87,7 +82,7 @@ test("static GitHub Pages export contains the professional curriculum", async ()
   assert.match(html, /class=references-card/);
   assert.match(html, /class=block-refs/);
   assert.match(html, /不能证明/);
-  assert.match(html, /方案尚未完成独立评审和生产验证/);
+  assert.match(html, /测试前确认版本、验证范围、通过条件和责任人/);
   assert.doesNotMatch(html, /已经完成逐题研究|已通过逐题研究/);
   assert.match(html, /https:\/\/github\.com\/wpowen\/test-development-ai-course/);
   assert.match(html, /GitHub 源码/);
@@ -96,7 +91,7 @@ test("static GitHub Pages export contains the professional curriculum", async ()
   assert.match(html, /career-ai-nav-collapsed/);
   assert.match(html, /aria-controls="side"/);
   assert.match(html, /id="reference-nav"/);
-  assert.match(JSON.stringify(staticIndex), /"moduleOverviews":\{/);
+  assert.equal(staticIndex.moduleOverviews, undefined);
   assert.match(html, /function renderModuleOverview\(\)/);
   assert.match(html, /实施附录 · 流程图、工具对比与排期/);
   assert.ok(html.includes('module-overview "+(m.id===current?"active":"")'), "navigation must link every module to its panorama");
@@ -104,12 +99,12 @@ test("static GitHub Pages export contains the professional curriculum", async ()
   const publicIds = new Set(publicModules.map((module) => module.id));
   for (const [moduleId, overview] of Object.entries(moduleOverviews)) {
     if (!publicIds.has(moduleId)) {
-      assert.equal(staticIndex.moduleOverviews[moduleId], undefined, `${moduleId} stays out of the public nav payload`);
+      assert.equal(staticIndex.designVersions[moduleId], undefined, `${moduleId} stays out of the public nav payload`);
       await assert.rejects(access(new URL(`../dist-github-pages/course-modules/${moduleId}.json`, import.meta.url)));
       await assert.rejects(access(new URL(`../dist-github-pages/visuals/modules/${moduleId}.svg`, import.meta.url)));
       continue;
     }
-    const { diagram, ...canonicalOverview } = staticIndex.moduleOverviews[moduleId];
+    const { diagram, ...canonicalOverview } = JSON.parse(await readFile(new URL(`../dist-github-pages/module-architectures/${moduleId}.json`, import.meta.url), "utf8")).overview;
     assert.deepEqual(canonicalOverview, overview);
     assertReviewedDiagram(diagram, overview.panorama);
     const modulePayload = await readFile(new URL(`../dist-github-pages/course-modules/${moduleId}.json`, import.meta.url), "utf8");
@@ -135,6 +130,12 @@ test("static GitHub Pages export contains the professional curriculum", async ()
   assert.match(JSON.stringify(staticGlossary), /机制：/);
   assert.match(JSON.stringify(staticGlossary), /测试开发看什么：/);
   assert.match(JSON.stringify(staticGlossary), /延伸来源：/);
+  assert.doesNotMatch(JSON.stringify(staticGlossary), /退款|订单|客服|本课程|可复用例子/);
+  assert.ok(staticGlossary.glossary.every(entry => !entry.example));
+  assert.match(JSON.stringify(staticGlossary), /pass@1 衡量单次尝试的成功概率/);
+  assert.match(JSON.stringify(staticGlossary), /取值可为负/);
+  assert.match(JSON.stringify(staticGlossary), /直接估计差值及其区间/);
+  assert.ok(html.includes('fetch("plan-pages/"+id+".json?v="+DATA.readerVersions[id])'));
   assert.equal(staticIndex.glossaryCount, staticGlossary.glossary.length);
   assert.match(html, /打开术语表（"\+DATA\.glossaryCount\+" 条）/);
   assert.match(html, /data-glossary-term/);
@@ -149,7 +150,7 @@ test("static GitHub Pages export contains the professional curriculum", async ()
   assert.doesNotMatch(html, /"status":"planned"/);
   assert.doesNotMatch(html, /"status":"outlined"|"status":"blocked"/);
   assert.doesNotMatch(html, /仅保留知识位置|本页尚未开发|本页尚未通过逐题研究|提纲\/待重写/);
-  assert.match(html, /需求文档到执行证据|需求契约/);
+  assert.match(html, /测试范围与执行矩阵/);
   for (const material of ["api-ai-automation.zip", "ui-mobile-automation.zip", "reliability-chaos-observability.zip", "quality-platform-integrations.zip"]) assert.match(staticModulesText, new RegExp(material));
   assert.match(staticModulesText, /basis_gate_and_candidate_review\.py/);
   assert.match(staticModulesText, /gitlab_sha_junit_gate\.py/);
