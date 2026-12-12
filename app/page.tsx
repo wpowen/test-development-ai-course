@@ -83,7 +83,7 @@ function scrollToWorkbench() {
   target?.scrollIntoView({ behavior: "auto", block: "start" });
 }
 
-export default function Home({ initialView = "path", initialArchive = false }: { initialView?: "path" | "lesson" | "plan"; initialArchive?: boolean }) {
+export default function Home({ initialView = "plan", initialArchive = false }: { initialView?: "path" | "lesson" | "plan"; initialArchive?: boolean }) {
   const [archive, setArchive] = useState(initialArchive);
   const [currentId, setCurrentId] = useState(DEFAULT_PAGE_ID);
   const [query, setQuery] = useState("");
@@ -117,7 +117,7 @@ export default function Home({ initialView = "path", initialArchive = false }: {
       const id = window.location.hash.replace("#", "");
       setArchive(new URLSearchParams(window.location.search).get("archive") === "1");
       if (!id || id === PATH_HASH) {
-        setView("path");
+        setView(id ? "path" : "plan");
       } else if ((REFERENCE_VIEWS as readonly string[]).includes(id)) {
         setView(id as ReferenceView);
       } else if (publicModules.some((item) => item.id === id)) {

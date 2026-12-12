@@ -21,13 +21,13 @@ async function render() {
   );
 }
 
-test("server-renders the test-development AI tutorial shell", async () => {
+test("server-renders the complete test plan on first visit", async () => {
   const response = await render();
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
   const html = await response.text();
   assert.match(html, /测试开发 × AI/);
-  assert.match(html, /软件与 AI 系统测试方案/);
+  assert.match(html, /软件与 AI 系统通用测试方案/);
   assert.match(html, />搜索方案和专题</);
   assert.match(html, /https:\/\/github\.com\/wpowen\/test-development-ai-course/);
   assert.match(html, /GitHub 源码/);
@@ -41,13 +41,13 @@ test("server-renders the test-development AI tutorial shell", async () => {
   assert.match(html, /测试前确认版本、验证范围、通过条件和责任人/);
   assert.doesNotMatch(html, /已经完成逐题研究|已通过逐题研究/);
   assert.doesNotMatch(html, />设计思路</);
-  assert.match(html, /阅读测试总方案/);
-  assert.match(html, /测试范围与执行矩阵/);
-  assert.match(html, /每份专项都可下载 Markdown/);
+  assert.match(html, /下载执行包/);
+  assert.match(html, /从需求评审到发布验收/);
+  assert.match(html, /run_plan.py report round-01/);
   assert.doesNotMatch(html, /cdn\.tailwindcss|codex-preview|Your site is taking shape|SkeletonPreview/);
 });
 
-// URL fragments stay in the browser. The root request renders the path overview,
+// URL fragments stay in the browser. The root request renders the overall plan,
 // so exercise the reader and its fallback figure as React components separately.
 test("the first lesson renders its execution plan, stage, workbench and reading aids", async (t) => {
   const vite = await createServer({
@@ -61,6 +61,11 @@ test("the first lesson renders its execution plan, stage, workbench and reading 
   assert.match(glossaryHtml, /机制/);
   assert.match(glossaryHtml, /测试开发看什么/);
   assert.match(glossaryHtml, /延伸来源/);
+  const directory = renderToStaticMarkup(createElement(Home, { initialView: "path" }));
+  assert.match(directory, /阅读测试总方案/);
+  assert.match(directory, /测试方法与判定条件索引/);
+  assert.match(directory, /必测用例清单/);
+  assert.match(directory, /每份专项都可下载 Markdown/);
   const topic = renderToStaticMarkup(createElement(Home, { initialView: "lesson" }));
   assert.doesNotMatch(topic, /退款|订单|算例与结论|模拟输入|浏览器实验台|离线演示/);
   for (const text of ["环境与数据准备", "测试步骤", "判定与复测", "交付记录", "下载测试方法"]) assert.ok(topic.includes(text));

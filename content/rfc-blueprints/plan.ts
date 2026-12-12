@@ -1,3 +1,4 @@
+import { routes } from "../execution/index.ts";
 import { methods } from "../test-methods/index.ts";
 import { methodText } from "../test-methods/markdown.ts";
 import { solutions } from "../solutions/index.ts";
@@ -40,7 +41,8 @@ export function labScope(page: TutorialPage) {
 }
 
 export function buildModulePlan(module: { id: string }, pages: TutorialPage[]) {
-  const selected = pages.filter(p => p.moduleId === module.id);
+  const order = routes[module.id].stages.flatMap(stage => stage.ids);
+  const selected = pages.filter(p => p.moduleId === module.id).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
   const targets = new Set([module.id, ...selected.map(p => p.id)]);
   return [
     solutionMarkdown(module.id, solutions[module.id]), "",
@@ -55,10 +57,8 @@ export function buildModulePlan(module: { id: string }, pages: TutorialPage[]) {
       ...[vendor, repo].map(([name, url, fact]) => "- [" + name + "](" + url + ") " + fact), "",
     ]),
     "## 执行与评审记录", "",
-    "先确认适用范围与判据，执行后填写结果和证据位置。未测、阻塞和不适用分别记录，并注明处理人。", "",
-    "| 测试项 | 适用范围及理由 | 版本与环境 | 预期与实测 | 证据位置 | 结论 | 责任人及复测安排 |",
-    "| --- | --- | --- | --- | --- | --- | --- |",
-    ...selected.map(p => "| " + p.id + " | | | | | | |"), "",
+    "在 `case-plan.csv` 里按用例编号和配置分别列出必测项。将本专项使用的分项编号写在方法编号栏，执行前确认独立预期、禁止结果和负责人。", "",
+    "按总方案第六节建立执行轮次。逐项填写 `results.csv`，把原始记录与缺陷号交给复核人。保留首次失败，修复后另建轮次复测。将适用范围、未解决的问题和复测安排汇入 `project-template.md`。", "",
     "## 方法来源与适用范围", "",
     ...methodSources.filter(s => s.ids.some(id => targets.has(id))).map(s =>
       "- [" + s.title + "](" + s.url + ")（" + s.ids.filter(id => targets.has(id)).join("、") + "）" + s.scope), "",

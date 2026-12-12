@@ -1,5 +1,6 @@
 /** Plain text except for inline code delimited by backticks. */
 export type SolutionBlock = string
+  | { heading: string }
   | { headers: string[]; rows: string[][] }
   | { language: "text" | "sql" | "json" | "shell"; code: string };
 

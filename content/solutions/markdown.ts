@@ -1,8 +1,11 @@
+import { routes } from "../execution/index.ts";
 import { markdownFigure, sectionFigures } from "../plan-diagrams/index.ts";
 import type { Solution, SolutionBlock } from "./types.ts";
 
 function markdownBlock(block: SolutionBlock) {
-  if (typeof block === "string") return block;
+  if (typeof block === "string") return block.replace(/TD-M\d{2}/g,
+    id => "[" + id + "](https://wpowen.github.io/test-development-ai-course/#" + id + ")");
+  if ("heading" in block) return "### " + block.heading;
   if ("code" in block) return ["~~~" + block.language, block.code, "~~~"].join("\n");
   const row = (fields: string[]) => "| " + fields.map((field) => field.replaceAll("|", "\\|").replaceAll("\n", "<br>")).join(" | ") + " |";
   return [row(block.headers), row(block.headers.map(() => "---")), ...block.rows.map(row)].join("\n");
@@ -10,12 +13,16 @@ function markdownBlock(block: SolutionBlock) {
 
 export function solutionMarkdown(id: string, solution: Solution) {
   const key = id === "总方案" ? "plan" : id;
+  const route = routes[key];
   return [
-    "# " + solution.title, solution.summary,
-    markdownFigure(key),
-    "> " + id + " · 在执行前确认适用范围、版本、判据和负责人。",
-    ...solution.sections.flatMap(({title, blocks}) => [
+    "# " + solution.title, route?.entry ?? solution.summary,
+    markdownFigure(route ? key + "-flow" : key),
+    ...(route ? ["## 执行步骤与测试方法", ...route.stages.flatMap(({label, check, ids}, i) => [
+      "### " + (i + 1) + ". " + label, check, "对应文末的测试方法　" + ids.join("、"),
+    ])] : []),
+    ...solution.sections.flatMap(({title, blocks}, i) => [
       "## " + title,
+      ...(route && i === 0 ? [solution.summary, markdownFigure(key)] : []),
       ...(sectionFigures[key]?.[title] ? [markdownFigure(sectionFigures[key][title])] : []),
       ...blocks.map(markdownBlock),
     ]),

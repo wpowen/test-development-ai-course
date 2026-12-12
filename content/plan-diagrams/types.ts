@@ -1,3 +1,4 @@
+import type { Step, TestRoute } from "../execution/types.ts";
 // Use the original scope and decision criteria. Titles / captions are outside the plot.
 // In a Node the heading may take up to 7 Chinese characters, the detail up to 8.
 // The second line should clarify a constraint, signal or action, never duplicate the first.
@@ -8,7 +9,9 @@ export type Diagram = {
   title: string; // specific question or relationship, up to 20 characters
   caption: string; // one useful inference, not an instruction to look at the graphic
 } & (
-  | { kind: "roadmap" | "decision" }
+  | { kind: "decision" }
+  | { kind: "process"; steps: Step[] }
+  | { kind: "route"; route: TestRoute }
   | { kind: "trace" | "loop"; nodes: Four } // ordered, loop returns from last to first
   | { kind: "split" | "join"; nodes: Four } // first -> other three OR first three -> last
   | { kind: "compare"; nodes: Four } // common input -> parallel alternatives -> comparison

@@ -1,3 +1,4 @@
+import { run, recovery } from "../execution/index.ts";
 import type { Diagram } from "./types.ts";
 
 // Index by section heading so a paragraph edit cannot silently move a plot to a different subject.
@@ -6,6 +7,7 @@ export const sectionFigures: Record<string, Record<string, string>> = {
     "三、设计用例和判定依据": "oracle",
     "六、组织执行与缺陷复测": "retest",
     "七、汇总结果并作出发布决定": "decision",
+    "八、灰度观察、回退和交付": "recovery",
   },
   "TD-M00": { "选择回归集并核对实际执行": "TD-M00-extra" },
   "TD-M01": { "按失效环节设计测试": "TD-M01-extra" },
@@ -24,8 +26,12 @@ export const sectionFigures: Record<string, Record<string, string>> = {
 
 export const sections: Record<string, Diagram> = {
   plan: {
-    kind: "roadmap", title: "从变更分析到发布评审",
-    caption: "执行前确定必测范围和通过条件。修复后先复测原失败项，再检查受影响的相邻路径。",
+    kind: "process", steps: run, title: "从需求评审到发布验收",
+    caption: "实线向下表示满足条件后继续，橙色分支说明何时停止。补测前重验准入，换了构建先重审变更范围，再冻结用例。",
+  },
+  recovery: {
+    kind: "process", steps: recovery, title: "灰度中止后的恢复与复核",
+    caption: "切回版本后还要核对在途操作、外部影响和监控指标。无法安全恢复时保持隔离，交由事故负责人协调处置。",
   },
   oracle: {
     kind: "compare", title: "预期结果从哪里来",
@@ -33,9 +39,9 @@ export const sections: Record<string, Diagram> = {
     caption: "预期值要能独立复核。用被测代码再算一次，会让同一个错误同时出现在两边。",
   },
   retest: {
-    kind: "compare", title: "怎样确认修复确实有效",
-    nodes: [["同一失败用例", "还原初始条件"], ["修复前", "应检出原缺陷"], ["修复后", "应满足原判据"], ["扩大回归", "检查受影响路径"]],
-    caption: "若旧版也通过，先核对触发条件与断言。无法安全复现时，列明替代证据和仍未排除的风险。",
+    kind: "trace", title: "修复后的复测顺序",
+    nodes: [["恢复原条件", "保留首次证据"], ["旧版复现", "验证断言能检出"], ["新版复验", "按原判据核对"], ["相邻回归", "检查受影响路径"]],
+    caption: "旧版未复现先查条件和断言，新版仍失败就重开缺陷。相邻路径失败时扩大回归。无法安全复现时须复核替代证据。",
   },
   decision: {
     kind: "decision", title: "发布建议的判断顺序",

@@ -1,3 +1,4 @@
+import type { Step, TestRoute } from "../content/execution/types.ts";
 import { createElement as h, type ReactElement } from "react";
 import type { Diagram } from "../content/plan-diagrams/types.ts";
 
@@ -296,8 +297,29 @@ function description(d: Diagram) {
         .join("。");
     case "cases":
       return d.rows.map(([when, what]) => when + "，" + what).join("。");
-    case "roadmap":
-      return "划定范围，设计用例，执行检查，发布评审。修复后按原判据复测。";
+    case "process":
+      return d.steps
+        .map(
+          ({ owner, action, note }) =>
+            owner +
+            "，" +
+            action +
+            (action.endsWith("？") ? "否，" + note.join("，") + "。是，继续下一步" : "，" + note.join("，")),
+        )
+        .join("。");
+    case "route": {
+      const { stages, gate, hold, deliver, independent } = d.route;
+      return (
+        stages.map((s) => s.label).join("，") +
+        (independent ? "。按选定的目标分别验收。" : "。") +
+        gate +
+        "？是，" +
+        deliver +
+        "。否，" +
+        hold +
+        "，处理后复测。"
+      );
+    }
     case "decision":
       return "有阻断问题则停止发布。缺少必测结果则补测后再评。未达标则暂缓发布。全部满足才提交发布建议。";
     default: {
@@ -313,8 +335,10 @@ function description(d: Diagram) {
 export function diagramSvg(d: Diagram, compact = false) {
   const { height, parts } = (() => {
     switch (d.kind) {
-      case "roadmap":
-        return roadmap(compact);
+      case "process":
+        return processPlot(d.steps, compact);
+      case "route":
+        return specialtyPlot(d.route, compact);
       case "decision":
         return decision(compact);
       case "trace":
@@ -415,54 +439,155 @@ export function DirectoryMap() {
   );
 }
 
-function roadmap(small: boolean) {
-  const stages = [
-    ["scope", "划定范围", "变更与风险"],
-    ["checks", "设计用例", "冻结预期结果"],
-    ["run", "执行检查", "结果与证据"],
-    ["review", "发布评审", "灰度与回退"],
-  ] as const;
-  return small
-    ? plot(
-        264,
-        line("M33 30V225", "#7aabbd"),
-        ...[69, 134, 199].map((y) => tip(33, y, 90, blue)),
-        ...stages.map(([name, title, detail], i) => {
-          const y = 32 + i * 65;
-          return h(
-            "g",
-            { key: name },
-            dot(33, y, i > 1 ? green : blue, 22),
-            symbol(name, 33, y, "#fff", 0.82),
-            text(73, y - 2, title, 16, ink, 700, "start"),
-            text(73, y + 18, detail, 14, "#476076", 500, "start"),
-          );
+// Draw the normal route downwards. Only a decision has a directional side
+// branch. Other dotted lines attach a record or an instruction to its owner.
+function processPlot(steps: Step[], small: boolean) {
+  const x = small ? 80 : 255,
+    w = small ? 144 : 196,
+    left = x - w / 2,
+    right = x + w / 2;
+  const info = small ? 246 : 518,
+    box = small ? 130 : 242,
+    start = info - box / 2;
+  const gap = small ? 70 : 72,
+    top = small ? 31 : 60;
+  const parts: ReactElement[] = [];
+  if (!small)
+    parts.push(text(76, 21, "负责人", 14), text(x, 21, "验证与决策", 14), text(info, 21, "交付物与异常处理", 14));
+  steps.forEach(({ owner, action, note, back }, i) => {
+    const y = top + i * gap,
+      branch = action.endsWith("？"),
+      last = i === steps.length - 1;
+    const tone = branch ? blue : last ? green : ink;
+    if (!small) parts.push(text(76, y + 5, owner, 16, "#3d566d", 500));
+    if (branch) {
+      const a = small ? 9 : 16;
+      parts.push(
+        h("path", {
+          d: `M${left} ${y}l${a} -23h${w - 2 * a}l${a} 23 -${a} 23h-${w - 2 * a}Z`,
+          fill: "#e8f3ff",
+          stroke: "#6d9fc8",
+          strokeWidth: 1.4,
         }),
-        line("M165 175H201Q207 175 207 169V154Q207 148 201 148H173", ochre),
-        tip(165, 148, 180, ochre),
-        rect(218, 134, 97, 55, "#fff3e4", "#e7b882"),
-        text(266, 157, "修复后", 14, ochre),
-        text(266, 177, "按原判据复测", 14, ochre),
-      )
-    : plot(
-        202,
-        ...[82, 250, 418].map((x) => arrow(x + 33, 45, x + 135, "#467e9e")),
-        ...stages.map(([name, title, detail], i) => {
-          const x = 82 + i * 168;
-          return h(
-            "g",
-            { key: name },
-            dot(x, 45, i > 1 ? green : blue, 27),
-            symbol(name, x, 45, "#fff"),
-            text(x, 101, title, 18, ink, 700),
-            text(x, 125, detail, 15, "#476076", 500),
-          );
-        }),
-        line("M388 135V156Q388 169 401 169H435Q448 169 448 156V143", ochre),
-        tip(448, 135, -90, ochre),
-        rect(462, 148, 175, 38, "#fff3e4", "#e7b882"),
-        text(549, 173, "修复后按原判据复测", 16, ochre),
+        arrow(right + 2, y, start - 2, ochre),
+        text((right + start) / 2, y - 7, "否", 13, ochre),
+        text(x + 15, y + 39, "是", 13, green),
       );
+    } else {
+      parts.push(
+        rect(left, y - 23, w, 46, last ? "#def6ee" : "#eaf0f6", last ? "#6cbfa9" : "#b1c8dc", 9),
+        line(`M${right + 4} ${y}H${start - 4}`, "#8ba4b5", "2 4", 1.4),
+      );
+    }
+    if (!last) parts.push(line(`M${x} ${y + 24}V${y + gap - 31}`), tip(x, y + gap - 24, 90));
+    parts.push(text(x, small ? y - 3 : y + 6, action, small ? 14 : 17, tone, 700));
+    if (small) parts.push(text(x, y + 15, owner, 12, "#3e5c73", 500));
+    if (branch) parts.push(rect(start, y - 23, box, 46, "#fff3e3", "#e8bd83"));
+    parts.push(
+      text(info, y - (small ? 3 : 6), note[0], small ? 13 : 15, branch ? ochre : ink, 600),
+      text(info, y + (small ? 15 : 16), note[1], small ? 13 : 15, branch ? ochre : "#3e5c73", 500),
+    );
+    if (back !== undefined) {
+      const rail = small ? 317 : 658,
+        bend = top + back * gap - 32;
+      parts.push(
+        line(`M${info + box / 2} ${y}H${rail}V${bend}H${x + 38}V${bend + 4}`, ochre, "4 4", 1.45),
+        tip(x + 38, bend + 9, 90, ochre),
+      );
+    }
+  });
+  return plot(top + (steps.length - 1) * gap + 32, ...parts);
+}
+
+// A failed check returns to preparation only after the disposition in the caption.
+function specialtyPlot(route: TestRoute, small: boolean) {
+  const parts: ReactElement[] = [];
+  const x = small ? 160 : 336,
+    y = route.independent ? 213 : small ? 227 : 143;
+  const left = small ? 79 : 155,
+    right = small ? 241 : 517,
+    w = small ? 150 : 241;
+  if (route.independent) {
+    const offset = small ? 73 : 132,
+      half = small ? 66 : 100;
+    parts.push(
+      rect(x - 90, 8, 180, 40, "#edf4fc", "#abc8e0"),
+      text(x, 34, route.stages[0].label, 16),
+      line(`M${x} 49V68M${x - offset} 68H${x + offset}`),
+      line(`M${x - offset} 151H${x + offset}M${x} 151V177`),
+      tip(x, 182, 90),
+    );
+    for (const i of [1, 2]) {
+      const cx = x + (i === 1 ? -offset : offset);
+      parts.push(
+        line(`M${cx} 68V80M${cx} 132V151`),
+        tip(cx, 86, 90),
+        rect(cx - half, 88, 2 * half, 43, "#edf4fc", "#abc8e0"),
+        text(cx, 115, route.stages[i].label, small ? 15 : 16),
+      );
+    }
+  } else if (small) {
+    route.stages.forEach(({ label }, i) => {
+      const cy = 27 + i * 60;
+      parts.push(
+        rect(58, cy - 20, 204, 40, "#edf4fc", "#abc8e0"),
+        dot(80, cy, blue, 13),
+        text(80, cy + 5, String(i + 1), 14, "white"),
+        text(172, cy + 5, label, 15),
+        line(`M160 ${cy + 21}v${i === 2 ? 20 : 11}`),
+        tip(160, i === 2 ? y - 31 : cy + 39, 90),
+      );
+    });
+  } else {
+    route.stages.forEach(({ label }, i) => {
+      const cx = 117 + 219 * i;
+      parts.push(
+        rect(cx - 94, 22, 188, 48, "#edf4fc", "#abc8e0"),
+        dot(cx - 71, 46, blue, 14),
+        text(cx - 71, 51, String(i + 1), 15, "white"),
+        text(cx + 16, 52, label, 16),
+      );
+      if (i < 2) parts.push(arrow(cx + 96, 46, cx + 122));
+    });
+    parts.push(line("M555 71V90H336V105"), tip(336, y - 31, 90));
+  }
+  const span = small ? 99 : 132;
+  parts.push(
+    h("path", { d: `M${x - span} ${y}l20 -29h${span * 2 - 40}l20 29 -20 29h-${span * 2 - 40}Z`, fill: ink }),
+    text(x, y + 6, route.gate + "？", small ? 15 : 17, "white", 700),
+    line(`M${x} ${y + 30}v14H${left}v22`, ochre),
+    line(`M${x} ${y + 44}H${right}v22`),
+    tip(left, y + 70, 90, ochre),
+    tip(right, y + 70, 90),
+    text(left + 18, y + 64, "否", 14, ochre),
+    text(right + 18, y + 64, "是", 14, green),
+    rect(left - w / 2, y + 72, w, 41, "#fff2de", "#dcb37e"),
+    rect(right - w / 2, y + 72, w, 41, "#e1f6ef", "#8bcbb9"),
+    text(left, y + 98, route.hold, small ? 14 : 16, ochre),
+    text(right, y + 98, route.deliver, small ? 14 : 16, green),
+  );
+  if (route.independent) {
+    parts.push(
+      line(`M${left - 12} ${y + 71}v-6H8V28H${x - 96}`, ochre, "4 4"),
+      tip(x - 91, 28, 0, ochre),
+      text(small ? 15 : 24, 202, "复测", 14, ochre, 500, "start"),
+    );
+  } else if (small) {
+    parts.push(
+      line("M32 298V27H51", ochre, "4 4"),
+      tip(57, 27, 0, ochre),
+      rect(5, 141, 54, 48, "#f7fafc"),
+      text(32, 159, "处理后", 13, ochre),
+      text(32, 178, "复测", 13, ochre),
+    );
+  } else {
+    parts.push(
+      line("M34 236H8V46H15", ochre, "4 4"),
+      tip(22, 46, 0, ochre),
+      text(21, 142, "处理后复测", 14, ochre, 500, "start"),
+    );
+  }
+  return plot(y + 123, ...parts);
 }
 
 function decision(small: boolean) {

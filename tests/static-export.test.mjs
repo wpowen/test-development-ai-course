@@ -150,7 +150,9 @@ test("static GitHub Pages export contains the professional curriculum", async ()
   assert.doesNotMatch(html, /"status":"planned"/);
   assert.doesNotMatch(html, /"status":"outlined"|"status":"blocked"/);
   assert.doesNotMatch(html, /仅保留知识位置|本页尚未开发|本页尚未通过逐题研究|提纲\/待重写/);
-  assert.match(html, /测试范围与执行矩阵/);
+  assert.match(html, /测试方法与判定条件索引/);
+  assert.match(html, /必测用例清单/);
+  assert.ok(html.includes('if(!id)return"plan"'));
   for (const material of ["api-ai-automation.zip", "ui-mobile-automation.zip", "reliability-chaos-observability.zip", "quality-platform-integrations.zip"]) assert.match(staticModulesText, new RegExp(material));
   assert.match(staticModulesText, /basis_gate_and_candidate_review\.py/);
   assert.match(staticModulesText, /gitlab_sha_junit_gate\.py/);

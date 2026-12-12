@@ -1,3 +1,4 @@
+import { routes } from "../execution/index.ts";
 import { core } from "./core.ts";
 import { delivery } from "./delivery.ts";
 import { models } from "./models.ts";
@@ -10,6 +11,9 @@ export { sectionFigures } from "./sections.ts";
 
 export const diagrams: Record<string, Diagram> = {
   ...sections, ...core, ...delivery, ...models, ...retrieval, ...runtime,
+  ...Object.fromEntries(Object.entries(routes).map(([id, route]) => [
+    id + "-flow", { kind: "route", title: route.title, caption: route.caption, route } satisfies Diagram,
+  ])),
 };
 
 export function markdownFigure(id: string) {

@@ -1,3 +1,4 @@
+import { routes } from "../content/execution/index.ts";
 import { diagrams, markdownFigure } from "../content/plan-diagrams/index.ts";
 import { diagramSvg } from "../app/plan-plots.ts";
 import assert from "node:assert/strict";
@@ -66,6 +67,15 @@ test("the overall plan is available online and offline with no fixed project or 
   const md = read("technical-plans/TECHNICAL-PLAN.md");
   assert.equal(md, solutionMarkdown("总方案", overview) + "\n");
   assert.doesNotMatch(md, /退款|客服|订单|本例|R-17/);
+  for (const command of ["python3 run_plan.py prepare case-plan.csv round-01", "python3 run_plan.py report round-01"]) {
+    assert.ok(html.includes(command) && md.includes(command));
+  }
+  for (const file of ["technical-plans.zip", "case-plan.csv", "test-matrix.csv", "project-template.md"]) {
+    assert.ok(html.includes('download="' + file + '"'));
+  }
+  for (const target of ["design-3", "design-6"]) {
+    assert.ok(html.includes('data-jump="' + target + '"') && html.includes('id="' + target + '"'));
+  }
   for (const { title } of overview.sections) assert.ok(html.includes(title) && md.includes(title));
   for (const id of Object.keys(solutions)) assert.ok(html.includes('href="#' + id + '"'));
 });
@@ -104,12 +114,32 @@ test("default pages show the current diagrams, with compact layouts, zoom and ma
   }
   assert.match(read("index.html"), /directory-map/);
   verify(JSON.parse(read("module-architectures/plan.json")).designHtml,
-    ["plan", "oracle", "retest", "decision"], "TECHNICAL-PLAN.md");
+    ["plan", "oracle", "retest", "decision", "recovery"], "TECHNICAL-PLAN.md");
   for (const { id } of index.modules) {
     const current = JSON.parse(read("plan-pages/" + id + ".json"));
-    verify(current.designHtml, [id, id + "-extra"], id + ".md");
+    verify(current.designHtml, [id + "-flow", id, id + "-extra"], id + ".md");
     for (const page of current.pages) verify(page.topicHtml, [page.id], "topics/" + page.id + ".md");
   }
   assert.deepEqual([...seen].sort(), Object.keys(diagrams).sort());
   assert.equal(new Set(Object.values(diagrams).map(d => d.title)).size, seen.size);
+});
+
+test("every specialty assigns its methods to actionable stages without omissions or duplicates", () => {
+  assert.deepEqual(Object.keys(routes).sort(), Object.keys(solutions).sort());
+  for (const [id, route] of Object.entries(routes)) {
+    const { designHtml: html, pages } = JSON.parse(read("plan-pages/" + id + ".json"));
+    const md = read("technical-plans/" + id + ".md");
+    const ids = route.stages.flatMap(stage => stage.ids);
+    assert.deepEqual([...ids].sort(), pages.map(p => p.id).sort(), id);
+    assert.deepEqual([...md.matchAll(/^### (TD-\S+) /gm)].map(m => m[1]), ids, id);
+    assert.equal(route.stages.length, 3);
+    for (const text of [route.entry, route.caption, ...route.stages.map(stage => stage.check)]) {
+      assert.ok(html.includes(text) && md.includes(text), id + " " + text);
+    }
+    for (const stage of route.stages) {
+      assert.ok(stage.label.length <= 8 && stage.ids.length, id);
+      for (const mid of stage.ids) assert.ok(html.includes('href="#' + mid + '"'), mid);
+    }
+    assert.ok(route.gate.length <= 8 && route.hold.length <= 9 && route.deliver.length <= 9, id);
+  }
 });

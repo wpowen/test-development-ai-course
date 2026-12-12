@@ -15,11 +15,11 @@ with ZipFile(package) as bundle, TemporaryDirectory() as tmp:
     directory = Path(tmp)
     names = bundle.namelist()
     assert len(names) == len(set(names)) and bundle.testzip() is None
-    assert sorted(n for n in names if n.endswith(".py")) == ["check_matrix.py"]
+    assert sorted(n for n in names if n.endswith(".py")) == ["check_matrix.py", "run_plan.py"]
     assert sum(n.startswith("technical-plans/topics/") for n in names) == 103
     assert sum(n.startswith("technical-plans/TD-M") for n in names) == 13
     figures = {n for n in names if n.endswith(".svg")}
-    assert len(figures) == 133
+    assert len(figures) == 147
     linked = set()
     for name in names:
         assert not Path(name).is_absolute() and ".." not in Path(name).parts
@@ -35,6 +35,10 @@ with ZipFile(package) as bundle, TemporaryDirectory() as tmp:
                 prefix = posixpath.relpath("technical-plans/figures", posixpath.dirname(name) or ".")
                 online = online.replace(b"https://wpowen.github.io/test-development-ai-course/technical-plans/figures/",
                                         (prefix + "/").encode())
+            if name == "TECHNICAL-PLAN.md":
+                online = re.sub(rb"https://wpowen\.github\.io/test-development-ai-course/#(TD-M\d{2})",
+                                rb"technical-plans/\1.md", online)
+                assert len(set(re.findall(rb"\]\(technical-plans/(TD-M\d{2})\.md\)", data))) == 13
             assert data == online, name
         text = data.decode("utf-8-sig")
         assert not re.search(r"客服|退款|订单|满减|售后|R-17|K17|本例|折扣|算例与结论|学习目标|课后作业|课程目标|refund-review", text), name

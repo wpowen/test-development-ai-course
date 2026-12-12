@@ -207,7 +207,9 @@ async function renderOverview(){
   const data=await loadModArch("plan");
   if(currentId()!=="plan")return;
   const body=header+(data?.designHtml||"<p>请刷新页面或下载总方案。</p>");
-  root.innerHTML=body;renderPageToc()
+  root.innerHTML=body;
+  root.querySelectorAll("[data-jump]").forEach(button=>button.onclick=()=>document.getElementById(button.dataset.jump)?.scrollIntoView({block:"start",behavior:"instant"}));
+  renderPageToc()
 }
 async function renderModuleOverview(){
   const m=DATA.modules.find(module=>module.id===currentId());
@@ -538,7 +540,7 @@ const publishedHtml = html
   .replace(/function renderNav\(\)\{[\s\S]*?\}\n(?:async )?function renderGlossary\(\)/, `${staticModuleNavigation}\nasync function renderGlossary()`)
   .replace(
     'const currentId=()=>{const id=location.hash.slice(1);return DATA.pages.some(p=>p.id===id)||referenceIds.includes(id)?id:DATA.defaultPageId};',
-    'const currentId=()=>{const id=location.hash.slice(1);if(!id)return"path";return DATA.pages.some(p=>p.id===id)||DATA.modules.some(module=>module.id===id)||referenceIds.includes(id)?id:DATA.defaultPageId};',
+    'const currentId=()=>{const id=location.hash.slice(1);if(!id)return"plan";return DATA.pages.some(p=>p.id===id)||DATA.modules.some(module=>module.id===id)||referenceIds.includes(id)?id:DATA.defaultPageId};',
   )
   .replace(
     'function render(){const id=currentId();if(id==="glossary")',

@@ -127,6 +127,15 @@
 .topic-article .design-script p { margin: 14px 16px 8px; }
 .topic-article .design-script pre { border-radius: 0; }
 .topic-saved { display: block; margin: 1em auto; padding: 10px 16px; background: white; border: 1px solid #b3cbd4; border-radius: 7px; color: #0f645d; cursor: pointer; }
+.plan-actions { column-gap: clamp(10px, 4vw, 24px); }
+.plan-actions button { color: #066b65; padding: 0; min-height: 44px; background: none; border: 0; cursor: pointer; line-height: 1.6; font-family: inherit; font-size: 14px; font-weight: 650; }
+.plan-actions button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.route-steps h3, .design-article .run-heading { font-size: 18px; margin: 22px 0 6px; }
+.design-article p code { display: inline-block; max-width: 100%; }
+.design-article .plan-command { padding: 13px 16px; border-radius: 8px; background: #102436; overflow-x: auto; }
+.design-article .plan-command code { display: block; color: #effcf9; background: transparent; padding: 0; font-size: 14px; white-space: pre-wrap; text-wrap: balance; }
+.route-steps p { margin-bottom: 2px; }
+.route-steps .topic-nav { margin-top: 0; border-top: 0; }
 .topic-nav { margin-top: 22px; border-block: 1px solid #d6e2e5; }
 .topic-nav > summary { padding-block: 12px; cursor: pointer; color: #106961; font-size: 15px; font-weight: 650; }
 .topic-nav .design-row { grid-template-columns: 6em minmax(0,1fr) 1em; padding-block: 9px; text-decoration: none; }

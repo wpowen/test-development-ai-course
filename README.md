@@ -7,15 +7,26 @@
 ## 为当前版本制定测试计划
 
 1. 在[项目计划与报告模板](docs/project-template.md)登记候选版本、变更范围、风险、资源、责任人和准入条件。
-2. 复制[测试执行矩阵](https://wpowen.github.io/test-development-ai-course/technical-plans/test-matrix.csv)，按实际依赖选择适用方法，写明排除理由。每个方法可以对应多条用例。
-3. 测试前冻结必测集合和判据。执行时记录实际环境、证据位置、失败原因和复测范围。用[矩阵校验程序](scripts/check_matrix.py)核对遗漏和重复，命令及返回值见模板末尾。
-4. 评审计划与实际执行的差异、未解决的缺陷和恢复能力，明确可发布范围。表格完整性检查不能证明系统符合要求。
+2. 从[方法索引](https://wpowen.github.io/test-development-ai-course/technical-plans/test-matrix.csv)选择适用项。将实际用例写入[空白清单](docs/case-plan.csv)，同一用例需要验证几种配置就列几行。
+3. 评审通过后，解压[执行包](https://wpowen.github.io/test-development-ai-course/technical-plans.zip)，把填好的 `case-plan.csv` 放在解压目录。用 Python 3.9 或以上版本运行下面的命令，冻结清单并生成本轮记录表。
 
-[![目录、测试总方案和检索测试方法的手机宽度预览](docs/images/test-plan-mobile.jpg)](https://wpowen.github.io/test-development-ai-course/#plan)
+```sh
+python3 run_plan.py prepare case-plan.csv round-01
+```
 
-[查看桌面端总方案](docs/images/test-plan-desktop.jpg) · [对照时序图、权限矩阵与分层图](docs/images/test-plan-methods.jpg)
+4. 核对实际版本和环境，完成冒烟检查。执行用例，在 `round-01/results.csv` 填写实测信息和原始证据位置。随后生成报告。
 
-总方案、专项和方法页共用 133 张技术图。手机会切换为窄屏排版，可点“放大”查看细节。单独下载的 Markdown 从站点加载图片。离线阅读请解压完整方案包，保留图和文档的相对位置。
+```sh
+python3 run_plan.py report round-01
+```
+
+5. 复核 `round-01/report.md` 中的缺口和失败，修复后另建轮次。发布前按完整清单核对实际构建、剩余风险与恢复条件。程序只核对执行记录，不代替实测与审批。
+
+[![总流程、专项和测试方法的手机宽度预览](docs/images/test-plan-mobile.jpg)](https://wpowen.github.io/test-development-ai-course/#plan)
+
+[查看桌面端总方案](docs/images/test-plan-desktop.jpg) · [手机上的执行与复测](docs/images/test-plan-run.jpg) · [查看时序图、权限矩阵与检索流程](docs/images/test-plan-methods.jpg)
+
+总方案、13 份专项和 103 项测试方法共用 147 张技术图。手机会切换为窄屏排版，可点“放大”查看细节。单独下载的 Markdown 从站点加载图片。离线阅读请解压完整方案包，保留图和文档的相对位置。
 
 ## 专项测试方案
 
@@ -35,7 +46,7 @@
 | [测试平台与持续交付集成验收方案](https://wpowen.github.io/test-development-ai-course/#TD-M07) | 5 |
 | [测试工程效能评估与团队能力验收](https://wpowen.github.io/test-development-ai-course/#TD-M10) | 7 |
 
-专项可分别下载 Markdown。每份文件含适用范围、测试设计、验收方法、交付要求、工具选型和资料来源。总包包含独立的测试方法文档、空白项目模板与 CSV 矩阵。
+专项可分别下载 Markdown。每份文件含适用范围、测试设计、验收方法、交付要求、工具选型和资料来源。执行包还包含独立的方法文档、空白项目模板、用例清单和记录核对工具。
 
 ## 本地运行
 

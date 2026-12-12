@@ -22,7 +22,7 @@
 
 ## 默认阅读页的技术图
 
-图稿在 `content/plan-diagrams/`。专项主图与测试方法图按公开 ID 绑定，`sections.ts` 用章节标题绑定段落图。改标题时一并更新映射。`app/plan-plots.ts` 输出宽、窄两种布局，`app/plan-figure.ts` 负责正文图题、图注和放大查看。首页范围图单独用于导航。
+图稿在 `content/plan-diagrams/`。专项主图与测试方法图按公开 ID 绑定，`sections.ts` 用章节标题绑定段落图。改标题时一并更新映射。`app/plan-plots.ts` 输出宽、窄两种布局，`app/plan-figure.ts` 负责正文图题、图注和放大查看。目录范围图单独用于导航。总流程、恢复流程和专项执行步骤维护在 `content/execution/`，专项步骤的测试方法编号必须完整且互不重复。
 
 单篇 Markdown 使用站点绝对地址。`scripts/package-solutions.py` 将压缩包内的图片改成相对路径，并收录相同的 SVG。`npm run test:site` 会检查默认阅读内容、移动版、放大控件、图文对应及解压后的引用。下文的 126 个旧图资源属于历史演示，不能据此断言通用方案已展示图形。
 
@@ -34,7 +34,7 @@
 node --input-type=module -e 'import { overview } from "./content/solutions/overview.ts"; import { solutionMarkdown } from "./content/solutions/markdown.ts"; console.log(solutionMarkdown("总方案", overview))' > docs/TECHNICAL-PLAN.md
 ```
 
-专项与方法分开维护。每个公开专题 ID 必须对应一个测试方法。测试矩阵按公开目录和方法正文生成，判定条件取自 `criteria`，每次发布核对 CSV 与正文。模板在 `docs/project-template.md`，矩阵校验程序在 `scripts/check_matrix.py`。调整列名时同步修改导出器、校验程序和测试。
+专项与方法分开维护。每个公开专题 ID 必须对应一个测试方法。测试矩阵按公开目录和方法正文生成，判定条件取自 `criteria`，每次发布核对 CSV 与正文。方法选择与用例执行分别核对。`scripts/check_matrix.py` 只校验方法工作表。`docs/project-template.md` 和 `docs/case-plan.csv` 对应 `scripts/run_plan.py` 的实际列名与运行顺序。每轮只接受同一候选版本，必测单位是用例编号和配置。用 `python3 -B tests/test-run-plan.py` 从执行包检查漏跑、缺证、重复、跨轮次和失败记录。调整列名时同步修改导出器、校验程序和测试。
 
 `content/rfc-blueprints/comparisons/` 中的工具事实、适用条件与取舍进入选型附录。历史算例、原提示词、旧样本和模拟结果不进入测试方案与方案包。`content/topic-reviews/` 保留上一版脚本供历史回归。为维护既有图稿和实验，已有的资料浏览器可在本地加 `?archive=1` 打开，默认阅读路径不显示这些材料。历史实验通过不能作为项目验收依据。默认静态站只加载 `plan-pages/` 的专项与方法正文。术语释义由 `content/glossary-presentation.ts` 投影，不直接改动生成的术语源。
 
@@ -64,7 +64,7 @@ node --test tests/rendered-html.test.mjs
 
 ## 发布与链接
 
-在线地址为 <https://wpowen.github.io/test-development-ai-course/>。方案目录用 `#path`，测试总方案用 `#plan`，术语表用 `#glossary`，专项和专题直接使用稳定 ID，如 `#TD-M03`、`#TD-F01`。
+在线地址为 <https://wpowen.github.io/test-development-ai-course/>。默认显示测试总方案（`#plan`），方案目录用 `#path`，术语表用 `#glossary`，专项和专题直接使用稳定 ID，如 `#TD-M03`、`#TD-F01`。
 
 GitHub Pages 使用 GitHub Actions 发布。`main` 分支推送或手动运行 Pages workflow 时，先执行 `npm run test:site`，再将 `dist-github-pages/` 上传并发布。PR 只运行检查。部署有自己的 `github-pages` 环境；以 workflow 成功及线上读取为发布依据。
 
@@ -72,7 +72,7 @@ GitHub Pages 使用 GitHub Actions 发布。`main` 分支推送或手动运行 P
 
 ## README 截图
 
-[手机宽度预览](images/test-plan-mobile.jpg)包含目录、测试总方案与检索测试方法。[桌面预览](images/test-plan-desktop.jpg)展示测试总方案。用浏览器打开静态导出后截图，布局检查与真机验收分别记录。
+[手机宽度预览](images/test-plan-mobile.jpg)包含总流程、专项与测试方法。[桌面预览](images/test-plan-desktop.jpg)展示测试总方案。用浏览器打开静态导出后截图，布局检查与真机验收分别记录。
 
 ## SVG 图片维护
 

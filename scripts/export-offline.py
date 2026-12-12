@@ -46,6 +46,7 @@ embed("glossary.json")
 embed("technical-plans.zip")
 embed("technical-plans/TECHNICAL-PLAN.md")
 embed("technical-plans/test-matrix.csv")
+embed("technical-plans/case-plan.csv")
 embed("technical-plans/project-template.md")
 embed("module-architectures/plan.json")
 for script in (site / "technical-plans").rglob("*.py"):
@@ -122,7 +123,7 @@ html = html.replace(r'target=_blank rel=noreferrer href=\""+esc(asset(x.href))',
 html = html.replace("""download href="technical-plans/'+esc(id)+'.md">""",
                     """download="'+esc(id)+'.md" href="'+esc(asset("technical-plans/"+id+".md"))+'">""")
 html = html.replace('document.getElementById("tutorial-content").innerHTML=body;renderPageToc()', 'document.getElementById("tutorial-content").innerHTML=body;localDownloads(document.getElementById("tutorial-content"));renderPageToc()')
-html = html.replace('root.innerHTML=body;renderPageToc()', 'root.innerHTML=body;localDownloads(root);renderPageToc()')
+html = html.replace('root.innerHTML=body;', 'root.innerHTML=body;localDownloads(root);')
 html = re.sub(r'(function renderPathOverview\(\)\{.*?);renderPageToc\(\)', r'\1;localDownloads(document.getElementById("tutorial-content"));renderPageToc()', html)
 html = html.replace("在页面运行", "查看复跑记录")
 html = html.replace("在浏览器里做第一次实验", "离线阅读版 · 实验记录与材料")

@@ -5,10 +5,10 @@ export const GITHUB_REPOSITORY_URL = "https://github.com/wpowen/test-development
 
 export const courseIntroduction = {
   title: "软件与 AI 系统测试方案｜测试开发 × AI",
-  description: "通用测试总方案、专项测试设计和执行矩阵，涵盖软件质量、模型评测、检索、智能体和持续交付。",
-  planSummary: "从本次变更确定必测范围，按风险选取测试方法。用执行矩阵记录结果和缺口，供发布评审复核。",
+  description: "通用测试总方案、专项流程、用例清单与执行报告，涵盖软件质量、模型评测、检索、智能体和持续交付。",
+  planSummary: "从本次变更确定必测范围，按风险选取测试方法。按用例和配置核对实测结果，决定能否发布、何时回退。",
   reviewBoundary: "按系统能力选择专项。测试前确认版本、验证范围、通过条件和责任人。",
-  labScope: "矩阵列出可选的测试方法。按项目风险裁剪，并在执行前确认排除理由。留空的结果不能作为通过记录。",
+  labScope: "按风险选择方法，分别登记每条用例需要验证的配置。",
 };
 
 export const designGroups = [
