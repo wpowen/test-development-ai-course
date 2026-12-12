@@ -1,6 +1,7 @@
 """Package only the current plans, test methods and reusable project documents."""
 import csv
 import json
+import posixpath
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
@@ -50,6 +51,15 @@ files["README.md"] = "\n".join([
     "4. 依据执行明细与剩余风险作出发布决定，保存批准范围、观察条件与恢复记录。", "",
     "[工具选型](docs/SELECTION-REVIEW.md) · [方案审阅规范](docs/REVISION-STANDARD.md)", "", *links,
 ]).encode()
+# Standalone Markdown points at Pages. In the bundle each file resolves its own local SVGs.
+remote = "https://wpowen.github.io/test-development-ai-course/technical-plans/figures/"
+for name, data in list(files.items()):
+    if name.endswith(".md"):
+        local = posixpath.relpath("technical-plans/figures", posixpath.dirname(name) or ".")
+        files[name] = data.replace(remote.encode(), (local + "/").encode())
+for figure in (plans / "figures").glob("*.svg"):
+    files[figure.relative_to(site).as_posix()] = figure.read_bytes()
+
 with ZipFile(site / "technical-plans.zip", "w") as bundle:
     for name, data in sorted(files.items()):
         bundle.writestr(ZipInfo(name), data, compress_type=ZIP_DEFLATED)

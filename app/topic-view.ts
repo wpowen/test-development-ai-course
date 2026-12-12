@@ -1,3 +1,4 @@
+import { PlanFigure } from "./plan-figure.ts";
 import { createElement as h } from "react";
 import { methods } from "../content/test-methods/index.ts";
 import { buildTopicMarkdown, methodSections } from "../content/test-methods/markdown.ts";
@@ -15,6 +16,7 @@ export function TopicBody({ id, moduleId, folder }: { id: string; moduleId: stri
   return h("div", { className: "design-article topic-article", "data-topic": id },
     h("h1", null, t.title),
     h("p", { className: "design-abstract" }, t.scope),
+    h(PlanFigure, { id }),
     heading(0), h("p", null, t.setup),
     heading(1), h("ol", { className: "method-steps" }, ...t.steps.map((step, i) => h("li", { key: i }, step))),
     heading(2), h("p", null, t.criteria),

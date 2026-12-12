@@ -1,3 +1,5 @@
+import { diagrams } from "../content/plan-diagrams/index.ts";
+import { diagramSvg } from "../app/plan-plots.ts";
 import { readerTopic, methods } from "../content/test-methods/index.ts";
 import { buildTopicMarkdown } from "../content/test-methods/markdown.ts";
 import { overview } from "../content/solutions/overview.ts";
@@ -479,6 +481,10 @@ await Promise.all(Object.keys(moduleOverviews)
 await mkdir(outputDir, { recursive: true });
 await mkdir(resolve(outputDir, "course-modules"), { recursive: true });
 await mkdir(resolve(outputDir, "technical-plans"), { recursive: true });
+const figureFolder = resolve(outputDir, "technical-plans/figures");
+await mkdir(figureFolder, { recursive: true });
+await Promise.all(Object.entries(diagrams).map(([id, d]) =>
+  writeFile(resolve(figureFolder, id + ".svg"), renderToStaticMarkup(diagramSvg(d)), "utf8")));
 const topicFolder = resolve(outputDir, "technical-plans/topics");
 await mkdir(topicFolder, { recursive: true });
 await Promise.all(publicPages.map(async ({ id, moduleId }) => {

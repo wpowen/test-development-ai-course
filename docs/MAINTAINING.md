@@ -20,6 +20,12 @@
 
 站点介绍、界面与 README 可在此维护。修改原始资料投影时，需在完整工程的 `methodology/dimensions/_sources/*.json` 修改并重新生成，再同步到此仓库。直接修改 `content/modules/` 会被下次生成覆盖。保留稳定页面 ID，避免已有链接失效。
 
+## 默认阅读页的技术图
+
+图稿在 `content/plan-diagrams/`。专项主图与测试方法图按公开 ID 绑定，`sections.ts` 用章节标题绑定段落图。改标题时一并更新映射。`app/plan-plots.ts` 输出宽、窄两种布局，`app/plan-figure.ts` 负责正文图题、图注和放大查看。首页范围图单独用于导航。
+
+单篇 Markdown 使用站点绝对地址。`scripts/package-solutions.py` 将压缩包内的图片改成相对路径，并收录相同的 SVG。`npm run test:site` 会检查默认阅读内容、移动版、放大控件、图文对应及解压后的引用。下文的 126 个旧图资源属于历史演示，不能据此断言通用方案已展示图形。
+
 ## 技术方案修订
 
 先读[通用方案审阅规范](REVISION-STANDARD.md)与[项目审稿技能](../.agents/skills/review-technical-solutions/SKILL.md)。`content/solutions/overview.ts` 是测试总方案的正文来源。总方案有变化时，在仓库根目录执行以下命令同步 Markdown。打包会检查两者是否相同。

@@ -1,3 +1,4 @@
+import { markdownFigure } from "../plan-diagrams/index.ts";
 import { methods } from "./index.ts";
 import { solutions } from "../solutions/index.ts";
 import { applicationFor } from "../rfc-blueprints/comparison.ts";
@@ -11,7 +12,7 @@ export const methodSections = [
 export function methodText(id: string, heading = "##") {
   const t = methods[id];
   return [
-    t.scope, "",
+    t.scope, "", markdownFigure(id), "",
     heading + " " + methodSections[0][1], "", t.setup, "",
     heading + " " + methodSections[1][1], "", ...t.steps.map((s, i) => (i + 1) + ". " + s), "",
     heading + " " + methodSections[2][1], "", t.criteria, "",

@@ -1,3 +1,6 @@
+import { PlanFigure } from "./plan-figure.ts";
+import { DirectoryMap } from "./plan-plots.ts";
+import { sectionFigures } from "../content/plan-diagrams/index.ts";
 import { methods } from "../content/test-methods/index.ts";
 import { overview } from "../content/solutions/overview.ts";
 import { comparisons } from "../content/rfc-blueprints/comparison.ts";
@@ -13,12 +16,14 @@ export function SolutionDirectory({ moduleCount, topicCount, archive = "https://
 }) {
   return h("div", { className: "solution-directory" },
     h("header", { className: "design-intro" },
-      h("div", { className: "design-line" }, "测试开发 × AI", h("span", null, moduleCount + " 份专项方案")),
-      h("h1", null, "软件与 AI 系统测试方案"),
-      h("p", null, courseIntroduction.planSummary),
-      h("div", { className: "design-links" },
-        h("a", { href: "#plan" }, "阅读测试总方案 →"),
-        h("a", { href: archive, download: "technical-plans.zip" }, "下载方案与模板 ↓"))),
+      h("div", { className: "intro-copy" },
+        h("div", { className: "design-line" }, "测试开发 × AI", h("span", null, moduleCount + " 份专项方案")),
+        h("h1", null, "软件与 AI 系统测试方案"),
+        h("p", null, courseIntroduction.planSummary),
+        h("div", { className: "design-links" },
+          h("a", { href: "#plan" }, "阅读测试总方案 →"),
+          h("a", { href: archive, download: "technical-plans.zip" }, "下载方案与模板 ↓"))),
+      h(DirectoryMap)),
     ...designGroups.map(({title, moduleIds}) => h("section", { key: title, className: "design-group" },
       h("h2", null, title),
       ...moduleIds.map((id) => h("a", { key: id, className: "design-row", href: "#" + id },
@@ -52,6 +57,7 @@ export function SolutionBody({ id, folder = "technical-plans/" }: { id: string; 
   return h("div", { className: "design-article" },
     h("h1", null, solution.title),
     h("p", { className: "design-abstract" }, inline(solution.summary)),
+    h(PlanFigure, { id }),
     id === "plan" && h("div", { className: "topic-files" },
       h("a", { href: folder + "test-matrix.csv", download: "test-matrix.csv" }, "下载测试矩阵"),
       h("a", { href: folder + "project-template.md", download: "project-template.md" }, "项目计划与报告模板")),
@@ -60,7 +66,9 @@ export function SolutionBody({ id, folder = "technical-plans/" }: { id: string; 
       ...related.map(({ id }) => h("a", { key: id, className: "design-row", href: "#" + id },
         h("span", null, id), h("b", null, methods[id].title), h("span", { "aria-hidden": true }, "↗")))),
     ...solution.sections.map(({ title, blocks }, i) => h("section", { key: title },
-      h("h2", { id: "design-" + (i + 1) }, title), ...blocks.map((block, j) => renderBlock(block, j)))),
+      h("h2", { id: "design-" + (i + 1) }, title),
+      sectionFigures[id]?.[title] && h(PlanFigure, { id: sectionFigures[id][title] }),
+      ...blocks.map((block, j) => renderBlock(block, j)))),
     id === "plan" ? h("section", null,
       h("h2", { id: "specialties" }, "按测试范围选择专项"),
       ...designGroups.flatMap(g => g.moduleIds).map(mid =>

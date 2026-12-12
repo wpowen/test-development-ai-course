@@ -1,6 +1,8 @@
 """Exercise the exact user download, including a matrix edited outside the repository."""
 import csv
 import re
+import posixpath
+import xml.etree.ElementTree as ET
 import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -16,19 +18,34 @@ with ZipFile(package) as bundle, TemporaryDirectory() as tmp:
     assert sorted(n for n in names if n.endswith(".py")) == ["check_matrix.py"]
     assert sum(n.startswith("technical-plans/topics/") for n in names) == 103
     assert sum(n.startswith("technical-plans/TD-M") for n in names) == 13
+    figures = {n for n in names if n.endswith(".svg")}
+    assert len(figures) == 133
+    linked = set()
     for name in names:
         assert not Path(name).is_absolute() and ".." not in Path(name).parts
         data = bundle.read(name)
-        if name.startswith("technical-plans/"):
-            assert data == (site / name).read_bytes(), name
-        elif not name.startswith("docs/") and name != "README.md":
-            assert data == (site / "technical-plans" / name).read_bytes(), name
+        if name in figures:
+            root = ET.fromstring(data)
+            assert root.tag == "{http://www.w3.org/2000/svg}svg" and root.get("aria-label")
+            assert not root.findall(".//{*}script")
+        if not name.startswith("docs/") and name != "README.md":
+            public = site / name if name.startswith("technical-plans/") else site / "technical-plans" / name
+            online = public.read_bytes()
+            if name.endswith(".md"):
+                prefix = posixpath.relpath("technical-plans/figures", posixpath.dirname(name) or ".")
+                online = online.replace(b"https://wpowen.github.io/test-development-ai-course/technical-plans/figures/",
+                                        (prefix + "/").encode())
+            assert data == online, name
         text = data.decode("utf-8-sig")
         assert not re.search(r"客服|退款|订单|满减|售后|R-17|K17|本例|折扣|算例与结论|学习目标|课后作业|课程目标|refund-review", text), name
         if name.endswith(".md"):
             for href in re.findall(r"\]\(([^)\n]+)\)", text):
                 if not href.startswith(("https://", "#")):
-                    assert (Path(name).parent / href).as_posix() in names, (name, href)
+                    target = posixpath.normpath(posixpath.join(posixpath.dirname(name), href))
+                    assert target in names, (name, href)
+                    if href.endswith(".svg"):
+                        linked.add(target)
+    assert linked == figures, linked ^ figures
     bundle.extractall(directory)
 
     matrix = directory / "test-matrix.csv"

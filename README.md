@@ -13,7 +13,9 @@
 
 [![目录、测试总方案和检索测试方法的手机宽度预览](docs/images/test-plan-mobile.jpg)](https://wpowen.github.io/test-development-ai-course/#plan)
 
-[查看桌面端总方案](docs/images/test-plan-desktop.jpg)
+[查看桌面端总方案](docs/images/test-plan-desktop.jpg) · [对照时序图、权限矩阵与分层图](docs/images/test-plan-methods.jpg)
+
+总方案、专项和方法页共用 133 张技术图。手机会切换为窄屏排版，可点“放大”查看细节。单独下载的 Markdown 从站点加载图片。离线阅读请解压完整方案包，保留图和文档的相对位置。
 
 ## 专项测试方案
 
