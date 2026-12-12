@@ -33,7 +33,7 @@ export function SolutionDirectory({ moduleCount, topicCount, archive = "https://
     h("section", { className: "design-group" },
       h("h2", null, "项目执行材料"),
       h("p", { className: "design-note" }, "每份专项都可下载 Markdown。方法索引收录 ", topicCount, " 项测试方法和判定条件。", courseIntroduction.labScope),
-      ...[["CSV", "case-plan.csv", "必测用例清单（空白）"], ["CSV", "test-matrix.csv", "测试方法与判定条件索引"], ["CSV", "review-sources.csv", "按方法查复算脚本、采集字段和技术依据"], ["MD", "project-template.md", "项目测试计划与报告模板"]].map(([tag, file, title]) =>
+      ...[["CSV", "drill-catalog.csv", "按故障和现场用例查找完整方案"], ["CSV", "drill-sources.csv", "实验资料与选用理由"], ["CSV", "case-plan.csv", "必测用例清单（空白）"], ["CSV", "test-matrix.csv", "测试方法与判定条件索引"], ["CSV", "review-sources.csv", "按方法查复算脚本、采集字段和技术依据"], ["MD", "project-template.md", "项目测试计划与报告模板"]].map(([tag, file, title]) =>
         h("a", { key: file, className: "design-row", download: file, href: archive.replace(/\.zip$/, "/" + file) },
           h("span", null, tag), h("b", null, title), h("span", { "aria-hidden": true }, "↓")))));
 }
@@ -87,6 +87,7 @@ export function SolutionBody({ id, folder = "technical-plans/" }: { id: string; 
       route && i === 0 && h("p", null, inline(solution.summary)),
       route && i === 0 && h(PlanFigure, { id }),
       id === "plan" && i === 2 && h("div", { className: "topic-files" },
+        h("a", { href: folder + "drill-catalog.csv", download: "drill-catalog.csv" }, "现场用例总表"),
         h("a", { href: folder + "case-plan.csv", download: "case-plan.csv" }, "空白用例清单"),
         h("a", { href: folder + "test-matrix.csv", download: "test-matrix.csv" }, "测试方法索引"),
         h("a", { href: folder + "review-sources.csv", download: "review-sources.csv" }, "复算与依据索引"),

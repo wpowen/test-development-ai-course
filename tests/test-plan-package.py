@@ -19,7 +19,8 @@ with ZipFile(package) as bundle, TemporaryDirectory() as tmp:
     assert set(n for n in names if n.endswith(".py")) == {"check_matrix.py", "run_plan.py"} | {
         f"checks/{topic}.py" for topic in ids
     }
-    assert {"TD-PS10.html", "TD-PS10.zip"} <= set(names)
+    assets = {key + ext for key in ids for ext in (".html", ".zip")}
+    assert assets <= set(names) and {"drill-sources.csv", "drill-catalog.csv"} <= set(names)
     assert sum(n.startswith("technical-plans/topics/") for n in names) == 103
     assert sum(n.startswith("technical-plans/TD-M") for n in names) == 13
     figures = {n for n in names if n.endswith(".svg")}
@@ -41,7 +42,7 @@ with ZipFile(package) as bundle, TemporaryDirectory() as tmp:
                                         (prefix + "/").encode())
                 base = b"https://wpowen.github.io/test-development-ai-course/technical-plans/"
                 relative = b"../../" if name.startswith("technical-plans/topics/") else b"../"
-                for asset in (b"checks/", b"TD-PS10.html", b"TD-PS10.zip"):
+                for asset in [b"checks/"] + [n.encode() for n in assets]:
                     online = online.replace(base + asset, relative + asset)
                 for ident in set(re.findall(rb"https://wpowen\.github\.io/test-development-ai-course/#(TD-[A-Z]+-?\d{2,3})", online)):
                     target, = [path for path in names if path.endswith("/" + ident.decode() + ".md")]
@@ -50,8 +51,9 @@ with ZipFile(package) as bundle, TemporaryDirectory() as tmp:
             if name == "TECHNICAL-PLAN.md":
                 assert len(set(re.findall(rb"\]\(technical-plans/(TD-M\d{2})\.md\)", data))) == 13
             assert data == online, name
-        if name == "TD-PS10.zip":
-            assert data == Path("docs/special-topics/TD-PS10-v2.zip").read_bytes()
+        if name.endswith(".zip"):
+            if name == "TD-PS10.zip":
+                assert data == Path("docs/special-topics/TD-PS10-v2.zip").read_bytes()
             continue
         text = data.decode("utf-8-sig")
         if name == "TD-PS10.html":

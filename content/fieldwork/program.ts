@@ -47,7 +47,9 @@ export function fieldProgram(id: string, field: FieldCheck, runner: string) {
 export function fieldMarkdown(id: string, field: FieldCheck, heading: string) {
   const extra = id === "TD-PS10" ? [
     "[" + psTitle + "](" + planBase + "TD-PS10.html) · [下载执行与证据包](" + planBase + "TD-PS10.zip)", "",
-  ] : [];
+  ] : [
+    "[完整方案与现场用例](" + planBase + id + ".html) · [实验程序和原始记录](" + planBase + id + ".zip)", "",
+  ];
   const full = heading === "##";
   return [
     heading + " " + field.title, "", ...extra, field.capture, "", field.interpret, "",

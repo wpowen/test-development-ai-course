@@ -4,6 +4,28 @@
 
 [在线阅读总方案](https://wpowen.github.io/test-development-ai-course/#plan) · [浏览专项](https://wpowen.github.io/test-development-ai-course/#path) · [下载方案与模板](https://wpowen.github.io/test-development-ai-course/technical-plans.zip) · [仓库内阅读](docs/TECHNICAL-PLAN.md)
 
+## 从一条故障查到现场用例
+
+103 个测试方法都可以单独阅读和下载。[现场用例总表](https://wpowen.github.io/test-development-ai-course/technical-plans/drill-catalog.csv)按专项列出前置条件、操作、观察位置、预期与收尾动作。可按风险关键词筛选，从最后两列进入对应方案和执行包。
+
+- [前端响应错序](https://wpowen.github.io/test-development-ai-course/technical-plans/TD-PS04.html)可以手动放行两个响应，对比短暂正确和最终正确。
+- [迁移中途切回旧库](https://wpowen.github.io/test-development-ai-course/technical-plans/TD-PS08.html)用两座独立数据库复查新增、修改和删除。两边合计相同时也查逐键差异。
+- [智能体执行历史](https://wpowen.github.io/test-development-ai-course/technical-plans/TD-T15.html)检验前后两个快照能否证明执行期间遵守了授权。
+- [模型评测的配对比较](https://wpowen.github.io/test-development-ai-course/technical-plans/TD-B03.html)保留同一输入在两版上的结果，观察置信区间怎样影响决定。
+
+带压恢复 TD-PS10 按原包的 README 操作。其他 102 篇解压后进入含有 lab.py 的目录，运行以下命令。Python 3.9 及以上即可，不需要联网。
+
+~~~sh
+python3 -B lab.py verify
+python3 -B lab.py run trial-01
+python3 -B lab.py verify trial-01
+python3 -B lab.py init work-01
+~~~
+
+先读 `trial-01/report.md`，将每项偏差与同名 JSON 对照。在 `plan.html` 中查阅条件变化的影响和推断限制，对应数值见 `trial-01/study.json`。[实验资料表](https://wpowen.github.io/test-development-ai-course/technical-plans/drill-sources.csv)说明引用资料改变了哪项测试设计。合成数据用来验证检查办法，现场执行要重新采集。
+
+单篇实施时，按 `plan.html` 填好工作副本里的范围表和用例表，运行 `python3 -B lab.py prepare work-01 project-01`。所选用例漏行会阻止建立轮次。执行后填入 `project-01/results.csv`，运行 `python3 -B lab.py report project-01`。合并多个专题、增加项目特有用例时用下文的总包流程。
+
 ## 先复核一个容易漏掉的错误
 
 方法页的“查看复算脚本”可以直接定位到检查条件、采集字段和两组可复制的输入。要用自己的数据，下载对应的 Python 文件，或在完整执行包的根目录运行。每支脚本只检查一项具体风险。

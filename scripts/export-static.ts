@@ -2,7 +2,7 @@ import { diagrams } from "../content/plan-diagrams/index.ts";
 import { diagramSvg } from "../app/plan-plots.ts";
 import { readerTopic, methods } from "../content/test-methods/index.ts";
 import { checks } from "../content/fieldwork/index.ts";
-import { fieldProgram } from "../content/fieldwork/program.ts";
+import { fieldCommand, fieldProgram } from "../content/fieldwork/program.ts";
 import { copyPlanCommand } from "../app/plan-command.ts";
 import { buildTopicMarkdown } from "../content/test-methods/markdown.ts";
 import { overview } from "../content/solutions/overview.ts";
@@ -516,6 +516,15 @@ const figureFolder = resolve(outputDir, "technical-plans/figures");
 await mkdir(figureFolder, { recursive: true });
 await Promise.all(Object.entries(diagrams).map(([id, d]) =>
   writeFile(resolve(figureFolder, id + ".svg"), renderToStaticMarkup(diagramSvg(d)), "utf8")));
+// Pass the same source data and compact diagrams to the standalone reader builder.
+await writeFile(resolve(outputDir, "drill-input.json"), JSON.stringify(
+  Object.fromEntries(publicPages.map(({ id }) => [id, {
+    ...methods[id], focus: { title: checks[id].title, capture: checks[id].capture,
+      interpret: checks[id].interpret, sources: checks[id].sources, inline: fieldCommand(checks[id]) },
+    compact: renderToStaticMarkup(diagramSvg(diagrams[id], true)),
+    caption: diagrams[id].caption,
+  }]))
+));
 const checkFolder = resolve(outputDir, "technical-plans/checks");
 const runner = await readFile(resolve(here, "field_check.py"), "utf8");
 await mkdir(checkFolder, { recursive: true });

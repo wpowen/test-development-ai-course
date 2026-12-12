@@ -7,6 +7,7 @@ from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 from check_matrix import COLUMNS
+from publish_drills import publish
 
 
 site = Path("dist-github-pages")
@@ -34,6 +35,7 @@ with ZipFile(archive) as lab:
 files["TD-PS10.zip"] = archive.read_bytes()
 for name in ("TD-PS10.html", "TD-PS10.zip"):
     (plans / name).write_bytes(files[name])
+files.update(publish(site, index))
 for name in ("SELECTION-REVIEW.md", "REVISION-STANDARD.md"):
     files["docs/" + name] = Path("docs", name).read_bytes()
 links = []
@@ -50,11 +52,17 @@ for module in index["modules"]:
         files[topic] = (site / topic).read_bytes()
         check = "checks/" + page["id"] + ".py"
         files[check] = (plans / check).read_bytes()
-        links.append("- [" + page["title"] + "](" + topic + ") · [复算脚本](" + check + ")")
+        ident = page["id"]
+        links.append(f'- [{page["title"]}]({topic}) · [完整方案]({ident}.html) · [执行包]({ident}.zip) · [复算脚本]({check})')
     links.append("")
 
 files["README.md"] = "\n".join([
     "# 软件与 AI 系统通用测试方案", "",
+    "## 从一个风险开始", "",
+    "按下方目录打开完整方案，或在[现场用例总表](drill-catalog.csv)按条件、操作和预期筛选。同名 ZIP 是这一篇的独立执行包。选定一个专题，解压到新目录，先读其中的 README.md。", "",
+    "除 TD-PS10 外，进入含有 lab.py 的目录，用 Python 3.9 或更高版本复查原件，再独立跑一轮。", "",
+    "~~~sh", "python3 -B lab.py verify", "python3 -B lab.py run trial-01", "python3 -B lab.py verify trial-01", "~~~", "",
+    "在 trial-01/report.md 看每项偏差，另看 trial-01/study.json 里的条件对照。实验使用合成输入。执行 `python3 -B lab.py init work-01` 建立工作副本，在其中填写 scope.csv 和 plan.csv。现场轮次按专题说明单独建立。实验的技术依据可查[专题资料表](drill-sources.csv)。", "",
     "## 先验证一条判据", "",
     "从下方目录选一篇方法。每篇都附一支独立脚本，使用 Python 3.9 或更高版本，只读本地文件。以签认后再次改动为例，在解压目录运行下列命令。", "",
     "~~~sh", "python3 checks/TD-F01.py", "python3 checks/TD-F01.py --format", "~~~", "",
@@ -74,12 +82,13 @@ files["README.md"] = "\n".join([
 ]).encode()
 # Standalone Markdown points at Pages. In the bundle each file resolves its own local SVGs.
 remote = "https://wpowen.github.io/test-development-ai-course/technical-plans/figures/"
+assets = ["checks/"] + [n for n in files if n.startswith("TD-") and n.endswith((".html", ".zip"))]
 for name, data in list(files.items()):
     if name.endswith(".md"):
         local = posixpath.relpath("technical-plans/figures", posixpath.dirname(name) or ".")
         data = data.replace(remote.encode(), (local + "/").encode())
         base = "https://wpowen.github.io/test-development-ai-course/technical-plans/"
-        for asset in ("checks/", "TD-PS10.html", "TD-PS10.zip"):
+        for asset in assets:
             path = posixpath.relpath(asset, posixpath.dirname(name) or ".")
             if asset.endswith("/"):
                 path += "/"

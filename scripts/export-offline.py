@@ -44,8 +44,8 @@ for row in replay["results"]:
 
 embed("glossary.json")
 embed("technical-plans.zip")
-embed("technical-plans/TD-PS10.html")
-embed("technical-plans/TD-PS10.zip")
+embed("technical-plans/drill-catalog.csv")
+embed("technical-plans/drill-sources.csv")
 embed("technical-plans/TECHNICAL-PLAN.md")
 embed("technical-plans/test-matrix.csv")
 embed("technical-plans/review-sources.csv")
@@ -55,6 +55,9 @@ embed("module-architectures/plan.json")
 for script in (site / "technical-plans").rglob("*.py"):
     embed(script.relative_to(site).as_posix())
 index = json.loads(local("course-index.json").read_text(encoding="utf8"))
+for method in index["pages"]:
+    for suffix in (".html", ".zip"):
+        embed("technical-plans/" + method["id"] + suffix)
 found = set()
 for module in index["modules"]:
     mid = module["id"]
@@ -92,14 +95,15 @@ function asset(path){
   if(!cachedUrls.has(key)){
     const raw=fromBundle(key);
     const zip=key.endsWith(".zip");
-    const bytes=zip?Uint8Array.from(atob(raw),c=>c.charCodeAt(0)):raw;
+    const bytes=zip?Uint8Array.from(atob(raw),c=>c.charCodeAt(0)):
+      key.endsWith(".html")?raw.replace(/href="(TD-[A-Z]+-?[0-9]+\.zip)"/g,(_,file)=>'href="'+asset("technical-plans/"+file)+'"'):raw;
     const type=zip?"application/zip":key.endsWith(".html")?"text/html;charset=utf-8":key.endsWith(".svg")?"image/svg+xml":"text/plain;charset=utf-8";
     cachedUrls.set(key,URL.createObjectURL(new Blob([bytes],{type})));
   }
   return cachedUrls.get(key);
 }
 function localDownloads(root) {
-  for(const a of root.querySelectorAll('a[download][href^="technical-plans"],a[href="technical-plans/TD-PS10.html"]'))a.href=asset(a.getAttribute("href"))
+  for(const a of root.querySelectorAll('a[download][href^="technical-plans"],a[href^="technical-plans/"][href$=".html"]'))a.href=asset(a.getAttribute("href"))
 }
 const readLocal=path=>new Response(fromBundle(path));
 const readerStore=(()=>{try{return window.localStorage}catch{return {getItem:()=>null,setItem:()=>{}}}})();

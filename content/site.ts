@@ -6,9 +6,9 @@ export const GITHUB_REPOSITORY_URL = "https://github.com/wpowen/test-development
 export const courseIntroduction = {
   title: "软件与 AI 系统测试方案｜测试开发 × AI",
   description: "通用测试总方案、专项流程、用例清单与执行报告，涵盖软件质量、模型评测、检索、智能体和持续交付。",
-  planSummary: "按变更选择专项，再从每一步找到需要执行的测试。方法页附可复制的脚本，能在本机复现一种常见误判，也能核对项目记录。",
+  planSummary: "按变更选择专项，再从每一步找到需要执行的测试。打开方法页的完整方案，可以看故障怎样发生，复算原始记录，再选出需要在项目中执行的用例。",
   reviewBoundary: "按系统能力选择专项。测试前确认版本、验证范围、通过条件和责任人。",
-  labScope: "下载包附各项复算脚本、流程图和项目空表。每条用例需要验收的配置分开登记。",
+  labScope: "每项都可单独下载完整方案、实验记录和用例清单。每条用例需要验收的配置分开登记。",
 };
 
 export const designGroups = [

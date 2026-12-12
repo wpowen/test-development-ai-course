@@ -1,3 +1,4 @@
+import drillIndex from "../content/drill-index.json" with { type: "json" };
 import { PlanCommand } from "./plan-command.ts";
 import { checks } from "../content/fieldwork/index.ts";
 import { fieldCommand, fieldExit, fieldFormat, fieldIntro, fieldRun, fieldUsage, planBase, psTitle } from "../content/fieldwork/program.ts";
@@ -14,6 +15,7 @@ export function TopicBody({ id, moduleId, folder }: { id: string; moduleId: stri
   const t = methods[id];
   const pair = applicationFor(moduleId, id);
   const field = checks[id];
+  const drill = drillIndex[id as keyof typeof drillIndex];
   const base = folder ? folder.replace(/topics\/$/, "") : planBase;
   const script = id + ".py";
   const href = folder ? folder + id + ".md"
@@ -36,6 +38,12 @@ export function TopicBody({ id, moduleId, folder }: { id: string; moduleId: stri
       h("div", { className: "topic-files" },
         h("a", { href: base + "TD-PS10.html", target: "_blank", rel: "noreferrer" }, "阅读完整方案 ↗"),
         h("a", { href: base + "TD-PS10.zip", download: "TD-PS10.zip" }, "下载执行与证据包"))),
+    drill && h("aside", { className: "special-plan", "aria-label": "专项演练与现场用例" },
+      h("strong", null, drill.title),
+      h("p", null, drill.faults.length + " 组故障对照 · " + drill.cases + " 条现场用例 · 含原始记录和复算工具"),
+      h("div", { className: "topic-files" },
+        h("a", { href: base + id + ".html", target: "_blank", rel: "noreferrer" }, "阅读完整方案 ↗"),
+        h("a", { href: base + id + ".zip", download: id + ".zip" }, "下载执行与证据包"))),
     h(PlanFigure, { id }),
     heading(0), h("p", null, t.setup),
     heading(1), h("ol", { className: "method-steps" }, ...t.steps.map((step, i) => h("li", { key: i }, step))),

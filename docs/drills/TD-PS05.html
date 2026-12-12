@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>键盘路径对照页</title><style>
+body{font:16px/1.75 system-ui,sans-serif;margin:15px;color:#182f44}h1{font-size:20px}button,input,select{padding:7px;font:inherit;color:inherit;max-width:100%;min-height:44px;box-sizing:border-box;border:1px solid #91a8b6;background:white;border-radius:5px}
+button{color:#075f50}button:disabled{opacity:.45}dialog{border:1px solid #8ba8aa;border-radius:10px;max-width:80%}dialog::backdrop{background:#17293788}:focus-visible{outline:3px solid #b24e12;outline-offset:3px}p{overflow-wrap:anywhere}
+</style>
+<h1 tabindex="-1" id="heading">模态表单的键盘路径</h1>
+<label>控件行为 <select id="mode"><option value="normal">正常</option><option value="no_submit">提交禁用</option><option value="wrong_return">焦点回到页首</option><option value="stale_description">错误关联失效</option></select></label>
+<button id="edit">编辑</button><p>依次按三次 Tab、一次 Shift+Tab、一次 Escape。对照下方记录，浏览器可能额外停靠工具栏。</p>
+<p>焦点顺序</p><output id="trace"></output>
+<dialog aria-labelledby="title" id="form"><h2 id="title">编辑名称</h2><label>名称 <input aria-describedby="error" id="name" autofocus></label><p id="error">请填写名称</p>
+<button id="save">提交</button> <button id="close">关闭</button></dialog>
+<script>
+const el=id=>document.getElementById(id), panel=el('form'), label=el('error');
+document.addEventListener('focusin',evt=>{el('trace').textContent += (el('trace').textContent?' → ':'')+evt.target.id});
+el('edit').onclick=()=>{
+ el('trace').textContent='edit';el('save').disabled=el('mode').value==='no_submit';
+ label.id=el('mode').value==='stale_description'?'updated':'error';el('name').value='';panel.showModal()
+};
+el('close').onclick=()=>panel.close();
+el('save').onclick=()=>{if(el('name').value.trim())panel.close();else el('name').focus()};
+panel.onclose=()=>{if(el('mode').value==='wrong_return')el('heading').focus()};
+</script></html>

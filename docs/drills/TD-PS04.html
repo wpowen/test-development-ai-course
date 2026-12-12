@@ -1,0 +1,32 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>前端响应顺序实验</title><style>
+body{margin:16px;color:#142e44;font:16px/1.6 system-ui,sans-serif;overflow-wrap:anywhere}h1{font-size:20px}
+button,select{padding:7px;border-radius:6px;border:1px solid #87a7a0;min-height:44px;max-width:100%;font:inherit;background:#f2faf8;color:#075c50;margin:3px}
+button:disabled{opacity:.5}output{font-size:19px;font-weight:700;color:#8a4412}ol{padding-left:24px}
+</style>
+<h1>先选 A 再选 B，控制响应到达的顺序</h1>
+<label>行为 <select id="mode"><option value="normal">只提交当前响应</option><option value="stale_commit">允许旧响应覆盖</option><option value="early_exit">断言过早结束</option><option value="bad_binding">错误缓存绑定</option></select></label>
+<button id="reset">重置</button><p>用户当前选择 B。内容 <output id="value" aria-live="polite">等待中</output></p>
+<button id="newer">放行新响应</button><button id="older">放行旧响应</button>
+<ol aria-live="polite" id="history"></ol>
+<script>
+const el=id=>document.getElementById(id);
+const note=s=>{const li=document.createElement('li');li.textContent=s;el('history').append(li)};
+function reset(){
+ const mode=el('mode').value;
+ el('value').value='等待中';el('history').replaceChildren();el('older').disabled=true;el('newer').disabled=false;
+ let checked=false;
+ for(const key of ['A','B']){
+   const button=el(key==='A'?'older':'newer');
+   const reply=new Promise(send=>{button.onclick=()=>{button.disabled=true;send('v'+key)}});
+   reply.then(value=>{
+     if(key==='B'||mode==='stale_commit'){el('value').value=mode==='bad_binding'?'vA':value;note(key+' 返回 '+value+'，写入 '+el('value').value)}
+     else note(key+' 返回 '+value+'，已丢弃');
+     if(key==='B')el('older').disabled=false;
+     if(!checked&&(key==='A'||mode==='early_exit')){note('断言结束，观察到 '+el('value').value+(key==='B'?'，A 尚未结束':''));checked=true}
+     if(key==='A')note('最后一帧 '+el('value').value+'，预期 vB');
+   });
+ }
+}
+el('mode').onchange=reset;el('reset').onclick=reset;reset();
+</script></html>

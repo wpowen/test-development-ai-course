@@ -48,7 +48,13 @@ node --input-type=module -e 'import { overview } from "./content/solutions/overv
 
 网页短命令与下载脚本复用 `content/fieldwork/program.ts`。导出时把公共核对程序 `scripts/field_check.py` 追加到各方法的函数和合成记录后。每个文件都可以单独下载。修改后运行 `npm run test:site`，其中 `tests/test-fieldwork.py` 直接从新解压的包比对网页、方法和专项 Markdown 的命令，再核对各项输入和退出码。
 
-[TD-PS10 交付原件](special-topics/README.md)在站点作为延伸阅读单独提供。改版时复核原件和现场用例，勿混入未脱敏的项目数据。
+### 独立阅读页与执行包
+
+[TD-PS10 交付原件](special-topics/README.md)保留独立的 HTTP 服务、压测与恢复流程。其余 102 项按[专题维护说明](drills/README.md)维护。以 TD-PS04 为例，`docs/drills/TD-PS04.py` 负责操作说明、取证顺序、故障机制、现场用例和独立对照，`TD-PS04.html` 提供可选的浏览器操作页。页面正文、原方法图和项目复算脚本沿用各自的来源。公开前清掉个人标识、凭据和现场记录。
+
+更新后先运行 `python3 -B scripts/drill-index.py --write`，连同 `content/drill-index.json` 一起提交。`npm run test:site` 会检查索引、重新导出并从最终总包解压复跑。单查已构建的包可用 `python3 -B tests/test-drills.py`。它会比对浏览器与离线资料、执行独立实验、逐项删证、修改版本与摘要，并演练现场清单遗漏和配置核对。源文件不是可信代码时先审查，验证器会执行仓库中的实验逻辑。
+
+导出过程由 `scripts/export-static.ts` 交接方法正文、图和采集说明，`scripts/publish_drills.py` 运行实验，`scripts/drill_reader.py` 输出可打印 HTML 和 Markdown。完整总包和分包共用同一套原始数据。要核实一项结果，先看实验输入与程序，再用随包 `lab.py` 复算。现场结论只读独立的项目轮次。
 
 ## 公开仓库验证
 
