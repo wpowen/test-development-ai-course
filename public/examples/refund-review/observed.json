@@ -1,0 +1,9 @@
+{
+  "candidate": "demo-r17-2",
+  "run_id": "demo-042",
+  "cases": [
+    {"id": "policy", "result": "ANSWERED", "context_docs": ["shipping-v2", "refund-v4"], "postings": []},
+    {"id": "denied", "result": "DENIED", "context_docs": [], "postings": []},
+    {"id": "retry", "result": "REFUNDED", "context_docs": [], "postings": [{"key": "tenant-a/order-17/refund-1", "currency": "CNY", "amount_minor": 12900}]}
+  ]
+}

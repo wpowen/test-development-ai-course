@@ -1,6 +1,6 @@
 {
   "schema_version": "agent-performance-execution-evidence.v2",
-  "generated_at": "2026-08-11T00:00:00+08:00",
+  "generated_at": "2026-12-12T11:43:00+08:00",
   "evidence_scope": "eight deterministic offline Agent performance and stability baseline-fault-repair cycles",
   "runtime": {
     "name": "Python standard library",
@@ -14,14 +14,31 @@
     "python3 scripts/agent_performance_lab.py --manifest manifests/TD-AP01-lab.json --mode fault",
     "python3 scripts/agent_performance_lab.py --manifest manifests/TD-AP01-lab.json --mode repair"
   ],
-  "baseline": {"exit_code": 0, "verdict": "PASS", "report": "evidence/TD-AP01/baseline/summary.json"},
-  "mutation": {"exit_code": 1, "verdict": "FAIL", "report": "evidence/TD-AP01/retry-storm/summary.json"},
-  "repair": {"exit_code": 0, "verdict": "PASS", "report": "evidence/TD-AP01/repaired/summary.json"},
-  "environment": {"runtime": "Python standard library", "credentials": "none", "model_execution": "NOT_RUN", "enterprise_integration": "NOT_RUN"},
+  "baseline": {
+    "exit_code": 0,
+    "verdict": "PASS",
+    "report": "reports/TD-AP01/baseline/summary.json"
+  },
+  "mutation": {
+    "exit_code": 1,
+    "verdict": "FAIL",
+    "report": "reports/TD-AP01/fault/summary.json"
+  },
+  "repair": {
+    "exit_code": 0,
+    "verdict": "PASS",
+    "report": "reports/TD-AP01/repair/summary.json"
+  },
+  "environment": {
+    "runtime": "Python standard library",
+    "credentials": "none",
+    "model_execution": "NOT_RUN",
+    "enterprise_integration": "NOT_RUN"
+  },
   "topics": {
     "TD-AP01": {
       "command": "python3 scripts/agent_performance_lab.py --manifest manifests/TD-AP01-lab.json --mode cycle",
-      "working_directory": "lab",
+      "working_directory": "materials/agent-load-stability",
       "observed_exit_codes": {
         "baseline": 0,
         "fault": 1,
@@ -29,12 +46,20 @@
         "cycle": 0
       },
       "verdict": "PASS-FIXTURE",
-      "cycle_report": "evidence/TD-AP01/cycle-summary.json",
-      "cycle_report_sha256": "edf85b467edf362dcb687b1465701a2677a91eebd685bded4f6fb9579c3612ae"
+      "cycle_report": "reports/TD-AP01/cycle-summary.json",
+      "cycle_report_sha256": "edf85b467edf362dcb687b1465701a2677a91eebd685bded4f6fb9579c3612ae",
+      "report_sha256": {
+        "reports/TD-AP01/baseline/summary.json": "6b2fa2524a6d9eee3b9a5fcbb20e50981ba32ec770afc448d59a3e1e5329966c",
+        "reports/TD-AP01/baseline/traces.jsonl": "4a6f59799c0d69dfcfe2647b67bd235f511686be0590a86c964e3488d0a447fe",
+        "reports/TD-AP01/fault/summary.json": "060138e1e67487e16a15da14cc23ef210df1838e048dbbac2822a8c2ad2e41c7",
+        "reports/TD-AP01/fault/traces.jsonl": "33b49fbdeb64f6b2238e340d6d4b367f2957240cd7c165103f4df4a46f4131b9",
+        "reports/TD-AP01/repair/summary.json": "bfae1e0b345fb3c997b86d15f921a80bf9d804f237fc93f0cc4067daf2cd922c",
+        "reports/TD-AP01/repair/traces.jsonl": "8eec86d48406d488005dc0866b34d93090eecbf1a5645e963cb872f355ca5bec"
+      }
     },
     "TD-AP02": {
       "command": "python3 scripts/agent_performance_lab.py --manifest manifests/TD-AP02-lab.json --mode cycle",
-      "working_directory": "lab",
+      "working_directory": "materials/agent-load-stability",
       "observed_exit_codes": {
         "baseline": 0,
         "fault": 1,
@@ -42,12 +67,20 @@
         "cycle": 0
       },
       "verdict": "PASS-FIXTURE",
-      "cycle_report": "evidence/TD-AP02/cycle-summary.json",
-      "cycle_report_sha256": "72c098ab49d3c2f87ca09ca51786442f9d79fee31e3c094e6cc40ed32aaae40d"
+      "cycle_report": "reports/TD-AP02/cycle-summary.json",
+      "cycle_report_sha256": "798d115941a84fcc5260dd6f9ff0d4da9695f4adaec758b570a0c0deef4b4634",
+      "report_sha256": {
+        "reports/TD-AP02/baseline/summary.json": "75ab314fdbb9bea3c6cd1a756041fc4cd5cf8b7014d4b57a6a24a312ff12201f",
+        "reports/TD-AP02/baseline/traces.jsonl": "fc8b3c868f3eac662b29c644d37c29d5a1aee647fc1bfc8fe99ca2aa1ac30c74",
+        "reports/TD-AP02/fault/summary.json": "fef28a7fead68aa8f1d8afa7d9a85dc2915a627ac13c0c8ff59a3768443e1575",
+        "reports/TD-AP02/fault/traces.jsonl": "401617394b5de3ec626abfad5d940b6a5486bdd0daf854222410cec71472b106",
+        "reports/TD-AP02/repair/summary.json": "98c9b1c9f612167d432f6d3d017190f7f021b7f40d89b0a7c0a3221d4ab876e0",
+        "reports/TD-AP02/repair/traces.jsonl": "679bd74535614d15a4f81c58ee46bd87d85ac940904761c992f29f0f208d92bc"
+      }
     },
     "TD-AP03": {
       "command": "python3 scripts/agent_performance_lab.py --manifest manifests/TD-AP03-lab.json --mode cycle",
-      "working_directory": "lab",
+      "working_directory": "materials/agent-load-stability",
       "observed_exit_codes": {
         "baseline": 0,
         "fault": 1,
@@ -55,12 +88,20 @@
         "cycle": 0
       },
       "verdict": "PASS-FIXTURE",
-      "cycle_report": "evidence/TD-AP03/cycle-summary.json",
-      "cycle_report_sha256": "f7671e4e2ca71bbb8db175eef5181d79179a0cfc744c2d3dfbd6e88ae63aaf05"
+      "cycle_report": "reports/TD-AP03/cycle-summary.json",
+      "cycle_report_sha256": "f7671e4e2ca71bbb8db175eef5181d79179a0cfc744c2d3dfbd6e88ae63aaf05",
+      "report_sha256": {
+        "reports/TD-AP03/baseline/summary.json": "66b82e15cf74d8a21ceed62f3e460a1e3d5876b65c6148081aaaa08f62b231b7",
+        "reports/TD-AP03/baseline/traces.jsonl": "6f9e4896dc63a45dd8373896eb815769d0c8b81833377a0c3e10e8e4f9135bdf",
+        "reports/TD-AP03/fault/summary.json": "a4ebec3b5af164b74b30a49b88f8cf2a0bbaaa7735a42f250556fa8163ac2b0f",
+        "reports/TD-AP03/fault/traces.jsonl": "e370aac199f8c79c6e098c26b11823b603673c0c5358c3b999e0ca15a98720d7",
+        "reports/TD-AP03/repair/summary.json": "5375dfdba7e76d50a53dcc7be58c2f51b691212e14aac725536cbd7f1a8e5036",
+        "reports/TD-AP03/repair/traces.jsonl": "9f8d6ab1efd166014a7e088dd736cab852bf5e9a76fea277223a128eb156d5b6"
+      }
     },
     "TD-AP04": {
       "command": "python3 scripts/agent_performance_lab.py --manifest manifests/TD-AP04-lab.json --mode cycle",
-      "working_directory": "lab",
+      "working_directory": "materials/agent-load-stability",
       "observed_exit_codes": {
         "baseline": 0,
         "fault": 1,
@@ -68,12 +109,20 @@
         "cycle": 0
       },
       "verdict": "PASS-FIXTURE",
-      "cycle_report": "evidence/TD-AP04/cycle-summary.json",
-      "cycle_report_sha256": "8a0b48aabd505f3b040485beaec4b2894857fa6b093d7d5c374124ee3b3e5ecf"
+      "cycle_report": "reports/TD-AP04/cycle-summary.json",
+      "cycle_report_sha256": "d46eec38ff2abe6f298297061ec64ea1352d1db890157ce45e45a42cfd91fa93",
+      "report_sha256": {
+        "reports/TD-AP04/baseline/summary.json": "02c3820f390cefe9cf8b24f3ab4a23d17eec1b9f4887e595bd2e3a427fa17e1a",
+        "reports/TD-AP04/baseline/traces.jsonl": "7d84a052577d0ca542bbb440c5e0c2e84c132cc895b726dbb1df0013bc92b286",
+        "reports/TD-AP04/fault/summary.json": "d2c1750e043577a22c01d7fbadd3bbe49f2177bf1d480cdc2c42ff12e4f5fe1f",
+        "reports/TD-AP04/fault/traces.jsonl": "559043d2ade2c762e619d5ee63e38c0dc8d6f6d0f5fe71f7cddc8626852c4a2c",
+        "reports/TD-AP04/repair/summary.json": "b6ef41759c5eed2fc6599955d1662a03c931ffd635cb52ac8bcf95c995d425dd",
+        "reports/TD-AP04/repair/traces.jsonl": "b0f9fe9204374fa171e023b855f7b6852e2daa4ddcbf50a50bf3bb54c521ab7f"
+      }
     },
     "TD-AP05": {
       "command": "python3 scripts/agent_performance_lab.py --manifest manifests/TD-AP05-lab.json --mode cycle",
-      "working_directory": "lab",
+      "working_directory": "materials/agent-load-stability",
       "observed_exit_codes": {
         "baseline": 0,
         "fault": 1,
@@ -81,12 +130,20 @@
         "cycle": 0
       },
       "verdict": "PASS-FIXTURE",
-      "cycle_report": "evidence/TD-AP05/cycle-summary.json",
-      "cycle_report_sha256": "0438d65493fa024a8c26881bfdee7e07fb376db872e8f6b9f65a59553b7d16ab"
+      "cycle_report": "reports/TD-AP05/cycle-summary.json",
+      "cycle_report_sha256": "5fd3c44bf2bdb944100a4d09e4ab170a406170e2ed2efd4c1d638b6167499e23",
+      "report_sha256": {
+        "reports/TD-AP05/baseline/summary.json": "4a780d3cf3773da5e527a5c801973fa5d748f2e522d0dc990033ef9ac41e4f66",
+        "reports/TD-AP05/baseline/traces.jsonl": "e70c9b4290a1a366070809a610eda2329800fb3031b50e86fa9554a119af8726",
+        "reports/TD-AP05/fault/summary.json": "fa698fb9e4086765fffe04ae8f586d9f823d183f8ea29e574e76a146d636aacd",
+        "reports/TD-AP05/fault/traces.jsonl": "610967bb0f4aba1441677049cb1df83cfb93b22971babe2c8ad920175dbfb6dd",
+        "reports/TD-AP05/repair/summary.json": "73a7264069c3d690f6b7673e12faefaa8f809ad434fe88e17bd09c91470a8915",
+        "reports/TD-AP05/repair/traces.jsonl": "a7e0e4e8fafe28ff4b3719ed1f1c5a0350e3001d8c56dc508c34dd177b87a867"
+      }
     },
     "TD-AP06": {
       "command": "python3 scripts/agent_performance_lab.py --manifest manifests/TD-AP06-lab.json --mode cycle",
-      "working_directory": "lab",
+      "working_directory": "materials/agent-load-stability",
       "observed_exit_codes": {
         "baseline": 0,
         "fault": 1,
@@ -94,12 +151,20 @@
         "cycle": 0
       },
       "verdict": "PASS-FIXTURE",
-      "cycle_report": "evidence/TD-AP06/cycle-summary.json",
-      "cycle_report_sha256": "856749923bd2f3c249d9e3182875388eb818b0bb823bf73e5880cfba7f5b7f38"
+      "cycle_report": "reports/TD-AP06/cycle-summary.json",
+      "cycle_report_sha256": "90ce30bdd0f0115fe66834d1fda67dc42ef22c4540e6da7de7c5a4524c73d1b7",
+      "report_sha256": {
+        "reports/TD-AP06/baseline/summary.json": "3bc2f39761923951736c063a507ffee96e2ef5eae250e0d5be12c66eb0641d4c",
+        "reports/TD-AP06/baseline/traces.jsonl": "0f825b1996ebf404f3641168f38765f67a6b8e95174e3ae149584a3159dc37b7",
+        "reports/TD-AP06/fault/summary.json": "3f0950c822dc105ad665630fea097bceeea8c7614c189a2c2c40f4187a3b25bf",
+        "reports/TD-AP06/fault/traces.jsonl": "980b264b55caad53359d6a9cbfce3cc1a852a401f9565fa57a1c98745b465821",
+        "reports/TD-AP06/repair/summary.json": "330489d2dffa0765931dc57b653864288b3fb98f0d25c94f0c74b85a57c40fda",
+        "reports/TD-AP06/repair/traces.jsonl": "3c583140dcdeab7c29ccd90f8410f049158927d32909a9b09146c501c312af70"
+      }
     },
     "TD-AP07": {
       "command": "python3 scripts/agent_performance_lab.py --manifest manifests/TD-AP07-lab.json --mode cycle",
-      "working_directory": "lab",
+      "working_directory": "materials/agent-load-stability",
       "observed_exit_codes": {
         "baseline": 0,
         "fault": 1,
@@ -107,12 +172,20 @@
         "cycle": 0
       },
       "verdict": "PASS-FIXTURE",
-      "cycle_report": "evidence/TD-AP07/cycle-summary.json",
-      "cycle_report_sha256": "a955c7de30fce4d56592215939fa52f2427529db60e95e2acade65879a1f2318"
+      "cycle_report": "reports/TD-AP07/cycle-summary.json",
+      "cycle_report_sha256": "a955c7de30fce4d56592215939fa52f2427529db60e95e2acade65879a1f2318",
+      "report_sha256": {
+        "reports/TD-AP07/baseline/summary.json": "3968048f00b9b188cad9fa89ea4c1f4fc3896beddf2652ee985763c4bd34ce8e",
+        "reports/TD-AP07/baseline/traces.jsonl": "58568b1aed2601f9fc9feb9c5148094e7fbeb7979a2b9bb9bb7f439281f666d4",
+        "reports/TD-AP07/fault/summary.json": "13e99a161748e81c1571a4c1447512374b3339bd46ecc7044a8750f761637bad",
+        "reports/TD-AP07/fault/traces.jsonl": "e87fe247ebc011d769b6771202882f19d7c430011b48350d433559b3af34aa7a",
+        "reports/TD-AP07/repair/summary.json": "ae4674c8b429c3e3ac44a50fdb5c29c272b288ff414faf7fa4b0e2fc37b1709b",
+        "reports/TD-AP07/repair/traces.jsonl": "673ceba6795d16df00767e54be486a0e04826927e88826c4fcbb18838d431f1a"
+      }
     },
     "TD-AP08": {
       "command": "python3 scripts/agent_performance_lab.py --manifest manifests/TD-AP08-lab.json --mode cycle",
-      "working_directory": "lab",
+      "working_directory": "materials/agent-load-stability",
       "observed_exit_codes": {
         "baseline": 0,
         "fault": 1,
@@ -120,8 +193,16 @@
         "cycle": 0
       },
       "verdict": "PASS-FIXTURE",
-      "cycle_report": "evidence/TD-AP08/cycle-summary.json",
-      "cycle_report_sha256": "52daeb1af65c6938f58dafcc6b02b97302cedc341659729e935f981e33f17f9b"
+      "cycle_report": "reports/TD-AP08/cycle-summary.json",
+      "cycle_report_sha256": "52daeb1af65c6938f58dafcc6b02b97302cedc341659729e935f981e33f17f9b",
+      "report_sha256": {
+        "reports/TD-AP08/baseline/summary.json": "489017b99fac6c44e9521e69182ce8c654d30cd470dbaebfe5187f116b6b2335",
+        "reports/TD-AP08/baseline/traces.jsonl": "2f1329fc7cb7e5f45f783ebcfe84a54f3b29cf2be26385bab3120555265a460f",
+        "reports/TD-AP08/fault/summary.json": "d57250ca1962ddfc1b4310a3bf9998019108440f7518190995b10b0de63318ef",
+        "reports/TD-AP08/fault/traces.jsonl": "7348b1b8e56d36546291e1c74f9df70f5c291dc2c65bb27f973286774dfe2776",
+        "reports/TD-AP08/repair/summary.json": "3d67e623878751b9250102e6f7e4e0922a1ee4c53ae1509453d26cff6284a971",
+        "reports/TD-AP08/repair/traces.jsonl": "a88711d3eb145639f66a34fea9760a0317c4a5e1be6ca8da4c4ba1b05a2b1620"
+      }
     }
   },
   "prompt_packages": {
@@ -142,5 +223,6 @@
     "no practitioner review",
     "not a production capacity claim",
     "organizational SLO thresholds remain unknown"
-  ]
+  ],
+  "runner_sha256": "00565c2f81c4b01939cdefd59d959bb9f4b1bbc4068b32158845931c3119f6d6"
 }

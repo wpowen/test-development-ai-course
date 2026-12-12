@@ -1,0 +1,71 @@
+/* The static export and React reader share these rules. */
+.rfc-review {
+  min-width: 0;
+  margin: 22px 0;
+  padding: clamp(14px, 3vw, 24px);
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  background: white;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #1e293b;
+  overflow-wrap: anywhere;
+}
+.rfc-review > * { min-width: 0; }
+.rfc-review .rfc-head { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
+.rfc-review .rfc-id { color: #0f766e; font: 700 13px/1.5 ui-monospace, monospace; letter-spacing: .02em; }
+.rfc-review .rfc-download {
+  background: #0f766e; border: 0; color: white; border-radius: 6px;
+  padding: 7px 12px; font-size: 13px; font-weight: 600; line-height: 1.5; text-decoration: none; cursor: pointer;
+}
+.rfc-review .rfc-download:hover { background: #115e59; }
+.rfc-review .rfc-note { color: #475569; font-size: 13px; margin: 8px 0 12px; line-height: 1.65; }
+.rfc-review .rfc-rows { display: grid; gap: 0; margin: 4px 0 10px; }
+.rfc-rows > div { display: grid; grid-template-columns: 9em minmax(0,1fr); gap: 6px 14px; border-top: 1px solid #e2e8f0; padding: 11px 0; }
+.rfc-rows dt { font-weight: 650; color: #115e59; }
+.rfc-rows dd { margin: 0; line-height: 1.75; }
+.rfc-review code { font: .92em ui-monospace, monospace; padding: 1px 4px; border-radius: 4px; background: #f1f5f9; color: #0f172a; white-space: normal; }
+.rfc-review details { min-width: 0; border-top: 1px solid #e2e8f0; padding-top: 10px; margin-top: 10px; }
+.rfc-review summary { cursor: pointer; color: #0f766e; font-weight: 650; }
+.rfc-review .rfc-sources li { margin: 8px 0; color: #475569; }
+.rfc-review .rfc-sources a { text-decoration: underline; text-underline-offset: 3px; color: #115e59; }
+.rfc-review .rfc-sources ul { padding-left: 18px; }
+@media (max-width: 600px) {
+  .rfc-rows > div { grid-template-columns: minmax(0, 1fr); }
+  .rfc-review .rfc-download { font-size: 12px; }
+}
+
+.rfc-review .solution { padding: 12px 0 4px; }
+.rfc-review .solution + .solution { border-top: 1px dashed #cbd5e1; margin-top: 8px; }
+.rfc-review .solution p { margin: 7px 0; font-size: 14px; line-height: 1.75; color: #334155; }
+.solution a { color: #0f766e; text-decoration: underline; text-underline-offset: 3px; }
+.solution b { color: #0f172a; margin-right: 4px; }
+.solution .solution-application { border-left: 3px solid #0f766e; padding: 8px 12px; background: #f0fdfa; }
+
+lesson-calculator { display: block; padding: 16px; margin: 12px 0 18px; background: #f8fafc; border: 1px solid #dbe3ed; border-radius: 9px; }
+.calc-heading, .calc-controls, .calc-controls > div, .calc-controls label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.calc-heading, .calc-controls { justify-content: space-between; }
+.calc-heading strong { font-size: 16px; }
+.calc-heading small { color: #475569; font-size: 12px; }
+.rfc-review lesson-calculator p { margin: 6px 0 14px; color: #334155; font-size: 14px; line-height: 1.7; }
+.calc-controls label { font-weight: 600; }
+.calc-controls input, .calc-controls button { padding: 7px 12px; border: 1px solid #94a3b8; border-radius: 6px; background: white; color: #0f172a; font: inherit; line-height: 1.5; }
+.calc-controls input { width: 7em; max-width: 100%; font-size: 16px; }
+.calc-controls button { cursor: pointer; font-size: 13px; font-weight: 600; }
+.calc-controls button[data-alternate] { background: #0f766e; color: white; border-color: #0f766e; }
+lesson-calculator output { display: flex; align-items: baseline; gap: 10px; margin-top: 14px; border-top: 1px solid #dbe3ed; padding-top: 12px; }
+lesson-calculator output b { flex: none; color: #92400e; }
+lesson-calculator [data-decision="阻断"] b { color: #b91c1c; }
+lesson-calculator [data-decision="通过"] b { color: #0f766e; }
+.technical-toolbar { flex-wrap: wrap; gap: 7px; }
+.technical-toolbar > div { flex-wrap: wrap; }
+.technical-toolbar small, .lab-result, .code > small { overflow-wrap: anywhere; }
+.code pre, .lab-result pre { white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: auto; max-width: 100%; font: 12px/1.65 ui-monospace, Menlo, monospace; }
+.lab-result article small { display: block; margin: 4px 0 0; color: #475569; }
+.lab-result details { margin-top: 12px; }
+@media (max-width: 600px) {
+  .browser-lab-panel, .browser-lab-panel .lab-result, lesson-calculator { padding: 12px; }
+  .calc-controls label { justify-content: space-between; width: 100%; }
+  .calc-controls > div { margin-top: 3px; }
+  .calc-controls button { min-height: 42px; }
+}

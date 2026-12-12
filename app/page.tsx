@@ -11,6 +11,7 @@ import { TdP03DeepVisual } from "./td-p03-deep-visual";
 import { TdA03Workbench, TdAg00Workbench, TdAp06Workbench } from "./flagship-workbenches";
 import { EXTRA_FLAGSHIP_WORKBENCHES } from "./flagship-workbenches-extra";
 import { ModuleStageArchitectureCard } from "./lifecycle-architecture";
+import { reviewedOn } from "../content/rfc-blueprints/methods";
 import { LessonExecutionSpecCard } from "./rfc-blueprint";
 import { STAGE_ARCH_BY_PAGE_ID } from "../content/module-architectures";
 import { VisualWorkbench, getVisualDesignForSrc } from "./visual-workbench";
@@ -19,7 +20,7 @@ import { getReaderDiagram } from "./reader-diagram";
 import { PathOverview } from "./path-overview";
 import { GlossaryDrawer, GlossaryText } from "./glossary-interaction";
 import { TechnicalWorkbench } from "./technical-workbench";
-import { GITHUB_REPOSITORY_URL } from "../content/site";
+import { courseIntroduction, GITHUB_REPOSITORY_URL } from "../content/site";
 
 const statusLabel = (status: string) => status === "fixture-tested" ? "实验已跑" : "资料已审";
 
@@ -71,7 +72,7 @@ function scrollToWorkbench() {
   document.getElementById("technical-workbench")?.scrollIntoView({ behavior: "auto", block: "start" });
 }
 
-export default function Home() {
+export default function Home({ initialView = "path" }: { initialView?: "path" | "lesson" }) {
   const [currentId, setCurrentId] = useState(DEFAULT_PAGE_ID);
   const [query, setQuery] = useState("");
   const [readerJob, setReaderJob] = useState<"all" | keyof typeof READER_JOB_LABELS>("all");
@@ -82,7 +83,7 @@ export default function Home() {
   const [navCollapsed, setNavCollapsed] = useState(false);
   // 本页导航默认展开。收起记在 localStorage，和左侧目录同一套时机，避免首帧和 SSR 不一致。
   const [railCollapsed, setRailCollapsed] = useState(false);
-  const [view, setView] = useState<"lesson" | "module" | "path" | ReferenceView>("path");
+  const [view, setView] = useState<"lesson" | "module" | "path" | ReferenceView>(initialView);
   // 从路径总览跳进实验台时，等课页挂上后再滚到 TD-F01 的 cycle 命令，避免被滚回页顶。
   const pendingLabScroll = useRef(false);
   // 模块全景（「总」层）当前展示的模块；view === "module" 时有效。
@@ -274,7 +275,7 @@ export default function Home() {
         <div className="course-summary">
           <p className="eyebrow">测试开发 × AI 实战</p>
           <h2>从传统测试到 AI 质量工程</h2>
-          <p>面向一线测开的可操作教程：配交互图解、评审清单与浏览器离线实验台。</p>
+          <p>{courseIntroduction.reviewBoundary}</p>
           <div className="summary-stats"><span><b>{pages.length}</b> 可学习页面</span><span><b>{publicModules.length}</b> 课程模块</span></div>
         </div>
         <div className="course-search">
@@ -356,7 +357,7 @@ export default function Home() {
           </div>
           <div className="lesson-meta">
             <span className={`status-badge ${current.status}`}>{statusLabel(current.status)}</span>
-            <span>{current.type}</span><span>{current.duration}</span><span>更新于 {releaseScope.validatedAt}</span>
+            <span>{current.type}</span><span>{current.duration}</span><span>原课程校验 {releaseScope.validatedAt}</span><span>方案修订 {reviewedOn}</span>
           </div>
           <h1><GlossaryText text={current.title} onOpen={openGlossaryEntry} /></h1>
           <p className="lead"><GlossaryText text={current.summary} onOpen={openGlossaryEntry} /></p>
@@ -368,7 +369,7 @@ export default function Home() {
 
           <section className="why-card"><b>为什么测试开发需要这一页</b><p><GlossaryText text={current.why} onOpen={openGlossaryEntry} /></p></section>
 
-          <LessonExecutionSpecCard pageId={current.id} />
+          <LessonExecutionSpecCard pageId={current.id} moduleId={current.moduleId} />
 
           {architecture && <section className="architecture-card">
             <p className="eyebrow">{(["TD-P03", "TD-A03", "TD-AP06", "TD-AG-00"].includes(current.id) || Object.hasOwn(EXTRA_FLAGSHIP_WORKBENCHES, current.id)) ? "资深测开深度交互工作台" : (diagram ? "本课图解" : "架构 / 流程")}</p>
@@ -465,7 +466,7 @@ export default function Home() {
                   {block.expected && <div className="expected"><b>预期结果</b><p><GlossaryText text={block.expected} onOpen={openGlossaryEntry} /></p></div>}
                   {block.warning && <div className="warning"><b>常见误区</b><p><GlossaryText text={block.warning} onOpen={openGlossaryEntry} /></p></div>}
                   {resolveReferences(block.refs).length > 0 && <p className="block-refs">
-                    <span>依据</span>
+                    <span>方法与工具参考</span>
                     {resolveReferences(block.refs).map((entry) => <a
                       key={entry.id}
                       href={`#ref-${entry.id}`}

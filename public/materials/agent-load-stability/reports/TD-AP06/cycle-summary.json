@@ -14,13 +14,18 @@
   "cycle_pass": true,
   "fault_detected_by": [
     "timeout_budget_valid",
+    "retry_budget_valid",
     "retry_p95",
     "task_success_rate"
   ],
   "repair_comparison": {
     "timeout_budget_valid": {
-      "fault": 0.0,
-      "repair": 1.0
+      "fault": 0,
+      "repair": 1
+    },
+    "retry_budget_valid": {
+      "fault": 0,
+      "repair": 1
     },
     "retry_p95": {
       "fault": 5.0,

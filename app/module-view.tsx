@@ -50,7 +50,7 @@ export function ModuleOverviewView({ module, pages, completed = [], onOpenPage, 
           <span>{module.id}</span>
         </div>
 
-        <p className="eyebrow">{module.id} · {pages.length} 页 · {overview.stages.length} 个阶段 · 已完成 {doneCount}/{pages.length}</p>
+        <p className="eyebrow">{module.id} · {pages.length} 页 · {overview.stages.length} 个导览单元 · 已完成 {doneCount}/{pages.length}</p>
         <h1><GlossaryText text={module.title} onOpen={onOpenTerm} /></h1>
         <p className="lead"><GlossaryText text={overview.thesis} onOpen={onOpenTerm} /></p>
 

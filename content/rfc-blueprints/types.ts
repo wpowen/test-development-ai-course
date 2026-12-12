@@ -22,6 +22,12 @@ export type ModuleRfcBlueprint = {
   moduleId: string;
   rfcCode: string;
   problemContext: string;
+  implementation: {
+    owner: string;
+    flow: string;
+    measurement: string;
+    handoff: string;
+  };
   goals: string[];
   nonGoals: string[];
   tradeoffs: RfcTradeoff[];
@@ -32,9 +38,24 @@ export type ModuleRfcBlueprint = {
 
 export type LessonExecutionSpec = {
   pageId: string;
+  verification: {
+    input: string;
+    check: string;
+    example: string;
+    handoff: string;
+  };
   nonGoal: string;
   sloThreshold: string;
   keyTradeoff: string;
   ciHook: string;
   fallbackRollback: string;
 };
+
+export type SolutionPair = {
+  topic: string;
+  vendor: [name: string, url: string, evidence: string];
+  repo: [name: string, url: string, evidence: string];
+  choice: string;
+};
+
+export type ModuleReview = { pairs: SolutionPair[]; lessons: Record<string, [number, string]> };

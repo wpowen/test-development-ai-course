@@ -6,6 +6,9 @@ import { buildBrowserLabSpec, type PythonBrowserLabSpec } from "./browser-lab-co
 
 type PythonResult = {
   exit_code: number;
+  sequence_ok: boolean;
+  expected_codes: number[];
+  commands: { exit_code: number }[];
   stdout: string;
   stderr: string;
   changed: { path: string; bytes: number; change: "created" | "updated"; content?: string }[];
@@ -65,7 +68,7 @@ export function TechnicalWorkbench({
   const [activePromptTab, setActivePromptTab] = useState<(typeof promptTabs)[number][0]>("prompt");
   const [editor, setEditor] = useState(spec.kind === "config" ? spec.content : "");
   const runPassed = spec.kind === "python" && result
-    ? result.exit_code === spec.expectedExitCode && result.artifact_checks.every((artifact) => artifact.exists)
+    ? result.sequence_ok && result.exit_code === spec.expectedExitCode && result.artifact_checks.every((artifact) => artifact.changed)
     : false;
 
   const openPrompt = async () => {
@@ -115,11 +118,11 @@ export function TechnicalWorkbench({
       {spec.kind === "config" && <><textarea aria-label="编辑配置" value={editor} onChange={(event) => setEditor(event.target.value)} /><div className="lab-actions"><button type="button" onClick={() => onCopy(editor)}>复制修改后的配置</button>{spec.format.toLowerCase() === "json" && <span>{(() => { try { JSON.parse(editor); return "✓ JSON 格式有效"; } catch { return "JSON 格式有误"; } })()}</span>}</div></>}
       {result && spec.kind === "python" && <div className={`lab-result ${runPassed ? "pass" : "fail"}`}>
         <b>{runPassed ? "✓ 运行结果符合实验预期" : "运行结果与实验预期不符"}</b>
-        <p>实际退出码：{result.exit_code}；预期退出码：{spec.expectedExitCode}</p>
+        <p>实际退出码 {result.commands.map((item) => item.exit_code).join(" → ")} 预期 {result.expected_codes.join(" → ")}</p>
         {result.stdout && <pre>{result.stdout}</pre>}{result.stderr && <pre className="stderr">{result.stderr}</pre>}
         {result.artifact_checks.length > 0 && <details open><summary>预期证据文件（{result.artifact_checks.filter((artifact) => artifact.exists).length}/{result.artifact_checks.length}）</summary>{result.artifact_checks.map((artifact) => <article key={artifact.path}><b>{artifact.exists ? "✓" : "缺失"} {artifact.path}</b><small>{artifact.changed ? "本次运行已创建或更新" : artifact.exists ? "文件存在，内容未变化" : "未找到"}</small></article>)}</details>}
         {result.changed.length > 0 && <details><summary>本次创建或更新的文件（{result.changed.length}）</summary>{result.changed.map((file) => <article key={file.path}><b>{file.path}</b><small>{file.change === "created" ? "新建" : "更新"} · {file.bytes} bytes</small>{file.content && <pre>{file.content}</pre>}</article>)}</details>}
-        <small>{result.evidence_boundary}</small>
+        <small>本次使用浏览器中的模拟数据，未接入真实模型、企业系统或生产环境。</small>
       </div>}
     </section>}
   </div>;

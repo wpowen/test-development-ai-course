@@ -2,6 +2,7 @@ import { catalogPages, getTechnicalBlockPresentation, pages, publicModules, rele
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { resolve } from "node:path";
 import { auditTutorialPages } from "./audit-executability.ts";
+import { getCuratedPage } from "../content/curated/index.ts";
 import { moduleOverviews } from "../content/module-overviews.ts";
 
 const errors: string[] = [];
@@ -295,9 +296,11 @@ for (const group of publicModules) {
 }
 
 if (process.argv.includes("--with-executability")) {
-  const executability = auditTutorialPages(pages);
-  for (const page of executability.pages.filter((candidate) => candidate.verdict === "FAIL")) {
-    errors.push(`${page.pageId} executability failed: ${page.findings.join("; ")}`);
+  for (const [name, lessons] of [["source", pages], ["reader", pages.map(getCuratedPage)]] as const) {
+    const executability = auditTutorialPages(lessons);
+    for (const page of executability.pages.filter((candidate) => candidate.verdict === "FAIL")) {
+      errors.push(`${page.pageId} ${name} executability failed: ${page.findings.join("; ")}`);
+    }
   }
 }
 

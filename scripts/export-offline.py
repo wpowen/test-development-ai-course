@@ -1,0 +1,120 @@
+"""Assemble a self-contained reader from the public export and a fresh ZIP replay."""
+import base64
+import hashlib
+import json
+from pathlib import Path
+import re
+import sys
+
+from portable_materials import reader_copy
+
+site = Path("dist-github-pages").resolve()
+report, output = map(Path, sys.argv[1:])
+replay = json.loads(report.read_text(encoding="utf8"))
+files = {}
+steps = {}
+
+
+def local(path):
+    path = path.split("?")[0]
+    target = (site / path).resolve()
+    if site not in target.parents or not target.is_file():
+        raise ValueError(path)
+    return target
+
+
+def embed(path):
+    name = path.split("?")[0]
+    if name not in files:
+        raw = reader_copy(name, local(name).read_bytes())
+        files[name] = base64.b64encode(raw).decode() if name.endswith(".zip") else raw.decode("utf8")
+    return files[name]
+
+
+def literal(data):
+    return json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
+
+
+for name, digest in replay["archiveHashes"].items():
+    assert hashlib.sha256(local(name).read_bytes()).hexdigest() == digest, name
+for row in replay["results"]:
+    key = row["page"] + "/" + row["step"]
+    assert key not in steps
+    steps[key] = row
+
+embed("glossary.json")
+index = json.loads(local("course-index.json").read_text(encoding="utf8"))
+found = set()
+for module in index["modules"]:
+    mid = module["id"]
+    embed("technical-plans/" + mid + ".md")
+    embed("module-architectures/" + mid + ".json")
+    embed(index["moduleOverviews"][mid]["diagram"]["src"])
+    for page in json.loads(embed("course-modules/" + mid + ".json"))["pages"]:
+        embed(page["diagram"]["src"])
+        for material in page["materials"]:
+            embed(material["href"])
+        for block in page["blocks"]:
+            lab = block["browserLab"]
+            if lab["kind"] == "prompt":
+                for field, name in lab.items():
+                    if field.endswith("Href"):
+                        embed(name)
+            if lab["kind"] == "python":
+                key = page["id"] + "/" + lab["stepId"]
+                row = steps[key]
+                assert row["command"] == lab["command"].splitlines() and row["archive"] == lab["archiveHref"]
+                found.add(key)
+assert set(steps) == found and len(index["pages"]) == replay["pages"]
+
+runtime = r"""
+const cachedUrls=new Map();
+function fromBundle(path){
+  const key=path.split("?")[0];
+  if(!Object.hasOwn(bundled,key))throw Error("缺少文件 "+key);
+  return bundled[key];
+}
+function asset(path){
+  const key=path.split("?")[0];
+  if(!cachedUrls.has(key)){
+    const raw=fromBundle(key);
+    const zip=key.endsWith(".zip");
+    const bytes=zip?Uint8Array.from(atob(raw),c=>c.charCodeAt(0)):raw;
+    const type=zip?"application/zip":key.endsWith(".svg")?"image/svg+xml":"text/plain;charset=utf-8";
+    cachedUrls.set(key,URL.createObjectURL(new Blob([bytes],{type})));
+  }
+  return cachedUrls.get(key);
+}
+const readLocal=path=>new Response(fromBundle(path));
+const readerStore=(()=>{try{return window.localStorage}catch{return {getItem:()=>null,setItem:()=>{}}}})();
+function showRecord(index,lab){
+  const r=receipts[lab.pageId+"/"+lab.stepId],panel=labPanel(index);
+  panel.innerHTML='<div class="lab-result"><b>本地复跑记录 · 已留档</b><p>此处展示打包前的实测记录。要执行命令，请下载本课实验包，解压后按上方命令重跑。</p>'+
+    '<p>退出码 '+esc(r.exit.join(" → "))+'</p>'+
+    (r.signal&&r.phases.includes("fault")?'<p>故障信号 '+esc(r.signal)+'</p>':'')+
+    '<details><summary>结果文件与 SHA-256</summary><pre>'+esc(JSON.stringify(r.reportHashes,null,2))+'</pre></details></div>';
+}
+"""
+html = local("index.html").read_text(encoding="utf8")
+html, removed = re.subn(r"^function runStaticPythonLab\(.*$", "", html, flags=re.M)
+assert removed == 1
+html = html.replace("runStaticPythonLab(", "showRecord(").replace("localStorage.", "readerStore.")
+html = html.replace("fetch(new URL(href,document.baseURI))", "readLocal(href)").replace("await fetch(", "await readLocal(")
+for expr in ["src", "diagram?.src||src", "x.href"]:
+    html = html.replace("esc(" + expr + ")", "esc(asset(" + expr + "))")
+html = html.replace(r'target=_blank rel=noreferrer href=\""+esc(asset(x.href))',r'download=\""+esc(x.href.split("/").pop())+"\" href=\""+esc(asset(x.href))')
+html = html.replace("""download href="technical-plans/'+esc(id)+'.md">""",
+                    """download="'+esc(id)+'.md" href="'+esc(asset("technical-plans/"+id+".md"))+'">""")
+html = html.replace("在页面运行", "查看复跑记录").replace("可运行实验步骤", "已留档实验步骤")
+html = html.replace("浏览器离线实验台 · Technical Workbench", "离线阅读版 · 实验记录与材料")
+html = html.replace("浏览器实验首次运行需要联网加载 Python 运行时。", "本文件直接展示复跑记录。重新执行请下载实验包。")
+html = html.replace("<title>", "<title>离线版 · ", 1)
+assert "fetch(" not in html and "new Worker(" not in html and "technical-plans/'+esc" not in html
+assert "showRecord(Number(" in html and 'download=\\""+esc(x.href' in html
+script = local("lesson-calculator.js").read_text(encoding="utf8").replace("</script", r"<\/script")
+bootstrap = "<script>" + script + "</script>\n<script>const bundled=" + literal(files) + ",receipts=" + literal(steps) + ";" + runtime + "</script>"
+entry = '<script defer src="lesson-calculator.js"></script>'
+assert html.count(entry) == 1
+output.parent.mkdir(parents=True, exist_ok=True)
+output.write_text(html.replace(entry, bootstrap), encoding="utf8")
+print(output.name, len(files), "embedded files,", len(steps), "replay records,", output.stat().st_size, "bytes")

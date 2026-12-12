@@ -14,11 +14,14 @@
     "retry_p95": 1.0,
     "step_p95": 5.0,
     "trace_complete_rate": 1.0,
-    "arrival_rate_fidelity": 0.96997,
-    "coordinated_omission_detected": 1.0,
-    "goodput_tasks_per_s": 5.38875,
+    "arrival_rate_fidelity": 1.0,
+    "coordinated_omission_detected": 0,
+    "delayed_starts": 0,
+    "sent_in_window": 48,
+    "goodput_tasks_per_s": 5.3792,
     "bottleneck_attributed": 1.0,
-    "timeout_budget_valid": 1.0,
+    "timeout_budget_valid": 1,
+    "retry_budget_valid": 1,
     "degrade_safe_rate": 0.0,
     "memory_growth_mb_per_task": 0.01,
     "cleanup_success_rate": 1.0,
@@ -26,17 +29,17 @@
     "alert_actionability": 1.0,
     "incident_evidence_complete": 1.0,
     "task_success_rate": 1.0,
-    "e2e_p95_ms": 542.47985,
-    "observed_rate_tasks_per_s": 5.38875
+    "e2e_p95_ms": 537.81155,
+    "observed_rate_tasks_per_s": 5.55556
   },
   "gates": {
     "coordinated_omission_detected": {
-      "operator": "min",
-      "value": 1
+      "operator": "eq",
+      "value": 0
     },
     "arrival_rate_fidelity": {
       "operator": "min",
-      "value": 0.7
+      "value": 0.98
     }
   },
   "checks": {
@@ -44,6 +47,6 @@
     "arrival_rate_fidelity": true
   },
   "gate_pass": true,
-  "configuration_hash": "09fcf05cd5cdc2b75dfbac339afdee871c87e17027764a02f8e688f15884f92c",
+  "configuration_hash": "4ffbfae12e0345cb98e06c3a01b252d284fd07109355ef256cb29c3c010e6a0e",
   "evidence_boundary": "Deterministic synthetic load fixture; this is not a production capacity claim."
 }

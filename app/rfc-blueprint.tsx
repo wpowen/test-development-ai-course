@@ -1,5 +1,12 @@
 "use client";
 
+import { createElement } from "react";
+import "./lesson-calculator.ts";
+import { applicationFor, comparisons, type SolutionPair } from "../content/rfc-blueprints/comparison.ts";
+import { pages, publicModules } from "../content/course.ts";
+import { getCuratedPage } from "../content/curated/index.ts";
+import { methodsFor, reviewedOn } from "../content/rfc-blueprints/methods.ts";
+import { buildModulePlan, decisionRows, lessonNote, moduleNote, moduleRows, verificationRows } from "../content/rfc-blueprints/plan.ts";
 import { LESSON_EXEC_SPEC_BY_PAGE_ID, MODULE_RFC_BY_ID } from "../content/rfc-blueprints/index.ts";
 
 function InlineCodeText({ text }: { text: string }) {
@@ -8,19 +15,7 @@ function InlineCodeText({ text }: { text: string }) {
     <>
       {parts.map((part, idx) =>
         part.startsWith("`") && part.endsWith("`") && part.length > 2 ? (
-          <code
-            key={idx}
-            style={{
-              fontFamily: "var(--mono, ui-monospace, monospace)",
-              fontSize: "0.9em",
-              padding: "1px 5px",
-              borderRadius: "4px",
-              background: "#e2e8f0",
-              color: "#0f172a",
-            }}
-          >
-            {part.slice(1, -1)}
-          </code>
+          <code key={idx}>{part.slice(1, -1)}</code>
         ) : (
           <span key={idx}>{part}</span>
         )
@@ -29,77 +24,99 @@ function InlineCodeText({ text }: { text: string }) {
   );
 }
 
+function PlanHeader({ id, moduleId, note }: { id: string; moduleId: string; note: string }) {
+  function download() {
+    const selectedModule = publicModules.find((item) => item.id === moduleId)!;
+    const lessons = pages.filter((page) => page.moduleId === moduleId).map(getCuratedPage);
+    const url = URL.createObjectURL(new Blob([buildModulePlan(selectedModule, lessons)], { type: "text/markdown;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = moduleId + ".md";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  return <>
+    <div className="rfc-head">
+      <span className="rfc-id">{id}</span>
+      <button type="button" className="rfc-download" onClick={download}>下载模块方案（Markdown）</button>
+    </div>
+    <p className="rfc-note">{note}</p>
+  </>;
+}
+
+function PlanRows({ rows }: { rows: string[][] }) {
+  return <dl className="rfc-rows">{rows.map(([label, value]) => (
+    <div key={label}><dt>{label}</dt><dd><InlineCodeText text={value} /></dd></div>
+  ))}</dl>;
+}
+
+function Methods({ id }: { id: string }) {
+  return <details className="rfc-sources">
+    <summary>方法来源与适用范围 · {reviewedOn} 核查</summary>
+    <ul>{methodsFor(id).map(({ title, url, scope }) => (
+      <li key={url}><a href={url} target="_blank" rel="noreferrer">{title}</a> {scope}</li>
+    ))}</ul>
+  </details>;
+}
+
+function Solution({ pair, application }: { pair: SolutionPair; application?: string }) {
+  return <section className="solution">
+    <strong>{pair.topic}</strong>
+    {[pair.vendor, pair.repo].map(([name, url, evidence]) =>
+      <p key={url}><a href={url} target="_blank" rel="noreferrer">{name}</a> {evidence}</p>)}
+    <p><b>怎么选</b> {pair.choice}</p>
+    {application && <p className="solution-application"><b>本课接入</b> {application}</p>}
+  </section>;
+}
+
 export function ModuleRfcBlueprintCard({ moduleId }: { moduleId: string }) {
   const rfc = MODULE_RFC_BY_ID[moduleId];
   if (!rfc) return null;
 
   return (
-    <section
-      className="section-block rfc-blueprint-section"
-      aria-label={`${rfc.rfcCode} 标准工程技术方案书`}
-      style={{
-        border: "1px solid #cbd5e1",
-        borderRadius: "14px",
-        background: "#ffffff",
-        padding: "24px",
-        marginTop: "24px",
-        boxShadow: "0 1px 3px rgba(15, 23, 42, 0.04)",
-      }}
-    >
-      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "10px", marginBottom: "10px" }}>
-        <span
-          style={{
-            display: "inline-block",
-            padding: "3px 10px",
-            borderRadius: "999px",
-            background: "#0f172a",
-            color: "#5eead4",
-            fontSize: "12px",
-            fontWeight: 700,
-            fontFamily: "var(--mono, ui-monospace, monospace)",
-          }}
-        >
-          {rfc.rfcCode} · 标准工程技术方案（Engineering RFC）
-        </span>
-        <span style={{ fontSize: "13px", color: "#475569" }}>
-          可直接用于立项评审、CI 门禁排期与值班止损对齐
-        </span>
-      </div>
-
+    <section className="section-block rfc-review" aria-label={`${rfc.rfcCode} 模块技术方案`}>
+      <PlanHeader id={rfc.rfcCode + " · 模块技术方案"} moduleId={moduleId} note={moduleNote} />
       <h2 style={{ margin: "0 0 10px 0", fontSize: "20px", color: "#0f172a" }}>
-        问题背景与生产约束
+        场景与约束
       </h2>
       <p style={{ margin: "0 0 18px 0", fontSize: "14.5px", lineHeight: 1.75, color: "#334155" }}>
-        {rfc.problemContext}
+        <InlineCodeText text={rfc.problemContext} />
       </p>
 
-      {/* 目标 SLO vs 非目标 */}
+      <h3>实施分工与验收口径</h3>
+      <PlanRows rows={moduleRows(rfc)} />
+      <details className="solution-list">
+        <summary>市场方案与开源实现 · {comparisons[moduleId].pairs.length} 组</summary>
+        {comparisons[moduleId].pairs.map((pair) => <Solution key={pair.topic} pair={pair} />)}
+      </details>
+      <Methods id={moduleId} />
       <div
         style={{
+          marginTop: "16px",
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))",
           gap: "14px",
           marginBottom: "20px",
         }}
       >
         <div style={{ background: "#f0fdfa", border: "1px solid #99f6e4", borderRadius: "10px", padding: "14px 16px" }}>
           <div style={{ fontSize: "13px", fontWeight: 700, color: "#0f766e", marginBottom: "8px" }}>
-            ✓ 量化验收目标（Goals & SLO）
+            验收目标示例
           </div>
           <ul style={{ margin: 0, paddingLeft: "18px", fontSize: "13.5px", lineHeight: 1.65, color: "#1e293b" }}>
             {rfc.goals.map((g, i) => (
-              <li key={i} style={{ marginBottom: "4px" }}>{g}</li>
+              <li key={i} style={{ marginBottom: "4px" }}><InlineCodeText text={g} /></li>
             ))}
           </ul>
         </div>
 
         <div style={{ background: "#fff7ed", border: "1px solid #fed7aa", borderRadius: "10px", padding: "14px 16px" }}>
           <div style={{ fontSize: "13px", fontWeight: 700, color: "#c2410c", marginBottom: "8px" }}>
-            ✕ 明确非目标（Non-Goals / 边界外）
+            本次不覆盖
           </div>
           <ul style={{ margin: 0, paddingLeft: "18px", fontSize: "13.5px", lineHeight: 1.65, color: "#1e293b" }}>
             {rfc.nonGoals.map((ng, i) => (
-              <li key={i} style={{ marginBottom: "4px" }}>{ng}</li>
+              <li key={i} style={{ marginBottom: "4px" }}><InlineCodeText text={ng} /></li>
             ))}
           </ul>
         </div>
@@ -107,7 +124,7 @@ export function ModuleRfcBlueprintCard({ moduleId }: { moduleId: string }) {
 
       {/* 核心技术选型与权衡 */}
       <h3 style={{ margin: "0 0 10px 0", fontSize: "16px", color: "#0f172a" }}>
-        核心架构选型与权衡（Trade-offs）
+        架构选型与取舍
       </h3>
       <div style={{ overflowX: "auto", marginBottom: "20px" }}>
         <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "13.5px", textAlign: "left" }}>
@@ -122,10 +139,10 @@ export function ModuleRfcBlueprintCard({ moduleId }: { moduleId: string }) {
           <tbody>
             {rfc.tradeoffs.map((t, i) => (
               <tr key={i} style={{ borderBottom: "1px solid #e2e8f0" }}>
-                <td style={{ padding: "10px 12px", fontWeight: 600, color: "#0f172a" }}>{t.decision}</td>
-                <td style={{ padding: "10px 12px", color: "#0f766e", fontWeight: 600 }}>{t.chosen}</td>
-                <td style={{ padding: "10px 12px", color: "#64748b" }}>{t.rejected}</td>
-                <td style={{ padding: "10px 12px", color: "#334155", lineHeight: 1.6 }}>{t.rationale}</td>
+                <td style={{ padding: "10px 12px", fontWeight: 600, color: "#0f172a" }}><InlineCodeText text={t.decision} /></td>
+                <td style={{ padding: "10px 12px", color: "#0f766e", fontWeight: 600 }}><InlineCodeText text={t.chosen} /></td>
+                <td style={{ padding: "10px 12px", color: "#64748b" }}><InlineCodeText text={t.rejected} /></td>
+                <td style={{ padding: "10px 12px", color: "#334155", lineHeight: 1.6 }}><InlineCodeText text={t.rationale} /></td>
               </tr>
             ))}
           </tbody>
@@ -134,12 +151,12 @@ export function ModuleRfcBlueprintCard({ moduleId }: { moduleId: string }) {
 
       {/* 三阶段落地路线图 */}
       <h3 style={{ margin: "0 0 10px 0", fontSize: "16px", color: "#0f172a" }}>
-        分阶段落地路线图（Phased Rollout）
+        阶段计划与准入条件
       </h3>
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))",
           gap: "12px",
           marginBottom: "20px",
         }}
@@ -171,10 +188,10 @@ export function ModuleRfcBlueprintCard({ moduleId }: { moduleId: string }) {
               </span>
             </div>
             <p style={{ margin: "0 0 8px 0", fontSize: "13px", lineHeight: 1.6, color: "#334155" }}>
-              <strong>交付物：</strong>{rp.deliverable}
+              <strong>交付物：</strong><InlineCodeText text={rp.deliverable} />
             </p>
             <p style={{ margin: 0, fontSize: "12.5px", lineHeight: 1.55, color: "#0f766e" }}>
-              <strong>准出门禁：</strong>{rp.exitGate}
+              <strong>准出门禁：</strong><InlineCodeText text={rp.exitGate} />
             </p>
           </div>
         ))}
@@ -182,7 +199,7 @@ export function ModuleRfcBlueprintCard({ moduleId }: { moduleId: string }) {
 
       {/* 风险、止损与成本预算 */}
       <h3 style={{ margin: "0 0 10px 0", fontSize: "16px", color: "#0f172a" }}>
-        高频风险、降级止损与成本预算（Runbook & Budget）
+        风险处置与资源估算
       </h3>
       <div style={{ display: "grid", gap: "10px", marginBottom: "14px" }}>
         {rfc.risksAndRunbook.map((item, i) => (
@@ -198,9 +215,9 @@ export function ModuleRfcBlueprintCard({ moduleId }: { moduleId: string }) {
               color: "#1e293b",
             }}
           >
-            <div><strong style={{ color: "#991b1b" }}>风险 {i + 1}：</strong>{item.risk}</div>
-            <div><strong style={{ color: "#334155" }}>预防措施：</strong>{item.mitigation}</div>
-            <div><strong style={{ color: "#0f766e" }}>止损/回滚动作：</strong>{item.rollback}</div>
+            <div><strong style={{ color: "#991b1b" }}>风险 {i + 1}：</strong><InlineCodeText text={item.risk} /></div>
+            <div><strong style={{ color: "#334155" }}>预防措施：</strong><InlineCodeText text={item.mitigation} /></div>
+            <div><strong style={{ color: "#0f766e" }}>止损/回滚动作：</strong><InlineCodeText text={item.rollback} /></div>
           </div>
         ))}
       </div>
@@ -216,100 +233,28 @@ export function ModuleRfcBlueprintCard({ moduleId }: { moduleId: string }) {
         }}
       >
         <strong style={{ color: "#5eead4" }}>资源与成本预算口径：</strong>
-        {rfc.costBudget}
+        <InlineCodeText text={rfc.costBudget} />
       </div>
     </section>
   );
 }
 
-export function LessonExecutionSpecCard({ pageId }: { pageId: string }) {
+export function LessonExecutionSpecCard({ pageId, moduleId }: { pageId: string; moduleId: string }) {
   const spec = LESSON_EXEC_SPEC_BY_PAGE_ID[pageId];
   if (!spec) return null;
-
-  return (
-    <section
-      className="section-block lesson-exec-spec-card"
-      aria-label={`${pageId} 工程落地执行规格`}
-      style={{
-        border: "1px solid #cbd5e1",
-        borderLeft: "4px solid #0f766e",
-        borderRadius: "12px",
-        background: "#f8fafc",
-        padding: "18px 20px",
-        marginTop: "18px",
-        marginBottom: "22px",
-      }}
-    >
-      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px", marginBottom: "12px" }}>
-        <span
-          style={{
-            display: "inline-block",
-            padding: "2px 9px",
-            borderRadius: "999px",
-            background: "#0f172a",
-            color: "#5eead4",
-            fontSize: "11.5px",
-            fontWeight: 700,
-            fontFamily: "var(--mono, ui-monospace, monospace)",
-          }}
-        >
-          RFC 执行规格 · {pageId}
-        </span>
-        <span style={{ fontSize: "13px", color: "#475569", fontWeight: 600 }}>
-          按标准技术方案推进落地时必须拍板的 5 项硬边界
-        </span>
-      </div>
-
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
-          gap: "10px",
-        }}
-      >
-        <div style={{ background: "#ffffff", border: "1px solid #e2e8f0", borderRadius: "8px", padding: "11px 13px" }}>
-          <div style={{ fontSize: "12px", fontWeight: 700, color: "#0f766e", marginBottom: "4px" }}>
-            硬性验收阈值（SLO / 门禁）
-          </div>
-          <div style={{ fontSize: "13px", lineHeight: 1.6, color: "#1e293b" }}><InlineCodeText text={spec.sloThreshold} /></div>
-        </div>
-
-        <div style={{ background: "#ffffff", border: "1px solid #e2e8f0", borderRadius: "8px", padding: "11px 13px" }}>
-          <div style={{ fontSize: "12px", fontWeight: 700, color: "#c2410c", marginBottom: "4px" }}>
-            明确非目标（Non-Goal / 不做）
-          </div>
-          <div style={{ fontSize: "13px", lineHeight: 1.6, color: "#1e293b" }}><InlineCodeText text={spec.nonGoal} /></div>
-        </div>
-
-        <div style={{ background: "#ffffff", border: "1px solid #e2e8f0", borderRadius: "8px", padding: "11px 13px" }}>
-          <div style={{ fontSize: "12px", fontWeight: 700, color: "#1d4ed8", marginBottom: "4px" }}>
-            关键选型权衡（Trade-off）
-          </div>
-          <div style={{ fontSize: "13px", lineHeight: 1.6, color: "#1e293b" }}><InlineCodeText text={spec.keyTradeoff} /></div>
-        </div>
-
-        <div style={{ background: "#ffffff", border: "1px solid #e2e8f0", borderRadius: "8px", padding: "11px 13px" }}>
-          <div style={{ fontSize: "12px", fontWeight: 700, color: "#334155", marginBottom: "4px" }}>
-            CI/CD 接入点与执行节奏
-          </div>
-          <div style={{ fontSize: "13px", lineHeight: 1.6, color: "#1e293b" }}><InlineCodeText text={spec.ciHook} /></div>
-        </div>
-
-        <div
-          style={{
-            background: "#fef2f2",
-            border: "1px solid #fecaca",
-            borderRadius: "8px",
-            padding: "11px 13px",
-            gridColumn: "1 / -1",
-          }}
-        >
-          <div style={{ fontSize: "12px", fontWeight: 700, color: "#991b1b", marginBottom: "4px" }}>
-            误报 / 超时 / 故障降级与止损预案（Fallback & Rollback）
-          </div>
-          <div style={{ fontSize: "13px", lineHeight: 1.6, color: "#1e293b" }}><InlineCodeText text={spec.fallbackRollback} /></div>
-        </div>
-      </div>
-    </section>
-  );
+  const pair = applicationFor(moduleId, pageId);
+  return <section className="section-block rfc-review" aria-label={`${pageId} 实施与验收`}>
+    <PlanHeader id={pageId + " · 实施与验收"} moduleId={moduleId} note={lessonNote} />
+    <PlanRows rows={verificationRows(spec)} />
+    {createElement("lesson-calculator", { "page-id": pageId, key: pageId })}
+    <details open className="solution-list" key={pageId}>
+      <summary>市场方案与开源实现 · {pair.vendor[0]} 与 {pair.repo[0]}</summary>
+      <Solution pair={pair} application={pair.application} />
+    </details>
+    <details>
+      <summary>验收条件、选型与故障处置</summary>
+      <PlanRows rows={decisionRows(spec)} />
+    </details>
+    <Methods id={pageId} />
+  </section>;
 }

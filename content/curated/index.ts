@@ -1,4 +1,5 @@
 import type { TutorialBlock, TutorialPage } from "../course.ts";
+import { withLabObservations } from "./lab-observations.ts";
 import { getCuratedTdP03Page } from "./td-p03.ts";
 import { batch1Curators } from "./batch1-lifecycle-foundations.ts";
 import { batch2Curators } from "./batch2-ai-testing-rag.ts";
@@ -152,6 +153,5 @@ function applyBaselineCuration(page: TutorialPage): TutorialPage {
 
 export function getCuratedPage(page: TutorialPage): TutorialPage {
   const custom = CURATED_PAGES[page.id];
-  if (custom) return custom(page);
-  return applyBaselineCuration(page);
+  return withLabObservations(custom ? custom(page) : applyBaselineCuration(page));
 }

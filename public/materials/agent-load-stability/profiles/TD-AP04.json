@@ -16,12 +16,12 @@
   "good_task_retry_limit": 1,
   "gates": {
     "coordinated_omission_detected": {
-      "operator": "min",
-      "value": 1
+      "operator": "eq",
+      "value": 0
     },
     "arrival_rate_fidelity": {
       "operator": "min",
-      "value": 0.7
+      "value": 0.98
     }
   },
   "phases": {
@@ -53,7 +53,7 @@
     },
     "fault": {
       "workers": 2,
-      "arrival_interval_ms": 70,
+      "arrival_interval_ms": 180,
       "load_model": "closed",
       "input_tokens": 800,
       "output_tokens": 48,
@@ -78,7 +78,7 @@
       "business_oracle_rate": 1
     },
     "repair": {
-      "workers": 10,
+      "workers": 2,
       "arrival_interval_ms": 180,
       "load_model": "open",
       "input_tokens": 800,
@@ -86,7 +86,7 @@
       "prefill_ms_per_token": 0.04,
       "ttft_ms": 95,
       "tpot_ms": 4.4,
-      "tool_ms": 85,
+      "tool_ms": 360,
       "retry_count": 0,
       "retry_peak": 1,
       "retry_penalty_ms": 80,

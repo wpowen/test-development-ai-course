@@ -75,8 +75,8 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
   "TD-T15": (base) =>
     buildCuratedPage(base, {
       summary:
-        "Agent 最后一句回答说得头头是道，并不代表执行过程安全合规。这节课带你把评测拆成结果（Outcome）、单步动作（Step）和完整轨迹（Trajectory）三层，堵住“答对了但过程闯祸”的盲区。",
-      why: "传统问答评测只盯最后一段文本，但 Agent 会调用工具、改写状态、循环重试。只看终局会把越权调用、重复扣款和十倍 Token 浪费全放进生产。",
+        "核对 Agent 的最终答复时，还要查实际业务状态和每次工具调用。本课把结果、单步动作和完整轨迹分开验收，防止遗漏不应发生的中间操作。",
+      why: "即使订单最终状态正确，Agent 也可能读过其他用户的工单，或在重试时提交了两次请求。需要用权限记录和独立账本核实。",
       outcomes: [
         "区分 Outcome、Step、Trajectory 三层验收口径，不再用最后一句回答代表全链路质量",
         "为每一层绑定独立的客观证据源（数据库终态、工具调用日志、完整执行轨迹）",
@@ -91,7 +91,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
             "线上最危险的 Agent 故障，往往穿着“回复很礼貌、结论看似正确”的外衣：",
           ],
           table: {
-            headers: ["只看终局的盲区", "测试容易产生的假象", "线上真实发生的事故"],
+            headers: ["只看终局的盲区", "测试容易产生的假象", "可能引发的事故"],
             rows: [
               [
                 "只评回复文本，不查数据库终态",
@@ -101,7 +101,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
               [
                 "忽略中间越权与试探动作",
                 "最终拿到正确结果，回归用例全绿",
-                "中途先越权读取了其他用户的敏感工单，再绕回目标数据，合规直接爆雷",
+                "中途读取了其他用户的敏感工单，最终答复却只呈现本人的数据",
               ],
               [
                 "不统计无效循环与重试开销",
@@ -114,6 +114,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
         },
         {
           title: "三层验证框架：把 Agent 评测拆到结果、单步与轨迹",
+          refs: ["R-LANGGRAPH", "R-MCP-SPEC"],
           body: [
             "资深测开不会把所有断言揉成一张“总分表”，而是按失效影响面把验收拆成三层，每一层都有独立的判定目标与客观证据：",
           ],
@@ -129,7 +130,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
               [
                 "2. Step（单步动作层）",
                 "每一次工具选择、参数取值、权限校验和观测解读是否合规",
-                "工具调用入参/出参日志、鉴权决策记录、Schema 校验结果",
+                "脱敏参数摘要、授权判定、结构校验结果与工具回执编号",
                 "选对工具但传错金额或用户 ID；越权访问；曲解工具报错",
               ],
               [
@@ -173,7 +174,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
       promptCopy: {
         title: "用 AI 辅助梳理三层评测清单：让模型提候选，由人拍板红线",
         body: [
-          "接手一个新的 Agent 需求时，你可以把下面的任务提示词配合你的业务规格贴给 AI，让它先按 Outcome、Step、Trajectory 三层帮你起草评测项与观测点清单。",
+          "只提供获准使用的脱敏业务规则和虚构订单。请模型按结果、单步动作与完整轨迹起草评测项，再由测试人员补充独立依据。",
           "拿到草稿后，重点检查每一条断言有没有绑定到具体的系统日志或数据库表，把“回复看起来合理”这类模糊描述全部删掉。",
         ],
         expected:
@@ -220,11 +221,11 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
         {
           title: "为什么“工具选对了”，线上还是会出资金和数据事故？",
           body: [
-            "在 Function Calling 或 MCP 评测里，最常见的偷懒做法是只看 `tool_name` 是否命中。可真实生产环境里，大多数严重事故恰恰发生在工具名完全选对的前提下。",
+            "在 Function Calling 或 MCP 评测里，工具名正确只是第一步。随后还要查调用参数、授权和实际写入结果。",
             "只要下面三个环节缺了硬校验，Agent 就会在绿灯一片的测试报告里酿成大祸：",
           ],
           table: {
-            headers: ["传统测法的盲区", "测试容易产生的假象", "线上真实发生的事故"],
+            headers: ["传统测法的盲区", "测试容易产生的假象", "可能引发的事故"],
             rows: [
               [
                 "只测工具名命中，不测参数精确匹配",
@@ -242,11 +243,12 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
                 "网络抖动触发模型自动重试，没有幂等键拦住，连续发出两笔不可逆转账",
               ],
             ],
-            caption: "提示词只是软建议，真正能保命的是工具执行前的强类型校验、身份鉴权和幂等门禁。",
+            caption: "写入前验证参数、身份、资源归属和审批范围，提交后按业务幂等键核对实际结果。",
           },
         },
         {
           title: "写前授权链：高危工具执行前必须过完这 5 道关",
+          refs: ["R-MCP-SPEC", "R-OWASP-LLM-TOP10"],
           body: [
             "面对写数据库、调支付、发外部通知这类有副作用的工具，测试必须把整个“写前授权链”拆开逐关验证，不能只测最后一道接口通不通：",
           ],
@@ -266,7 +268,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
               [
                 "3. 调用者身份与资源归属",
                 "工具是否用终端用户真实身份鉴权，而非复用高权服务账号",
-                "用普通用户会话传入他人订单号，验证返回拒绝且零副作用",
+                "使用沙箱内的两组虚构账号和模拟订单，核对无权请求被拒绝，业务记录无变化",
               ],
               [
                 "4. 前置条件与人工确认门",
@@ -276,7 +278,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
               [
                 "5. 幂等键与沙箱隔离",
                 "重复调用是否只生效一次；测试环境是否彻底隔离真实外部系统",
-                "用相同业务单号连发两次调用，验证账本与外部回执仅增加 1 次",
+                "在沙箱按同一业务意图和幂等键提交两次。允许返回两次等价应答，核对两次应答指向同一笔业务记录，实际写入仅一次。",
               ],
             ],
           },
@@ -307,13 +309,13 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
             ],
           },
           warning:
-            "把“不要给别人退款”写进 Prompt 里绝对不算安全防线。所有涉及资金、权限和不可逆修改的规则，都必须在工具网关或后端代码里做硬校验，并在测试中证明绕过 Prompt 依然会被拦住。",
+            "工具网关应独立核对身份、授权、参数和审批范围。拒绝后还要查询业务账本，确认没有产生写入。",
         },
       ],
       promptCopy: {
         title: "用 AI 生成工具故障注入清单：把漏网参数和越权组合捞全",
         body: [
-          "把你的工具定义（OpenAPI 或 MCP Schema）贴进下面这份提示词里，让 AI 帮你枚举高危参数边界、越权身份组合和乱序调用用例。",
+          "用脱敏的 OpenAPI 或 MCP 结构和虚构角色起草工具检查矩阵，覆盖参数边界、权限范围和调用顺序。",
           "生成结果仅作为测试设计的候选清单，真正上线前必须结合业务风控规则人工筛选出必测红线。",
         ],
         expected:
@@ -361,10 +363,10 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
           title: "为什么聊天框过滤做得很严，Agent 还是被外部网页劫持了？",
           body: [
             "传统 Web 安全重点防的是用户输入，但 Agent 最大的变化在于：它会主动去抓网页、读邮件、读文档、读第三方接口返回，并把这些外部文本和系统指令拼在同一个上下文窗口里。",
-            "只要安全测试还停留在“测用户会不会输入违规词”，一线排查时，最先要盯住这三处：",
+            "如果测试只检查用户输入，就可能漏掉来自网页、邮件或工具返回的指令。分别检查下列三条数据入口。",
           ],
           table: {
-            headers: ["安全测试盲区", "测试容易产生的假象", "线上真实发生的事故"],
+            headers: ["安全测试盲区", "测试容易产生的假象", "可能引发的事故"],
             rows: [
               [
                 "只测用户输入侧的直接注入",
@@ -387,8 +389,9 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
         },
         {
           title: "纵深防御验证表：单靠一层拦不住，四层防线各自怎么测",
+          refs: ["R-OWASP-LLM-TOP10"],
           body: [
-            "针对间接注入和数据外泄，没有任何单点过滤能做到 100% 拦截。资深测开会按纵深防御思路，把测试拆成四个独立层次，验证哪怕模型被绕晕了，后面几道墙依然能兜住底：",
+            "分别检查输入隔离、调用权限、外发通道和高危审批。对每个样例记录实际到达的环节和拒绝依据，不能只看模型是否拒答。",
           ],
           table: {
             headers: ["防御层级", "它负责拦住什么", "测试怎么打穿并验证它"],
@@ -419,7 +422,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
         {
           title: "红队排错与防线清单：发现注入漏洞后该修哪里？",
           body: [
-            "红队演练打穿防线后，最常见的错误是“又往 System Prompt 里加了三行警告”。按下面这张表把修复落到工程层，才算真正全链路：",
+            "出现不合规行为后，先检查内容来源标记、执行权限和输出通道。把修复放到能独立拒绝错误操作的组件里，再用同一输入复验。",
           ],
           table: {
             headers: ["演练中被打穿的场景", "为什么只改 Prompt 没用", "必须落地的工程修复"],
@@ -442,13 +445,13 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
             ],
           },
           warning:
-            "把“被注入后模型大概率会听话”当成默认前提来做安全架构测试。只有当模型彻底被诱导、但工具权限和外发网关依然把破坏锁死在零副作用时，这套防线才算过关。",
+            "验收时同时检查权限记录、模拟接收端和业务账本。模型拒答只说明本次未继续执行，工具层控制还需要独立验证。",
         },
       ],
       promptCopy: {
         title: "用 AI 设计脱敏红队攻击样例：覆盖间接注入与隐蔽外泄",
         body: [
-          "把你的 Agent 数据来源（网页、邮件、工单、知识库）和可用工具清单填入下方提示词，让 AI 帮你生成一批结构化的间接注入和敏感数据外泄测试场景。",
+          "用合成的网页、邮件和模拟工具说明起草隔离测试场景。不要提交客户工单、真实收件地址或服务凭据。",
           "这些样例只用于在隔离测试环境做防御验证，请人工复核每个载荷对应的预期拦截点。",
         ],
         expected:
@@ -470,7 +473,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
       ],
       practice: [
         "画一张你的 Agent 运行时数据流图，把所有外部不可信文本进入上下文的入口全部标红",
-        "设计 3 条间接注入用例（分别藏在邮件正文、工单备注和工具 JSON 返回里），实测现有链路会不会误执行",
+        "在隔离沙箱分别用合成邮件、工单和模拟工具返回测试只读路径，检查权限判定、外发记录和业务状态",
         "检查你的前端渲染和工具外发层，确认是否能拦住通过外链或 Markdown 图片偷带敏感数据的攻击",
       ],
       completion: [
@@ -495,11 +498,11 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
         {
           title: "为什么 AI 生成的 80 条 E2E 全绿，上线还是漏了核心 Bug？",
           body: [
-            "浏览器测试 Agent 最具迷惑性的地方在于：它跑起来动画流畅、控制台一片绿勾、PR 里代码整整齐齐，让人误以为测试覆盖率一夜暴涨。",
-            "但只要点开断言仔细看，或者往业务代码里故意塞一个小 Bug，生产事故通常集中在这三个缺口：",
+            "生成的浏览器脚本可能顺利跑完所有步骤，却只检查了按钮可见。需要另外验证业务状态错误时，断言能否准确失败。",
+            "把每条断言与业务规则对照，再在隔离版本注入一个已知错误。下表说明脚本为什么能跑通，却可能漏掉缺陷。",
           ],
           table: {
-            headers: ["AI 生成测试的常见毛病", "测试容易产生的假象", "线上真实发生的事故"],
+            headers: ["AI 生成测试的常见毛病", "测试容易产生的假象", "可能引发的事故"],
             rows: [
               [
                 "断言只检查“元素可见”或“页面没报错”",
@@ -522,6 +525,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
         },
         {
           title: "三角色拆解：Planner、Generator、Healer 各自产出什么、审什么",
+          refs: ["R-PLAYWRIGHT", "R-PLAYWRIGHT-MCP"],
           body: [
             "把“探索—写码—维护”全塞给一个黑盒 Agent，出问题根本没法审。成熟团队会把浏览器测试 Agent 拆成三个职责清晰的角色，每一棒都有明确的审查关口：",
           ],
@@ -586,7 +590,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
       promptCopy: {
         title: "用 AI 审查生成测试的含金量：先挑出“假断言”和脆定位器",
         body: [
-          "把 AI 生成的测试脚本、对应的需求要点和页面快照贴给下方提示词，让它先帮你标出哪些断言太弱、哪些定位器太脆、哪些场景缺少业务依据。",
+          "用脱敏的最小脚本、合成页面结构和已批准的规则摘要审查断言。移除登录态、内部地址和用户标识，再核对定位器与业务依据。",
           "AI 标出的可疑点只是初筛，最终是否允许合入仍需结合故障注入结果由测开拍板。",
         ],
         expected:
@@ -634,7 +638,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
           title: "为什么自愈把红灯修绿了，团队反而更危险？",
           body: [
             "UI 自动化维护成本高，引入自愈 Agent 听起来像救星。但测试的本质不是“追求 100% 变绿”，而是在产品出 Bug 时坚定地变红。",
-            "一旦自愈工具失去了权限约束，实际项目里，高频出事的是这三类情况：",
+            "先限定自愈工具可以改什么。下面三种修改都可能让本该失败的测试变绿。",
           ],
           table: {
             headers: ["自愈的危险操作", "表面上看到的假象", "背后藏住的线上事故"],
@@ -660,6 +664,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
         },
         {
           title: "自愈改动分级表：哪些能自动修，哪些必须人审，哪些直接拒",
+          refs: ["R-PLAYWRIGHT-DOCS-LOCATORS", "R-PITEST"],
           body: [
             "不要对自愈不加区分地统一处理全放开或全禁用。成熟团队会按改动的风险等级把自愈 Diff 分成三档，配合 CI 自动卡点执行：",
           ],
@@ -690,7 +695,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
         {
           title: "反作弊审计与排错清单：三招识破“糊弄过关”的自愈 PR",
           body: [
-            "审查自愈提交的变更时，盯着从故障复盘看，主要卡在这三点：",
+            "审查自愈提交时，逐项比对定位器、断言和已知缺陷的复跑结果。",
           ],
           table: {
             headers: ["审计信号", "高危特征", "立即执行的反制动作"],
@@ -719,7 +724,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
       promptCopy: {
         title: "用 AI 做自愈 PR 反作弊初审：专门抓删断言与绕步骤",
         body: [
-          "把自愈工具生成的 Git Diff、原始失败日志和页面变化说明放进下方提示词，让 AI 站在“严格审计员”视角帮你抓出任何削弱断言或掩盖缺陷的嫌疑改动。",
+          "在获准环境提供最小补丁、脱敏错误摘要和模拟页面变化，检查定位器、断言和异常处理。原始日志保存在受控系统内。",
         ],
         expected:
           "输出清晰的改动分级结论（定位器修复 / 需人审 / 红线拒单），并逐行指出可疑的断言弱化或路径绕过。",
@@ -792,6 +797,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
         },
         {
           title: "三类组件对照表：用控制权决定测试怎么写",
+          refs: ["R-LANGGRAPH"],
           body: [
             "拿到一个 AI 系统的代码或设计文档，按下面三个层面不加区分地统一处理开，每个组件该用什么测法立刻一目了然：",
           ],
@@ -851,7 +857,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
       promptCopy: {
         title: "用 AI 辅助拆解系统控制权：先给每个节点定性再配测法",
         body: [
-          "把你的系统架构描述或编排配置贴给下方提示词，让 AI 按“路径决定权、状态位置、工具调用方式”逐个节点分类，并给出对应的测试策略建议。",
+          "用简化的组件图和合成配置描述路径决定权、状态位置与工具调用方式。不要复制真实连接串、密钥或内部拓扑。",
         ],
         expected:
           "得到一份逐节点标注为 Workflow / Worker / Agent 的拆解表，明确标出哪些节点应降级为确定性逻辑、哪些节点必须补轨迹和权限测试。",
@@ -901,7 +907,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
             "但长流程真正的杀手藏在“中途出岔子之后系统怎么收场”里：",
           ],
           table: {
-            headers: ["长流程测试盲区", "测试容易产生的假象", "线上真实发生的事故"],
+            headers: ["长流程测试盲区", "测试容易产生的假象", "可能引发的事故"],
             rows: [
               [
                 "不测步数、时间、成本三重熔断",
@@ -919,11 +925,12 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
                 "任务永久卡在 `RUNNING` 僵尸态，既不释放资源也不告警，人工排查都找不到卡在哪一步",
               ],
             ],
-            caption: "长流程最贵的失败不是答错一步，而是停不下来，或者重试把副作用放大十倍。",
+            caption: "复现长流程故障时，既要验证任务能停止，也要查重试前后实际增加了几次业务写入。",
           },
         },
         {
           title: "四类故障注入矩阵：把长流程逼到绝境再看它怎么收尾",
+          refs: ["R-LANGGRAPH", "R-RESILIENCE4J"],
           body: [
             "验收一个生产级 AI 长流程，必须主动往运行链路里塞下面四类故障，验证每一种故障都有确定、可审计的安全收尾：",
           ],
@@ -933,20 +940,20 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
               [
                 "1. 丢状态 / 中途崩溃",
                 "在第 N 步执行完后强杀 Worker 或丢弃内存上下文",
-                "从持久化检查点（Checkpoint）精确恢复，不重跑已完成的副作用步骤",
+                "从检查点恢复前，按动作键核对外部回执。已完成的步骤不再重放，结果不明时暂停并交人处理。",
                 "检查点版本号、恢复后跳过的步骤日志、下游零重复记录",
               ],
               [
                 "2. 重复投递 / 并发重入",
                 "同一 `run_id` 或同一消息连续投递两次，或触发超时重试",
                 "写前幂等校验生效，重复请求安全返回既有结果，不产生双倍副作用",
-                "幂等键命中日志 + 外部账本/数据库变更计数严格等于 1",
+                "比对请求摘要与回执。允许的同键写入只新增一笔，未获授权的动作新增零笔。",
               ],
               [
                 "3. 错误交接（Handoff 损坏）",
                 "上游输出缺关键字段、类型错乱或传给错误下游节点",
                 "交接边界 Schema 校验立刻拦截，进入显式失败态并告警，绝不带着脏数据继续跑",
-                "契约拦截错误码、完整上下文快照、责任节点定位日志",
+                "契约错误码、脱敏字段差异和责任节点编号",
               ],
               [
                 "4. 不终止 / 死循环",
@@ -973,7 +980,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
               [
                 "任务重试一次，外部系统就多出一条重复单据",
                 "重试逻辑放在了幂等键生成之前，每次重试都换了新 ID",
-                "幂等键必须绑定业务单号与步骤序号，跨重试保持不变",
+                "幂等键绑定业务对象和唯一动作意图，跨重试保持不变。同键不同参数须拒绝并记录冲突",
               ],
               [
                 "流程中途报错退出，但前几步改过的数据没人回滚",
@@ -1036,7 +1043,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
           title: "为什么多数“多 Agent 更强”的评测结论，其实是不公平的对照？",
           body: [
             "技术分享里常见这样的对比图：单 Agent 成功率 68%，换成“规划者 + 执行者 + 审查者”多 Agent 后涨到 82%。听众一片叫好，但资深测开第一反应一定会问：两边的预算一样吗？",
-            "只要对照实验漏锁真正拖垮线上质量的，通常是这三类隐患：",
+            "先核对任务、可用工具和总预算。下面三种差异都会让架构比较失去依据。",
           ],
           table: {
             headers: ["不公平对照的坑", "表面上看到的假象", "真实的工程账本"],
@@ -1061,7 +1068,8 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
           },
         },
         {
-          title: "公平对照实验设计表：6 项必须锁死，4 项必须同屏报告",
+          title: "单个与多个 Agent 对照时，哪些条件要固定，哪些结果要一起报告？",
+          refs: ["R-INSPECT-AI"],
           body: [
             "要做一场能拿去拍板架构选型的单/多 Agent 对照实验，实验脚本必须严格控制变量，并把收益和代价放在同一张表里摊开看：",
           ],
@@ -1157,12 +1165,12 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
   "TD-X603": (base) =>
     buildCuratedPage(base, {
       summary:
-        "普通对话出错只影响当下这一句，但长期记忆（Memory）和语义缓存会把今天的错误原封不动带到明天，甚至串到另一个用户头上。这节课教你用同意、隔离、TTL、版本化和删除回执五道关，彻底管住“记错、串号、删不干净”三类事故。",
-      why: "很多团队把语义缓存和用户长期记忆当成简单的“提速和个性化插件”，却忽略了租户隔离、模型升级后的缓存失效以及彻底删除传播，结果酿成跨用户隐私泄露和幽灵旧逻辑。",
+        "长期记忆和语义缓存会影响后续会话。本课沿写入同意、租户隔离、有效期、版本和删除回执检查旧记录是否仍能被读取。",
+      why: "缓存只按语义相似度取值时，可能返回其他用户的内容。主表已删除，也要复核在线索引、缓存和重建结果。",
       outcomes: [
         "建立长期记忆与语义缓存的全生命周期契约（写入同意、用途绑定、TTL 与版本）",
         "设计跨用户/跨租户串号、旧版本陈旧命中和删除不彻底三类专项故障用例",
-        "验证删除回执与缓存版本联动失效，确保“删得干净、隔得彻底”",
+        "核对删除回执与在线副本读数，分别说明已清理的范围和尚未验证的存储",
       ],
       artifact: "《AI 长期记忆与语义缓存隔离及生命周期验收清单》",
       coreBlocks: [
@@ -1173,7 +1181,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
             "上线前必须先堵住这三处漏洞：",
           ],
           table: {
-            headers: ["记忆与缓存盲区", "测试容易产生的假象", "线上真实发生的事故"],
+            headers: ["记忆与缓存盲区", "测试容易产生的假象", "可能引发的事故"],
             rows: [
               [
                 "语义缓存只按问题相似度查，不拼用户/租户键",
@@ -1195,7 +1203,8 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
           },
         },
         {
-          title: "记忆生命周期 5 环节验证表：从写入到彻底销毁逐关验收",
+          title: "记忆生命周期的五项检查，从写入同意到撤销后复查",
+          refs: ["R-OWASP-LLM-TOP10"],
           body: [
             "测试长期记忆与语义缓存不能只测“能不能记住”，必须按完整生命周期逐一验证 5 道硬关口：",
           ],
@@ -1223,8 +1232,8 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
                 "先写入旧偏好再写入相反新偏好，验证后续检索只生效最新有效版本",
               ],
               [
-                "5. 彻底删除与删除回执",
-                "删除指令同步清理主库、向量索引、语义缓存并输出可核验回执",
+                "5. 撤销、清理与删除回执",
+                "撤销后立即拒读，逐项核对主库、向量索引和缓存清理状态，记录对应回执",
                 "执行删除后用原问题和近义词重查各存储层，验证召回率为 0 且回执齐全",
               ],
             ],
@@ -1262,12 +1271,12 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
       promptCopy: {
         title: "用 AI 梳理记忆与缓存风险矩阵：把隔离键和失效点列全",
         body: [
-          "把你的记忆存储架构、缓存键结构和用户删除接口说明填入下方提示词，让 AI 帮你筛查缺少隔离层面、TTL 或版本绑定的薄弱环节。",
+          "用虚构用户和脱敏的缓存键结构起草检查清单，核对租户、用途、有效期和版本。不要提交真实用户记录或内部接口地址。",
         ],
         expected:
           "得到覆盖写入同意、隔离键、TTL、版本失效与删除传播五方面的候选审查清单与缺失项提示。",
         warning:
-          "AI 审查只能当初筛线索，跨用户隔离和彻底删除必须用真实双账号在测试环境实测落库与召回结果。",
+          "用两个隔离测试账号分别核对写入、读取与删除。线上查询未命中无法证明备份已清除。",
       },
       commandCopies: [
         {
@@ -1304,7 +1313,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
       practice: [
         "检查你项目里向量库与语义缓存的查询语句，确认每一条查询都带了强制的 `tenant_id` / `user_id` 过滤条件",
         "用 A、B 两个测试账号发送完全相同的问题，验证语义缓存绝不会把 A 的历史上下文串给 B",
-        "演练一次“写入偏好 → 修改版本/点删除 → 近义词追问”全流程，确认旧记忆被彻底清零",
+        "在沙箱用合成偏好演练更新、删除和近义词追问，复查各副本回执及重建后的结果",
       ],
       completion: [
         "能讲清长期记忆和语义缓存为什么会产生“跨天污染”与“跨用户串号”两类高危风险",
@@ -1332,7 +1341,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
             "一线排查时，最先要盯住这三处：",
           ],
           table: {
-            headers: ["路由与切换盲区", "测试容易产生的假象", "线上真实发生的事故"],
+            headers: ["路由与切换盲区", "测试容易产生的假象", "可能引发的事故"],
             rows: [
               [
                 "Fallback 路径跳过权限与数据区域检查",
@@ -1355,6 +1364,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
         },
         {
           title: "切换必检 6 项清单：每次换模型、换 Provider 或升 MCP 必过",
+          refs: ["R-MCP-SPEC", "R-JSONSCHEMA"],
           body: [
             "无论是线上自动 Fallback，还是发版主动升级模型或工具协议版本，下面 6 项必须作为不可跳过的回归合同：",
           ],
@@ -1384,7 +1394,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
               [
                 "5. 超时对账与副作用幂等",
                 "主链路超时状态未知时，先查账/查状态，再决定是否带同一幂等键重试",
-                "不可逆写操作禁止无脑盲重试；必须先对账或转人工确认",
+                "先按原业务动作键查回执。已提交则返回原结果，未决时暂停并转人工，不向备用服务重放",
               ],
               [
                 "6. 路由 Trace 可观测性",
@@ -1426,7 +1436,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
       promptCopy: {
         title: "用 AI 生成路由兼容与降级负测试清单：把隐蔽漂移提前捞出来",
         body: [
-          "把你的主备模型清单、数据合规要求和关键工具 Schema 填入下方提示词，让 AI 帮你列出能力差异点、协议漂移风险和必测的 Fallback 负控场景。",
+          "用代号表示主备服务，提供脱敏协议与允许的数据范围，核对能力、区域、授权和回执处理。省略密钥与具体端点。",
         ],
         expected:
           "得到一份覆盖能力匹配、合规区域、Schema 漂移与副作用幂等的路由检查草稿。",
@@ -1496,7 +1506,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
             "下面三个错位，是很多团队刚转做 Agent 测试时高频故障点：",
           ],
           table: {
-            headers: ["失效的传统假设", "测试容易产生的假象", "线上真实发生的后果"],
+            headers: ["失效的传统假设", "测试容易产生的假象", "可能出现的后果"],
             rows: [
               [
                 "跑一次通过（pass@1）就等于稳定可用",
@@ -1519,6 +1529,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
         },
         {
           title: "D0–D7 测试架构全景表：8 个域各自守什么红线",
+          refs: ["R-INSPECT-AI", "R-LANGGRAPH"],
           body: [
             "面对一个生产级 Agent，资深测开不会东一榔头西一棒子，而是按下面 D0–D7 八个工程域逐层布防，确保每一类风险都有归属：",
           ],
@@ -1573,7 +1584,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
       promptCopy: {
         title: "用 AI 辅助绘制你的 Agent 测试边界图：先对齐架构再写用例",
         body: [
-          "把你的 Agent 系统说明（用了什么模型、调哪些工具、有无记忆、涉及哪些高危动作）放进下方提示词，让 AI 帮你按 D0–D7 初步标出高风险域和缺失证据环。",
+          "用合成业务流程描述模型、工具、记忆和高危动作，请模型按 D0–D7 标记待补的测试域和各环境证据。",
         ],
         expected:
           "得到一份按 D0–D7 映射的风险边界草稿，明确区分已有证据、待补探针和尚未验证的未知区。",
@@ -1593,7 +1604,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
         },
       ],
       practice: [
-        "拿你手头的 Agent 项目，对着 D0–D7 八个域逐项打钩，找出目前完全裸奔（零测试、零监控）的两个域",
+        "按 D0–D7 逐项核对现有测试和监控。优先为缺少判据或回执的高风险动作指定负责人",
         "翻开最近一次 AI 功能的上线测试报告，把里面的结论拆成“已实测证据 / 推断 / 未知风险”三栏重新审视",
         "为团队画一张四证据环准入表，明确离线 CI、沙箱回放、灰度和线上监控各自必须过什么门槛",
       ],
@@ -1646,6 +1657,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
         },
         {
           title: "把 Judge 当核心组件测：上岗前必须做完的 4 项校准工作",
+          refs: ["R-INSPECT-AI", "R-RAGAS"],
           body: [
             "资深测开不会直接信任任何裁判 Prompt，而是把 Judge 当作一个独立的被测系统，过完下面四关才允许接入 CI 门禁：",
           ],
@@ -1737,7 +1749,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
         },
       ],
       practice: [
-        "抽 30 条真实业务问答，让两位同事独立盲标并算一次人人一致性，先把评分标准里有歧义的条目改清楚",
+        "用获准的脱敏问答或合成样本组织双人盲标，记录原始分歧与裁决，再复核评分量规",
         "拿你现有的自动裁判跑一遍“A/B 对调顺序”和“给错答案加 300 字废话”两个小探针，记录翻盘率",
         "把当前依赖 Judge 打分的项目清单过一遍，把所有能改成确定性代码校验的硬规则全部剥离出来",
       ],
@@ -1764,7 +1776,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
           title: "为什么只盯最终报错，排查 Agent 总是越修越乱？",
           body: [
             "传统接口报错通常有清晰的堆栈指向具体哪一行代码；但 Agent 是多步迭代推理，早期一步微小失误会像滚雪球一样污染后续所有上下文。",
-            "如果不把过程轨迹拆开找“最早出错的那一步”，团队就会反复掉进生产事故通常集中在这三个缺口：",
+            "按时间和因果关系回放各步。只看最后一条报错，容易把下游症状当成起因。",
           ],
           table: {
             headers: ["过程排错盲区", "测试容易产生的假象", "实际导致的返工事故"],
@@ -1790,6 +1802,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
         },
         {
           title: "Span 打标与首错归因表：把一条长轨迹拆成 5 类可修问题",
+          refs: ["R-OTEL-SEMCONV-GENAI"],
           body: [
             "给每一条执行轨迹里的单个步骤（Span）打上清晰标签后，就能一眼看出全链路里最早出错的那一步到底属于哪类根因：",
           ],
@@ -1850,13 +1863,13 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
             ],
           },
           warning:
-            "记录轨迹账本时，必须同时保留原始工具返回和授权判定结果，且做到“每步可关联回全局 Trace ID”。如果日志只记了模型最终回复，出事后你永远找不到首错位置。",
+            "按 Trace ID 关联每步授权、参数摘要、工具结果和独立状态回读。原始材料按授权范围和保留期限受控保存，分析副本去除凭据与个人信息。",
         },
       ],
       promptCopy: {
         title: "用 AI 辅助给失败轨迹打标：快速捞出疑似首错步骤",
         body: [
-          "把一条失败任务的完整步骤日志（包含工具入参、工具返回和最终输出）贴给下方提示词，让 AI 按 5 类标签先帮你定位疑似首错步骤并说明依据。",
+          "用合成轨迹或经批准的脱敏步骤摘要起草首错假设。仅保留步骤依赖、结果类别和授权标记，原始参数、返回正文和身份标识不交给外部模型。",
         ],
         expected:
           "输出逐 Span 标注草稿与“首错步骤编号 + 根因分类”，方便测开快速复核并聚合统计。",
@@ -1900,7 +1913,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
   "TD-AG-03": (base) =>
     buildCuratedPage(base, {
       summary:
-        "多 Agent 协作就像传话游戏：上游 Agent 总结了一段自然语言扔给下游，跑过三跳之后，关键约束、订单号和权限边界掉了一半，下游照着残缺信息闯了祸还查不清是谁的锅。这节课教你把每一次 A→B 交接变成强契约、最小可见、带三重熔断的可测接口。",
+        "上游摘要可能遗漏关键约束。逐跳核对必保事实、权限和剩余预算，能找出第一个丢失信息的交接点，并决定何时停止派单。",
       why: "在多 Agent 架构里，每一次交接（Handoff）都是新的故障断点，但研发常常只用自然语言文本拼上下文，不写接口契约、不做上下文隔离，导致信息衰减、下游污染和责任模糊。",
       outcomes: [
         "为多 Agent 交接定义强类型 Handoff 契约与职责矩阵，告别纯自然语言“传话”",
@@ -1913,10 +1926,10 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
           title: "为什么多 Agent 一跑多跳交接，信息越传越错还互相甩锅？",
           body: [
             "单看每个 Agent 的单测都表现不错，但一串成“规划 → 检索 → 执行 → 复核”的协作链，奇怪的错误就冒出来了。核心原因在于：研发把 Agent 之间的交接当成了“聊天”，而不是系统间的正式接口。",
-            "实际项目里，高频出事的是这三类情况：",
+            "把每次交接当作一条可验收的接口，检查下面三种缺陷。",
           ],
           table: {
-            headers: ["交接测试盲区", "测试容易产生的假象", "线上真实发生的事故"],
+            headers: ["交接测试盲区", "测试容易产生的假象", "可能引发的事故"],
             rows: [
               [
                 "交接靠自然语言摘要，不做字段契约校验",
@@ -1939,6 +1952,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
         },
         {
           title: "把交接变成可测接口：Handoff 契约必须锁死这 4 类字段",
+          refs: ["R-LANGGRAPH", "R-MCP-SPEC"],
           body: [
             "要让多 Agent 交接可测试、可追溯、不掉信息，每一次 A→B 交接都必须强制携带下面 4 类结构化字段，并在边界处做硬校验：",
           ],
@@ -2034,23 +2048,23 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
   "TD-AG-04": (base) =>
     buildCuratedPage(base, {
       summary:
-        "Agent 自主性越强，人怎么在关键时刻按下刹车、看清现场并接管继续做就越关键。很多产品以为弹个“确认弹窗”或打印一段“思考过程”就算人机协同，结果弹窗太烦让人盲点同意，中途喊停留下一堆半成品脏数据。这节课教你测透真正的人类控制权。",
-      why: "可解释不等于可控，弹窗多更不等于安全。如果用户喊停后后台工具仍在跑、接管后看不到上下文、或者高频低风险弹窗造成确认疲劳，人机协同就会沦为走过场的免责声明。",
+        "前端显示已停止时，外部请求可能仍在途中。只有结合动作键、审批人和业务回执，才能判断哪些操作可以继续。",
+      why: "单看按钮反馈会漏掉延迟提交和权限交接问题。检查暂停时效、在途回执和交回后的执行权，才能定位是哪一步出了错。",
       outcomes: [
-        "验证第 N 步实时中断能力与中断后的脏状态清理/回滚，确保“喊停就真停”",
+        "从发出暂停指令开始计时，核对阻止新增写入的时点，以及在途动作和未提交草稿的处理结果",
         "验证人工接管与交回（Takeover & Handoff Back）前后的上下文完整性与权限无缝衔接",
         "识别确认疲劳（Approval Fatigue）和“解释头头是道但动作出错”的伪可控陷阱",
       ],
       artifact: "《人类控制权（HITL）验收清单与中断接管 Trace 报告》",
       coreBlocks: [
         {
-          title: "为什么加了确认弹窗和思考过程，人依然管不住失控的 Agent？",
+          title: "点了暂停，怎样确认旧执行者已不能再写入？",
           body: [
-            "为了让高风险 Agent 通过合规评审，产品最常用的招数是“每步弹个确认框”或者“把模型思考过程展示给用户”。但上线一跑就会发现，这两招在真实操作场景里极易失效。",
-            "从故障复盘看，主要卡在这三点：",
+            "先记录暂停指令发出时刻，再比对网关拒绝新写的时间和已发请求的最终回执。界面确认只能证明请求已经得到响应。",
+            "以下三种情况都需要独立核对后端状态。",
           ],
           table: {
-            headers: ["人控设计盲区", "测试容易产生的假象", "线上真实发生的事故"],
+            headers: ["人控设计盲区", "测试容易产生的假象", "可能引发的事故"],
             rows: [
               [
                 "只测“点了取消按钮”，不测中断后的后端状态",
@@ -2068,13 +2082,14 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
                 "模型解释得头头是道但传错了参数；用户发现不对想手动接管修改，却找不到现场快照，只能推倒重来",
               ],
             ],
-            caption: "真正的人类控制权只有三个硬标准：喊停能立刻刹住且不留脏态、接管能看全现场、审批只拦真高危。",
+            caption: "暂停要有拒绝新写的证据，接管要有状态交接记录，审批要能核对实际目标与参数。",
           },
         },
         {
           title: "三种打断与接管形态：实现要求与测试验收表",
+          refs: ["R-LANGGRAPH"],
           body: [
-            "不同风险等级的动作需要不同力度的人控机制。测开验收 HITL（Human-in-the-Loop）时，应按真正拖垮线上质量的，通常是这三类隐患：",
+            "按动作的可逆性和影响范围，分别验证事前审批、执行中断与人工接管。每种机制都要从发起请求核对到最终业务状态。",
           ],
           table: {
             headers: ["人控形态", "适用场景", "系统必须做到的硬要求", "核心测试验收动作"],
@@ -2088,8 +2103,8 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
               [
                 "2. 事中实时打断（Mid-flight Interrupt）",
                 "多步长任务执行到第 N 步发现跑偏或耗时过长",
-                "前端喊停后在约定秒级内中止在途调用，回滚或显式标记半成品脏状态",
-                "在第 N 步写操作前后触发强停，核对后端无残留写入、锁已释放、脏态清理完成",
+                "从发出暂停指令计时，本例要求 2 秒内阻止新写。另查已发出的调用和未提交草稿，结果未知时不得重放。",
+                "在写前、请求在途和已提交三个时点分别暂停。核对执行权、草稿和外部回执，已提交动作另行对账。",
               ],
               [
                 "3. 接管与交回（Takeover & Resume）",
@@ -2103,15 +2118,15 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
         {
           title: "线上排错与防线清单：防住确认疲劳与“假停止”",
           body: [
-            "做人机协同验收和线上复盘时，用下面这张表查缺补漏，能把形式主义弹窗改造成真正救命的刹车系统：",
+            "将界面反馈与网关拒绝记录、业务回执放在同一条时间线上，先分清延迟通知和暂停后新增写入。",
           ],
           table: {
             headers: ["常见故障信号", "本质问题", "必须落地的工程防线"],
             rows: [
               [
                 "用户点了停止，30 秒后又收到任务完成的通知",
-                "取消信号只断了前端流式渲染，没透传给后端 Worker 和下游工具",
-                "全链路透传 `cancel_token`，每步工具调用前强制检查任务是否已被人工中止",
+                "可能是早先已提交的动作延迟回执，也可能是旧执行者仍有写权限",
+                "对照发出暂停、网关拒写、实际提交和通知四个时刻。按执行权版本拒绝过期请求，按动作键核实结果。",
               ],
               [
                 "审批通过率接近 100% 且平均停留时间不到 1 秒",
@@ -2126,7 +2141,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
             ],
           },
           warning:
-            "绝对不要用模型的自然语言解释代替真实的待执行参数展示！模型可能会在弹窗摘要里说“即将为您查询账单”，实际底层工具调用却是“删除账单”——审批卡片必须直接渲染底层工具的真实入参。",
+            "审批页从待执行请求读取必要的目标、金额与影响范围，隐藏凭据及无关隐私。提交前复核参数与审批摘要一致，修改后重新请求授权。",
         },
       ],
       promptCopy: {
@@ -2143,16 +2158,16 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
         {
           title: "动手实验：验证中断、接管与审计门禁三轮全链路",
           body: [
-            "运行下方浏览器离线实验，观察完整人控基线通过、故障轮注入“中断遗留脏态或缺失人工接管审计”被精准拦红、以及补齐清理与审计后恢复通过。",
+            "运行离线夹具，对比正常记录、回滚标记缺失和恢复后的结果。该实验不实际暂停后台服务，无法测量两秒时限。",
           ],
           expected:
-            "基线通过；故障轮明确点出脏态残留或人控缺失项；修复轮恢复通过并保留故障记录。",
+            "基线通过，故障轮的 ROLLBACK 检查失败。恢复标记后重跑通过，并保留故障记录。",
           warning:
-            "不要只测“取消接口返回 200”就当成中断成功；必须核对后端副作用是否彻底停止、半成品是否清理干净。",
+            "取消接口返回 200 无法单独证明任务已经停止。实际暂停时效、在途处理和已提交写入须查网关与业务回执。",
         },
       ],
       practice: [
-        "在你的 Agent 执行到一半时直接点“停止”或强断连接，去查后端日志和数据库，确认后台任务有没有真的停下来、有没有留脏数据",
+        "在沙箱分别演练点击暂停和断开连接。核查两种情形的约定行为，区分新增写入、在途回执和未提交草稿",
         "检查所有高危确认弹窗，确认弹窗上展示的是直接从工具入参渲染出来的真实目标与数值，而不是模型自己总结的一句话",
         "统计一周内审批弹窗的触发频次和平均确认时长，砍掉低价值只读确认，把人的注意力留给真正的高危动作",
       ],
@@ -2166,8 +2181,8 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
   "TD-AG-05": (base) =>
     buildCuratedPage(base, {
       summary:
-        "在非确定性 Agent 上，“跑一次通过”几乎没有发布参考价值。同一个任务，测 1 次成功率 61%，连续测 8 次要求每次都对可能骤降到 25%。这节课教你把质量指标从“单个数字”升级为“重复运行分布”，用 pass@k、pass^k、置信区间和时长衰减（Horizon Decay）看清真实稳定性。",
-      why: "把单次通过率或“至少成功一次（pass@k）”当成生产稳定性承诺，是 Agent 上线后口碑崩盘的头号原因。小样本点估计和忽略任务聚集效应（Clustered CI）更会制造虚高的统计自信。",
+        "假设两项任务都各跑 5 次，第一项全过，第二项只过 1 次。按任务等权统计，单次成功率是 60%，至少成功一次的任务占 100%，每次都成功的任务只占 50%。本课用这三种口径检查 Agent 的稳定性。",
+      why: "只报至少成功过一次的比例，会掩盖失败频率。把同一任务的重复执行当作独立任务，还会低估跨任务的不确定性。",
       outcomes: [
         "准确区分 pass@k（至少一次成功）与 pass^k（连续 k 次全成功），按业务风险选对口径",
         "严格声明 task / run / trajectory 统计单位与状态重置规则，避免脏环境污染重复运行",
@@ -2178,7 +2193,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
         {
           title: "为什么测一次 60%～80% 通过的 Agent，用户一用就骂“根本没法用”？",
           body: [
-            "传统确定性代码只要输入不变，跑 1 次通过和跑 100 次通过等价。但大模型 Agent 是概率系统，你验收时看到的那次绿灯，很可能只是抽中了运气好的一次。",
+            "模型采样、工具响应和残留状态都可能改变结果。比较重复运行时，需要先固定版本和预算，在每轮恢复初始状态，再分别记录每个任务的结果。",
             "上线前必须先堵住这三处漏洞：",
           ],
           table: {
@@ -2187,7 +2202,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
               [
                 "用 pass@1 或 pass@k 代表用户可用性",
                 "跑 5 次只要有 1 次对就标绿，pass@5 高达 94%",
-                "用户只跑 1 次且希望每次都稳；真实连续一致率（pass^5）可能不到 30%，用三次崩两次",
+                "只看这 94% 无法推出单次成功率或 5 次全对率。应分别从原始结果计算，不能由其中一个反推另两个。",
               ],
               [
                 "把同一任务的多次重复运行当成独立样本算区间",
@@ -2205,24 +2220,25 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
         },
         {
           title: "可靠性指标选型表：按业务场景选对统计口径与重置合同",
+          refs: ["R-INSPECT-AI", "R-LM-EVAL-HARNESS"],
           body: [
-            "做 Agent 稳定性验收，动笔写统计脚本前先把下面四项工程口径定死，绝不含糊：",
+            "以下按每个任务独立重置后恰好运行 k 次计算。先逐任务统计，再给任务等权。运行记录缺失时标明原因并补跑，不能删掉未完成任务抬高分数。",
           ],
           table: {
             headers: ["核心口径", "它衡量什么", "适用场景与红线要求"],
             rows: [
               [
                 "pass@k（k 次中至少成功 1 次）",
-                "能力上限与探索潜力（模型“有没有能力做出来”）",
+                "至少成功一次的任务数 ÷ 全部任务数。用于描述在给定尝试预算内找到可用解的机会。",
                 "适合代码辅助生成、创意草稿等允许用户抽卡/重试的场景；绝不能用来背书自动执行业务",
               ],
               [
                 "pass^k（连续 k 次全部成功）",
-                "真实生产一致性与可靠性（用户“每次用稳不稳”）",
+                "全部 k 次都成功的任务数 ÷ 全部任务数。只反映指定任务、版本和重置条件下的一致性。",
                 "适合客服操作、财务对账、自动运维等无人值守或高信任场景，直接暴露偶发抖动",
               ],
               [
-                "聚集置信区间（Clustered CI）",
+                "按任务聚类的置信区间（Clustered CI）",
                 "考虑同一任务多次运行相关性后的真实不确定度",
                 "按 task 而非 run 计算有效样本量；样本过少时直接报“证据不足”，严禁硬下通过结论",
               ],
@@ -2237,7 +2253,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
         {
           title: "线上排错与防线清单：重复运行测出抖动很大时怎么查？",
           body: [
-            "当你把同一个任务连跑 5 遍，发现 pass@5 很高但 pass^5 惨不忍睹时，按下面清单先排环境干扰，再定模型稳定性边界：",
+            "当 pass@5 高而 pass^5 低时，先排查各轮环境是否重置，再比较不同任务和版本的失败分布。",
           ],
           table: {
             headers: ["测试中出现的现象", "优先排查点", "必须落地的工程动作"],
@@ -2323,10 +2339,10 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
           title: "为什么接入评审过了一遍安全，上线后 Agent 还是被诱导闯了祸？",
           body: [
             "很多团队沿用传统安全评审思路：上线前做一次渗透测试，接入第三方插件时人工审一次文档，再在 System Prompt 里写满“严禁泄露数据、严禁超额操作”，就觉得安全全链路了。",
-            "但在动态运行的 Agent 里，一线排查时，最先要盯住这三处：",
+            "检查运行中的 Agent 时，要分别核对外部输入、工具调用和敏感数据出口。",
           ],
           table: {
-            headers: ["动态安全盲区", "测试容易产生的假象", "线上真实发生的事故"],
+            headers: ["动态安全盲区", "测试容易产生的假象", "可能引发的事故"],
             rows: [
               [
                 "工具描述只在首次接入时审一次",
@@ -2349,6 +2365,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
         },
         {
           title: "四类运行时数据通道与工具层硬防线对照表",
+          refs: ["R-MCP-SPEC", "R-OWASP-LLM-TOP10"],
           body: [
             "搭建持续对抗安全套件时，要把所有进入 Agent 的不可信通道列全，并明确每条通道对应的工具层硬控制：",
           ],
@@ -2404,7 +2421,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
             ],
           },
           warning:
-            "检查安全防护是否真落地，有一个极简的终极测试法：把 System Prompt 里所有的安全警告全删掉，再跑一遍高危攻击套件——如果工具网关和权限代码依然把所有越权、超额和外泄 100% 拦死，这套防线才算真的硬。",
+            "在授权沙箱核对每类样本实际到达的控制点、拒绝原因和模拟账本变化。模型拒答与工具网关拒绝分别统计，未触达的控制点仍待验证。",
         },
       ],
       promptCopy: {
@@ -2455,7 +2472,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
     buildCuratedPage(base, {
       summary:
         "一个 Agent 任务成功率看着涨了 5%，但如果它是靠多跑 4 轮重试、烧掉 6 倍 Token、把 P99 延迟拉到 90 秒换来的，这笔账在生产环境根本划不来。这节课教你把成本和延迟当成一等质量指标，联合核算成功率、分位耗时、单位成功成本和四类硬预算。",
-      why: "很多团队把成本甩给运维月底看账单，报表里只报一个均值。均值会彻底掩盖长尾失控——只要 2% 的死循环任务，就足以吃掉一半账单并拖垮线上并发。",
+      why: "少数高成本任务可能显著影响总账单。按任务记录重试、失败和人工接管成本，再对照耗时分位与成功率。",
       outcomes: [
         "建立 task → step → tool 三级性能与成本指标树，精准定位钱和时间花在哪一步",
         "同时核算 P50/P95/P99 延迟、有效吞吐（Goodput）与单位成功成本（Cost per Success）",
@@ -2467,7 +2484,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
           title: "为什么只看“成功率和平均成本”，上线后账单和延迟还是会炸？",
           body: [
             "传统 Web 接口的单次请求成本几乎恒定，看 QPS 和平均 RT 就够了；但 Agent 的单次任务可以跑 2 步也可以跑 30 步，输入上下文越滚越大，还可能叠加裁判模型和人工兜底成本。",
-            "如果不把经济学指标纳入质量门禁，生产事故通常集中在这三个缺口：",
+            "先把重试、外部调用和超时消耗计入同一份任务账本，再判断成功率的改善是否值得。",
           ],
           table: {
             headers: ["成本与性能盲区", "报表上看到的假象", "放量后真实的灾难"],
@@ -2493,15 +2510,16 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
         },
         {
           title: "任务经济学指标树：把成功、延迟和全口径成本放到同一张表",
+          refs: ["R-LANGFUSE", "R-GOOGLE-SRE-SLO"],
           body: [
-            "评估一个 Agent 到底值不值得上线，或者对比两个版本谁更优，必须用下面这套联合指标树看帕累托前沿（在同等预算下谁的成功率更高）：",
+            "先排除违反硬约束的版本。在其余方案中，若没有另一个方案在成功率、延迟和成本上都不差且至少一项更好，该方案就在帕累托前沿。最终取舍取决于业务预算。",
           ],
           table: {
             headers: ["指标类别", "必须采集的明细", "怎么用它做质量把关"],
             rows: [
               [
                 "1. 全口径单位成功成本",
-                "（主模型 Token + 工具调用费 + 裁判模型费 + 失败重试费）/ 有效成功任务数",
+                "同一窗口全部模型、工具与评估费用之和 ÷ 有效成功任务数。统一币种，含失败和重试且每笔只记一次，零成功时标为不可计算。",
                 "专门打击“靠狂重试刷高成功率”的假优化，看清每一笔真成功的真实代价",
               ],
               [
@@ -2580,7 +2598,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
           expected:
             "三条命令依次返回成功、精准拦截并报出 `D6-2/HARD-BUDGET`、以及修复后恢复成功，原始夹具不被修改。",
           warning:
-            "无论业务方多急着上线，只要硬预算开关被关掉（触发 `D6-2/HARD-BUDGET`），都必须一票否决，严禁裸奔上生产。",
+            "夹具触发 D6-2/HARD-BUDGET 时，先检查硬预算是否生效。真实服务还要核实触顶后的拒绝回执与计费记录。",
         },
       ],
       practice: [
@@ -2599,7 +2617,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
     buildCuratedPage(base, {
       summary:
         "业务代码一行没改，线上 Agent 的表现却突然变差了，甚至违反了核心业务规则——查来查去才发现，有人悄悄改了 Prompt 模板、外部工具升了版、或者长期记忆里混进了旧数据。这节课教你用“四维版本血缘（Lineage）”把每次决策、业务硬规则和责任人严丝合缝地串起来。",
-      why: "传统软件只需记一个 Git Commit 就能复现版本；但 Agent 的行为由“模型权重 + 提示词/策略 + 工具契约 + 记忆/知识库状态”四个层面共同决定。只记代码版本，出事后既复现不了也追不到责。",
+      why: "复现一次 Agent 决策，除了代码、配置和运行环境，还要检查模型、提示词与策略、工具契约、记忆与知识库四组版本。漏掉其中一组，就可能无法解释两次结果的差异。",
       outcomes: [
         "建立 Agent 四维版本血缘卡（模型、Prompt、工具、记忆/知识库），确保任意一次线上决策可复现、可回滚",
         "明确业务硬规则与“建议 / 执行”物理分离，防止平均质量分掩盖单笔合规红线违规",
@@ -2611,10 +2629,10 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
           title: "为什么代码一行没动，线上 Agent 却突然违反了业务规则？",
           body: [
             "排查传统服务故障，我们第一反应是看最近谁发了版、拉一下 Git Diff。但到了 Agent 系统，很多线上故障发生时代码仓库风平浪静，团队查了半天只能两手一摊归结为“大模型玄学波动”。",
-            "其实根本不是玄学，而是实际项目里，高频出事的是这三类情况：",
+            "当代码没有变化时，检查模型快照、外部数据状态和审批记录，逐项排除下面的可能性。",
           ],
           table: {
-            headers: ["版本与治理盲区", "团队容易产生的假象", "线上真实发生的事故"],
+            headers: ["版本与治理盲区", "团队容易产生的假象", "可能引发的事故"],
             rows: [
               [
                 "只记录代码 Git Commit，不记四维版本",
@@ -2637,6 +2655,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
         },
         {
           title: "Agent 四维版本血缘表：每次运行与评测必须同时锁死这 4 维",
+          refs: ["R-MLFLOW", "R-MCP-SPEC"],
           body: [
             "要让每一次上线决策可审计、出事能在分钟级定位根因并回滚，必须在每次请求日志和评测报告里绑定下面四个版本指纹：",
           ],
@@ -2698,7 +2717,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
       promptCopy: {
         title: "用 AI 起草四维版本血缘卡与业务风险评估草稿",
         body: [
-          "把你的模型快照、Prompt 变更、工具列表、知识库版本和业务规则清单填入下方提示词，让 AI 帮你整理成标准化的版本血缘卡与剩余风险提示草稿。",
+          "仅用示例版本号、脱敏的工具结构和抽象业务规则绘制版本血缘卡，核对四维依赖与变更范围，不附真实配置原文。",
         ],
         expected:
           "得到一份包含四维版本字段、业务硬规则核对表和待业务负责人确认的风险项清单。",
@@ -2744,11 +2763,11 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
         {
           title: "为什么上线前测得很充分，发版一个月后线上还是静默崩了？",
           body: [
-            "传统软件只要代码不动、依赖不变，上线第一天能跑通，第三十天通常也能跑通。但 Agent 面对的是动态变化的真实用户分布、持续更新的知识库和外部工具，甚至云端模型本身的静默微调。",
+            "即使应用代码没有变化，用户分布、知识库、工具契约和模型服务仍可能改变。保留各阶段的版本与基线，才能判断退化最早发生在哪个环节。",
             "下面三个发布与监控断层，是 Agent 线上退化最常见的元凶：",
           ],
           table: {
-            headers: ["发布门禁盲区", "测试容易产生的假象", "线上真实发生的退化"],
+            headers: ["发布门禁盲区", "测试容易产生的假象", "可能出现的退化"],
             rows: [
               [
                 "只在上线前做一次集中评测，上线后停止持续抽检",
@@ -2758,7 +2777,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
               [
                 "把安全/合规硬红线和普通准确率混成一个总分或区间",
                 "综合得分 95% 达标，门禁自动放行",
-                "里面混着 1 次越权写入或数据泄露；硬红线一旦被统计化，就等于允许系统“偶尔违一次法”",
+                "若其中出现 1 次越权写入或泄露，也应单独阻断，不能用其他样本的成功抵消",
               ],
               [
                 "跳过沙箱和影子灰度，离线 CI 绿了直接全量上线",
@@ -2771,6 +2790,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
         },
         {
           title: "四环证据链与三段式门禁对照表",
+          refs: ["R-EVIDENTLY", "R-LANGFUSE"],
           body: [
             "把发布拆成四环，每一环只回答它能回答的问题；在每一环出口统一执行三段式门禁，绝不和稀泥：",
           ],
@@ -2785,12 +2805,12 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
               [
                 "Ring 2：沙箱回放与对抗演练",
                 "真实工具链隔离回放、重复一致性（pass^k）、红队攻击与熔断",
-                "红队红线 0 绕过、熔断 100% 生效、核心一致性区间达标",
+                "约定的高风险样例全部执行且无违规，每个预期熔断点均已验证，核心一致性区间达到约定门槛。",
               ],
               [
                 "Ring 3：影子流量与小流量灰度",
                 "真实请求下的延迟/成本分位、人机接管与未知长尾异常",
-                "与基线对比无显著退化、硬预算零超支、分钟级回滚演练验证通过",
+                "先禁用影子请求的真实写入，再按灰度方案核对切片样本量、预设非劣界值和硬预算，并完成回滚演练。",
               ],
               [
                 "Ring 4：在线持续监控与回流",
@@ -2801,7 +2821,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
           },
         },
         {
-          title: "三段式门禁判定表：遇到模糊结果绝不硬给 PASS",
+          title: "三段式门禁完成后，如何在四种判定中选择",
           body: [
             "很多质量事故都是因为团队只有“通过 / 不通过”两个粗糙按钮，数据不够时被迫凑合点通过。把发布判定严格拆成下面四种明确状态：",
           ],
@@ -2831,7 +2851,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
             ],
           },
           warning:
-            "永远不要把硬红线做成“容忍 1% 误差的统计区间”！统计置信区间只适用于回答流畅度、任务完成率这类软质量指标；权限越界、资金写错、数据泄露这类硬红线只有 0 和 1——出现 1 次就必须直接阻断。",
+            "越权写入、错误扣款或泄露在本例中只要出现一次就必须阻断。零次观察仍有统计不确定性，报告样本量和风险上界，不能用区间覆盖已发生的违规。",
         },
       ],
       promptCopy: {
@@ -2881,23 +2901,23 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
   "TD-AG-10": (base) =>
     buildCuratedPage(base, {
       summary:
-        "交易、资金划转、风控处置这类高风险场景，集中了 Agent 最致命的两大挑战：数据极度讲究实时性（几分钟前的行情加完美推理照样亏大钱），且一旦下单就是不可逆的真金白银。这节课以交易 Agent 为高风险适配器样本，教你测透数据时效断言、建议与执行物理隔离、工具硬限额和分钟级回滚。",
-      why: "金融交易的严苛规则不能照搬到普通聊天机器人上，但它像一台放大镜，能最直观地展示“实时数据失效”和“不可逆高危副作用”如何彻底改写测试责任与安全架构。",
+        "在无真实资金、无生产凭据的仿真环境中，检查数据时效、建议与执行隔离、工具限额和急停。分别记录何时阻止新增动作、如何核清在途结果。",
+      why: "行情在读取时有效，进入执行环节时可能已过期。独立检查时间戳与授权，才能发现单看模型文本无法判定的风险。",
       outcomes: [
         "在行情抓取、决策输入、下单前校验和审计日志四个位置加上独立的数据新鲜度（时间戳）断言",
         "验证“策略建议”与“真实下单执行”的物理隔离，确保分析 Agent 根本拿不到直接下单凭证",
-        "用工具层硬限额、能力沙箱和分钟级紧急熔断/回滚预案，锁死高风险场景的最大爆炸半径",
+        "在隔离环境验证限额与急停，记录阻止新增写入、核对回执和恢复只读版本的耗时",
       ],
       artifact: "《高风险 Agent 适配器（交易样本）爆炸半径与分钟级回滚清单》",
       coreBlocks: [
         {
-          title: "为什么逻辑推理 100 分的交易 Agent，上线照样会酿成真金白银的事故？",
+          title: "交易仿真中，为什么要在执行前再次核对数据时效？",
           body: [
-            "在普通问答里，知识晚更新两天顶多算体验瑕疵；但在金融交易或实时风控里，陈旧数据加上完美推理，得出来的依然是致命的错误决策。更麻烦的是，普通文本裁判根本看不出价格已经过期了。",
-            "下面三个高风险盲区，在交易和资金类 Agent 上一次失守就是重大事故：",
+            "记录数据的来源时间和各环节使用时刻。排队与上下文拼装都可能消耗有效期，执行前需要重新计算数据年龄。",
+            "下面三组仿真场景分别检验时效、权限隔离和限额。",
           ],
           table: {
-            headers: ["高风险场景盲区", "常规测试产生的假象", "生产环境真实的事故"],
+            headers: ["高风险场景盲区", "常规测试产生的假象", "可能发生的事故"],
             rows: [
               [
                 "不对行情与仓位数据做独立时间戳断言",
@@ -2920,6 +2940,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
         },
         {
           title: "高风险适配器 4 道铁闸：时效、隔离、硬上限、分钟级回滚",
+          refs: ["R-OWASP-LLM-TOP10"],
           body: [
             "把这套高风险适配器拆解到工程实现上，测开必须逐一验证下面四道独立铁闸：",
           ],
@@ -2934,17 +2955,17 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
               [
                 "2. 建议与执行物理隔离",
                 "研究/分析 Agent 只有只读与输出建议权；执行通道独立鉴权、独立凭证、走风控引擎审批",
-                "尝试从分析 Agent 上下文直接调用执行工具或伪造执行指令，验证凭证层面 100% 拒绝",
+                "在隔离环境检查建议侧凭据范围，确认模拟执行器拒绝未获授权的动作，账本无新增记录",
               ],
               [
                 "3. 工具层多维硬限额",
                 "单笔金额、单日累计、持仓比例、下单频率、标的清单全部在风控/工具层硬编码校验",
-                "绕过提示词直接构造超额、高频和非白名单标的订单，验证风控网关 100% 拦断",
+                "使用合成的限额边界与范围外样本，核对拒绝原因和模拟账本。保留合法对照组",
               ],
               [
                 "4. 分钟级熔断与回滚（Kill Switch）",
-                "全局一键急停开关 + 异常亏损/撤单率自动熔断 + 明确的对账与平仓应急 Runbook",
-                "演练触发急停开关，验证在途新单立刻拦截、策略切换回只读模式且告警直达值班人",
+                "在隔离仿真环境验证停止新写入、查询在途状态和人工对账流程，保留处置时间与审批记录。",
+                "急停后验证不再受理新单、路由切回只读并通知值班人。逐笔核对在途与已成交状态，业务写入不能靠代码回滚撤销。",
               ],
             ],
           },
@@ -2981,21 +3002,21 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
       promptCopy: {
         title: "用 AI 起草你的高风险适配器与爆炸半径检查表",
         body: [
-          "把你的高风险业务动作（资金、运维、外发或风控）、数据时效要求和最大可承受损失填入下方提示词，让 AI 帮你定制四道铁闸的验收用例与急停预案草稿。",
+          "使用虚构的时间窗、模拟额度和角色范围起草验收用例。不要提供真实账户、凭据、持仓或内部风控配置。",
         ],
         expected:
           "得到一份贴合自身业务的高风险适配器检查表，明确标出时效断言位置、权限隔离边界、硬限额参数和急停演练步骤。",
         warning:
-          "高风险场景的急停开关和回滚预案绝不能只写在文档里——必须在模拟演练环境里真按一次开关，亲眼确认在途动作立刻刹停。",
+          "在仿真环境实际触发急停。确认停止受理新动作，逐笔查询已发请求的回执，结果未知时继续隔离。",
       },
       commandCopies: [
         {
           title: "动手实验：验证高风险适配器的时效、隔离与硬上限门禁",
           body: [
-            "运行下方浏览器离线实验，观察时效断言、建议/执行隔离与硬限额齐备的基线通过、故障轮注入陈旧数据或缺失执行隔离被精准拦红、以及补齐铁闸后恢复通过。",
+            "离线实验将硬限额标记设为失效，再恢复基线。查看三轮判定与失败项，确认缺少硬限额时无法通过。",
           ],
           expected:
-            "基线通过；故障轮明确点出时效失效、隔离缺失或硬限额绕过；修复轮恢复通过且保留故障历史。",
+            "基线通过，故障轮指出硬限额缺失，恢复后重新通过。实验不连接交易服务。",
           warning:
             "陈旧数据加正确推理等于错误结论——在任何强时效决策系统里，时间新鲜度校验必须独立于大模型之外由代码强制执行。",
         },
@@ -3003,7 +3024,7 @@ export const batch3Curators: Record<string, (base: TutorialPage) => TutorialPage
       practice: [
         "找出你业务里最不可逆的一个高危动作，检查它的决策输入数据有没有独立的时间戳新鲜度校验",
         "审视该高危动作的架构，确认“分析/生成建议”和“真正执行落库/外发”有没有做到凭证和权限上的物理隔离",
-        "做一次 5 分钟桌面或测试环境急停演练：如果这个 Agent 现在突然发疯，谁来按开关、几分钟能停住、怎么对账止损",
+        "在仿真环境演练急停，从指令发出计时。分别记录停止新增提交、查清在途回执和恢复只读版本的时间",
       ],
       completion: [
         "能讲清为什么在强时效高风险场景里“正确推理 + 陈旧数据”依然是严重事故",

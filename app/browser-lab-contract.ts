@@ -7,6 +7,8 @@ export type PythonBrowserLabSpec = {
   command: string;
   archiveHref: string;
   archiveRoot: string;
+  manifestPath: string;
+  stepId: string;
   workingDirectory: string;
   expectedExitCode: number;
   expectedArtifacts: string[];
@@ -63,6 +65,8 @@ export function buildBrowserLabSpec(pageId: string, blockIndex: number, block: T
       command: technical.content,
       archiveHref: `materials/${archiveRoot}.zip`,
       archiveRoot,
+      manifestPath: publicHref(technical.manifestPath).slice(technical.workingDirectory.length + 1),
+      stepId: technical.stepId,
       workingDirectory: relativeWorkingDirectory,
       expectedExitCode: technical.expectedExitCode,
       expectedArtifacts: technical.expectedArtifacts,

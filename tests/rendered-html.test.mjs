@@ -3,6 +3,10 @@ import { access, readFile } from "node:fs/promises";
 import test from "node:test";
 
 import { catalogPages, pages, releaseScope } from "../content/course.ts";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { createServer } from "vite";
+import { getReaderDiagram } from "../app/reader-diagram.ts";
 import { glossary } from "../content/glossary.ts";
 import { semanticDiagrams } from "../content/diagram-presentation.ts";
 
@@ -37,7 +41,31 @@ test("server-renders the test-development AI tutorial shell", async () => {
   assert.match(html, /逐项深入研究、独立审阅与生产验证尚未完成/);
   assert.doesNotMatch(html, /已经完成逐题研究|已通过逐题研究/);
   assert.doesNotMatch(html, />设计思路</);
-  assert.match(html, /机制|测试开发看什么|延伸来源/);
+  assert.match(html, /进入首课 TD-F01/);
+  assert.match(html, /可运行实验步骤/);
+  assert.match(html, /下载的技术方案/);
+  assert.doesNotMatch(html, /cdn\.tailwindcss|codex-preview|Your site is taking shape|SkeletonPreview/);
+});
+
+// URL fragments stay in the browser. The root request renders the path overview,
+// so exercise the reader and its fallback figure as React components separately.
+test("the first lesson renders its execution plan, stage, workbench and reading aids", async (t) => {
+  const vite = await createServer({
+    configFile: false, server: { middlewareMode: true, hmr: false, watch: null }, optimizeDeps: { noDiscovery: true },
+  });
+  t.after(() => vite.close());
+  const { default: Home } = await vite.ssrLoadModule("/app/page.tsx");
+  const { CourseVisual } = await vite.ssrLoadModule("/app/course-visual.tsx");
+  const { GlossaryView } = await vite.ssrLoadModule("/app/reference-views.tsx");
+  const glossaryHtml = renderToStaticMarkup(createElement(GlossaryView, { onOpenPage() {} }));
+  assert.match(glossaryHtml, /机制/);
+  assert.match(glossaryHtml, /测试开发看什么/);
+  assert.match(glossaryHtml, /延伸来源/);
+  const html = renderToStaticMarkup(createElement(Home, { initialView: "lesson" }));
+  assert.match(html, /下载模块方案（Markdown）/);
+  for (const label of ["准备输入", "独立判定", "算例与结论", "交付与复验", "方法来源与适用范围"]) {
+    assert.ok(html.includes(label), label);
+  }
   assert.match(html, /打开术语表/);
   assert.match(html, /data-glossary-term=/);
   assert.match(html, /aria-haspopup="dialog"/);
@@ -52,14 +80,21 @@ test("server-renders the test-development AI tutorial shell", async () => {
   const architecture = html.match(/<section class="architecture-card">([\s\S]*?)<\/section>/)?.[1] ?? "";
   assert.match(architecture, /本课图解/);
   assert.equal(architecture.match(/<h2>(.*?)<\/h2>/s)?.[1].replace(/<[^>]*>/g, ""), diagram.question);
-  assert.match(architecture, /<figure class="course-visual" data-semantic-diagram="true"/);
-  assert.ok(architecture.includes('href="' + src + '"'));
-  assert.ok(architecture.includes('src="' + src + '" alt="' + diagram.title + "。" + diagram.inference + '"'));
-  assert.match(architecture, /loading="lazy" decoding="async"/);
-  assert.ok(architecture.includes([diagram.inference, diagram.note].filter(Boolean).join(" ")));
-  assert.match(architecture, /aria-pressed="false">放大图<\/button>/);
-  assert.match(architecture, /<details class="diagram-reading"><summary>读图文字版<\/summary>/);
-  assert.ok(architecture.includes("<li>" + diagram.rows[0].join("，") + "</li>"));
+  assert.match(architecture, /data-lifecycle-stage="TD-F01"/);
+  assert.match(architecture, /阶段门禁红线/);
+  assert.match(architecture, /<svg\b/);
+  assert.ok(architecture.includes("<li>" + getReaderDiagram(path).rows[0] + "</li>"));
+  const figure = renderToStaticMarkup(createElement(CourseVisual, {
+    visualSrc: path, visualAlt: diagram.title, diagram: getReaderDiagram(path),
+  }));
+  assert.match(figure, /<figure class="course-visual" data-semantic-diagram="true"/);
+  assert.ok(figure.includes('href="' + src + '"'));
+  assert.ok(figure.includes('src="' + src + '" alt="' + diagram.title + "。" + diagram.inference + '"'));
+  assert.match(figure, /loading="lazy" decoding="async"/);
+  assert.ok(figure.includes([diagram.inference, diagram.note].filter(Boolean).join(" ")));
+  assert.match(figure, /aria-pressed="false">放大图<\/button>/);
+  assert.match(figure, /<details class="diagram-reading"><summary>读图文字版<\/summary>/);
+  assert.ok(figure.includes("<li>" + diagram.rows[0].join("，") + "</li>"));
   assert.doesNotMatch(architecture, /class="architecture-flow"/);
   assert.match(html, />复制使用<\/button>/);
   assert.match(html, />在页面运行<\/button>/);

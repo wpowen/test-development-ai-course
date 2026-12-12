@@ -18,11 +18,13 @@
  *
  * 用法：
  *     node scripts/validate-reference-projection.ts
+ *     node scripts/validate-reference-projection.ts --public-only
  */
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { pages } from "../content/course.ts";
+import { getCuratedPage } from "../content/curated/index.ts";
 import { references, referencesByPage, resolveReferences } from "../content/references.ts";
 
 /** 与 `scripts/validate-references.py` 的 MIN_REFS_PER_PAGE 保持一致。 */
@@ -39,33 +41,37 @@ const problems: string[] = [];
  *
  * 两个方向都要查：内容源有而页面没有（内容白写了），页面有而内容源没有（这一页没有深度层）。
  */
-const sourceDir = path.resolve(
-  path.dirname(fileURLToPath(import.meta.url)), "../../methodology/dimensions/_sources",
-);
+const publicOnly = process.argv.includes("--public-only");
 const sourcePageIds = new Map<string, string>();
-for (const file of readdirSync(sourceDir).filter((name) => name.endsWith(".json"))) {
-  const content = JSON.parse(readFileSync(path.join(sourceDir, file), "utf8")) as Record<string, unknown>;
-  for (const pageId of Object.keys(content)) {
-    const seen = sourcePageIds.get(pageId);
-    if (seen) {
-      problems.push(`${pageId}: 同时出现在 ${seen} 与 ${file} 两个内容源里，投影结果不确定`);
+if (!publicOnly) {
+  const sourceDir = path.resolve(
+    path.dirname(fileURLToPath(import.meta.url)), "../../methodology/dimensions/_sources",
+  );
+  for (const file of readdirSync(sourceDir).filter((name) => name.endsWith(".json"))) {
+    const content = JSON.parse(readFileSync(path.join(sourceDir, file), "utf8")) as Record<string, unknown>;
+    for (const pageId of Object.keys(content)) {
+      const seen = sourcePageIds.get(pageId);
+      if (seen) {
+        problems.push(`${pageId}: 同时出现在 ${seen} 与 ${file} 两个内容源里，投影结果不确定`);
+      }
+      sourcePageIds.set(pageId, file);
     }
-    sourcePageIds.set(pageId, file);
+  }
+  const publishedIds = new Set(pages.map((page) => page.id));
+  for (const [pageId, file] of sourcePageIds) {
+    if (!publishedIds.has(pageId)) {
+      problems.push(`${pageId}（来自 ${file}）: 内容源里写了这一页，但公开页面里没有这个 id——内容渲染不到任何地方`);
+    }
+  }
+  for (const pageId of publishedIds) {
+    if (!sourcePageIds.has(pageId)) {
+      problems.push(`${pageId}: 公开页面没有对应的内容源，深度层与引用层都不会生效`);
+    }
   }
 }
-const publishedIds = new Set(pages.map((page) => page.id));
-for (const [pageId, file] of sourcePageIds) {
-  if (!publishedIds.has(pageId)) {
-    problems.push(`${pageId}（来自 ${file}）: 内容源里写了这一页，但公开页面里没有这个 id——内容渲染不到任何地方`);
-  }
-}
-for (const pageId of publishedIds) {
-  if (!sourcePageIds.has(pageId)) {
-    problems.push(`${pageId}: 公开页面没有对应的内容源，深度层与引用层都不会生效`);
-  }
-}
+const readerPages = pages.map(getCuratedPage);
 
-for (const page of pages) {
+for (const page of [...pages, ...readerPages]) {
   const ordered: string[] = [];
   const push = (id: string) => {
     if (references[id] && !ordered.includes(id)) ordered.push(id);
@@ -113,14 +119,12 @@ if (problems.length > 0) {
   process.exit(1);
 }
 
-const totalCards = pages.reduce((sum, page) => {
+const totalCards = readerPages.reduce((sum, page) => {
   const ids = new Set<string>();
   page.blocks.forEach((block) => block.refs?.forEach((id) => ids.add(id)));
   (page.references ?? referencesByPage[page.id] ?? []).forEach((id) => ids.add(id));
   return sum + resolveReferences([...ids]).length;
 }, 0);
 
-console.log(
-  `引用投影校验通过：内容源 ${sourcePageIds.size} 页与公开 ${pages.length} 页一一对应，` +
-  `全部渲染出来源，合计 ${totalCards} 张引用卡，每页正文均带依据标记。`,
-);
+const coverage = publicOnly ? "独立站点，未检查外部源文件" : "已核对外部内容源 " + sourcePageIds.size + " 页";
+console.log("引用投影校验通过（" + coverage + "）。原文与读者页均有段落引用，" + readerPages.length + " 个读者页共 " + totalCards + " 张引用卡。");

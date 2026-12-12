@@ -4,6 +4,12 @@
 
 **[在线阅读](https://wpowen.github.io/test-development-ai-course/#path)** · **[从第一课开始](https://wpowen.github.io/test-development-ai-course/#TD-F01)** · **[查阅术语表](https://wpowen.github.io/test-development-ai-course/#glossary)**
 
+## 技术方案与复验
+
+[打开技术方案评审与实施手册](docs/TECHNICAL-PLAN.md) · [产品与开源选型评审](docs/SELECTION-REVIEW.md) · [运行退款核对样例](public/examples/refund-review/)
+
+每个模块提供可编辑的 Markdown 方案。103 节课逐一说明输入、判据、算例、交付与失败处置，并给出可调整的单项复算和具体的工具接入方法。本地运行后进入模块或课页，点击“下载模块方案”。静态导出会在 `dist-github-pages/technical-plans/` 生成 13 份文件。示例阈值需由项目负责人结合实际基线确认。
+
 ## 先看看课程
 
 当前提供 **13 个模块、103 页课文**，配有按课题绘制的图解、案例、练习和下载资料。点击下面的截图，可以直接打开对应页面。
@@ -63,7 +69,7 @@
 
 ## 本地运行
 
-需要 Node.js 22.13 或更高版本，以及 npm；建议使用 Node.js 24。
+需要 Node.js 22.13 或更高版本和 npm，建议使用 Node.js 24。运行随课实验与完整站点检查还需要 Python 3，已在本机 Python 3.9.6 验证。
 
 ```bash
 git clone https://github.com/wpowen/test-development-ai-course.git

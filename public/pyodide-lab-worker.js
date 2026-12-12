@@ -11,11 +11,34 @@ async function runtime() {
 }
 
 const pythonRunner = String.raw`
-import contextlib, hashlib, io, json, os, runpy, shlex, sys, traceback
+import contextlib, hashlib, io, json, os, runpy, shlex, sys
 
-commands = json.loads(__course_commands)
+spec = json.loads(__course_spec)
+commands = spec["command"].splitlines()
 workspace = __course_workspace
-expected_artifacts = json.loads(__course_expected_artifacts)
+os.chdir(workspace)
+with open(spec["manifestPath"], encoding="utf-8") as handle:
+    manifest = json.load(handle)
+step = next(item for item in manifest["steps"] if item["step_id"] == spec["stepId"])
+expected_artifacts = step["expected_artifacts"].copy()
+if (step["command"] != spec["command"] or step["expected_exit_code"] != spec["expectedExitCode"]
+        or expected_artifacts != spec["expectedArtifacts"]):
+    raise ValueError("页面命令与实验包内的执行清单不一致，请刷新课程后重试。")
+if spec["stepId"] == "cycle" and "failure_cycle" in manifest:
+    phase_ids = manifest["failure_cycle"].values()
+    for phase in manifest["steps"]:
+        if phase["step_id"] in phase_ids:
+            expected_artifacts.extend(p for p in phase["expected_artifacts"] if p not in expected_artifacts)
+expected_codes = manifest["expected_sequence"] if len(commands) > 1 else [step["expected_exit_code"]]
+if len(commands) != len(expected_codes):
+    raise ValueError("命令数量与预期退出码数量不一致。")
+
+# The archive includes sample reports. Only newly written files count as evidence.
+for path in expected_artifacts:
+    if os.path.commonpath([workspace, os.path.realpath(path)]) != workspace:
+        raise ValueError("报告路径超出本次实验目录。")
+    if os.path.isfile(path):
+        os.remove(path)
 
 def snapshot():
     files = {}
@@ -33,10 +56,7 @@ stdout = io.StringIO()
 stderr = io.StringIO()
 exit_code = 0
 results = []
-os.chdir(workspace)
-sys.path.insert(0, workspace)
-
-for command in commands:
+for command, expected_code in zip(commands, expected_codes):
     parts = shlex.split(command)
     if len(parts) < 2 or parts[0] not in ("python", "python3"):
         exit_code = 126
@@ -48,25 +68,30 @@ for command in commands:
         exit_code = 125
         stderr.write("该脚本依赖 subprocess，浏览器 WebAssembly 环境不能启动子进程。\\n")
         break
-    old_argv = sys.argv[:]
+    start = stdout.tell()
+    old_argv, old_path = sys.argv[:], sys.path[:]
+    sys.path.insert(0, workspace)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(script)))
     sys.argv = [script, *args]
     try:
         with contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
             runpy.run_path(script, run_name="__main__")
-        results.append({"command": command, "exit_code": 0})
+        code = 0
     except SystemExit as exc:
         code = exc.code if isinstance(exc.code, int) else (0 if exc.code is None else 1)
-        results.append({"command": command, "exit_code": code})
-        if code != 0:
-            exit_code = code
-            break
-    except Exception:
-        exit_code = 1
-        traceback.print_exc(file=stderr)
-        results.append({"command": command, "exit_code": 1})
-        break
     finally:
-        sys.argv = old_argv
+        sys.argv, sys.path = old_argv, old_path
+        # A reused interpreter must not import helpers from another lesson.
+        for name, module in list(sys.modules.items()):
+            if (getattr(module, "__file__", None) or "").startswith(workspace + os.sep):
+                del sys.modules[name]
+    results.append({"command": command, "exit_code": code})
+    exit_code = code
+    if code != expected_code:
+        break
+    oracle = step.get("expected_failed_oracle")
+    if expected_code != 0 and oracle and oracle not in stdout.getvalue()[start:]:
+        raise ValueError(f"未检出约定的失败项 {oracle}。")
 
 after = snapshot()
 changed = []
@@ -94,6 +119,8 @@ json.dumps({
     "stdout": stdout.getvalue(),
     "stderr": stderr.getvalue(),
     "commands": results,
+    "expected_codes": expected_codes,
+    "sequence_ok": [item["exit_code"] for item in results] == expected_codes,
     "changed": changed[:50],
     "artifact_checks": artifact_checks,
     "evidence_boundary": "fixture-tested browser execution; not a real model, enterprise integration, or production run",
@@ -112,11 +139,12 @@ self.onmessage = async (event) => {
     const root = `/course-labs/${id}`;
     pyodide.FS.mkdirTree(root);
     pyodide.unpackArchive(bytes, "zip", { extractDir: root });
-    const workspace = `${root}/${spec.workingDirectory}`;
-    const commands = spec.command.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
-    pyodide.globals.set("__course_commands", JSON.stringify(commands));
+    // Some archives contain the bundle folder, others start with its contents.
+    const rooted = pyodide.FS.analyzePath(`${root}/${spec.archiveRoot}`).exists;
+    const relative = rooted ? spec.workingDirectory : spec.workingDirectory.slice(spec.archiveRoot.length + 1);
+    const workspace = relative ? `${root}/${relative}` : root;
+    pyodide.globals.set("__course_spec", JSON.stringify(spec));
     pyodide.globals.set("__course_workspace", workspace);
-    pyodide.globals.set("__course_expected_artifacts", JSON.stringify(spec.expectedArtifacts));
     self.postMessage({ id, type: "progress", message: "正在执行课程夹具…" });
     const raw = await pyodide.runPythonAsync(pythonRunner);
     self.postMessage({ id, type: "result", result: JSON.parse(raw) });

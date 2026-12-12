@@ -5,6 +5,10 @@
  * 面向资深测试开发与质量架构师：深色工程 Hero + 实时规格终端卡 + 4 大真实生产痛点专题 + 4 阶段 13 模块路线图。
  */
 
+import { useMemo } from "react";
+import { getCuratedPage } from "../content/curated";
+import { courseIntroduction } from "../content/site";
+import { glossary } from "../content/glossary";
 import type { TutorialPage } from "../content/course";
 
 type ModuleItem = { id: string; title: string; subtitle: string };
@@ -50,7 +54,7 @@ const HARDCORE_PILLARS = [
     num: "04",
     tag: "Agent 架构 · 权限与稳定性",
     title: "答复说已拒绝，第 3 步却偷偷调了写工具",
-    desc: "建立写前服务端授权护栏、D0–D7 评估体系、四证据环逐级取证与跨层重试 81× 风暴预算控制。",
+    desc: "建立写前服务端授权护栏、D0–D7 评估体系、四证据环逐级取证与跨层重试预算控制。",
     target: "TD-AG-00",
     cta: "进入 Agent 测试架构 →",
     accent: "red",
@@ -86,6 +90,8 @@ const CURRICULUM_PHASES = [
 
 export function PathOverview({ modules, pages, completed, onOpenModule, onOpenPage, onOpenLab }: Props) {
   const firstPage = pages[0];
+  const labCount = useMemo(() => pages.reduce((n, page) =>
+    n + getCuratedPage(page).blocks.filter((block) => block.technical?.kind === "command").length, 0), [pages]);
   const completedSet = new Set(completed);
   const totalDone = pages.filter((p) => completedSet.has(p.id)).length;
   const moduleById = new Map(modules.map((m) => [m.id, m]));
@@ -99,11 +105,11 @@ export function PathOverview({ modules, pages, completed, onOpenModule, onOpenPa
             <div className="hero-eyebrow">AI QUALITY ENGINEERING · 实战工程教程</div>
             <h1>从传统测试到 AI 质量工程</h1>
             <p className="hero-lead">
-              面向一线测试开发、质量架构师与 AI 工程团队的硬核实战体系。不谈空洞概念，围绕真实生产事故，系统掌握独立 Oracle、异步故障演练、LLM/RAG 评测、Agent 权限护栏与 CI 发布门禁。
+              {courseIntroduction.planSummary}
             </p>
             <div className="hero-actions">
               <button type="button" className="hero-btn-primary" onClick={() => onOpenPage(firstPage?.id ?? "TD-F01")}>
-                从第 01 课开始学习 →
+                进入首课 TD-F01 →
               </button>
               <button type="button" className="hero-btn-secondary" onClick={() => onOpenPage("TD-P03")}>
                 体验 TD-P03 评审工作台
@@ -114,7 +120,7 @@ export function PathOverview({ modules, pages, completed, onOpenModule, onOpenPa
           <aside className="hero-spec-card" aria-label="课程工程规格">
             <div className="hero-spec-head">
               <span className="hero-dot" />
-              <b>CURRICULUM SPEC · ALL FIXTURES VERIFIED</b>
+              <b>CURRICULUM · OFFLINE LABS</b>
             </div>
             <div className="hero-spec-grid">
               <div>
@@ -126,11 +132,11 @@ export function PathOverview({ modules, pages, completed, onOpenModule, onOpenPa
                 <span>完整工程模块</span>
               </div>
               <div>
-                <strong>133</strong>
-                <span>浏览器红/绿实验</span>
+                <strong>{labCount}</strong>
+                <span>可运行实验步骤</span>
               </div>
               <div>
-                <strong>342</strong>
+                <strong>{glossary.length}</strong>
                 <span>术语与避坑词条</span>
               </div>
             </div>
@@ -146,9 +152,9 @@ export function PathOverview({ modules, pages, completed, onOpenModule, onOpenPa
           <div className="section-heading">
             <div>
               <span className="section-kicker">ENGINEERING DEPTH</span>
-              <h2>直击一线生产事故的 4 个硬核切入点</h2>
+              <h2>从四个测试难题开始</h2>
             </div>
-            <p>不必从头死磕，可以直接挑你团队当前最痛的问题切入体验</p>
+            <p>选择与当前项目相关的案例，查看判据、实验和失败处置。</p>
           </div>
           <div className="pillars-grid">
             {HARDCORE_PILLARS.map((item) => (
@@ -230,7 +236,7 @@ export function PathOverview({ modules, pages, completed, onOpenModule, onOpenPa
         <section className="lab-strip">
           <div>
             <b>浏览器离线实验台 · Technical Workbench</b>
-            <p>内置 Pyodide Python 运行时，直接在网页运行「基线通过 → 故障注入打红 → 修复恢复」三轮离线夹具，验证你的测试门禁是否真正具备缺陷检测力。</p>
+            <p>{courseIntroduction.lab}</p>
           </div>
           <button type="button" onClick={onOpenLab}>打开 TD-F01 实验 →</button>
         </section>
