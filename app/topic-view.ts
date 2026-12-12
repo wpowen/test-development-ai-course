@@ -28,6 +28,6 @@ export function TopicBody({ id, moduleId, folder }: { id: string; moduleId: stri
       h("summary", null, "工具选择与方法依据"),
       h("p", null, pair.choice),
       h("ul", null, ...[pair.vendor, pair.repo].map(([label, url, fact]) =>
-        h("li", { key: url }, h("a", { href: url, target: "_blank", rel: "noreferrer" }, label), "　", fact)),
-        ...methodsFor(id).map(s => h("li", { key: s.url }, h("a", { href: s.url, target: "_blank", rel: "noreferrer" }, s.title), "　", s.scope)))));
+        h("li", { key: url }, h("a", { href: url, target: "_blank", rel: "noreferrer" }, label), " ", fact)),
+        ...methodsFor(id).map(s => h("li", { key: s.url }, h("a", { href: s.url, target: "_blank", rel: "noreferrer" }, s.title), " ", s.scope)))));
 }

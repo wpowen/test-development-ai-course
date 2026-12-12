@@ -98,9 +98,9 @@ export function SolutionBody({ id, folder = "technical-plans/" }: { id: string; 
       ...comparisons[id].pairs.map(({ topic, choice, vendor, repo }) =>
         h("section", { key: topic }, h("h3", null, topic), h("p", null, choice),
           ...[vendor, repo].map(([label, url, fact]) => h("p", { key: url },
-            h("a", { href: url, target: "_blank", rel: "noreferrer" }, label), "　", fact))))),
+            h("a", { href: url, target: "_blank", rel: "noreferrer" }, label), " ", fact))))),
     h("section", { className: "design-sources" },
       h("h2", null, "设计依据"),
       h("ul", null, ...solution.sources.map(({ label, url, use }) => h("li", { key: url },
-        h("a", { href: url, target: "_blank", rel: "noreferrer" }, label), "　", inline(use))))));
+        h("a", { href: url, target: "_blank", rel: "noreferrer" }, label), " ", inline(use))))));
 }

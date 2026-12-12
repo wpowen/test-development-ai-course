@@ -27,6 +27,8 @@ test("server-renders the complete test plan on first visit", async () => {
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
   const html = await response.text();
   assert.match(html, /测试开发 × AI/);
+  assert.match(html, /class="app-shell nav-collapsed rail-collapsed"/);
+  assert.match(html, /aria-label="展开方案目录"/);
   assert.match(html, /软件与 AI 系统通用测试方案/);
   assert.match(html, />搜索方案和专题</);
   assert.match(html, /https:\/\/github\.com\/wpowen\/test-development-ai-course/);

@@ -205,6 +205,22 @@ test("the mobile stylesheet follows the desktop rules and changes its URL with t
   assert.ok(html.indexOf(link) < html.indexOf("</head>"));
 });
 
+test("the reading area and diagrams fill the space left by the navigation panels", async () => {
+  const css = await readFile(new URL("../dist-github-pages/mobile.css", import.meta.url), "utf8");
+  for (const selector of [".solution-directory, .design-article", ".topic-crumb, .reader-inner", ".plot-canvas svg, .plot-scroll svg"]) {
+    const start = css.indexOf(selector);
+    assert.notEqual(start, -1, selector);
+    const rule = css.slice(start, css.indexOf("}", start));
+    assert.match(rule, /(?:^|[;{])\s*width:\s*100%/);
+    assert.doesNotMatch(rule, /max-width:\s*\d+px/);
+  }
+  assert.match(css, /@container article \(min-width:/);
+  assert.match(html, /class="app-shell nav-collapsed rail-collapsed"/);
+  for (const panel of ["nav", "rail"]) {
+    assert.ok(html.includes('getItem("career-ai-' + panel + '-collapsed")!=="0"'));
+  }
+});
+
 test("narrow tables retain column labels and every architecture has its own zoom control", () => {
   const table = html.match(/function comparisonTable\([\s\S]*?\n\}/)?.[0];
   const figure = html.match(/function lifecycleFigure\([\s\S]*?\n\}/)?.[0];

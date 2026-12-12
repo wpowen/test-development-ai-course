@@ -2,6 +2,14 @@
 @media (min-width: 981px) {
   /* Crossing the navigation breakpoint must not slide a drawing underneath either sidebar. */
   .app-shell :is(.reader, .side, .sidebar, .right-rail, .brand) { transition: none; }
+  .app-shell .reader { padding-top: var(--top); }
+  .app-shell .reader .reader-inner { padding: 20px clamp(18px, 1.7vw, 32px) 96px; }
+  .app-shell :is(.nav-toggle, .rail-toggle) {
+    width: auto; height: 34px; padding-inline: 11px; grid-auto-flow: column; gap: 7px;
+    font: 600 13px/1.4 system-ui, sans-serif; color: #135e5a; cursor: pointer;
+  }
+  .nav-toggle::after { content: "方案目录"; }
+  .rail-toggle::before { content: "本页导航"; }
   .top .brand + .repository-link, .topbar .brand + .nav-toggle + .repository-link { margin-left: auto; }
 }
 .side .nav .module-overview > i { display: none; }
@@ -14,14 +22,15 @@
 .nav .module-overview small, .sidebar .nav-module p, .sidebar .nav-module-hint, .nav .module-overview > i { display: none; }
 .nav .module-overview, .sidebar .nav-module { padding-bottom: 6px; }
 .solution-directory, .design-article, .design-topline, .design-extra {
-  min-width: 0; max-width: 860px; margin-inline: auto; overflow-wrap: anywhere;
+  min-width: 0; width: 100%; overflow-wrap: anywhere;
 }
+.reader :is(.solution-directory, .design-article) h1 { max-width: none; }
 .solution-directory { container-type: inline-size; }
 .design-intro {
   display: grid; gap: 18px; align-items: center; padding: clamp(20px, 4vw, 32px); border-radius: 14px;
   color: #f8fafc; background: radial-gradient(ellipse at 88% 20%, #155059, transparent 70%), #0e293e;
 }
-.directory-map { display: block; width: 100%; max-width: 380px; height: auto; justify-self: center; }
+.directory-map { display: block; width: 100%; height: auto; justify-self: center; }
 @container (min-width: 680px) {
   .design-intro { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); }
 }
@@ -34,7 +43,7 @@
 .design-line span { border-left: 1px solid #669c9b; padding-left: 16px; }
 .design-intro h1 { color: white; font-size: clamp(23px, 4cqw, 32px);
   line-height: 1.32; margin: 16px 0 10px; letter-spacing: -.02em; }
-.design-intro p { color: #dce9ee; font-size: 16px; line-height: 1.85; margin: 0; max-width: 41em; }
+.design-intro p { color: #dce9ee; font-size: 16px; line-height: 1.85; margin: 0; text-wrap: pretty; }
 .design-links { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 14px; }
 .design-links a { display: inline-flex; align-items: center; min-height: 42px; color: #81f4dc;
   font-size: 15px; font-weight: 700; text-decoration: none; }
@@ -56,7 +65,7 @@
 .design-topline .crumb-link, .design-topline .rfc-id { font-size: 14px; color: #385668; text-decoration: none; }
 .design-topline .rfc-download { display: inline-flex; align-items: center; padding: 9px 14px; border-radius: 7px;
   font-weight: 600; border: 0; background: #0f766e; color: white; font-size: 14px; text-decoration: none; cursor: pointer; }
-.design-article { padding-bottom: 2px; color: #22344a; }
+.design-article { container: article / inline-size; padding-bottom: 2px; color: #22344a; }
 .design-article h1 { text-wrap: balance; font-size: clamp(27px, 2.5vw, 36px); letter-spacing: -.015em; line-height: 1.4; margin: 22px 0 14px; }
 .design-article h2 { scroll-margin-top: 80px; margin: 34px 0 14px; font-size: clamp(21px, 2vw, 25px); line-height: 1.45; text-wrap: pretty; color: #10283b; }
 .design-article p, .design-article li { font-size: 16px; line-height: 1.95; margin: 0 0 14px; color: inherit; }
@@ -105,11 +114,12 @@
   .design-table td + td { border-top: 1px solid #edf1f4; }
   .design-label { display: block; font-size: 12px; color: #506779; margin-bottom: 3px; font-weight: 500; }
   .design-filter > summary, .design-topics > summary { min-height: 44px; display: list-item; padding-block: 12px; }
-  .design-extra[open] { padding: 0; }
-  .design-extra[open] > summary { margin: 0; }
+  .design-extra[open] { padding: 0 12px 12px; }
+  .design-extra[open] > summary { margin-inline: -12px; }
+  .design-sources li > a, .design-extra a[target="_blank"] { display: block; padding-block: 6px; }
 }
 .topic-crumb, .reader-inner:has(.topic-article) > :is(.materials, .materials-card, .glossary-footer, .pager, .page-nav) {
-  max-width: 860px; margin-inline: auto; overflow-wrap: anywhere;
+  min-width: 0; width: 100%; overflow-wrap: anywhere;
 }
 .topic-crumb a, .topic-crumb .crumb-link { color: #106961; text-underline-offset: 3px; }
 .method-steps { list-style: decimal; padding-inline-start: 1.6em; }
@@ -165,7 +175,7 @@
 .plot-bar button:hover { text-decoration: underline; text-underline-offset: 3px; }
 .plot-bar button:focus-visible { outline: 2px solid #2465a7; outline-offset: 1px; }
 .plot-canvas { margin: 10px 12px 14px; }
-.plot-canvas svg, .plot-scroll svg { display: block; width: 100%; height: auto; max-width: 740px; margin: auto; }
+.plot-canvas svg, .plot-scroll svg { display: block; width: 100%; height: auto; margin: auto; }
 .plot-canvas svg.plot-small { display: none; }
 .plan-figure figcaption, .plan-figure .plot-note {
   display: block; margin: 0; padding: 12px 16px 14px; font-size: 15px;
@@ -174,7 +184,7 @@
 }
 .plan-figure .plot-viewer {
   display: none; position: fixed; inset: 0; box-sizing: border-box; margin: auto;
-  width: min(1080px, 96vw); max-height: 92vh; max-height: 92dvh; border: none;
+  width: max(min(1210px, 97vw), 74vw); max-height: 92vh; max-height: 92dvh; border: none;
   padding: 0; overflow: auto; background: #f7fafc; border-radius: 12px;
 }
 @supports selector(:popover-open) {
@@ -190,11 +200,29 @@
   .plot-bar button { min-height: 44px; }
   .plot-canvas { margin: 6px 5px 10px; }
   .plot-canvas svg.plot-wide { display: none; }
-  .plot-canvas svg.plot-small { display: block; max-width: 390px; }
+  .plot-canvas svg.plot-small { display: block; }
   .plan-figure figcaption, .plan-figure .plot-note { font-size: 14px; padding: 11px 13px 12px; }
   .plot-viewer .plot-scroll::before {
     content: "左右滑动查看全图"; display: block; font-size: 14px; margin: 0 8px 12px; color: #49677b;
   }
+}
+/* Keep the portrait drawing on phones without container queries. */
+@supports not (container-type: inline-size) {
+  @media (max-width: 630px) {
+    .plot-canvas svg.plot-wide { display: none; }
+    .plot-canvas svg.plot-small { display: block; }
+  }
+}
+/* Base the split on the space left after either navigation panel changes. */
+@container article (min-width: 1160px) {
+  .design-article > .plan-figure, .design-article > section > .plan-figure {
+    float: right; width: 52%; margin: 0 0 22px clamp(24px, 2cqi, 44px);
+  }
+  .design-article > section, .design-article .design-table { display: flow-root; }
+  .design-article > .plan-figure + section > h2, .topic-article > .plan-figure + h2 { margin-top: 0; }
+  .design-article > section + section, .design-article > .design-extra, .topic-article > .topic-files { clear: both; }
+  .design-article p, .design-article li { font-size: clamp(16px, 1.05cqi, 19px); }
+  .design-table th, .design-table td { font-size: clamp(14px, .98cqi, 17px); }
 }
 @media print {
   .plot-bar button, .plan-figure .plot-viewer { display: none !important; }

@@ -90,11 +90,9 @@ export default function Home({ initialView = "plan", initialArchive = false }: {
   const [readerJob, setReaderJob] = useState<"all" | keyof typeof READER_JOB_LABELS>("all");
   const [completed, setCompleted] = useState<string[]>([]);
   const [mobileNav, setMobileNav] = useState(false);
-  // 目录默认展开；收起状态记在 localStorage，换页和刷新都保持不变。
-  // 初值固定为 false 而不是读 localStorage，避免服务端渲染与首帧不一致。
-  const [navCollapsed, setNavCollapsed] = useState(false);
-  // 本页导航默认展开。收起记在 localStorage，和左侧目录同一套时机，避免首帧和 SSR 不一致。
-  const [railCollapsed, setRailCollapsed] = useState(false);
+  // 先用全宽阅读，挂载后恢复用户主动选择的侧栏状态。
+  const [navCollapsed, setNavCollapsed] = useState(true);
+  const [railCollapsed, setRailCollapsed] = useState(true);
   const [view, setView] = useState<"lesson" | "module" | "path" | ReferenceView>(initialView);
   // 从路径总览跳进实验台时，等课页挂上后再滚到 TD-F01 的 cycle 命令，避免被滚回页顶。
   const pendingLabScroll = useRef(false);
@@ -108,8 +106,14 @@ export default function Home({ initialView = "plan", initialArchive = false }: {
     const closeMenu = (event: KeyboardEvent) => {
       if (event.key === "Escape") setMobileNav(false);
     };
+    const mobile = window.matchMedia("(max-width: 980px)");
+    const closeDrawer = () => setMobileNav(false);
+    mobile.addEventListener("change", closeDrawer);
     window.addEventListener("keydown", closeMenu);
-    return () => window.removeEventListener("keydown", closeMenu);
+    return () => {
+      mobile.removeEventListener("change", closeDrawer);
+      window.removeEventListener("keydown", closeMenu);
+    };
   }, [mobileNav]);
 
   useEffect(() => {
@@ -134,8 +138,8 @@ export default function Home({ initialView = "plan", initialArchive = false }: {
     const restoreTimer = window.setTimeout(() => {
       const saved = window.localStorage.getItem("career-ai-completed");
       if (saved) setCompleted(JSON.parse(saved));
-      setNavCollapsed(window.localStorage.getItem("career-ai-nav-collapsed") === "1");
-      setRailCollapsed(window.localStorage.getItem("career-ai-rail-collapsed") === "1");
+      setNavCollapsed(window.localStorage.getItem("career-ai-nav-collapsed") !== "0");
+      setRailCollapsed(window.localStorage.getItem("career-ai-rail-collapsed") !== "0");
     }, 0);
     window.addEventListener("hashchange", sync);
     window.addEventListener("popstate", sync);
