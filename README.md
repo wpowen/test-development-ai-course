@@ -4,9 +4,9 @@
 
 [读项目总方案](docs/TECHNICAL-PLAN.md) · [在线查阅](https://wpowen.github.io/test-development-ai-course/#path) · [打包下载全部方案与脚本](https://wpowen.github.io/test-development-ai-course/technical-plans.zip) · [产品与开源选型](docs/SELECTION-REVIEW.md)
 
-[![390 像素下的方案目录、退款验收和 RAG 设计](docs/images/solutions-mobile.jpg)](https://wpowen.github.io/test-development-ai-course/#path)
+[![退款防重、检索排序与流水线核验，三个 390 像素宽的页面](docs/images/topics-mobile.jpg)](https://wpowen.github.io/test-development-ai-course/#TD-QP02)
 
-[查看桌面端的检索故障分析表](docs/images/solutions-desktop.jpg)
+[桌面预览 · 沿工具调用记录排查退款上限被读错的原因](docs/images/topics-desktop.jpg)
 
 ## 先核对一笔 129 元的退款
 
@@ -18,6 +18,19 @@ python3 gate.py plan.json observed.json
 ~~~
 
 原始记录应返回 `PASS`。把 `observed.json` 复制一份，在副本的 `retry.postings` 数组中再加一条相同记录，保持 `plan.json` 不变。用副本复跑，应返回 `BLOCK` 和 `retry/LEDGER`。若只把原始记录的 `run_id` 改成旧批次，结果应为 `UNKNOWN`，需要重新取证。
+
+## 查一份看似通过的报告
+
+[TD-QP02](https://wpowen.github.io/test-development-ai-course/#TD-QP02) 的三条通过记录都来自旧提交 A。要批准 B，先查当前流水线究竟检出了什么版本，再核对测试报告来自哪次作业。下载整包后，在 `technical-plans/topics/` 目录执行以下命令。
+
+~~~sh
+python3 TD-QP02.py --sample bad > case.json
+python3 TD-QP02.py case.json
+~~~
+
+第二行应返回 `BLOCK`，指出报告来自 A 的 9001/r41，本次应为 B 的 9003/r43。将 `bad` 换成 `good` 再执行两行即可核对正确记录。换成 `missing` 后，程序会提示缺哪项实跑证据。
+
+每个专题都提供独立 Markdown、Python 和三份可修改的输入。可下载[全部专题的判断结果与索引](https://wpowen.github.io/test-development-ai-course/technical-plans/RESULTS.md)。[修改计划与验收标准](docs/REVISION-STANDARD.md)记录了每类问题要如何复核。
 
 ## 13 份专项方案
 
@@ -63,8 +76,8 @@ python3 -m http.server 8080 --directory dist-github-pages
 
 ## 开发与内容维护
 
-- [SVG 图片维护](scripts/visuals/README.md)　126 个图形资源的正文绑定、生成与渲染检查。[新版课程图设计与发布记录](docs/svg-redesign-2026-12-02/DELIVERY.md)。
+- [SVG 图片维护](scripts/visuals/README.md)　126 个图形资源的正文绑定、生成与渲染检查。[图稿设计与发布记录](docs/svg-redesign-2026-12-02/DELIVERY.md)。
 - [维护说明](docs/MAINTAINING.md)　目录结构、公开仓库检查、完整工程验证与发布方式。
 - [报告问题或提出改进](https://github.com/wpowen/test-development-ai-course/issues)　请附方案或专题编号、问题描述，以及涉及实验时的复现步骤。
 
-技术方案在 `content/solutions/` 维护，评审附录来自 `content/rfc-blueprints/`。原有 103 个专题的基础数据保存在 `content/modules/`，由外部工程生成。修改前请阅读维护说明。
+技术方案在 `content/solutions/` 维护，评审附录来自 `content/rfc-blueprints/`。103 个专题的正文和脚本在 `content/topic-reviews/`。原始演示的基础数据保存在 `content/modules/`，由外部工程生成。修改前请阅读维护说明。

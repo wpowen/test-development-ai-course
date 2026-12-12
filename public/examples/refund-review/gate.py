@@ -11,11 +11,13 @@ def evaluate(plan, run):
     rows = run["cases"]
     if not isinstance(cases, dict) or not cases or not isinstance(rows, list):
         return 2, ["EMPTY_OR_INVALID_SCOPE"]
-    if sorted(r["id"] for r in rows) != sorted(cases):
-        return 2, ["CASE_SET_MISMATCH"]
-
     errors, gaps = [], []
-    for row in rows:
+    known = [r for r in rows if isinstance(r, dict) and isinstance(r.get("id"), str) and r["id"] in cases]
+    if len(known) != len(rows) or sorted(r["id"] for r in known) != sorted(cases):
+        gaps.append("CASE_SET_MISMATCH")
+
+    # A missing case cannot erase a confirmed violation in another case of this run.
+    for row in known:
         case = row["id"]
         rule = cases[case]
         docs, postings = row.get("context_docs"), row.get("postings")
@@ -33,9 +35,12 @@ def evaluate(plan, run):
                 errors.append(case + "/LEDGER")
         if not isinstance(docs, list):
             continue
-        if set(docs) - set(rule["allowed_docs"]):
+        valid = [doc for doc in docs if isinstance(doc, str) and doc.strip()]
+        if len(valid) != len(docs):
+            gaps.append(case + "/INVALID_DOCUMENT_ID")
+        if set(valid) - set(rule["allowed_docs"]):
             errors.append(case + "/CONTEXT_SCOPE")
-        if rule["required_doc"] and rule["required_doc"] not in docs[:5]:
+        if len(valid) == len(docs) and rule["required_doc"] and rule["required_doc"] not in docs[:5]:
             errors.append(case + "/REQUIRED_DOCUMENT")
     return (1 if errors else 2 if gaps else 0), errors + gaps
 

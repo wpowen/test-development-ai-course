@@ -125,7 +125,7 @@ export default {
           "https://github.com/slok/sloth",
           "从 SLO 规格生成 Prometheus 记录规则与多窗口燃烧率告警，可检查生成的查询和告警分级。",
         ],
-        choice: "已有 Datadog 时可先核对短时告警。课程采用严格大于，且工单长窗为 3 天，原生条件无法完整复现。可在 Prometheus 中审查 Sloth 生成的表达式，补齐差异并维护规则回放。",
+        choice: "已有 Datadog 时可先核对短时告警。本例要求严格大于，且工单长窗为 3 天，原生条件无法完整复现。可在 Prometheus 中审查 Sloth 生成的表达式，补齐差异并维护规则回放。",
       },
     ],
     lessons: {

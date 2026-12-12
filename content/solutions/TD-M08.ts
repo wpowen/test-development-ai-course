@@ -28,15 +28,27 @@ export default {
     {
       title: "两边都是三行，仍然可能丢了一笔退款",
       blocks: [
-        "下面只检查租户 A 的单个分片。假设本轮冻结的非空清单为 R15、R16 和 R17。每行依次为退款号、金额分、币种、状态、版本和软删除标记。真实任务从只读副本逐页读取，先验证分页齐全，再按约定映射状态枚举。快照缺页不能当成源表删除。",
+        "下面只检查租户 A 的单个分片。本轮冻结的源端清单为 R15、R16 和 R17。每行依次为退款号、金额分、币种、状态、版本和软删除标记。采集器逐页读取两份只读副本，核实分片、页码和末页标识后，才传入 complete=True。按项目状态表转换枚举，未知状态须先补齐映射。",
         "把代码保存为 `compare_refunds.py`，执行 `python3 compare_refunds.py`。第二组用 R18 替换 R17，两边的行数和金额合计都没有变。第四组只改变 R17 的状态，检查能否在主键相同的情况下发现字段错配。",
-        { language: "python", filename: "compare_refunds.py", code: `def compare(old, new, old_w, new_w, complete=True):
-    if complete is not True or old_w is None or old_w != new_w:
+        { language: "python", filename: "compare_refunds.py", code: `def compare(old, new, old_w, new_w, complete=False):
+    if complete is not True or not all(type(w) is int and w >= 0 for w in (old_w, new_w)) or old_w != new_w:
         return "UNKNOWN", "快照不全或日志位置不一致"
-    if not old:
-        return "UNKNOWN", "缺少预定的源端样本"
-    left = {r[0]: r[1:] for r in old}
-    right = {r[0]: r[1:] for r in new}
+    for rows in (old, new):
+        if not isinstance(rows, list):
+            return "UNKNOWN", "缺少分片记录"
+        for row in rows:
+            if not isinstance(row, (tuple, list)) or len(row) != 6:
+                return "UNKNOWN", "导出列数与约定不一致"
+            key, cents, currency, state, version, deleted = row
+            if not (isinstance(key, str) and key.strip() and type(cents) is int
+                    and isinstance(currency, str) and currency.strip()
+                    and state in ("PENDING", "CLOSED", "REFUNDED")
+                    and type(version) is int and type(deleted) is bool):
+                return "UNKNOWN", "字段缺失、类型错误或超出本例映射范围"
+    left = {r[0]: tuple(r[1:]) for r in old}
+    right = {r[0]: tuple(r[1:]) for r in new}
+    if set(left) != {"R15", "R16", "R17"}:
+        return "UNKNOWN", "源端与预先冻结的清单不符"
     if len(left) != len(old) or len(right) != len(new):
         return "UNKNOWN", "主键重行，先核查源数据和导出过程"
     missing = sorted(left.keys() - right.keys())
@@ -51,12 +63,15 @@ src = [("R15", 900, "CNY", "PENDING", 2, False),
        ("R17", 8000, "CNY", "REFUNDED", 8, False)]
 other = src[:2] + [("R18",) + src[-1][1:]]
 wrong = src[:2] + [("R17", 8000, "CNY", "PENDING", 8, False)]
+assert compare(src, src, 51, 51)[0] == "UNKNOWN"
+assert compare(src[:2], src[:2], 51, 51, True)[0] == "UNKNOWN"
 for target, w, want in [(src, 51, "PASS"), (other, 51, "BLOCK"),
-                        (src, 50, "UNKNOWN"), (wrong, 51, "BLOCK")]:
-    verdict, detail = compare(src, target, 51, w)
+                        (src, 50, "UNKNOWN"), (wrong, 51, "BLOCK"),
+                        ([("R15",)], 51, "UNKNOWN")]:
+    verdict, detail = compare(src, target, 51, w, complete=True)
     assert verdict == want
     print(verdict, detail)` },
-        "第二组报告缺少 R17、多出 R18。先查主键转换和跨租户映射，禁止直接在目标表补一行。第三组只应用到位置 50，即使内容看似一致，也必须追平到 51 后再比。每个分片单独出具结果，空分片另以分片目录和完整导出证明核实。",
+        "第二组报告缺少 R17、多出 R18。先查主键转换和跨租户映射，禁止直接在目标表补一行。第三组只应用到位置 50，必须追平到 51 后再比。第五组只导出了退款号，不能据此宣称丢单。脚本逐行比较币种，状态只接受本例的三个映射值。空分片另以分片目录和完整导出核实。",
       ],
     },
     {

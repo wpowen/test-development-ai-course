@@ -1,3 +1,5 @@
+import { topics } from "../topic-reviews/index.ts";
+import { commands as topicCommands } from "../topic-reviews/script.ts";
 import { solutions } from "../solutions/index.ts";
 import { solutionMarkdown } from "../solutions/markdown.ts";
 import type { TutorialPage } from "../course.ts";
@@ -30,20 +32,35 @@ function textRows(rows: string[][]) {
   return rows.map(([label, value]) => `- **${label}** ${value}`).join("\n");
 }
 
+export function labScope(page: TutorialPage) {
+  const command = page.blocks.find(b => b.technical?.kind === "command")?.technical?.content ?? "";
+  const [, description] = labFaults[page.id];
+  if (page.id === "TD-AG-02") return "原附件直接读取标注好的错误类别。要验证归因，需要比对工具实参、返回值和下一步实际采用的值。";
+  if (page.id === "TD-AP05") return "原附件同时改变并发、间隔和工具耗时，归因栏只检查是否填写。要确认瓶颈，须固定其余条件分开重测。";
+  if (page.id === "TD-T18") return "原附件用预置标志演示故障是否被检出。验收时须在同一提交上运行基线、已知错误和恢复三轮，并核对失败位置。";
+  if (page.id === "TD-QP02") return "旧演示将分支头切回 A 来恢复检查。B 仍需重新检出并生成新报告，不能拿这次恢复作为 B 的执行证据。";
+  if (command.includes("specialty_lab.py")) return `此处用预置状态演示“${description}”这项规则。接入系统后要独立核对请求和写入结果。`;
+  if (command.includes("scripts/run_lab.py")) return `${description.replace(/。$/, "")}。原附件只检查预设字段，现场验收须另取原始记录。`;
+  if (command.includes("pipeline.py page-cycle")) return "原附件只核对资料包，按预置阶段演示评审拦截。它无法评价评审意见或判断实际退款次数。";
+  return description;
+}
+
 function lessonText(page: TutorialPage) {
   const spec = LESSON_EXEC_SPEC_BY_PAGE_ID[page.id];
   const pair = applicationFor(page.moduleId, page.id);
   const exercise = exercises[page.id];
-  const [signal, description] = labFaults[page.id];
+  const [signal] = labFaults[page.id];
   const commands = page.blocks.flatMap((b) => b.technical?.kind === "command" ? [b.technical] : []);
   const dir = commands[0].workingDirectory.replace(/^materials\//, "");
   const archive = dir.split("/")[0];
-  const command = commands[0].content;
-  const detail = command.includes("specialty_lab.py") ? `脚本只改变“${description}”这条规则的状态。还要在实际环境中检查系统行为和写入结果。`
-    : command.includes("scripts/run_lab.py") ? `${description}。脚本只检查预设字段。验收时还需要独立采集原始数据。`
-    : command.includes("pipeline.py page-cycle") ? "该命令检查资料包并按预置阶段演示拦截，无法评价评审意见或判断实际退款次数。" : description;
+  const detail = labScope(page);
+  const topic = topics[page.id];
+  const link = "https://wpowen.github.io/test-development-ai-course/technical-plans/topics/" + page.id;
   const lines = [
-    `### ${page.id} ${page.title}`, "", `**交付物** ${page.artifact}`, "",
+    `### ${page.id} ${topic.title}`, "", topic.situation, "", topic.analysis, "", topic.action, "",
+    `**复算边界** ${topic.check.scope}`, "",
+    `[专题和完整代码](${link}.md) · [下载 Python 脚本](${link}.py) · 包内路径 \`topics/${page.id}.py\``, "",
+    "**相关实施记录** 以下算例可单独核对。除非已核实版本和批次相同，数据不能并入上面的示例。", "",
     textRows(verificationRows(spec)), "", textRows(decisionRows(spec)), "",
     `**工具接入** [${pair.vendor[0]}](${pair.vendor[1]}) 与 [${pair.repo[0]}](${pair.repo[1]})。${pair.application}`, "",
     `**判定示例** ${exercise.context}`, "",
@@ -92,6 +109,9 @@ export function buildModulePlan(module: { id: string; title: string }, lessons: 
     ...rfc.risksAndRunbook.flatMap((risk) => [`### ${risk.risk}`, "", textRows([["预防", risk.mitigation], ["处置", risk.rollback]]), ""]),
     `## 5. 专题核对与离线演示（${selected.length} 项）`, "",
     "### 如何核对实验结果", "",
+    "每个专题在包内的 `technical-plans/topics/` 下配有同名 Markdown 和 Python 文件。从该目录执行下列命令，先跑三个内置样本，再把反例写到新文件单独验证。最后一行应返回 BLOCK 和退出码 1。将 bad 换为 good 或 missing 后重做后两步，分别返回 PASS（0）和 UNKNOWN（2）。", "",
+    "~~~sh", topicCommands(selected[0].id), "~~~", "",
+    "下文另列出原附件的流程演示。请分开核对这两类程序的退出码。", "",
     "1. 仅下载了本文时，可从[在线资料库](https://github.com/wpowen/test-development-ai-course/tree/main/public/materials)按文件名取回对应 ZIP。下文相对链接适用于整套方案包。",
     "2. 每次解压到空目录。若打开 ZIP 就能看到 README 和脚本，请把它们放进与压缩包同名的文件夹。",
     "3. 在指定目录下用 Python 3 逐条执行命令。正常、故障、修复三轮的退出码应依次为 0、1、0。如果用一条 cycle 命令运行三轮，命令本身应返回 0。",

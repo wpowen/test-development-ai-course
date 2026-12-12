@@ -112,6 +112,7 @@ for humans, judge, expected in [
     { label: "τ-bench · 重复运行计分代码", url: "https://github.com/sierra-research/tau-bench/blob/main/tau_bench/run.py", use: "按任务汇总成功次数。当每题恰好五次时，组合计分简化为五次全部成功的任务占比。" },
     { label: "scikit-learn · Cohen’s kappa", url: "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.cohen_kappa_score.html", use: "核查一致性公式和未定义情形。缺类补样与 0.80 准入线属于本方案的业务约定。" },
     { label: "LangGraph · 暂停和恢复", url: "https://docs.langchain.com/oss/python/langgraph/interrupts", use: "恢复时节点可能从头执行。需要把暂停前已发生的外部动作与新动作分开核对。" },
+    { label: "NIST · 二项比例置信区间", url: "https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm", use: "按独立任务数计算五次全对比例的 Wilson 区间。区间下界采用 85% 是本例的业务门槛，须结合实际风险重新约定。" },
     { label: "CSDN · AI Agent 说完成了，怎样验证任务真的完成", url: "https://blog.csdn.net/weixin_74809706/article/details/166736285", use: "参考通过可读回状态核验任务的案例，增加独立授权记录、旧执行权探测与回放验证。" },
   ],
 } satisfies Solution;

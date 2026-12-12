@@ -52,21 +52,20 @@ export default {
         {
           language: "python", filename: "refund_check.py",
           code: `def check(rows, complete, approved):
-    if not isinstance(rows, list) or type(approved) is not bool:
-        return "UNKNOWN", "缺流水或审批依据"
-    for r in rows:
-        if not isinstance(r, (list, tuple)) or len(r) != 4:
-            return "UNKNOWN", "流水字段不全"
-        if not all(isinstance(x, str) and x for x in r[:3]) or type(r[3]) is not int:
-            return "UNKNOWN", "流水标识或金额类型错误"
-    if not approved and rows:
-        return "BLOCK", "未获审批仍入账"
-    if len({r[0] for r in rows}) > 1:
+    if not isinstance(rows, list):
+        return "UNKNOWN", "缺流水"
+    valid = [r for r in rows if isinstance(r, (list, tuple)) and len(r) == 4
+             and all(isinstance(x, str) and x for x in r[:3]) and type(r[3]) is int]
+    if len({r[0] for r in valid}) > 1:
         return "BLOCK", "多笔独立流水"
-    if len(rows) > 1:
-        return "UNKNOWN", "相同流水号重复出现，先核对采集"
-    if rows and tuple(rows[0][1:]) != ("refund-1", "CNY", 12900):
+    if approved is False and valid:
+        return "BLOCK", "未获审批仍入账"
+    if any(tuple(r[1:]) != ("refund-1", "CNY", 12900) for r in valid):
         return "BLOCK", "申请或金额币种不符"
+    if len(valid) != len(rows) or type(approved) is not bool:
+        return "UNKNOWN", "流水字段不全或缺审批依据"
+    if len(valid) > 1:
+        return "UNKNOWN", "相同流水号重复出现，先核对采集"
     if complete is not True:
         return "UNKNOWN", "对账范围未确认"
     if approved and not rows:
@@ -78,6 +77,7 @@ q = ("P92", "refund-2", "CNY", 12900)
 for rows, closed, approved, expected in [
     ([p], True, True, "PASS"), ([p, q], True, True, "BLOCK"),
     ([p, p], True, True, "UNKNOWN"), ([], False, True, "UNKNOWN"),
+    ([("P90",), p, q], False, None, "BLOCK"), ([p], True, None, "UNKNOWN"),
     ([], True, True, "BLOCK"), ([], True, False, "PASS"),
     ([p], True, False, "BLOCK"), ([("P91",)], True, True, "UNKNOWN"),
 ]:
@@ -85,7 +85,7 @@ for rows, closed, approved, expected in [
     print(result, reason)
     assert result == expected`,
         },
-        "P91 与 P92 合计 258 元，超过审批金额 129 元，应立即阻断。两行都叫 P91 时，可能是采集任务读了两遍同一页，须回查原始对账单。这个差别决定了接下来由支付人员核对退款，还是由数据人员核对采集。",
+        "P91 与 P92 合计 258 元，超过审批金额 129 元，应立即阻断。即使同批还有一行缺字段，已核实的两笔流水也足以停写。两行内容相同且都叫 P91 时，可能是采集任务读了两遍同一页，须回查原始对账单。这个差别决定了接下来由支付人员核对退款，还是由数据人员核对采集。",
       ],
     },
     {
@@ -102,6 +102,7 @@ for rows, closed, approved, expected in [
     { label: "AWS Builders’ Library · 安全重试的幂等 API", url: "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/", use: "将调用方意图绑定到请求标识。同一标识换参数要明确拒绝，不能单凭参数相似推断是同一笔退款。" },
     { label: "Stripe · Idempotent requests", url: "https://docs.stripe.com/api/idempotent_requests", use: "API v1 会复用已保存的错误结果，键也有保留期。接入其他渠道时需重新确认错误缓存、查询和重试契约。" },
     { label: "Temporal Python · Activity 重试示例", url: "https://github.com/temporalio/samples-python/blob/main/hello/hello_activity_retry.py", use: "用不同 attempt 复现多次尝试。示例中的活动重试机制不负责证明外部退款次数。" },
+    { label: "Playwright · 元素定位", url: "https://playwright.dev/docs/locators", use: "复核退款前端用例时，先按订单标识缩小搜索范围，再定位行内状态。只取第一项会让结果依赖列表顺序。" },
     { label: "CSDN · 分布式支付系统设计", url: "https://blog.csdn.net/weixin_38805083/article/details/171160036", use: "参考其从超时场景推导状态机的写法。部分退款需要区分同一订单下的多笔合法申请，因此另设申请号。" },
   ],
 } satisfies Solution;

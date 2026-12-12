@@ -28,9 +28,9 @@ test("solutions lead the directory and all four supporting case links remain acc
   assert.deepEqual(staticIndex.modules, publicModules.map(readerModule));
   assert.deepEqual(designGroups.flatMap((g) => g.moduleIds).sort(), publicModules.map((m) => m.id).sort());
   assert.deepEqual(courseCases.map((c) => c.target), ["TD-P05", "TD-P03", "TD-A03", "TD-T16"]);
-  for (const module of staticIndex.modules) {
-    assert.ok(rendered.includes('href="#' + module.id + '"'), module.id);
-    assert.ok(rendered.includes(solutions[module.id].title), module.id);
+  for (const { id } of staticIndex.modules) {
+    assert.ok(rendered.includes('href="#' + id + '"'), id);
+    assert.ok(rendered.includes(solutions[id].title), id);
   }
   assert.ok(rendered.indexOf("质量工程技术方案") < rendered.indexOf("相关案例与核对资料"));
   for (const example of courseCases) {
@@ -72,7 +72,8 @@ test("static GitHub Pages export contains the professional curriculum", async ()
   for (const id of catalogPages.map((page) => page.id).filter((id) => !releaseScope.promisedPageIds.includes(id))) {
     assert.doesNotMatch(JSON.stringify(staticIndex.pages), new RegExp(`"id":"${id}"`));
   }
-  assert.match(html, /已标记完成/);
+  assert.match(html, /已读专题/);
+  assert.doesNotMatch(html, /学习目标|练习成果|标记本课完成/);
   assert.doesNotMatch(html, /firstUsablePath|专业主路径已完成|当前深度路径/);
   assert.equal(staticIndex.defaultPageId, pages[0].id);
   assert.match(html, /localStorage/);
@@ -80,7 +81,7 @@ test("static GitHub Pages export contains the professional curriculum", async ()
   assert.match(html, />搜索方案和专题</);
   assert.match(html, /id="document-job-nav"/);
   assert.match(html, /readerJobFilter/);
-  for (const label of ["Learn · 学会", "Do · 完成任务", "Look up · 查证", "Understand · 理解", "Report / Decide · 报告决策"]) {
+  for (const label of ["识别风险", "实施验证", "查证规则", "定位原因", "评审决策"]) {
     assert.match(html, new RegExp(label));
   }
   assert.match(html, /class=references-card/);
@@ -169,8 +170,8 @@ test("static GitHub Pages export contains the professional curriculum", async ()
   assert.doesNotMatch(html, /<details class=materials open>/);
   assert.doesNotMatch(html, /<section class=evidence>|>证据与边界</);
   assert.ok(
-    html.indexOf("<section class=complete>") < html.indexOf("<details class=materials><summary>"),
-    "静态站点的随课物料必须位于完成检查之后",
+    html.includes("p.topicHtml") && html.indexOf("p.topicHtml") < html.indexOf("<details class=materials><summary>"),
+    "静态站点先显示专题判断，再显示附件",
   );
   assert.ok(
     html.indexOf("<details class=materials><summary>") < html.indexOf("class=glossary-footer"),

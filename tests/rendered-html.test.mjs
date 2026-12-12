@@ -35,7 +35,7 @@ test("server-renders the test-development AI tutorial shell", async () => {
   assert.match(html, new RegExp(`${glossary.length}(?:<!-- -->)? 条`));
   assert.match(html, /不懂的词先查这里/);
   assert.match(html, /aria-label="按阅读任务筛选"/);
-  for (const label of ["Learn · 学会", "Do · 完成任务", "Look up · 查证", "Understand · 理解", "Report / Decide · 报告决策"]) {
+  for (const label of ["识别风险", "实施验证", "查证规则", "定位原因", "评审决策"]) {
     assert.match(html, new RegExp(label));
   }
   assert.match(html, /方案尚未完成独立评审和生产验证/);
@@ -72,13 +72,15 @@ test("the first lesson renders its execution plan, stage, workbench and reading 
   assert.match(html, /浏览器实验台/);
   assert.match(html, /id="technical-workbench"/);
   assert.doesNotMatch(html, /cdn\.tailwindcss/);
-  assert.match(html, /测试开发如何与 AI 协作，以及哪些发布责任必须由人承担/);
+  assert.equal(html.match(/<h1>(.*?)<\/h1>/s)?.[1].replace(/<[^>]*>/g, ""), "退款发布单里，谁签了最后一条变更？");
+  assert.match(html, /下载 TD-F01\.py/);
+  assert.doesNotMatch(html, /学习目标|练习成果|标记本课完成/);
   assert.doesNotMatch(html, /测试开发职业责任与 AI 授权边界/);
   const path = pages[0].architecture.visual.src;
   const diagram = semanticDiagrams[path];
   const src = path + "?v=" + diagram.sha256.slice(0, 12);
   const architecture = html.match(/<section class="architecture-card">([\s\S]*?)<\/section>/)?.[1] ?? "";
-  assert.match(architecture, /本课图解/);
+  assert.match(architecture, /流程图解/);
   assert.equal(architecture.match(/<h2>(.*?)<\/h2>/s)?.[1].replace(/<[^>]*>/g, ""), diagram.question);
   assert.match(architecture, /data-lifecycle-stage="TD-F01"/);
   assert.match(architecture, /哪些情况必须暂停/);
@@ -104,8 +106,8 @@ test("the first lesson renders its execution plan, stage, workbench and reading 
   assert.doesNotMatch(html, /<details class="materials-card" open>/);
   assert.doesNotMatch(html, />证据与边界</);
   assert.ok(
-    html.indexOf('class="completion-card"') < html.indexOf('class="materials-card"'),
-    "本课资料必须位于完成检查之后",
+    html.includes('data-topic="TD-F01"') && html.indexOf('data-topic="TD-F01"') < html.indexOf('class="materials-card"'),
+    "配套资料必须位于专题判断之后",
   );
   assert.doesNotMatch(html, /未分类技术内容（不可复制）/);
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape|SkeletonPreview/);

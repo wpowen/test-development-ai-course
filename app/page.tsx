@@ -11,7 +11,9 @@ import { TdP03DeepVisual } from "./td-p03-deep-visual";
 import { TdA03Workbench, TdAg00Workbench, TdAp06Workbench } from "./flagship-workbenches";
 import { EXTRA_FLAGSHIP_WORKBENCHES } from "./flagship-workbenches-extra";
 import { ModuleStageArchitectureCard } from "./lifecycle-architecture";
-import { reviewedOn } from "../content/rfc-blueprints/methods";
+import { readerTopic } from "../content/topic-reviews/index";
+import { labScope } from "../content/rfc-blueprints/plan";
+import { TopicBody, topicSections } from "./topic-view";
 import { LessonExecutionSpecCard } from "./rfc-blueprint";
 import { STAGE_ARCH_BY_PAGE_ID } from "../content/module-architectures";
 import { VisualWorkbench, getVisualDesignForSrc } from "./visual-workbench";
@@ -22,7 +24,7 @@ import { GlossaryDrawer, GlossaryText } from "./glossary-interaction";
 import { TechnicalWorkbench } from "./technical-workbench";
 import { courseIntroduction, GITHUB_REPOSITORY_URL, readerModule } from "../content/site";
 
-const pages = catalogPages.map(getCuratedPage);
+const pages = catalogPages.map(getCuratedPage).map(readerTopic);
 const publicModules = catalogModules.map(readerModule);
 
 const statusLabel = (status: string) => status === "fixture-tested" ? "实验已跑" : "资料已审";
@@ -31,11 +33,11 @@ const DEFAULT_PAGE_ID = pages[0]?.id ?? "";
 const PATH_HASH = "path";
 const LAB_PAGE_ID = "TD-F01";
 const READER_JOB_LABELS = {
-  learn: "Learn · 学会",
-  do: "Do · 完成任务",
-  "look-up": "Look up · 查证",
-  understand: "Understand · 理解",
-  "report-decide": "Report / Decide · 报告决策",
+  learn: "识别风险",
+  do: "实施验证",
+  "look-up": "查证规则",
+  understand: "定位原因",
+  "report-decide": "评审决策",
 } as const;
 
 const REFERENCE_KIND_LABEL: Record<ReferenceEntry["kind"], string> = {
@@ -72,7 +74,10 @@ function setHash(id: string, behavior: "top" | "keep" = "top") {
 
 /** 课页架构图会在首帧之后撑开高度，实验台锚点要补滚一次才落在命令块上。 */
 function scrollToWorkbench() {
-  document.getElementById("technical-workbench")?.scrollIntoView({ behavior: "auto", block: "start" });
+  const target = document.getElementById("technical-workbench");
+  const appendix = target?.closest("details");
+  if (appendix) appendix.open = true;
+  target?.scrollIntoView({ behavior: "auto", block: "start" });
 }
 
 export default function Home({ initialView = "path" }: { initialView?: "path" | "lesson" }) {
@@ -159,6 +164,7 @@ export default function Home({ initialView = "path" }: { initialView?: "path" | 
   }, [view, currentId]);
 
   const current = pages.find((page) => page.id === currentId) ?? pages[0];
+  const readCount = completed.filter(id => pages.some(page => page.id === id)).length;
   const workbenchIndex = current.blocks.findIndex((item) => getLearnerTechnicalBlockPresentation(item)?.kind === "command");
   const currentIndex = pages.findIndex((page) => page.id === current.id);
   const previous = currentIndex > 0 ? pages[currentIndex - 1] : undefined;
@@ -273,10 +279,6 @@ export default function Home({ initialView = "path" }: { initialView?: "path" | 
         >
           <span aria-hidden="true">↗</span><b>GitHub 源码</b><small>方案与脚本</small>
         </a>
-        {view === "lesson" && <div className="top-progress">
-          <span>已标记完成 {completed.filter((id) => pages.some((page) => page.id === id)).length}/{pages.length} 页</span>
-          <div><i style={{ width: `${(completed.filter((id) => pages.some((page) => page.id === id)).length / pages.length) * 100}%` }} /></div>
-        </div>}
         {view === "lesson" && <button
           className="rail-toggle"
           onClick={toggleRail}
@@ -295,13 +297,13 @@ export default function Home({ initialView = "path" }: { initialView?: "path" | 
           <p className="eyebrow">技术方案库</p>
           <h2>测试开发 × AI</h2>
           <p>{courseIntroduction.reviewBoundary}</p>
-          <div className="summary-stats"><span><b>{pages.length}</b> 个专题</span><span><b>{publicModules.length}</b> 份方案</span></div>
+          <div className="summary-stats"><span><b>{pages.length}</b> 个专题</span><span><b>{publicModules.length}</b> 份方案</span>{readCount > 0 && <span>已读专题 {readCount}</span>}</div>
         </div>
         <div className="course-search">
           <label htmlFor="course-search-input">搜索方案和专题</label>
           <div className="search-box">
             <span aria-hidden="true">⌕</span>
-            <input id="course-search-input" aria-label="搜索方案和专题" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="输入 RAG、Agent、CI…" />
+            <input id="course-search-input" aria-label="搜索方案和专题" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="输入退款、RAG、TTFT…" />
           </div>
         </div>
         <details className="design-filter"><summary>按用途筛选专题</summary>
@@ -368,31 +370,24 @@ export default function Home({ initialView = "path" }: { initialView?: "path" | 
       {view === "lesson" && <>
       <main className="reader">
         <div className="reader-inner">
-          <div className="breadcrumb">
+          <div className="breadcrumb topic-crumb">
             <button type="button" className="crumb-link" onClick={() => setHash(PATH_HASH)}>方案目录</button>
             <span>›</span>
             <button type="button" className="crumb-link" onClick={() => setHash(currentModule.id)}>{currentModule.title}</button>
             <span>›</span>
             <span>{current.id}</span>
           </div>
-          <div className="lesson-meta">
-            <span className={`status-badge ${current.status}`}>{statusLabel(current.status)}</span>
-            <span>{current.type}</span><span>{current.duration}</span><span>原课程校验 {releaseScope.validatedAt}</span><span>方案修订 {reviewedOn}</span>
-          </div>
-          <h1><GlossaryText text={current.title} onOpen={openGlossaryEntry} /></h1>
-          <p className="lead"><GlossaryText text={current.summary} onOpen={openGlossaryEntry} /></p>
-
-          <section className="outcome-card">
-            <div><span>学习目标</span><ul>{current.outcomes.map((item) => <li key={item}><GlossaryText text={item} onOpen={openGlossaryEntry} /></li>)}</ul></div>
-            <div><span>练习成果</span><strong><GlossaryText text={current.artifact} onOpen={openGlossaryEntry} /></strong><small>注明数据来源和判断依据，方便同事复核。</small></div>
-          </section>
-
-          <section className="why-card"><b>为什么要做这项检查</b><p><GlossaryText text={current.why} onOpen={openGlossaryEntry} /></p></section>
-
-          <LessonExecutionSpecCard pageId={current.id} moduleId={current.moduleId} />
-
+          <TopicBody key={current.id} id={current.id} moduleId={current.moduleId} />
+          <details key={current.id + "-spec"} className="design-extra">
+            <summary>实施附录 · 验收条件、工具对照与独立算例</summary>
+            <LessonExecutionSpecCard pageId={current.id} moduleId={current.moduleId} />
+          </details>
+          <details key={current.id + "-lab"} className="design-extra">
+            <summary>流程图与原始演示 · {current.id}</summary>
+            <p className="design-note">{labScope(current)}</p>
+            <p className="design-note">原始资料核验于 {releaseScope.validatedAt}。附件中的批次和数据单独使用。</p>
           {architecture && <section className="architecture-card">
-            <p className="eyebrow">{(["TD-P03", "TD-A03", "TD-AP06", "TD-AG-00"].includes(current.id) || Object.hasOwn(EXTRA_FLAGSHIP_WORKBENCHES, current.id)) ? "动手试一试" : (diagram ? "本课图解" : "架构 / 流程")}</p>
+            <p className="eyebrow">{(["TD-P03", "TD-A03", "TD-AP06", "TD-AG-00"].includes(current.id) || Object.hasOwn(EXTRA_FLAGSHIP_WORKBENCHES, current.id)) ? "核对过程" : (diagram ? "流程图解" : "架构 / 流程")}</p>
             <h2><GlossaryText text={current.id === "TD-P03" ? "沿着退款流程查一遍，哪些故障还没写进方案？" : (diagram?.question ?? architecture.title)} onOpen={openGlossaryEntry} /></h2>
             {current.id === "TD-P03" ? (
               <>
@@ -507,28 +502,22 @@ export default function Home({ initialView = "path" }: { initialView?: "path" | 
                       title={`${entry.title}｜${anchorText(entry.anchor) ?? "未锚定版本"}`}
                       onClick={(event) => {
                         event.preventDefault();
-                        document.getElementById(`ref-${entry.id}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+                        const target = document.getElementById(`ref-${entry.id}`);
+                        const refs = target?.closest("details");
+                        if (refs) refs.open = true;
+                        target?.scrollIntoView({ behavior: "smooth", block: "center" });
                       }}
                     >{entry.repo ?? entry.publisher ?? entry.id}</a>)}
                   </p>}
                 </div>
               </section>})}
 
-              <section className="practice-card">
-                <p className="eyebrow">实操</p>
-                <h2>在自己的项目中试一次</h2>
-                <ol>{current.practice.map((item) => <li key={item}><GlossaryText text={item} onOpen={openGlossaryEntry} /></li>)}</ol>
-              </section>
-
-              <section className="completion-card">
-                <div><p className="eyebrow">完成检查</p><h2>做完后对照检查</h2></div>
-                <div>{current.completion.map((item) => <label key={item}><input type="checkbox" /> <span><GlossaryText text={item} onOpen={openGlossaryEntry} /></span></label>)}</div>
-                <button className={completed.includes(current.id) ? "completed" : ""} onClick={toggleComplete}>{completed.includes(current.id) ? "✓ 已标记完成" : "标记本课完成"}</button>
-              </section>
+          </details>
+          <button type="button" className="topic-saved" onClick={toggleComplete}>{completed.includes(current.id) ? "取消已读标记" : "标记为已读"}</button>
 
               {current.materials && current.materials.length > 0 && <details className="materials-card">
                 <summary>
-                  <span><span className="eyebrow">本课资料</span><b>展开查看文件和下载链接</b></span>
+                  <span><span className="eyebrow">配套资料</span><b>展开查看文件和下载链接</b></span>
                   <small>{current.materials.length} 份资料</small>
                 </summary>
                 <div className="material-grid">{current.materials.map((material) => <a href={material.href} key={material.href} target="_blank" rel="noreferrer">
@@ -539,7 +528,8 @@ export default function Home({ initialView = "path" }: { initialView?: "path" | 
                 </a>)}</div>
               </details>}
 
-              {pageReferences.length > 0 && <section className="references-card" id="references">
+              {pageReferences.length > 0 && <details key={current.id + "-ref"} className="design-extra">
+                <summary>参考资料与版本依据</summary><section className="references-card" id="references">
                 <p className="eyebrow">来源与延伸阅读</p>
                 <h2>哪些结论有资料支持</h2>
                 <p className="references-intro">
@@ -573,11 +563,11 @@ export default function Home({ initialView = "path" }: { initialView?: "path" | 
                 <small className="references-note">
                   引用锚定的是抓取当时的版本。上游发新版后本页结论未必自动失效，但阈值、参数名与默认行为必须按你实际锁定的版本重新核对。
                 </small>
-              </section>}
+              </section></details>}
 
               <section className="glossary-footer" id="glossary-entry">
                 <span className="eyebrow">阅读辅助</span>
-                <p>在术语表里查本课用词。核心术语还附有例子和来源。</p>
+                <p>在术语表里查相关用词。核心术语还附有例子和来源。</p>
                 <a href="#glossary">打开术语表（{glossary.length} 条） →</a>
               </section>
 
@@ -590,8 +580,8 @@ export default function Home({ initialView = "path" }: { initialView?: "path" | 
 
       <aside id="page-rail" className="right-rail" aria-label="本页导航" aria-hidden={railCollapsed}>
         <p className="eyebrow">本页导航</p>
-        {current.blocks.map((block, index) => <button key={block.title} onClick={() => document.getElementById(`section-${index}`)?.scrollIntoView({ behavior: "smooth" })}>{index + 1}. {block.title}</button>)}
-        <div className="route-card"><b>{current.documentContract ? READER_JOB_LABELS[current.documentContract.readerJob] : "文档任务"}</b><p>{current.documentContract?.scope.inScope[0]}</p><small>按任务与文档类型进入；页面顺序不代表规定的使用顺序。</small></div>
+        {topicSections.map(([id, label]) => <button key={id} onClick={() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" })}>{label}</button>)}
+        <div className="route-card"><b>所属方案</b><button onClick={() => setHash(current.moduleId)}>{currentModule.title}</button></div>
       </aside>
       </>}
       <GlossaryDrawer

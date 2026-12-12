@@ -22,13 +22,14 @@ export default {
       blocks: [
         "客户端发送 `POST /cancel`，只提供订单号和请求标识。服务端从会话取租户和身份，从支付记录取币种与金额。对订单版本做条件更新，发货与取消并发时只有一次更新能成功。受理后返回 HTTP 202 和可查询的操作号 K17，客户端断线后按订单号查原操作。",
         "订单库在同一事务内保存新状态、退款意图及待发事件。以租户、订单、全额退款类型建立唯一约束，重复点击即使换了请求号也返回原操作。同一标识指向不同订单或不同金额时拒绝处理。这样多维护一张待发表和一个投递进程，换来数据库提交后消息仍可补发的能力。",
+        "订单服务发布 `refund.requested`。本例的第 1 版事件包含事件号、租户、订单号、订单版本、原支付单号、操作号、币种和金额分。前两次投递可以有不同事件号，但必须指向同一笔退款。支付消费者按租户、原支付单和操作号核对退款意图，字段冲突或版本无法识别的消息进隔离队列，不能自行补值后付款。",
         { headers: ["环节", "样例记录", "重启或重投时的动作"], rows: [
           ["事件投递", "E1、E2 都携带 O17、K17 和订单版本", "发送确认丢失可重投。只按消息号去重会漏掉 E2"],
           ["支付消费", "唯一意图 K17，首次由待处理原子更新为执行中", "只有取得执行权的进程能以 K17 请求支付。并发消费者回读已有状态"],
           ["回执丢失", "执行中超过渠道约定时间", "转待核实，查渠道原单和入账明细。进程重启也走此分支"],
           ["结果回写", "渠道流水 L1，人民币 8000 分", "按 K17 和版本更新终态。晚到的处理中通知不能覆盖已完成状态"],
         ] },
-        "渠道确认原请求未执行、没有在途操作且原键仍有效，支付负责人才能按原键批准重试。超出保留期或渠道无法给出确定答复时，移交人工核账。应用层唯一约束管不到支付渠道已经执行、应用却没收到回执的那段时间。",
+        "渠道确认原请求未执行、没有在途操作且原键仍有效，支付负责人才能按原键批准重试。超出保留期或渠道无法给出确定答复时，移交人工核账。隔离队列由订单负责人修复消息，支付负责人先核清原单再决定是否重放。两人都要在处置记录上留下原操作号、证据和复核时间。",
       ],
     },
     {
@@ -45,15 +46,24 @@ export default {
         "只有分页齐全、水位已覆盖第 60 秒且无在途请求，采集器才把快照标为完整。观察中、等待数据到齐、逾期缺证均不得补退或放行。迟到的入账单独登记，不能覆盖截止时的失败记录。",
         "下段 Python 3 只判断 O17 的入账结果。每行依次为渠道流水号、操作号、币种、金额分。将代码保存为 `reconcile.py`，运行 `python3 reconcile.py`。接入时由只读采集器提供该订单的流水和完整性标记，测试执行器不得写入支付预期。",
         { language: "python", filename: "reconcile.py", code: `def reconcile(rows, complete, seconds):
-    refs = {r[0] for r in rows if r[0]}
+    if not isinstance(rows, list):
+        return "UNKNOWN", "未取得退款流水"
+    refs = {r[0] for r in rows if isinstance(r, (list, tuple))
+            and r and isinstance(r[0], str) and r[0].strip()}
     if len(refs) > 1:
         return "BLOCK", f"已查实 {len(refs)} 笔不同流水"
-    for ref, key, currency, amount in rows:
-        if ref and key and currency and type(amount) is int:
+    for row in rows:
+        if not isinstance(row, (list, tuple)) or len(row) != 4:
+            complete = False
+            continue
+        ref, key, currency, amount = row
+        if all(isinstance(s, str) and s.strip() for s in row[:3]) and type(amount) is int:
             if (key, currency, amount) != ("K17", "CNY", 8000):
                 return "BLOCK", "操作号、币种或金额不符"
         else:
             complete = False
+    if type(seconds) is not int or seconds < 0:
+        return "UNKNOWN", "缺少自受理起算的有效秒数"
     if seconds < 60:
         return "UNKNOWN", "观察中，禁止补退和放行"
     if complete is not True or len(refs) != len(rows):
@@ -70,6 +80,7 @@ for rows, closed, seconds, want in [
     ([], True, 75, "BLOCK"), ([], False, 20, "UNKNOWN"),
     ([("L3", "K18", "CNY", 8000)], True, 75, "BLOCK"),
     ([(None, None, None, None), a, b], False, 5, "BLOCK"),
+    ([("L1",)], True, 75, "UNKNOWN"), ([a], True, None, "UNKNOWN"),
 ]:
     decision, reason = reconcile(rows, closed, seconds)
     assert decision == want

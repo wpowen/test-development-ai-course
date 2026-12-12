@@ -45,7 +45,7 @@ export const methodSources = [
   ["M08 PS08 PS10", "AWS Well-Architected · 验证灾难恢复", "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_for_recovery_dr_tested.html", "通过受控切换测量恢复能力，同时核对数据与服务。本文只设计隔离演练，未执行真实故障切换。"],
   ["M08 PS11 T17 T22 X603 AG-08", "OpenTelemetry 敏感数据处理", "https://opentelemetry.io/docs/security/handling-sensitive-data/", "采集前做数据最小化，用过滤和脱敏降低日志与轨迹的泄露风险。"],
   ["M11 A06 AP06 PS10 W02", "AWS 超时、重试与抖动", "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/", "多层重试会放大下游压力。限制重试层级，并独立确认副作用。"],
-  ["M10 C01 C02 C03 C04 R01", "SFIA 9 责任等级", "https://sfia-online.org/en/sfia-9/responsibilities", "SFIA 使用七级责任。课程的四种状态用于练习，不能直接换算成公司职级。"],
+  ["M10 C01 C02 C03 C04 R01", "SFIA 9 责任等级", "https://sfia-online.org/en/sfia-9/responsibilities", "SFIA 使用七级责任。这里用四种状态区分任务责任，不能直接换算成公司职级。"],
   ["M10 T26", "NIST 随机区组设计", "https://www.itl.nist.gov/div898/handbook/pri/section3/pri332.htm", "按任务难度等干扰因素分组，再在组内随机分配实验条件。"],
   ["M11 T23 T24 AP01 AP05 AP07 AP08 AG-07 F05", "Google SRE · Implementing SLOs", "https://sre.google/workbook/implementing-slos/", "限定观察窗口和有效事件，以合格事件数除以全部有效事件数，阈值按业务风险确定。"],
   ["AP08", "Google SRE · Alerting on SLOs", "https://sre.google/workbook/alerting-on-slos/", "联用长短窗口监测错误预算消耗，示例倍数须随预算周期与告警目标调整。"],

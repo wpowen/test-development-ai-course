@@ -29,7 +29,7 @@ export default {
           "https://github.com/fairlearn/fairlearn/blob/main/fairlearn/metrics/_metric_frame.py",
           "MetricFrame 分别提供 overall 和 by_group，能在同一批标注样本上取出总体值和各组值。",
         ],
-        choice: "业务复核会上可用仪表板浏览不同组的差异。要按本课的总体与最差组之差做门禁，可用 Fairlearn 自行计算，还需维护分组授权、最低样本量和申诉记录。",
+        choice: "业务复核会上可用仪表板浏览不同组的差异。要按本例的总体与最差组之差做门禁，可用 Fairlearn 自行计算，还需维护分组授权、最低样本量和申诉记录。",
       },
       {
         topic: "回归断言与合并拦截",

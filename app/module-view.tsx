@@ -37,7 +37,7 @@ export function ModuleOverviewView({ module, pages, completed = [], onOpenPage, 
           <button className="crumb-link" onClick={onOpenPath}>← 方案目录</button>
           <PlanHeader id={module.id} moduleId={module.id} note="" />
         </div>
-        <SolutionBody id={module.id} />
+        <SolutionBody key={module.id} id={module.id} />
         <details className="design-extra">
           <summary>实施附录 · 流程图、工具对比与排期</summary>
         <section className="module-panorama">
@@ -91,8 +91,8 @@ export function ModuleOverviewView({ module, pages, completed = [], onOpenPage, 
                     return (
                       <button key={pageId} className="stage-page" onClick={() => onOpenPage(pageId)}>
                         <span className="page-number">{String(page.display_number).padStart(2, "0")}</span>
-                        <span className="page-name">{page.title}<small>{page.duration} · {page.artifact}</small></span>
-                        {completedSet.has(pageId) && <span className="p03-pill tone-green">已完成</span>}
+                        <span className="page-name">{page.title}<small>{page.id} · {page.artifact}</small></span>
+                        {completedSet.has(pageId) && <span className="p03-pill tone-green">已读</span>}
                       </button>
                     );
                   })}

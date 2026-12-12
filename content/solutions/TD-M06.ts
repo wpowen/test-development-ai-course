@@ -34,21 +34,23 @@ export default {
       blocks: [
         "40 道题中，30 道两版都对，8 道都错，2 道只有新版答对。若两道新增正确题确实独立，重抽 40 道时一次也没抽到它们的概率是 (38/40) 的 40 次方，约 12.9%。若这两题来自同一工单，其余题分别独立，就只有 39 个来源组。重抽 39 组时漏掉唯一获益组的概率约为 36.3%。",
         "示例保留每题等权的描述性分数，每次抽中一组就带上该组全部题目和双方结果，按当轮抽中的总题数重算差值。若改写题是人为扩充，正式收益报告只用原始代表题，改写表现另报。本例的 5 个百分点不能直接折算成节省的人工费。",
-        "将以下程序保存为 `paired.py`，执行 `python3 paired.py`。它检查两版是否覆盖冻结清单，逐组有放回重抽 10,000 次，报告百分位区间。数字 0 表示已判定失败，缺少一行表示未收到记录。最后一组合成数据只验证程序能识别较明确的优势。",
+        "将以下程序保存为 `paired.py`，执行 `python3 paired.py`。它检查两版是否覆盖冻结清单，用固定种子 17 按来源组有放回重抽 10,000 次，报告百分位区间。数字 0 表示已判定失败，缺少一行表示未收到记录。最后一组合成数据只验证程序能识别较明确的优势。",
         {
           language: "python", filename: "paired.py",
           code: `from collections import defaultdict
 from random import Random
 
 def compare(plan, rows, overlap=()):
+    if not plan or any(group is None or group == "" for group in plan.values()):
+        return "待查", "题目缺来源组"
     if set(plan.values()).intersection(overlap):
         return "作废", "终审与调优同源"
     pairs = {}
     for item, a, b in rows:
-        if item in pairs or item not in plan or a not in (0, 1) or b not in (0, 1):
+        if item in pairs or item not in plan or any(type(x) is not int or x not in (0, 1) for x in (a, b)):
             return "待查", item
         pairs[item] = b - a
-    if not plan or set(plan) != set(pairs):
+    if set(plan) != set(pairs):
         return "待查", "作答与封存清单不齐"
     groups = defaultdict(list)
     for item, delta in pairs.items():
@@ -72,6 +74,7 @@ wins = [(i, int(i < 60), int(i < 85)) for i in demo]
 for result, expected in [
     (compare(plan, rows), "暂缓"),
     (compare(plan, rows[:-1]), "待查"),
+    (compare({0: None, 1: None}, [(0, 0, 1), (1, 0, 0)]), "待查"),
     (compare(plan, rows, {38}), "作废"),
     (compare(demo, wins), "进入复核"),
 ]:
@@ -86,7 +89,7 @@ for result, expected in [
       blocks: [
         "先用非封存样本估计两版答复不一致的比例、同一来源内的相关性和每题成本。按拟检测的实际收益模拟不同组数，选择能达到预定检出概率的规模，冻结主指标、抽样方案和停止日期。每个核心业务组也要有约定的最低覆盖量。样本不够就推迟结论，不能边看结果边加题直到胜出。",
         "测开先跑一批带超时、解析错误和缺行的已知样本。前两类计失败并保留在分母，缺行或重复键暂停出分。两版用同批任务、同一执行程序交替运行。若解析器同时换版，先用新旧解析器对同一批原始答复重算，分开报告程序变化和模型收益。",
-        "试点若取 600 题，两版各跑三轮，共 3,600 次任务。只把首轮首次作答计入主指标，另外两轮衡量波动。按每人每题 3 分钟双人标注需 60 人时，另计争议仲裁。使用分层抽样时在各层内成组重抽，再按预先确定的真实业务权重汇总。",
+        "试点若取 600 题，两版各跑三轮，共 3,600 次任务。只把首轮首次作答计入主指标，另外两轮衡量波动。若只为 600 道题制作标准答案，每人每题 3 分钟，双人标注共 60 人时。若 3,600 份答复还需逐份双人复核，按每人每份 3 分钟另需 360 人时，另计争议仲裁。使用分层抽样时在各层内成组重抽，再按预先确定的真实业务权重汇总。",
         "独立复核人从封存清单反查逐题结果，重算关键组和总体差值。若等价改写后下降超过试点约定的 3 个百分点，暂停采信，核对难度、语义和访问记录。确认泄漏后撤销旧报告，更换独立题集并重跑双方。",
         "采购负责人确认费用上限、关键组下限和权限检查全部满足，才批准小流量切换。业务侧按同口径观察真实转人工率、每次解决成本及误操作。越权立即停用候选，收益不足或费用超限则切回原路由，读回实际版本并复核正常与拒绝样例。保留原始账本，另行登记撤销原因。",
       ],

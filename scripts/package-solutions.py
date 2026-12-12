@@ -5,12 +5,21 @@ from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 from portable_materials import reader_copy
+from topic_checks import topic_report
 
 site = Path("dist-github-pages")
 index = json.loads((site / "course-index.json").read_text(encoding="utf8"))
 files = {}
-for name in ("docs/TECHNICAL-PLAN.md", "docs/SELECTION-REVIEW.md"):
+for name in ("docs/TECHNICAL-PLAN.md", "docs/SELECTION-REVIEW.md", "docs/REVISION-STANDARD.md"):
     files[name] = Path(name).read_bytes()
+
+report = "technical-plans/RESULTS.md"
+files[report] = topic_report(site, index)
+(site / report).write_bytes(files[report])
+for page in index["pages"]:
+    for suffix in (".md", ".py"):
+        name = "technical-plans/topics/" + page["id"] + suffix
+        files[name] = (site / name).read_bytes()
 
 links = []
 for module in index["modules"]:
@@ -32,10 +41,12 @@ for member in ("plan.json", "observed.json", "gate.py"):
 files["README.md"] = ("\n".join([
     "# 测试开发 × AI 质量工程技术方案", "",
     "从[退款助手项目总方案](docs/TECHNICAL-PLAN.md)开始，或按问题打开专项设计。",
-    "每份方案旁的 Python 3 脚本只使用标准库和合成数据。附录中的 ZIP 放在 materials 目录。",
+    "查具体问题请打开[专题目录与复跑记录](technical-plans/RESULTS.md)。每项都有独立 Markdown 和同名 Python 文件。",
+    "脚本只用 Python 3.9 及以上版本的标准库和合成数据。原附件在 materials 目录，不能用演示结果代替业务验收。",
+    "技术评审可对照[修改计划与验收规则](docs/REVISION-STANDARD.md)。",
     "请把整个压缩包解压到新目录，以便打开相对链接。", "", *links, "",
 ])).encode()
 with ZipFile(site / "technical-plans.zip", "w") as bundle:
     for name, data in sorted(files.items()):
         bundle.writestr(ZipInfo(name), data, compress_type=ZIP_DEFLATED)
-print(f"Solution bundle: {len(links)} designs, {len(files)} files")
+print(f"Solution bundle: {len(links)} designs, {len(index['pages'])} topic replays, {len(files)} files")

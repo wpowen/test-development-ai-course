@@ -44,7 +44,8 @@ for row in replay["results"]:
 
 embed("glossary.json")
 embed("technical-plans.zip")
-for script in (site / "technical-plans").glob("*.py"):
+embed("technical-plans/RESULTS.md")
+for script in (site / "technical-plans").rglob("*.py"):
     embed(script.relative_to(site).as_posix())
 index = json.loads(local("course-index.json").read_text(encoding="utf8"))
 found = set()
@@ -54,6 +55,7 @@ for module in index["modules"]:
     embed("module-architectures/" + mid + ".json")
     embed(index["moduleOverviews"][mid]["diagram"]["src"])
     for page in json.loads(embed("course-modules/" + mid + ".json"))["pages"]:
+        embed("technical-plans/topics/" + page["id"] + ".md")
         embed(page["diagram"]["src"])
         for material in page["materials"]:
             embed(material["href"])
@@ -95,7 +97,7 @@ const readLocal=path=>new Response(fromBundle(path));
 const readerStore=(()=>{try{return window.localStorage}catch{return {getItem:()=>null,setItem:()=>{}}}})();
 function showRecord(index,lab){
   const r=receipts[lab.pageId+"/"+lab.stepId],panel=labPanel(index);
-  panel.innerHTML='<div class="lab-result"><b>本地复跑记录 · 已留档</b><p>此处展示打包前的实测记录。要执行命令，请下载本课实验包，解压后按上方命令重跑。</p>'+
+  panel.innerHTML='<div class="lab-result"><b>本地复跑记录 · 已留档</b><p>此处展示打包前的实测记录。要执行命令，请下载原始演示包，解压后按上方命令重跑。</p>'+
     '<p>退出码 '+esc(r.exit.join(" → "))+'</p>'+
     (r.signal&&r.phases.includes("fault")?'<p>故障信号 '+esc(r.signal)+'</p>':'')+
     '<details><summary>结果文件与 SHA-256</summary><pre>'+esc(JSON.stringify(r.reportHashes,null,2))+'</pre></details></div>';
@@ -115,11 +117,12 @@ for expr in ["src", "diagram?.src||src", "x.href"]:
 html = html.replace(r'target=_blank rel=noreferrer href=\""+esc(asset(x.href))',r'download=\""+esc(x.href.split("/").pop())+"\" href=\""+esc(asset(x.href))')
 html = html.replace("""download href="technical-plans/'+esc(id)+'.md">""",
                     """download="'+esc(id)+'.md" href="'+esc(asset("technical-plans/"+id+".md"))+'">""")
+html = html.replace('document.getElementById("tutorial-content").innerHTML=body;renderPageToc()', 'document.getElementById("tutorial-content").innerHTML=body;localDownloads(document.getElementById("tutorial-content"));renderPageToc()')
 html = html.replace('root.innerHTML=body;renderPageToc()', 'root.innerHTML=body;localDownloads(root);renderPageToc()')
 html = re.sub(r'(function renderPathOverview\(\)\{.*?);renderPageToc\(\)', r'\1;localDownloads(document.getElementById("tutorial-content"));renderPageToc()', html)
 html = html.replace("在页面运行", "查看复跑记录")
 html = html.replace("在浏览器里做第一次实验", "离线阅读版 · 实验记录与材料")
-html = html.replace("浏览器首次运行时需要联网加载 Python。", "如需重新运行，请下载本课实验包，在本地执行命令。")
+html = html.replace("浏览器首次运行时需要联网加载 Python。", "如需重新运行，请下载原始演示包，在本地执行命令。")
 html = html.replace("<title>", "<title>离线版 · ", 1)
 assert "fetch(" not in html and "new Worker(" not in html and "technical-plans/'+esc" not in html
 assert "showRecord(Number(" in html and 'download=\\""+esc(x.href' in html

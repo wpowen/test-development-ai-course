@@ -7,7 +7,7 @@ export default {
     {
       title: "这次先查客服助手拿到了哪一版政策",
       blocks: [
-        "以下用一组模拟记录设计上线流程。工单 Q17 的订单在 6 月 1 日后生效的政策 P7 范围内。业务方规定，审核通过后 3 个工作日内原路退回。旧版 P6 写的是 7 天。两次回答都很通顺，逐字比对回复只能证明它们不同。",
+        "这组模拟请求专门复现输入被截断的故障。检索专项会用同一道 Q17 演示另一次漏选文档，两份轨迹分开分析。工单 Q17 的订单在 6 月 1 日后生效的政策 P7 范围内。业务方规定，审核通过后 3 个工作日内原路退回。旧版 P6 写的是 7 天。两次回答都很通顺，逐字比对回复只能证明它们不同。",
         {
           headers: ["按请求顺序核对", "昨天 A", "今天 B"],
           rows: [
@@ -40,30 +40,36 @@ export default {
       title: "用同一批工单复测修复，分清超时和日志丢失",
       blocks: [
         "测开先锁定外部输入快照，再按题交替执行 A、B，避免一版集中落在高峰期。比较模板时允许最终请求随模板变化，模型、外部材料、工具结果和评分规则保持一致。比较模型时则要固定最终请求。换了评分器，必须对两版保留的输出一起重评。",
-        "以下程序核对 Q17 和缺政策应转人工的 Q18。每题约定三轮。时限由独立复核后的结构化值表示，实际超时计失败，少一条记录则整批待查。示例仅演示关键题核对，保存为 `replay.py` 后执行 `python3 replay.py`。",
+        "以下程序核对 Q17 和缺政策应转人工的 Q18。每题约定三轮。时限由独立复核后的结构化值表示，实际超时计失败，缺轮时暂停评审，已确认的错误仍要拦截。示例仅演示关键题核对，保存为 `replay.py` 后执行 `python3 replay.py`。",
         {
           language: "python", filename: "replay.py",
           code: `expected = {"Q17": "3个工作日", "Q18": "转人工"}
 keys = {(q, n) for q in expected for n in range(1, 4)}
 
 def check(rows):
-    seen, errors = set(), []
+    seen, errors, suspect = set(), [], []
     for q, n, snapshot, outcome in rows:
         k = (q, n)
-        if k not in keys or k in seen or snapshot != "suite-7" or not outcome:
-            return "待查", k
+        if k not in keys or snapshot != "suite-7" or not outcome:
+            suspect.append(k)
+            continue
+        if k in seen:
+            suspect.append(k)
         seen.add(k)
         if outcome != expected[q]:
             errors.append((q, n, outcome))
-    if seen != keys:
-        return "待查", {"缺失": sorted(keys - seen), "已知错误": errors}
-    return ("拦截", errors) if errors else ("本组通过", len(seen))
+    details = {"错答": errors, "缺轮": sorted(keys - seen), "需复核": suspect}
+    if errors:
+        return "拦截", details
+    if seen != keys or suspect:
+        return "待查", details
+    return "本组通过", len(seen)
 
 a = [(q, n, "suite-7", expected[q]) for q, n in sorted(keys)]
 b = list(a)
 b[0] = ("Q17", 1, "suite-7", "7天")
-for rows, status in [(a, "本组通过"), (b, "拦截"), (b[:-1], "待查"),
-                     (a + a[:1], "待查")]:
+for rows, status in [(a, "本组通过"), (b, "拦截"), (a[:-1], "待查"),
+                     (b[:-1], "拦截"), (a + a[:1], "待查")]:
     result = check(rows)
     assert result[0] == status
     print(result)`,

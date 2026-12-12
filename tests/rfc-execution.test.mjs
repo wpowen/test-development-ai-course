@@ -1,3 +1,4 @@
+import { topics } from "../content/topic-reviews/index.ts";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -86,7 +87,7 @@ test("the exported reader, Markdown downloads and lesson commands agree for ever
         const input = "/fixtures/" + page.id + "-input.json";
         assert.equal(read("materials/career-evolution-lab" + input), read("materials/career-evolution" + input));
       }
-      assert.ok(plan.includes("### " + lesson.id + " " + lesson.title));
+      assert.ok(plan.includes("### " + lesson.id + " " + topics[lesson.id].title));
       assert.ok(plan.includes(page.faultSignal) && plan.includes(page.executionSpec.verification.example));
       for (const step of py) {
         assert.ok(plan.includes(step.command) && plan.includes("(../" + step.archiveHref + ")"), lesson.id);

@@ -13,7 +13,7 @@ export default {
           ["C2 · R12", "未激活", "AUTO_REFUND，退款一笔 100 分，生成一条审计事件"],
           ["C3 · R13", "对 C2 用原键重复申请", "返回原操作。两次请求合计一笔退款、一条业务审计事件"],
         ] },
-        "模型只接收批准外发的脱敏条款、公开接口和变更摘要，返回风险编号、依据位置、输入、拟检查字段和测试补丁。代码评审人检查断言是否引用已批准预期。若测试从当前响应复制期望值，或重新调用同一段资格判断来计算答案，直接退回。",
+        "模型只接收批准外发的脱敏条款、公开接口和变更摘要，返回风险编号、依据位置、输入、拟检查字段和测试补丁。代码评审人先按 R12、R13 核对三条样本是否齐全，再检查断言是否引用已批准预期。若测试从当前响应复制期望值，或重新调用同一段资格判断来计算答案，直接退回。",
         "生成器只获得测试目录的提案权限。流水线先检查补丁范围，业务实现、预期文件、故障清单和运行配置由独立分支提供并核对摘要。测试在无生产凭据、禁止外部写入的临时环境执行，变异构建不能进入制品发布路径。",
       ],
     },
@@ -22,7 +22,7 @@ export default {
       blocks: [
         "第一遍在评审通过的基线上执行，确认 C1 至 C3 被实际收集且断言成立。第二遍每次只引入一个错误，例如将激活条件取反，或取消重复申请时的业务去重。第三遍从原始提交重建干净环境，核对构建输入摘要并复跑。每遍清空模拟流水，用同一批输入和固定时钟，分别记录运行号。",
         "覆盖率能告诉评审人退款分支被执行过。要区分“调用过”与“检查过”，还得查失败位置。对于激活条件取反，指定失败字段是 C1 或 C2 的处理决定。连接失败、缺依赖和测试进程退出都不能代替这一条断言。",
-        "下面用 Python 3 在内存里对调两条处理路径。前两组仅替换候选测试的检查字段，第三组让变异运行缺失。保存为 `check_refund_tests.py`，执行 `python3 check_refund_tests.py`。这段代码只演示 R12 的一个变异，流水线仍须独立读取支付流水和审计事件。",
+        "下面用 Python 3 在内存里对调两条处理路径。前两组仅替换候选测试的检查字段，第三组让变异运行缺失。保存为 `check_refund_tests.py`，执行 `python3 check_refund_tests.py`。第一部分演示 R12 的条件反转，第二部分用单笔订单模拟 R13 的串行重投。流水线仍须独立读取支付流水和审计事件。",
         { language: "python", filename: "check_refund_tests.py", code: `# 产品与测试共同确认的预期，和被测函数分开维护
 cases = {"C1": (True, "MANUAL_REVIEW"), "C2": (False, "AUTO_REFUND")}
 
@@ -61,8 +61,27 @@ for strong, missing, want in [
     restored = run(strong, False)
     result, detail = evaluate(base, changed, restored)
     assert result == want
-    print(result, detail)` },
+    print(result, detail)
+
+# R13 的独立对照。在同一个订单下重放相同申请，同时保留两个不同请求号。
+def replay(deduplicate):
+    ledger, audit, seen = [], [], set()
+    for key, request in (("refund-C2", "req-1"), ("refund-C2", "req-2")):
+        if deduplicate and key in seen:
+            continue
+        seen.add(key)
+        ledger.append((key, request, 100))
+        audit.append("C2.refunded")
+    return ledger, audit
+
+def check_repeat(deduplicate):
+    ledger, audit = replay(deduplicate)
+    return len(ledger) == 1 and sum(x[2] for x in ledger) == 100 and audit == ["C2.refunded"]
+
+assert [check_repeat(flag) for flag in (True, False, True)] == [True, False, True]
+print("C3 重投检查在移除防重后失败，恢复后通过")` },
         "第一组两条模拟响应的状态码都是 200，错误没有被发现。第二组 C1、C2 各失败一次，定位到同一个条件反转，所以只记一个检出。第三组没有变异执行结果，不能说测试抓住了缺陷，也不能据此指责测试漏检。",
+        "重投样例把同一订单的两次请求分开记。去掉防重后，账本从一笔 100 分变成两笔共 200 分，业务审计也多了一条。这个内存示例只能检验断言，真实的并发防重还要在隔离库上同时提交两次，核对唯一约束和渠道实收。",
       ],
     },
     {

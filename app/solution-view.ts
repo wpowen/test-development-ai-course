@@ -1,3 +1,5 @@
+import { topics } from "../content/topic-reviews/index.ts";
+import { pages } from "../content/course.ts";
 import { createElement as h } from "react";
 import { solutions } from "../content/solutions/index.ts";
 import type { SolutionBlock } from "../content/solutions/types.ts";
@@ -21,8 +23,9 @@ export function SolutionDirectory({ moduleCount, topicCount, commandCount, archi
         h("span", null, id), h("b", null, solutions[id].title), h("span", { "aria-hidden": true }, "↗"))))),
     h("section", { className: "design-group" },
       h("h2", null, "相关案例与核对资料"),
-      h("p", { className: "design-note" }, "各方案可下载 Markdown。附录收录 ", topicCount, " 个专题和 ",
-        h("strong", null, commandCount), h("span", null, " 个实验步骤"), "，可单独查阅。"),
+      h("p", { className: "design-note" }, "各方案可下载 Markdown。另有 ", topicCount, " 个专题，每个都附有可替换输入的核对脚本。原资料中的 ",
+        h("strong", null, commandCount), h("span", null, " 个实验步骤"), "供查阅。 ",
+        h("a", { href: archive.replace(/\.zip$/, "/RESULTS.md"), download: "RESULTS.md" }, "下载专题索引与复跑结果 ↓")),
       ...courseCases.map((item) => h("a", { key: item.target, className: "design-row", href: "#" + item.target },
         h("span", null, item.tag), h("b", null, item.title), h("span", { "aria-hidden": true }, "↗")))),
     h("p", { className: "design-note" }, courseIntroduction.labScope));
@@ -53,9 +56,14 @@ function renderBlock(block: SolutionBlock, key: number, scriptDir?: string) {
 
 export function SolutionBody({ id, scriptDir }: { id: string; scriptDir?: string }) {
   const solution = solutions[id];
+  const related = pages.filter(p => p.moduleId === id);
   return h("div", { className: "design-article" },
     h("h1", null, solution.title),
     h("p", { className: "design-abstract" }, inline(solution.summary)),
+    h("details", { className: "topic-nav" },
+      h("summary", null, "按问题查阅 · " + related.length + " 个专题与核对脚本"),
+      ...related.map(({ id }) => h("a", { key: id, className: "design-row", href: "#" + id },
+        h("span", null, id), h("b", null, topics[id].title), h("span", { "aria-hidden": true }, "↗")))),
     ...solution.sections.map(({ title, blocks }, i) => h("section", { key: title },
       h("h2", { id: "design-" + (i + 1) }, title), ...blocks.map((block, j) => renderBlock(block, j, scriptDir)))),
     h("section", { className: "design-sources" },

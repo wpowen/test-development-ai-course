@@ -1,7 +1,6 @@
 /* The same document is served by the React app, Pages and the offline reader. */
-.top .progress[hidden] { display: none; }
 @media (min-width: 981px) {
-  .top .progress[hidden] + .repository-link, .topbar .brand + .nav-toggle + .repository-link { margin-left: auto; }
+  .top .brand + .repository-link, .topbar .brand + .nav-toggle + .repository-link { margin-left: auto; }
 }
 .side .nav .module-overview > i { display: none; }
 .design-filter, .design-topics { min-width: 0; }
@@ -97,4 +96,29 @@
   .design-filter > summary, .design-topics > summary { min-height: 44px; display: list-item; padding-block: 12px; }
   .design-extra[open] { padding: 0; }
   .design-extra[open] > summary { margin: 0; }
+}
+.topic-crumb, .reader-inner:has(.topic-article) > :is(.materials, .materials-card, .glossary-footer, .pager, .page-nav) {
+  max-width: 860px; margin-inline: auto; overflow-wrap: anywhere;
+}
+.topic-crumb a, .topic-crumb .crumb-link { color: #106961; text-underline-offset: 3px; }
+.topic-article h1 span { display: inline-block; max-width: 100%; vertical-align: top; }
+.topic-article h2 { font-size: 20px; margin: 24px 0 8px; }
+.topic-article > pre { padding: 14px 16px; margin: 12px 0; border-radius: 8px; color: white; background: #102436; overflow-x: auto; }
+.topic-article > pre code { color: #def2ef; background: none; padding: 0; white-space: pre; font-size: 13px; }
+.topic-article .topic-help, .topic-article .topic-method { font-size: 14px; line-height: 1.85; color: #465b71; }
+.topic-article .topic-method { border-top: 1px solid #dce5e9; padding-top: 16px; }
+.topic-files { display: flex; flex-wrap: wrap; align-items: center; column-gap: 22px; margin: 4px 0 14px; }
+.topic-files a { min-height: 44px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 650; }
+.topic-files a:first-child { padding-inline: 14px; border-radius: 7px; color: #fff; background: #0f766e; text-decoration: none; }
+.topic-article .design-script p { margin: 14px 16px 8px; }
+.topic-article .design-script pre { border-radius: 0; }
+.topic-saved { display: block; margin: 1em auto; padding: 10px 16px; background: white; border: 1px solid #b3cbd4; border-radius: 7px; color: #0f645d; cursor: pointer; }
+.topic-nav { margin-top: 22px; border-block: 1px solid #d6e2e5; }
+.topic-nav > summary { padding-block: 12px; cursor: pointer; color: #106961; font-size: 15px; font-weight: 650; }
+.topic-nav .design-row { grid-template-columns: 6em minmax(0,1fr) 1em; padding-block: 9px; text-decoration: none; }
+.topic-nav .design-row b { font-size: 15px; font-weight: 550; }
+@media(max-width: 980px) {
+  .topic-article h2 { font-size: 19px; }
+  .topic-article .design-script p { margin-inline: 12px; }
+  .topic-nav .design-row { grid-template-columns: 5.2em minmax(0,1fr) 1em; }
 }

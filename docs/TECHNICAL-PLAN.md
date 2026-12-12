@@ -95,6 +95,7 @@ python3 gate.py plan.json observed.json
 | 将 retry 的 postings 中原有对象再复制一份 | 1 · retry/LEDGER | 报告不符合单笔预期，先拦截。按渠道流水号区分重复采集和真实多退，不能在报告里先去重 |
 | 将 retry 的 amount_minor 从 12900 改为 129 | 1 · retry/LEDGER | 核实币种、单位和转换边界 |
 | 替换 run_id 或把 policy 换成重复的 denied | 2 · STALE_OR_MISSING_RUN 或 CASE_SET_MISMATCH | 获取对应候选的新运行并重查必跑集合 |
+| 删除 policy，同时把 retry 的入账复制一份 | 1 · retry/LEDGER 和 CASE_SET_MISMATCH | 先停写查账，同时补跑缺失的用例 |
 | 保留所有用例，把 retry 的 result 改为 UNKNOWN | 2 · retry/UNRESOLVED | 保留未决状态并指定查账人 |
 
 若同时报告 UNKNOWN 和两笔入账，保留两项原因，以 BLOCK 为准。结果未知且尚无流水时，保持待核。
@@ -108,7 +109,7 @@ python3 gate.py plan.json observed.json
 - **召回。** 对有答案题逐题计算前五名中命中的不同金标文档数除以该题的全部授权金标数，再在同一切片内取平均。无答案题单列。必过题与权限检查单独判定。
 - **有效吞吐。** 用统计窗口内完成且同时满足业务、时限和重试预算的任务数，除以窗口秒数。注明是否计入排空时间。若发压端没有达到目标到达率，恢复发压能力后再测。参见 [k6 开环与闭环模型](https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/open-vs-closed/)。
 - **成本。** 全部尝试的输入输出、工具、算力和人工费用之和除以成功任务数。零成功时报告不可计算和已支出费用。试验前由预算负责人确认限额，下一轮可能超额时先停。
-- **判定。** 硬性风险已证实则阻断。版本不符、报告缺失、无合格样本或证据不足则待核，两者均不能自动放行。全部通过仅表示所列范围满足预期。例外必须记录签核人、期限、撤销条件和补偿措施。示例中的错账、越权不可豁免。
+- **判定。** 硬性风险已证实则阻断。旧报告不能证明候选版本的行为，故 R-17 把该版本列为待核。若检查对象是审批流程本身，用旧报告请求放行就已违反版本规则，TD-QP02 会直接阻断。两种结果都不允许自动放行。全部通过仅表示所列范围满足预期。例外必须记录签核人、期限、撤销条件和补偿措施。示例中的错账、越权不可豁免。
 
 **接入流水线。** 在可信作业中独立取得预期提交和必跑集合，逐项核对报告身份、退出码与实际通过集合。无报告、跳过、重复键和错误提交均返回非零。保留原始结果再输出便于阅读的报告。[GitLab 的单元测试报告说明](https://docs.gitlab.com/ci/testing/unit_test_reports/)和 [GitHub 的受保护分支说明](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)解释了为何仍需单独核验必跑任务。
 
@@ -127,6 +128,12 @@ python3 gate.py plan.json observed.json
 | 评审决定 | 允许进入联调。暂不开放线上退款，因为只有模拟结果 |
 | 待补材料 | 订单组补双请求并发记录，支付组补渠道对账和时效证明，值班人补停写演练 |
 | 重新评审 | 以新运行号核对完整证据，由支付、业务和发布负责人共同签署范围 |
+
+### 怎样把单个专题用于本次排查
+
+如果 9001 的报告晚于分支更新到达，先按 [TD-QP02](https://wpowen.github.io/test-development-ai-course/#TD-QP02) 查它属于哪一次检出。若版本相符但退款结果未决，查 [TD-P03](https://wpowen.github.io/test-development-ai-course/#TD-P03) 的消费记录与支付流水。若回复承诺的时限有误，按 [TD-T10](https://wpowen.github.io/test-development-ai-course/#TD-T10) 核对当时的前五条检索结果。只有完整的同批证据才能回填到 R-17 的验收单。
+
+在整包的 `technical-plans/topics/` 目录里执行 `python3 TD-QP02.py --sample bad > case.json`，再执行 `python3 TD-QP02.py case.json`。核对阻断原因后，把输入换成同一结构的脱敏记录。各专题的脚本只回答其声明的问题。发布人仍须检查整份计划和未测范围。交付前按[方案审阅规则](REVISION-STANDARD.md)检查数据来源和反例。
 
 ## 5. 专项设计与交接材料
 
@@ -150,7 +157,7 @@ python3 gate.py plan.json observed.json
 
 ### 传统专项如何串成一次联合验收
 
-以下四组练习需要对照多节课的记录。使用同一个候选版本、测试租户和业务键，才能把各步骤的结果对上。
+联合验收分四组，由接口、客户端、性能和运维负责人分别提交原始记录。使用同一个候选版本、测试租户和业务键，才能把各步骤的结果对上。
 
 - **接口、契约和事件**覆盖 TD-PS01～03、TD-P03。把旧消费者接到新事件版本，分别模拟重复、乱序和回执丢失。依次保存请求、消费轨迹与终态，不允许第二次入账。
 - **界面、设备和数据**覆盖 TD-PS04～08。按业务量和高风险动作选浏览器、真机和辅助操作方式。跨端核对同一订单，迁移前后在相同增量水位比较主键、金额和状态。缺一台必测设备就记录范围缺口。
@@ -164,4 +171,4 @@ python3 gate.py plan.json observed.json
 - [美团代码变更风险分析](https://tech.meituan.com/2023/09/22/Construction-and-practice-of-code-change-risk-visualization-system.html)关注方案和实际变更之间的遗漏。实施时由研发列出本次接口、事件、库表、定时任务和配置差异，测开逐项映射到受影响的验证记录。
 - [Kubernetes 增强提案模板](https://github.com/kubernetes/enhancements/blob/master/keps/NNNN-kep-template/README.md)覆盖生产就绪、回退与观测。本方案只借用评审问题，部署环境可以不用 Kubernetes。
 
-专项方案附带的 13 个核对脚本使用模拟数据和 Python 3 标准库。另有 103 个相关专题，包含 181 个执行步骤。24 个专题的旧脚本核对预设字段，12 个切换指定规则状态，8 个按给定阶段演示评审拦截。它们只能说明规则如何工作。依赖实际渠道、真实模型、持续负载或组织签核的结论，须在授权环境另外取得。
+专项方案附带的 13 个核对脚本使用模拟数据和 Python 3 标准库。另有 103 个专题，每个专题配一份可替换输入的 Python 脚本。原附件保留 181 个执行步骤。24 个专题的旧脚本核对预设字段，12 个切换指定规则状态，8 个按给定阶段演示评审拦截。它们只能说明规则如何工作。依赖实际渠道、真实模型、持续负载或组织签核的结论，须在授权环境另外取得。

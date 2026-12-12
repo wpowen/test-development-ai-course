@@ -33,7 +33,7 @@ export default {
       title: "把成功率与退款流水放在一起复算",
       blocks: [
         "假设 7,200 单全部发出，48 单超时，其余满足业务判据、14 秒时限和每单最多两次追加尝试的约束。服务有效率与计划达标率都是 7,152 ÷ 7,200 = 99.33%。若有 60 单未发，其余全好，前者是 100%，后者却低于 99.2%。此时检查发压端，尚不能归咎于服务容量。",
-        "下面只验这两项比例和独立账本。保存为 `check_capacity.py`，执行 `python3 check_capacity.py`。结果表按任务号记录核验结果、服务毫秒数和额外重试次数。流水逐笔传入，不预先去重。None 表示账本未拿到，空列表表示账本已查且没有流水。",
+        "下面只验这两项比例和独立账本。保存为 `check_capacity.py`，执行 `python3 check_capacity.py`。结果表按任务号记录核验结果、服务毫秒数和额外重试次数。流水逐笔传入，不预先去重。None 表示账本未拿到。传入列表表示已查到约定的结算截止时刻，空列表表示没有流水。本例所有实发退款都已获授权，必须各有一笔入账。若入账后响应丢失，先查明回执去向，再作放量决定。",
         {
           language: "python", filename: "check_capacity.py",
           code: `from collections import Counter
@@ -51,6 +51,7 @@ def check(results, ledger):
     if set(results) != plan:
         return "UNKNOWN 计划和结果无法对齐"
     sent = good = 0
+    pending = []
     for task, (state, ms, retries) in results.items():
         posted = (task, 8000) in counts
         if state == "unsent":
@@ -60,15 +61,20 @@ def check(results, ledger):
         if state not in {"ok", "failed", "timeout"}:
             return "UNKNOWN 缺少可核对的终态"
         sent += 1
-        if task in refunds and state == "ok" and not posted:
-            return f"BLOCK 声称退款但未入账 {task}"
+        if task in refunds:
+            if not posted:
+                return f"BLOCK 实发退款到结算截止仍未入账 {task}"
+            if state != "ok":
+                pending.append(task)
         if state == "ok" and 0 <= ms <= 14000 and 0 <= retries <= 2:
             good += 1
     if not sent:
         return "UNKNOWN 没有实发任务"
     service, target = good / sent, good / len(plan)
     verdict = "PASS" if min(service, target) >= 0.992 else "BLOCK"
-    return f"{verdict} 服务 {service:.2%} 计划 {target:.2%}"
+    if pending and verdict == "PASS":
+        return f"UNKNOWN 已入账但未收到成功回执 {pending[0]}，按原键对账"
+    return f"{verdict} 服务 {service:.2%} 计划 {target:.2%} 待对账 {len(pending)} 单"
 
 base = dict.fromkeys(plan, ("ok", 8000, 0))
 book = [(i, 8000) for i in sorted(refunds)]
@@ -77,12 +83,14 @@ lost = {**base, **dict.fromkeys(range(0, 7200, 120), ("unsent", 0, 0))}
 for rows, ledger, expected in [
     (slow, book, "PASS"), (lost, book, "BLOCK"),
     (base, book + [book[0]], "BLOCK"), (base, None, "UNKNOWN"),
+    (base, book[1:], "BLOCK"),
+    ({**base, 9: ("timeout", 15000, 0)}, book, "UNKNOWN"),
 ]:
     result = check(rows, ledger)
     print(result)
     assert result.split()[0] == expected`,
         },
-        "脚本固定每十个任务中的最后一个为退款。第一组 48 个超时和第二组 60 个未发任务都选自只读路径。第三组只多了一行同单号流水，哪怕报表显示任务全成功，也必须阻断。接入真实数据时先校验来源、版本、编号唯一性和记录完整性，把退款单号映射到任务号，禁止覆盖重复记录。",
+        "脚本固定每十个任务中的最后一个为退款。第一组 48 个超时和第二组 60 个未发任务都选自只读路径。第三组只多了一行同单号流水，哪怕报表显示任务全成功，也必须阻断。最后两组分别模拟截止时漏入账、已入账但回执超时。后者先核对原流水并补发回执，不能重发退款。接入真实数据时先校验来源、版本、编号唯一性和记录完整性，把退款单号映射到任务号，禁止覆盖重复记录。",
       ],
     },
     {

@@ -65,7 +65,7 @@ function Solution({ pair, application }: { pair: SolutionPair; application?: str
     {[pair.vendor, pair.repo].map(([name, url, evidence]) =>
       <p key={url}><a href={url} target="_blank" rel="noreferrer">{name}</a> {evidence}</p>)}
     <p><b>怎么选</b> {pair.choice}</p>
-    {application && <p className="solution-application"><b>本课接入</b> {application}</p>}
+    {application && <p className="solution-application"><b>接入方法</b> {application}</p>}
   </section>;
 }
 

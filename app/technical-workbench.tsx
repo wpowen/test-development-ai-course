@@ -44,7 +44,7 @@ function runPythonLab(spec: PythonBrowserLabSpec, onProgress: (message: string) 
 }
 
 const promptTabs = [
-  ["practice", "本课练习"], ["input", "示例输入"], ["schema", "输出格式"], ["evaluation", "评测"], ["manifest", "清单"], ["prompt", "原始提示词"],
+  ["practice", "输入示例"], ["input", "示例输入"], ["schema", "输出格式"], ["evaluation", "评测"], ["manifest", "清单"], ["prompt", "原始提示词"],
 ] as const;
 
 export function TechnicalWorkbench({
@@ -86,7 +86,7 @@ export function TechnicalWorkbench({
       const files = Object.fromEntries(entries);
       setPromptFiles({ ...files, practice: spec.practice + files.input });
       setActivePromptTab("practice");
-      setStatus("练习附有模拟输入。原始提示词供核对，包内输出格式以 Schema 为准。");
+      setStatus("示例使用模拟输入。原始提示词供核对，包内输出格式以 Schema 为准。");
     } catch (caught) { setError(caught instanceof Error ? caught.message : String(caught)); setStatus(""); }
   };
 

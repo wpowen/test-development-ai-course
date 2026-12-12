@@ -38,7 +38,7 @@ export function GlossaryView({ onOpenPage }: { onOpenPage: (pageId: string) => v
         <h1>术语表</h1>
         <p className="lead">
           共 {glossary.length} 条，其中 {coreCount} 条是核心术语，附有机制、例子和常见误区。
-          其他词条解释本课中的用法。点课号可回到原文。
+          其他词条按使用场景解释。点击专题编号可回到原文。
         </p>
 
         {sharedPageGlossarySources.length > 0 && <div className="glossary-sources">
