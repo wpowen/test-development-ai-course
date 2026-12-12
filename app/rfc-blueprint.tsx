@@ -127,7 +127,7 @@ export function ModuleRfcBlueprintCard({ moduleId }: { moduleId: string }) {
         架构选型与取舍
       </h3>
       <div style={{ overflowX: "auto", marginBottom: "20px" }}>
-        <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "13.5px", textAlign: "left" }}>
+        <table className="compare-table" style={{ width: "100%", borderCollapse: "collapse", fontSize: "13.5px", textAlign: "left" }}>
           <thead>
             <tr style={{ background: "#f8fafc", borderBottom: "1px solid #cbd5e1" }}>
               <th style={{ padding: "10px 12px", color: "#334155", fontWeight: 700 }}>关键决策</th>
@@ -139,10 +139,10 @@ export function ModuleRfcBlueprintCard({ moduleId }: { moduleId: string }) {
           <tbody>
             {rfc.tradeoffs.map((t, i) => (
               <tr key={i} style={{ borderBottom: "1px solid #e2e8f0" }}>
-                <td style={{ padding: "10px 12px", fontWeight: 600, color: "#0f172a" }}><InlineCodeText text={t.decision} /></td>
-                <td style={{ padding: "10px 12px", color: "#0f766e", fontWeight: 600 }}><InlineCodeText text={t.chosen} /></td>
-                <td style={{ padding: "10px 12px", color: "#64748b" }}><InlineCodeText text={t.rejected} /></td>
-                <td style={{ padding: "10px 12px", color: "#334155", lineHeight: 1.6 }}><InlineCodeText text={t.rationale} /></td>
+                <td style={{ padding: "10px 12px", fontWeight: 600, color: "#0f172a" }}><span className="cell-label">关键决策</span><InlineCodeText text={t.decision} /></td>
+                <td style={{ padding: "10px 12px", color: "#0f766e", fontWeight: 600 }}><span className="cell-label">采用方案</span><InlineCodeText text={t.chosen} /></td>
+                <td style={{ padding: "10px 12px", color: "#64748b" }}><span className="cell-label">放弃方案</span><InlineCodeText text={t.rejected} /></td>
+                <td style={{ padding: "10px 12px", color: "#334155", lineHeight: 1.6 }}><span className="cell-label">工程取舍理由</span><InlineCodeText text={t.rationale} /></td>
               </tr>
             ))}
           </tbody>

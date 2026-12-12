@@ -96,6 +96,10 @@ function showRecord(index,lab){
 }
 """
 html = local("index.html").read_text(encoding="utf8")
+mobile_css = local("mobile.css").read_text(encoding="utf8")
+html, linked = re.subn(r'<link rel="stylesheet" href="mobile\.css\?v=[a-f0-9]+">',
+                      lambda _: "<style>" + mobile_css + "</style>", html)
+assert linked == 1
 html, removed = re.subn(r"^function runStaticPythonLab\(.*$", "", html, flags=re.M)
 assert removed == 1
 html = html.replace("runStaticPythonLab(", "showRecord(").replace("localStorage.", "readerStore.")

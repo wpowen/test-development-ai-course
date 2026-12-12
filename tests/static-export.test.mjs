@@ -170,6 +170,27 @@ test("static export ships syntactically valid client JavaScript", () => {
   assert.doesNotThrow(() => new vm.Script(match[1], { filename: "github-pages-inline.js" }));
 });
 
+test("the mobile stylesheet follows the desktop rules and changes its URL with the content", async () => {
+  const css = await readFile(new URL("../dist-github-pages/mobile.css", import.meta.url), "utf8");
+  assert.equal(css, await readFile(new URL("../app/mobile.css", import.meta.url), "utf8"));
+  const version = createHash("sha256").update(css).digest("hex").slice(0, 12);
+  const link = '<link rel="stylesheet" href="mobile.css?v=' + version + '">';
+  assert.ok(html.indexOf(link) > html.lastIndexOf("</style>"));
+  assert.ok(html.indexOf(link) < html.indexOf("</head>"));
+});
+
+test("narrow tables retain column labels and every architecture has its own zoom control", () => {
+  const table = html.match(/function comparisonTable\([\s\S]*?\n\}/)?.[0];
+  const figure = html.match(/function lifecycleFigure\([\s\S]*?\n\}/)?.[0];
+  assert.ok(table && figure);
+  const render = vm.runInNewContext(table + "\n" + figure + "\n({comparisonTable,lifecycleFigure})");
+  const output = render.comparisonTable(["输入", "结论"], [["A", "通过"], ["B", "阻断"]], String);
+  assert.deepEqual([...output.matchAll(/<span class=cell-label>(.+?)<\/span>(.+?)<\/td>/g)]
+    .map(([, label, value]) => [label, value]), [["输入", "A"], ["结论", "通过"], ["输入", "B"], ["结论", "阻断"]]);
+  assert.match(render.lifecycleFigure("<svg></svg>"), /data-diagram-zoom aria-pressed="false"[^]*class=lc-svg-box><svg>/);
+  for (const source of ["lc.masterSvg", "cur.svg", "stage.svg"]) assert.ok(html.includes("lifecycleFigure(" + source + ")"));
+});
+
 test("static export does not include private Sites configuration", () => {
   assert.doesNotMatch(html, /hosting\.json|"project_id"\s*:|"account_id"\s*:/i);
 });

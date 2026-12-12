@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { IBM_Plex_Sans } from "next/font/google";
 import { headers } from "next/headers";
 import "./globals.css";
+import "./mobile.css";
 
 const plex = IBM_Plex_Sans({
   subsets: ["latin"],

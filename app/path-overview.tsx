@@ -103,7 +103,7 @@ export function PathOverview({ modules, pages, completed, onOpenModule, onOpenPa
         <section className="hero-banner" aria-label="课程简介">
           <div className="hero-main">
             <div className="hero-eyebrow">AI QUALITY ENGINEERING · 实战工程教程</div>
-            <h1>从传统测试到 AI 质量工程</h1>
+            <h1>从传统测试到 <span>AI 质量工程</span></h1>
             <p className="hero-lead">
               {courseIntroduction.planSummary}
             </p>
@@ -112,7 +112,7 @@ export function PathOverview({ modules, pages, completed, onOpenModule, onOpenPa
                 进入首课 TD-F01 →
               </button>
               <button type="button" className="hero-btn-secondary" onClick={() => onOpenPage("TD-P03")}>
-                体验 TD-P03 评审工作台
+                查看 TD-P03 评审实战
               </button>
             </div>
           </div>

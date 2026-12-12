@@ -1,7 +1,24 @@
 "use client";
 
-import { useState } from "react";
+import { type CSSProperties, useRef, useState } from "react";
 import { MODULE_ARCH_BY_ID, STAGE_ARCH_BY_PAGE_ID } from "../content/module-architectures";
+
+function ArchitectureFigure({ svg }: { svg: string }) {
+  const [expanded, setExpanded] = useState(false);
+  const frame = useRef<HTMLDivElement>(null);
+  return (
+    <div className="lc-figure" data-expanded={expanded ? "" : undefined}>
+      <div className="diagram-controls">
+        <button type="button" aria-pressed={expanded} onClick={() => {
+          if (frame.current) frame.current.scrollLeft = 0;
+          setExpanded(!expanded);
+        }}>{expanded ? "适合屏幕" : "放大图"}</button>
+        {expanded && <span>左右滑动查看全图</span>}
+      </div>
+      <div className="lc-svg-box" ref={frame} dangerouslySetInnerHTML={{ __html: svg }} />
+    </div>
+  );
+}
 
 /**
  * 全站 13 模块通用：端到端模块总架构 SVG + 可交互逐阶段精细架构浏览器
@@ -22,7 +39,7 @@ export function ModuleMasterArchitectureWorkbench({
 
   return (
     <div className="lc-master" data-lifecycle-master={moduleId}>
-      <div className="lc-svg-box" dangerouslySetInnerHTML={{ __html: pack.masterSvg }} />
+      <ArchitectureFigure svg={pack.masterSvg} />
 
       <div className="lc-explorer">
         <div className="lc-explorer-head">
@@ -37,7 +54,7 @@ export function ModuleMasterArchitectureWorkbench({
 
         <div
           className="lc-stage-strip"
-          style={{ gridTemplateColumns: `repeat(${Math.min(cols, 9)}, minmax(0, 1fr))` }}
+          style={{ "--stage-columns": Math.min(cols, 9) } as CSSProperties}
           role="tablist"
           aria-label={`${pack.moduleName} 阶段架构切换`}
         >
@@ -73,7 +90,7 @@ export function ModuleMasterArchitectureWorkbench({
             </div>
           </div>
 
-          <div className="lc-svg-box" dangerouslySetInnerHTML={{ __html: current.svg }} />
+          <ArchitectureFigure key={current.pageId} svg={current.svg} />
 
           <div className="lc-split-roles">
             <div>
@@ -128,7 +145,7 @@ export function ModuleStageArchitectureCard({
         </div>
       </div>
 
-      <div className="lc-svg-box" dangerouslySetInnerHTML={{ __html: stage.svg }} />
+      <ArchitectureFigure key={pageId} svg={stage.svg} />
 
       <div className="lc-stage-meta-grid">
         <div className="lc-meta-item">

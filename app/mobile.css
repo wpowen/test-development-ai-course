@@ -1,0 +1,175 @@
+/* Shared by the app, GitHub Pages and the offline reader. Load after the desktop rules. */
+.menu-shade, .cell-label { display: none; }
+.tradeoffs td:nth-child(-n+2) { font-weight: 700; }
+.tradeoffs td:nth-child(2) { color: var(--accent); }
+.tradeoffs td:nth-child(3) { color: var(--muted); }
+.hero-banner h1 span { display: inline-block; }
+.summary h2, .course-summary h2 { text-wrap: balance; }
+.side .search { display: block; }
+
+/* Leave enough room for the figures and the two-column introduction on small tablets. */
+@media (min-width: 981px) and (max-width: 1319px) {
+  .app-shell .reader .reader-inner { padding-inline: 24px; }
+  .hero-banner { padding-inline: 24px; gap: 20px; }
+  .hero-spec-card { padding: 16px 14px; }
+  .hero-spec-grid > div { padding: 10px 8px; }
+  .hero-banner h1 { font-size: 32px; }
+}
+
+/* A grid item needs to shrink even when its SVG or table has an intrinsic width. */
+.lc-figure { min-width: 0; }
+.lc-figure:not([data-expanded]) .diagram-controls span { display: none; }
+@media (max-width: 1319px) {
+  .lc-master, .lc-explorer, .lc-stage-panel, .lc-stage-card { grid-template-columns: minmax(0, 1fr); }
+  .lc-stage-strip { grid-template-columns: repeat(auto-fit, minmax(min(125px, 100%), 1fr)); }
+  .lc-stage-strip button { min-width: 0; padding: 9px 4px; gap: 4px; overflow-wrap: anywhere; text-wrap: balance; }
+  .lc-stage-strip button b, .lc-meta-item p, .lc-split-roles p { font-size: 13px; line-height: 1.6; }
+  .lc-stage-strip button small, .lc-stage-strip button span { font-size: 11px; }
+  .lc-figure .lc-svg-box svg { min-width: 0; width: 100%; height: auto; }
+  .lc-figure[data-expanded] .lc-svg-box svg { min-width: 1100px; }
+  .diagram-controls { display: flex; align-items: center; gap: 12px; margin: 0 0 8px; color: var(--muted); font-size: 13px; }
+  .diagram-controls button, .lc-open-btn, .lc-back-master, .lc-mini-chain button {
+    min-height: 44px; min-width: 44px; font-size: 13px; font-weight: 650;
+  }
+  .diagram-controls button { padding: 6px 14px; color: var(--accent); background: var(--paper); border: 1px solid #b8d5d2; border-radius: 8px; cursor: pointer; }
+  .course-visual:not([data-semantic-diagram]) img { width: 100%; }
+  .course-visual[data-expanded] img { width: 950px; max-width: none; }
+}
+
+@media (max-width: 980px) {
+  :root { --top: 56px; --gutter: clamp(12px, 4.1vw, 22px); }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: auto; }
+  .top, .topbar { height: var(--top); background: var(--paper); padding: 0 var(--gutter); gap: 10px; }
+  .top .brand, .topbar .brand { display: flex; flex: 1; align-items: center; padding: 0; min-height: 44px; font-size: 17px; line-height: 1.3; white-space: nowrap; }
+  .brand small, .brand-mark, .repository-link small, .top-progress { display: none; }
+  .menu, .mobile-menu, .top .repository-link, .topbar .repository-link {
+    display: inline-flex; justify-content: center; align-items: center; flex: none; min-height: 44px;
+    margin: 0; padding: 0 10px; border-radius: 9px; border: 1px solid var(--line);
+    color: var(--ink); font: 650 13px/1.3 system-ui, sans-serif; background: var(--paper); appearance: none;
+  }
+  .menu, .mobile-menu { gap: 6px; color: var(--accent); background: #f0fdfa; border-color: #c7e5e1; }
+  .menu::before, .mobile-menu::before {
+    content: ""; width: 14px; height: 2px; background: currentColor; box-shadow: 0 -5px, 0 5px;
+  }
+  [aria-expanded="true"]:is(.menu, .mobile-menu)::before { box-shadow: none; }
+  .repository-link b, .brand b { font-size: inherit; }
+  .side, .sidebar {
+    visibility: hidden; top: var(--top); width: min(89vw, 360px); padding-bottom: calc(24px + env(safe-area-inset-bottom));
+    transition: transform .18s ease; overscroll-behavior: contain;
+  }
+  .side.open, .sidebar.open { visibility: visible; }
+  .menu-shade:has(+ .open) { display: block; position: fixed; z-index: 8; inset: var(--top) 0 0; background: rgb(15 23 42 / 42%); border: 0; }
+  body:has(.side.open, .sidebar.open) { overflow: hidden; }
+  .summary, .course-summary { padding: 14px 16px; }
+  .summary .eyebrow, .course-summary .eyebrow, .summary h2, .course-summary h2 { display: none; }
+  .summary p, .course-summary p { font-size: 13px; line-height: 1.65; }
+  .stats, .summary-stats { margin-top: 10px; }
+  .side .search { margin: 12px 14px 4px; }
+  .side input, .sidebar input, .reader input, .reader select, .reader textarea { font-size: 16px; min-height: 44px; }
+  .document-job-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .document-job-nav button, .glossary-filters button { min-height: 44px; padding: 5px 9px; font-size: 12px; border-radius: 8px; text-wrap: balance; }
+  .reference-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .reference-nav small, .lc-explorer-head h3, .outcomes li, .outcome-card li, .pillar-card h3 { text-wrap: balance; }
+  .glossary-drawer > header > button, .glossary-drawer button { min-width: 44px; min-height: 44px; }
+  .glossary-drawer-content p, .glossary-drawer-content ul { font-size: 15px; }
+  .glossary-controls .search { margin: 0; }
+  .nav b, .reference-nav b, .nav-page .page-name, .nav-module h3 { font-size: 14px; line-height: 1.5; }
+  .nav small, .reference-nav small, .nav-page .page-name small, .nav-module p { font-size: 12px; }
+
+  /* Give the reader exactly one horizontal gutter, including pages without a semantic diagram. */
+  .app-shell .reader, .app-shell .brand { transition: none; }
+  .app-shell main.reader, .app-shell main.reader:has([data-semantic-diagram]) {
+    margin: 0; padding: calc(var(--top) + var(--gutter)) var(--gutter) calc(56px + env(safe-area-inset-bottom));
+  }
+  .app-shell .reader .reader-inner { width: 100%; margin: 0; padding: 0; border: 0; background: transparent; overflow-wrap: anywhere; }
+  .reader h1 { margin: 12px 0; font-size: clamp(24px, 6.7vw, 30px); letter-spacing: -.02em; line-height: 1.32; text-wrap: balance; }
+  .reader .lead { font-size: 16px; line-height: 1.75; margin: 0; }
+  .crumb, .meta, .eyebrow, .lesson-meta { font-size: 12px; }
+  .meta, .lesson-meta { margin: 6px 0; gap: 4px 8px; }
+  .meta span { white-space: normal; padding-right: 8px; }
+  .reader .hero-banner { grid-template-columns: minmax(0,1fr); padding: 24px clamp(16px, 5vw, 28px) 20px; gap: 20px; border-radius: 14px; box-shadow: 0 8px 22px rgb(15 23 42 / 11%); }
+  .hero-eyebrow { padding: 5px 9px; font-size: 11px; line-height: 1.3; letter-spacing: .04em; }
+  .reader .hero-banner h1 { margin: 14px 0 12px; font-size: clamp(29px, 8.2vw, 36px); line-height: 1.19; letter-spacing: -.02em; }
+  .hero-lead { font-size: 15px; line-height: 1.75; color: #d6e2ec; }
+  .hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-top: 18px; }
+  .hero-btn-primary, .hero-btn-secondary { min-height: 46px; justify-content: center; padding: 10px 4px; font-size: 13px; line-height: 1.4; text-align: center; }
+  .hero-spec-card { background: none; border: 0; padding: 0; gap: 12px; box-shadow: none; }
+  .hero-spec-head { display: none; }
+  .hero-spec-grid { gap: 8px; }
+  .hero-spec-grid > div { padding: 11px 12px; }
+  .hero-spec-grid strong { line-height: 1.1; font-size: 23px; }
+  .hero-spec-grid span { font-size: 13px; color: #c2d0e0; line-height: 1.5; }
+  .hero-spec-foot { display: grid; gap: 3px; font-size: 12px; color: #c2d0e0; line-height: 1.5; }
+  .pro-pillars, .curriculum-phases { margin-top: 28px; }
+  .section-heading p, .pillar-card p, .phase-header p, .phase-mod-card p, .lab-strip p { font-size: 14px; line-height: 1.65; }
+  .phase-block, .pillar-card, .phase-mod-card, .lab-strip { padding: 16px; }
+  .phase-header { flex-wrap: wrap; gap: 9px; }
+  .reader .pillars-grid, .reader .phase-cards.cols-3, .reader .phase-cards,
+  .pager, .module-stages ol, .outcomes, .outcome-card, .reader .block, .rfc-review { grid-template-columns: minmax(0, 1fr); }
+  .outcomes, .outcome-card { padding: 18px; margin: 20px 0; gap: 14px; }
+  .outcome-card > div > span, .outcome-card li, .why-card p { font-size: 15px; line-height: 1.75; }
+  .outcome-card ul { list-style: disc; }
+  .outcomes strong, .outcome-card strong { display: block; font-size: 16px; line-height: 1.65; line-break: strict; text-wrap: pretty; }
+  .outcomes br { display: none; }
+  .outcomes code, .outcome-card code { color: #99f6e4; font-size: .95em; }
+  .outcomes ul, .outcome-card ul, .block ul, .block ol { padding-inline-start: 1.35em; margin: 8px 0 0; }
+  .outcomes li + li { margin-top: 6px; }
+  .why { padding: 14px; }
+  .module-panorama, .module-stages, .module-logic, .module-boundary, .architecture, .architecture-card,
+  .reader .rfc-review, .materials, .glossary-entry { padding: 16px 14px; margin: 20px 0; }
+  .module-stages li { padding: 12px; }
+  .lc-explorer { padding: 14px 0 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; }
+  .lc-open-btn { width: 100%; }
+  .lc-nav-bar { gap: 10px; }
+  .lc-mini-chain { gap: 6px; }
+  .lc-kicker { line-height: 1.5; }
+  .block, .content-block { padding: 24px 0; gap: 6px; }
+  .reader h2, .reader .block h2 { font-size: 20px; line-height: 1.45; text-wrap: pretty; }
+  .pager button:last-child { text-align: left; }
+  .reader .rfc-review .rfc-download { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; }
+  .reader .rfc-review :is(p, dd, li, summary), .reader .rfc-review lesson-calculator p { font-size: 15px; line-height: 1.75; }
+  .reader :is(.why-card b, .prerequisites button, .reference-meta a, .block-refs a, .material-grid span,
+    .table-caption, .table-wrap > small, .technical-toolbar small, .technical-workbench > small,
+    .code > small, .code pre, .technical-workbench pre) { font-size: 13px; line-height: 1.65; }
+  .reader .material-grid p, .reader .glossary-footer a { font-size: 14px; line-height: 1.65; }
+  .block-refs a, .prerequisites button { min-height: 40px; display: inline-flex; align-items: center; }
+  .rfc-review summary, .diagram-reading summary { min-height: 40px; padding-block: 6px; }
+  .calc-controls > div { width: 100%; }
+  .calc-controls button { flex: 1; min-height: 44px; font-size: 14px; }
+  .table table { font-size: 13px; }
+  .code .technical-toolbar button, .browser-lab-panel button { min-height: 44px; }
+}
+
+/* Keep each decision beside its evidence when there is room for two columns. */
+@media (min-width: 700px) and (max-width: 980px) {
+  .reader .hero-banner { grid-template-columns: minmax(0,1.3fr) minmax(255px,1fr); }
+  .reader .hero-banner h1 { font-size: 31px; }
+  .hero-banner h1 span { display: block; }
+  .reader .pillars-grid, .reader .phase-cards.cols-3, .reader .phase-cards { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+
+/* Reflow each table row, repeating its actual column headings with their glossary links. */
+@media (max-width: 600px) {
+  .reader .compare-table, .compare-table tbody, .compare-table tr, .compare-table td { display: block; }
+  .compare-table thead { display: none; }
+  .table-wrap:has(.compare-table) { border: none; }
+  .compare-table tr { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .compare-table tr + tr { margin-top: 12px; }
+  .reader .compare-table td { width: 100%; border: 0; padding: 9px 12px; font-size: 15px; line-height: 1.65; overflow-wrap: anywhere; }
+  .reader .compare-table td:first-child { background: #edf7f6; font-weight: 650; }
+  .reader .compare-table td + td { border-top: 1px solid var(--line); }
+  .compare-table .cell-label { display: block; margin-bottom: 3px; font-size: 13px; color: var(--accent); font-weight: 650; }
+}
+
+@media (max-width: 540px) {
+  .hero-banner h1 span { display: block; }
+}
+@media (max-width: 374px) {
+  .top, .topbar { gap: 8px; }
+  .top .brand, .topbar .brand { font-size: 16px; }
+  .top .repository-link, .topbar .repository-link, .mobile-menu, .menu { padding: 0 7px; }
+  .repository-link span { display: none; }
+  .hero-actions { grid-template-columns: minmax(0, 1fr); }
+  .hero-spec-grid > div { padding: 10px 8px; }
+  .hero-eyebrow { font-size: 10px; letter-spacing: .01em; }
+}

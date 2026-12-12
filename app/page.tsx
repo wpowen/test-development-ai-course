@@ -64,7 +64,7 @@ type ReferenceView = (typeof REFERENCE_VIEWS)[number];
 
 function setHash(id: string, behavior: "top" | "keep" = "top") {
   window.location.hash = id;
-  if (behavior === "top") window.scrollTo({ top: 0, behavior: "smooth" });
+  if (behavior === "top") window.scrollTo(0, 0);
 }
 
 /** 课页架构图会在首帧之后撑开高度，实验台锚点要补滚一次才落在命令块上。 */
@@ -90,6 +90,15 @@ export default function Home({ initialView = "path" }: { initialView?: "path" | 
   const [moduleId, setModuleId] = useState<string>(publicModules[0].id);
   const [copied, setCopied] = useState<string | null>(null);
   const [selectedGlossaryEntry, setSelectedGlossaryEntry] = useState<GlossaryEntry | null>(null);
+
+  useEffect(() => {
+    if (!mobileNav) return;
+    const closeMenu = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileNav(false);
+    };
+    window.addEventListener("keydown", closeMenu);
+    return () => window.removeEventListener("keydown", closeMenu);
+  }, [mobileNav]);
 
   useEffect(() => {
     const sync = () => {
@@ -172,6 +181,11 @@ export default function Home({ initialView = "path" }: { initialView?: "path" | 
   // 术语表里的「出现在 TD-xxx」和每页底部的术语入口都走这里。
   const openFromReference = (pageId: string) => setHash(pageId === "__glossary__" ? "glossary" : pageId);
 
+  const selectFromMenu = (id: string) => {
+    setMobileNav(false);
+    setHash(id);
+  };
+
   const toggleNav = () => {
     const next = !navCollapsed;
     setNavCollapsed(next);
@@ -191,6 +205,7 @@ export default function Home({ initialView = "path" }: { initialView?: "path" | 
   };
 
   const openLab = useCallback(() => {
+    setMobileNav(false);
     const labPage = pages.find((page) => page.id === LAB_PAGE_ID) ?? pages[0];
     if (!labPage) return;
     pendingLabScroll.current = true;
@@ -231,8 +246,8 @@ export default function Home({ initialView = "path" }: { initialView?: "path" | 
   return (
     <div className={`app-shell${navCollapsed ? " nav-collapsed" : ""}${railCollapsed ? " rail-collapsed" : ""}`}>
       <header className="topbar">
-        <button className="mobile-menu" onClick={() => setMobileNav(!mobileNav)} aria-label="打开课程目录">目录</button>
-        <a className="brand" href={`#${PATH_HASH}`}>
+        <button className="mobile-menu" onClick={() => setMobileNav(!mobileNav)} aria-controls="course-sidebar" aria-expanded={mobileNav}>{mobileNav ? "关闭" : "目录"}</button>
+        <a className="brand" href={`#${PATH_HASH}`} onClick={() => setMobileNav(false)}>
           <span className="brand-mark">QE</span>
           <span><b>测试开发 × AI</b><small>从会测试，到会验证 AI 系统</small></span>
         </a>
@@ -271,6 +286,7 @@ export default function Home({ initialView = "path" }: { initialView?: "path" | 
         </button>}
       </header>
 
+      {mobileNav && <button className="menu-shade" aria-label="关闭课程目录" onClick={() => setMobileNav(false)} />}
       <aside id="course-sidebar" className={`sidebar ${mobileNav ? "open" : ""}`} aria-hidden={navCollapsed && !mobileNav}>
         <div className="course-summary">
           <p className="eyebrow">测试开发 × AI 实战</p>
@@ -295,7 +311,7 @@ export default function Home({ initialView = "path" }: { initialView?: "path" | 
           <button type="button" className="lab-entry" onClick={openLab}>
             <b>浏览器实验台</b><small>Technical Workbench · 夹具红绿修复</small>
           </button>
-          <button className={view === "glossary" ? "active" : ""} onClick={() => setHash("glossary")}>
+          <button className={view === "glossary" ? "active" : ""} onClick={() => selectFromMenu("glossary")}>
             <b>术语表</b><small>{glossary.length} 条 · 不懂的词先查这里</small>
           </button>
         </nav>
@@ -306,7 +322,7 @@ export default function Home({ initialView = "path" }: { initialView?: "path" | 
             return <section key={group.id}>
               <button
                 className={`nav-module ${view === "module" && moduleId === group.id ? "active" : ""}`}
-                onClick={() => setHash(group.id)}
+                onClick={() => selectFromMenu(group.id)}
                 title="打开模块全景"
               >
                 <h3>{group.title}</h3>
@@ -317,7 +333,7 @@ export default function Home({ initialView = "path" }: { initialView?: "path" | 
                 key={page.id}
                 data-page-id={page.id}
                 className={`nav-page ${view === "lesson" && page.id === current.id ? "active" : ""}`}
-                onClick={() => setHash(page.id)}
+                onClick={() => selectFromMenu(page.id)}
               >
                 <span className="page-number">{String(page.display_number).padStart(2, "0")}</span>
                 <span className="page-name">{page.title}<small>{page.documentContract ? READER_JOB_LABELS[page.documentContract.readerJob] : page.type} · {statusLabel(page.status)} · {page.id}</small></span>
@@ -447,13 +463,27 @@ export default function Home({ initialView = "path" }: { initialView?: "path" | 
               {current.blocks.map((block, index) => {
                 const technical = getLearnerTechnicalBlockPresentation(block);
                 const copyKey = `${current.id}-${index}`;
+                const table = block.table;
                 return <section className="content-block" key={block.title} id={`section-${index}`}>
                 <div className="section-index">{String(index + 1).padStart(2, "0")}</div>
                 <div className="section-body">
                   <h2><GlossaryText text={block.title} onOpen={openGlossaryEntry} /></h2>
                   {block.body.map((paragraph) => <p key={paragraph}><GlossaryText text={paragraph} onOpen={openGlossaryEntry} /></p>)}
                   {block.bullets && <ul>{block.bullets.map((item) => <li key={item}><GlossaryText text={item} onOpen={openGlossaryEntry} /></li>)}</ul>}
-                  {block.table && <div className="table-wrap"><table><thead><tr>{block.table.headers.map((header) => <th key={header}><GlossaryText text={header} onOpen={openGlossaryEntry} /></th>)}</tr></thead><tbody>{block.table.rows.map((row, rowIndex) => <tr key={`${block.title}-${rowIndex}`}>{row.map((cell, cellIndex) => <td key={`${rowIndex}-${cellIndex}`}><GlossaryText text={cell} onOpen={openGlossaryEntry} /></td>)}</tr>)}</tbody></table>{block.table.caption && <small><GlossaryText text={block.table.caption} onOpen={openGlossaryEntry} /></small>}</div>}
+                  {table && <div className="table-wrap">
+                    <table className="compare-table">
+                      <thead><tr>{table.headers.map((header) =>
+                        <th scope="col" key={header}><GlossaryText text={header} onOpen={openGlossaryEntry} /></th>
+                      )}</tr></thead>
+                      <tbody>{table.rows.map((row, rowIndex) => <tr key={rowIndex}>
+                        {row.map((cell, cellIndex) => <td key={cellIndex}>
+                          <span className="cell-label"><GlossaryText text={table.headers[cellIndex]} onOpen={openGlossaryEntry} /></span>
+                          <GlossaryText text={cell} onOpen={openGlossaryEntry} />
+                        </td>)}
+                      </tr>)}</tbody>
+                    </table>
+                    {table.caption && <small><GlossaryText text={table.caption} onOpen={openGlossaryEntry} /></small>}
+                  </div>}
                   {technical && <TechnicalWorkbench
                     anchorId={technical.kind === "command" && index === workbenchIndex ? "technical-workbench" : undefined}
                     pageId={current.id}

@@ -7,7 +7,16 @@ import { buildGlossaryMatcher, findGlossaryEntry, tokenizeGlossaryText } from ".
 
 export const glossaryMatcher = buildGlossaryMatcher(glossary);
 
-export function GlossaryText({ text, onOpen }: { text: string; onOpen: (entry: GlossaryEntry) => void }) {
+type GlossaryTextProps = { text: string; onOpen: (entry: GlossaryEntry) => void };
+
+export function GlossaryText({ text, onOpen }: GlossaryTextProps) {
+  if (!text.includes("`")) return <GlossaryRun text={text} onOpen={onOpen} />;
+  return <>{text.split(/(`[^`]+`)/g).map((part, index) => index % 2
+    ? <code key={index}><GlossaryRun text={part.slice(1, -1)} onOpen={onOpen} /></code>
+    : <GlossaryRun key={index} text={part} onOpen={onOpen} />)}</>;
+}
+
+function GlossaryRun({ text, onOpen }: GlossaryTextProps) {
   const parts = useMemo(() => tokenizeGlossaryText(text, glossaryMatcher), [text]);
   return <>{parts.map((part, index) => part.kind === "text"
     ? <span key={`${index}-${part.text}`}>{part.text}</span>
