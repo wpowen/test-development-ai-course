@@ -4,6 +4,27 @@
 
 [在线阅读总方案](https://wpowen.github.io/test-development-ai-course/#plan) · [浏览专项](https://wpowen.github.io/test-development-ai-course/#path) · [下载方案与模板](https://wpowen.github.io/test-development-ai-course/technical-plans.zip) · [仓库内阅读](docs/TECHNICAL-PLAN.md)
 
+## 先复核一个容易漏掉的错误
+
+方法页的“查看复算脚本”可以直接定位到检查条件、采集字段和两组可复制的输入。要用自己的数据，下载对应的 Python 文件，或在完整执行包的根目录运行。每支脚本只检查一项具体风险。
+
+- [签认后内容被修改](https://wpowen.github.io/test-development-ai-course/#TD-F01)检查签认摘要与实际采用的内容是否一致。
+- [智能体终态与操作历史](https://wpowen.github.io/test-development-ai-course/#TD-T15)能发现最终状态正确、途中多次改动的情况。
+- [带压恢复完整方案](https://wpowen.github.io/test-development-ai-course/technical-plans/TD-PS10.html)包含本地 HTTP、流式响应和回流中再次失败的验证。[执行与证据包](https://wpowen.github.io/test-development-ai-course/technical-plans/TD-PS10.zip)附 PDF、原始记录和现场用例。
+
+```sh
+python3 checks/TD-F01.py
+python3 checks/TD-F01.py --format
+```
+
+第一条应依次打印对照 0、反例 1、缺证 2、复测 0。第二条打印清单和一条记录的 JSON 格式。两行都是合成数据。核对项目时，复核人从批准范围导出 `expected.json`，执行人另从实测环境导出 `observed.jsonl`，每行一条。两份文件都准备好后再运行下面的命令。
+
+```sh
+python3 checks/TD-F01.py --check expected.json observed.jsonl
+```
+
+发现偏差返回 1。只有缺证或输入无效时返回 2。两者都有时分开列出，返回 1。返回 0 只说明这条检查未发现偏差，仍要查原始证据和本篇其他判据。
+
 ## 为当前版本制定测试计划
 
 1. 在[项目计划与报告模板](docs/project-template.md)登记候选版本、变更范围、风险、资源、责任人和准入条件。

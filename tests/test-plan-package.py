@@ -15,7 +15,11 @@ with ZipFile(package) as bundle, TemporaryDirectory() as tmp:
     directory = Path(tmp)
     names = bundle.namelist()
     assert len(names) == len(set(names)) and bundle.testzip() is None
-    assert sorted(n for n in names if n.endswith(".py")) == ["check_matrix.py", "run_plan.py"]
+    ids = {Path(n).stem for n in names if n.startswith("technical-plans/topics/")}
+    assert set(n for n in names if n.endswith(".py")) == {"check_matrix.py", "run_plan.py"} | {
+        f"checks/{topic}.py" for topic in ids
+    }
+    assert {"TD-PS10.html", "TD-PS10.zip"} <= set(names)
     assert sum(n.startswith("technical-plans/topics/") for n in names) == 103
     assert sum(n.startswith("technical-plans/TD-M") for n in names) == 13
     figures = {n for n in names if n.endswith(".svg")}
@@ -35,12 +39,25 @@ with ZipFile(package) as bundle, TemporaryDirectory() as tmp:
                 prefix = posixpath.relpath("technical-plans/figures", posixpath.dirname(name) or ".")
                 online = online.replace(b"https://wpowen.github.io/test-development-ai-course/technical-plans/figures/",
                                         (prefix + "/").encode())
+                base = b"https://wpowen.github.io/test-development-ai-course/technical-plans/"
+                relative = b"../../" if name.startswith("technical-plans/topics/") else b"../"
+                for asset in (b"checks/", b"TD-PS10.html", b"TD-PS10.zip"):
+                    online = online.replace(base + asset, relative + asset)
+                for ident in set(re.findall(rb"https://wpowen\.github\.io/test-development-ai-course/#(TD-[A-Z]+-?\d{2,3})", online)):
+                    target, = [path for path in names if path.endswith("/" + ident.decode() + ".md")]
+                    path = posixpath.relpath(target, posixpath.dirname(name) or ".")
+                    online = online.replace(b"https://wpowen.github.io/test-development-ai-course/#" + ident, path.encode())
             if name == "TECHNICAL-PLAN.md":
-                online = re.sub(rb"https://wpowen\.github\.io/test-development-ai-course/#(TD-M\d{2})",
-                                rb"technical-plans/\1.md", online)
                 assert len(set(re.findall(rb"\]\(technical-plans/(TD-M\d{2})\.md\)", data))) == 13
             assert data == online, name
+        if name == "TD-PS10.zip":
+            assert data == Path("docs/special-topics/TD-PS10-v2.zip").read_bytes()
+            continue
         text = data.decode("utf-8-sig")
+        if name == "TD-PS10.html":
+            with ZipFile(Path("docs/special-topics/TD-PS10-v2.zip")) as lab:
+                assert data == lab.read("TD-PS10/方案.html")
+            continue
         assert not re.search(r"客服|退款|订单|满减|售后|R-17|K17|本例|折扣|算例与结论|学习目标|课后作业|课程目标|refund-review", text), name
         if name.endswith(".md"):
             for href in re.findall(r"\]\(([^)\n]+)\)", text):
@@ -61,6 +78,16 @@ with ZipFile(package) as bundle, TemporaryDirectory() as tmp:
         assert all(row[:5]) and row[5:] == [""] * 10
         md = (directory / "technical-plans" / "topics" / (row[1] + ".md")).read_text(encoding="utf8")
         assert all(field in md for field in row[2:5])
+
+    with (directory / "review-sources.csv").open(encoding="utf-8-sig", newline="") as file:
+        references = list(csv.DictReader(file))
+    assert {r["方法编号"] for r in references} == ids
+    for row in references:
+        assert all(row.values()) and row["链接"].startswith("https://")
+        assert row["脚本"] == "checks/" + row["方法编号"] + ".py"
+        article = (directory / "technical-plans/topics" / (row["方法编号"] + ".md")).read_text(encoding="utf8")
+        assert all(row[k] in article for k in ("复核问题", "资料", "链接", "采纳依据"))
+    print(f"Traced {len(references)} source decisions to {len(ids)} methods.")
 
     def verify(records, expected):
         with (directory / "execution.csv").open("w", encoding="utf-8-sig", newline="") as file:

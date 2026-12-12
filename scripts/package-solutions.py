@@ -2,6 +2,7 @@
 import csv
 import json
 import posixpath
+import re
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
@@ -24,8 +25,15 @@ with (plans / "test-matrix.csv").open(encoding="utf-8-sig", newline="") as file:
     ]
 
 files = {}
-for name in ("TECHNICAL-PLAN.md", "project-template.md", "test-matrix.csv", "check_matrix.py", "case-plan.csv", "run_plan.py"):
+for name in ("TECHNICAL-PLAN.md", "project-template.md", "test-matrix.csv", "review-sources.csv", "check_matrix.py", "case-plan.csv", "run_plan.py"):
     files[name] = (plans / name).read_bytes()
+# Distribute the reviewed HTML and the original lab with its PDF and raw records.
+archive = Path("docs/special-topics/TD-PS10-v2.zip")
+with ZipFile(archive) as lab:
+    files["TD-PS10.html"] = lab.read("TD-PS10/方案.html")
+files["TD-PS10.zip"] = archive.read_bytes()
+for name in ("TD-PS10.html", "TD-PS10.zip"):
+    (plans / name).write_bytes(files[name])
 for name in ("SELECTION-REVIEW.md", "REVISION-STANDARD.md"):
     files["docs/" + name] = Path("docs", name).read_bytes()
 links = []
@@ -40,11 +48,19 @@ for module in index["modules"]:
             continue
         topic = "technical-plans/topics/" + page["id"] + ".md"
         files[topic] = (site / topic).read_bytes()
-        links.append("- [" + page["title"] + "](" + topic + ")")
+        check = "checks/" + page["id"] + ".py"
+        files[check] = (plans / check).read_bytes()
+        links.append("- [" + page["title"] + "](" + topic + ") · [复算脚本](" + check + ")")
     links.append("")
 
 files["README.md"] = "\n".join([
     "# 软件与 AI 系统通用测试方案", "",
+    "## 先验证一条判据", "",
+    "从下方目录选一篇方法。每篇都附一支独立脚本，使用 Python 3.9 或更高版本，只读本地文件。以签认后再次改动为例，在解压目录运行下列命令。", "",
+    "~~~sh", "python3 checks/TD-F01.py", "python3 checks/TD-F01.py --format", "~~~", "",
+    "依次应看到对照 0、反例 1、缺证 2、复测 0。第二条打印两行合成数据供核对格式。项目执行时由复核人提供版本及应查编号，采集人另交实测数据和原始证据位置。按方法正文的命令复算并保存输出。", "",
+    "要观察真实的本地请求，打开[故障恢复完整方案](TD-PS10.html)，解压[原始证据与执行包](TD-PS10.zip)，从其中的 README 开始。", "",
+    "## 建立项目轮次", "",
     "1. 阅读[测试总方案](TECHNICAL-PLAN.md)，在[项目计划与报告模板](project-template.md)登记变更、风险、准入条件和负责人。",
     "2. 从[方法索引](test-matrix.csv)选取适用的方法。填写[必测用例清单](case-plan.csv)，同一用例在不同配置下分行登记。每轮限一个候选版本。",
     "3. 清单评审通过后，用 Python 3.9 或更高版本在解压目录运行下列命令。轮次目录必须是新目录。", "",
@@ -53,6 +69,7 @@ files["README.md"] = "\n".join([
     "~~~sh", "python3 run_plan.py report round-01", "~~~", "",
     "5. 打开 `round-01/report.md` 查看缺口和失败项。修复后另建轮次复测。发布前由复核人核实证据、完整范围和剩余风险，记录灰度授权与恢复结果。", "",
     "[记录核对工具](run_plan.py)不运行被测系统，也不批准发布。[方法表检查工具](check_matrix.py)供单独检查方法索引使用。", "",
+    "[复算与依据索引](review-sources.csv)按方法列出采集字段、脚本、参考资料和适用限制。", "",
     "[工具选型](docs/SELECTION-REVIEW.md) · [方案审阅规范](docs/REVISION-STANDARD.md)", "", *links,
 ]).encode()
 # Standalone Markdown points at Pages. In the bundle each file resolves its own local SVGs.
@@ -60,13 +77,19 @@ remote = "https://wpowen.github.io/test-development-ai-course/technical-plans/fi
 for name, data in list(files.items()):
     if name.endswith(".md"):
         local = posixpath.relpath("technical-plans/figures", posixpath.dirname(name) or ".")
-        files[name] = data.replace(remote.encode(), (local + "/").encode())
-for module in index["modules"]:
-    mid = module["id"]
-    files["TECHNICAL-PLAN.md"] = files["TECHNICAL-PLAN.md"].replace(
-        ("https://wpowen.github.io/test-development-ai-course/#" + mid).encode(),
-        ("technical-plans/" + mid + ".md").encode(),
-    )
+        data = data.replace(remote.encode(), (local + "/").encode())
+        base = "https://wpowen.github.io/test-development-ai-course/technical-plans/"
+        for asset in ("checks/", "TD-PS10.html", "TD-PS10.zip"):
+            path = posixpath.relpath(asset, posixpath.dirname(name) or ".")
+            if asset.endswith("/"):
+                path += "/"
+            data = data.replace((base + asset).encode(), path.encode())
+        def destination(match):
+            ident = match[1].decode()
+            section = "technical-plans/" + ("" if ident.startswith("TD-M") else "topics/")
+            return posixpath.relpath(section + ident + ".md", posixpath.dirname(name) or ".").encode()
+        files[name] = re.sub(rb"https://wpowen\.github\.io/test-development-ai-course/#(TD-[A-Z]+-?\d{2,3})",
+                             destination, data)
 for figure in (plans / "figures").glob("*.svg"):
     files[figure.relative_to(site).as_posix()] = figure.read_bytes()
 

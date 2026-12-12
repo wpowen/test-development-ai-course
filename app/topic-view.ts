@@ -1,3 +1,6 @@
+import { PlanCommand } from "./plan-command.ts";
+import { checks } from "../content/fieldwork/index.ts";
+import { fieldCommand, fieldExit, fieldFormat, fieldIntro, fieldRun, fieldUsage, planBase, psTitle } from "../content/fieldwork/program.ts";
 import { PlanFigure } from "./plan-figure.ts";
 import { createElement as h } from "react";
 import { methods } from "../content/test-methods/index.ts";
@@ -10,17 +13,51 @@ export const topicSections = methodSections;
 export function TopicBody({ id, moduleId, folder }: { id: string; moduleId: string; folder?: string }) {
   const t = methods[id];
   const pair = applicationFor(moduleId, id);
+  const field = checks[id];
+  const base = folder ? folder.replace(/topics\/$/, "") : planBase;
+  const script = id + ".py";
   const href = folder ? folder + id + ".md"
     : "data:text/markdown;charset=utf-8," + encodeURIComponent(buildTopicMarkdown(id, moduleId));
   const heading = (i: number) => h("h2", { id: topicSections[i][0] }, topicSections[i][1]);
   return h("div", { className: "design-article topic-article", "data-topic": id },
     h("h1", null, t.title),
     h("p", { className: "design-abstract" }, t.scope),
+    h("div", { className: "topic-files plan-actions" },
+      h("button", { type: "button", "data-jump": "topic-script",
+        onClick: () => {
+          const details = document.getElementById("topic-script") as HTMLDetailsElement;
+          details.open = true;
+          details.scrollIntoView({ block: "start" });
+        } }, "查看复算脚本 ↓"),
+      h("a", { download: script, href: base + "checks/" + script }, "下载 " + script)),
+    id === "TD-PS10" && h("aside", { className: "special-plan", "aria-label": psTitle },
+      h("strong", null, "带压恢复演练与现场用例"),
+      h("p", null, "沿着同一条时间线核对超时、限流、降级与回流。完整方案附本地演练、24 条现场用例和原始记录。"),
+      h("div", { className: "topic-files" },
+        h("a", { href: base + "TD-PS10.html", target: "_blank", rel: "noreferrer" }, "阅读完整方案 ↗"),
+        h("a", { href: base + "TD-PS10.zip", download: "TD-PS10.zip" }, "下载执行与证据包"))),
     h(PlanFigure, { id }),
     heading(0), h("p", null, t.setup),
     heading(1), h("ol", { className: "method-steps" }, ...t.steps.map((step, i) => h("li", { key: i }, step))),
     heading(2), h("p", null, t.criteria),
-    heading(3), h("p", null, t.delivery),
+    h("section", { className: "field-run" },
+      h("h2", { id: "topic-field" }, field.title),
+      h("p", null, field.capture),
+      h("p", null, field.interpret),
+      h("details", { className: "field-panel", id: "topic-script" },
+        h("summary", null, "复制脚本，在本机对比两组记录"),
+        h("p", null, fieldIntro),
+        h(PlanCommand, { code: fieldCommand(field), label: "复制脚本" })),
+      h("details", { className: "field-panel" },
+        h("summary", null, "用项目记录复核"),
+        h("p", null, h("a", { download: script, href: base + "checks/" + script }, "下载 " + script), " · ", fieldUsage),
+        h(PlanCommand, { code: fieldRun(id) }),
+        h("p", null, fieldFormat),
+        h("p", null, fieldExit)),
+      h("ul", { className: "field-sources" },
+        ...field.sources.map(([label, url, use]) => h("li", { key: url },
+          h("a", { href: url, target: "_blank", rel: "noreferrer" }, label), " ", use)))),
+    heading(4), h("p", null, t.delivery),
     h("div", { className: "topic-files" },
       h("a", { download: id + ".md", href }, "下载测试方法（Markdown）"),
       h("a", { href: "#plan" }, "查看测试总方案")),

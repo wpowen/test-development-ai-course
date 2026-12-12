@@ -217,3 +217,34 @@
 @media print {
   .plot-bar button, .plan-figure .plot-viewer { display: none !important; }
 }
+
+/* Commands remain selectable in the reader and the offline copy. */
+.command-wrap { position: relative; min-width: 0; margin: 12px 0 18px; border-radius: 9px; background: #102436; }
+.command-wrap button {
+  position: absolute; top: 6px; right: 8px; display: block; min-height: 36px; color: #adf5e8;
+  font: 600 14px/1.5 system-ui, sans-serif; padding: 5px 11px; border: 1px solid #496774;
+  background: #193647; border-radius: 6px; cursor: pointer;
+}
+.command-wrap button:hover { background: #285169; }
+.design-article .command-wrap .plan-command { margin: 0; padding: 49px 16px 16px; max-width: 100%; }
+.design-article .command-wrap .plan-command code {
+  text-wrap: wrap; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text;
+  line-height: 1.72; font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+.special-plan { padding: 15px 18px; margin: 10px 0 22px; border-inline-start: 4px solid #0f766e; background: #eef9f7; }
+.special-plan .topic-files { margin-bottom: 0; }
+.special-plan strong { display: block; font-size: 18px; margin-bottom: 4px; }
+.field-run { clear: both; margin-bottom: 20px; }
+.field-panel { scroll-margin-top: 80px; margin: 9px 0; border: 1px solid #c8dce1; border-radius: 8px; padding: 0 16px; }
+.field-panel summary { cursor: pointer; color: #08675f; padding-block: 13px; line-height: 1.6; font-size: 16px; font-weight: 600; }
+.field-panel[open] summary { border-bottom: 1px solid #dbe7ec; margin-bottom: 12px; }
+.design-article .field-sources { margin-top: 18px; }
+.design-article .field-sources li { font-size: 15px; color: #425769; margin-bottom: 8px; }
+@media (max-width: 600px) {
+  .field-panel { padding-inline: 11px; }
+  .command-wrap button { min-height: 42px; }
+  .design-article .command-wrap .plan-command { padding: 56px 11px 14px; }
+  .design-article .command-wrap .plan-command code { font-size: 13px; }
+}
+@media print { .command-wrap button { display: none; } }
+.topic-nav .method-risk { display: block; margin-top: 3px; font-size: 14px; color: #4b6471; font-weight: 400; }

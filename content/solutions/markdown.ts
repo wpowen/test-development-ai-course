@@ -1,13 +1,18 @@
+import { methods } from "../test-methods/index.ts";
 import { routes } from "../execution/index.ts";
 import { markdownFigure, sectionFigures } from "../plan-diagrams/index.ts";
 import type { Solution, SolutionBlock } from "./types.ts";
 
+function links(text: string) {
+  return text.replace(/TD-[A-Z]+-?\d{2,3}/g, id => methods[id] || routes[id]
+    ? "[" + id + "](https://wpowen.github.io/test-development-ai-course/#" + id + ")" : id);
+}
+
 function markdownBlock(block: SolutionBlock) {
-  if (typeof block === "string") return block.replace(/TD-M\d{2}/g,
-    id => "[" + id + "](https://wpowen.github.io/test-development-ai-course/#" + id + ")");
+  if (typeof block === "string") return links(block);
   if ("heading" in block) return "### " + block.heading;
   if ("code" in block) return ["~~~" + block.language, block.code, "~~~"].join("\n");
-  const row = (fields: string[]) => "| " + fields.map((field) => field.replaceAll("|", "\\|").replaceAll("\n", "<br>")).join(" | ") + " |";
+  const row = (fields: string[]) => "| " + fields.map((field) => links(field).replaceAll("|", "\\|").replaceAll("\n", "<br>")).join(" | ") + " |";
   return [row(block.headers), row(block.headers.map(() => "---")), ...block.rows.map(row)].join("\n");
 }
 

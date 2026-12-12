@@ -44,8 +44,11 @@ for row in replay["results"]:
 
 embed("glossary.json")
 embed("technical-plans.zip")
+embed("technical-plans/TD-PS10.html")
+embed("technical-plans/TD-PS10.zip")
 embed("technical-plans/TECHNICAL-PLAN.md")
 embed("technical-plans/test-matrix.csv")
+embed("technical-plans/review-sources.csv")
 embed("technical-plans/case-plan.csv")
 embed("technical-plans/project-template.md")
 embed("module-architectures/plan.json")
@@ -90,13 +93,13 @@ function asset(path){
     const raw=fromBundle(key);
     const zip=key.endsWith(".zip");
     const bytes=zip?Uint8Array.from(atob(raw),c=>c.charCodeAt(0)):raw;
-    const type=zip?"application/zip":key.endsWith(".svg")?"image/svg+xml":"text/plain;charset=utf-8";
+    const type=zip?"application/zip":key.endsWith(".html")?"text/html;charset=utf-8":key.endsWith(".svg")?"image/svg+xml":"text/plain;charset=utf-8";
     cachedUrls.set(key,URL.createObjectURL(new Blob([bytes],{type})));
   }
   return cachedUrls.get(key);
 }
 function localDownloads(root) {
-  for(const a of root.querySelectorAll('a[download][href^="technical-plans"]'))a.href=asset(a.getAttribute("href"))
+  for(const a of root.querySelectorAll('a[download][href^="technical-plans"],a[href="technical-plans/TD-PS10.html"]'))a.href=asset(a.getAttribute("href"))
 }
 const readLocal=path=>new Response(fromBundle(path));
 const readerStore=(()=>{try{return window.localStorage}catch{return {getItem:()=>null,setItem:()=>{}}}})();

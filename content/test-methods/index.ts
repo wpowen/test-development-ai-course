@@ -1,3 +1,4 @@
+import { checks } from "../fieldwork/index.ts";
 import type { TestMethod } from "./types.ts";
 import M00 from "./TD-M00.ts";
 import M01 from "./TD-M01.ts";
@@ -19,5 +20,5 @@ export const methods: Record<string, TestMethod> = {
 
 export function readerTopic<T extends { id: string; title: string; summary: string }>(page: T) {
   const method = methods[page.id];
-  return { ...page, title: method.title, summary: method.scope, artifact: method.delivery };
+  return { ...page, title: method.title, summary: method.scope, artifact: method.delivery, checkpoint: checks[page.id].title };
 }

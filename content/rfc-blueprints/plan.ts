@@ -1,5 +1,6 @@
 import { routes } from "../execution/index.ts";
 import { methods } from "../test-methods/index.ts";
+import { fieldIntro, fieldUsage, fieldFormat, fieldExit, fieldRun } from "../fieldwork/program.ts";
 import { methodText } from "../test-methods/markdown.ts";
 import { solutions } from "../solutions/index.ts";
 import { solutionMarkdown } from "../solutions/markdown.ts";
@@ -47,6 +48,9 @@ export function buildModulePlan(module: { id: string }, pages: TutorialPage[]) {
   return [
     solutionMarkdown(module.id, solutions[module.id]), "",
     "## 实施附录 · 分项测试方法", "",
+    fieldIntro, "", fieldUsage, "",
+    "以下命令对应本专项第一项方法。核对其他方法时，把文件名换为相应的编号。", "",
+    "~~~sh", fieldRun(order[0]), "~~~", "", fieldFormat, "", fieldExit, "",
     ...selected.flatMap(({ id }) => [
       "### " + id + " " + methods[id].title, "", methodText(id, "####"),
     ]),

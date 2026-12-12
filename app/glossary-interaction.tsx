@@ -73,8 +73,8 @@ export function GlossaryDrawer({ entry, onClose, onOpen, onOpenGlossary }: Drawe
         <button ref={closeButton} type="button" onClick={onClose} aria-label="关闭术语解释">×</button>
       </header>
       <div className="glossary-drawer-content">
-        <section className="glossary-drawer-plain"><b>一句话说明</b><p>{entry.plain}</p></section>
-        {entry.why && <section><b>为什么测试开发要关心</b><p>{entry.why}</p></section>}
+        <section className="glossary-drawer-plain"><b>含义</b><p>{entry.plain}</p></section>
+        {!hasSpecificGlossaryDetails(entry) && <section><b>怎么核查</b><p>{entry.testFocus[0]}</p></section>}
         {hasSpecificGlossaryDetails(entry) && <><section><b>它怎么工作</b><p>{entry.mechanism}</p></section>
         <section><b>测试时重点看什么</b><ul>{entry.testFocus.map((item) => <li key={item}>{item}</li>)}</ul></section>
         <section><b>常见误区</b><ul>{entry.pitfalls.map((item) => <li key={item}>{item}</li>)}</ul></section></>}

@@ -36,9 +36,19 @@ node --input-type=module -e 'import { overview } from "./content/solutions/overv
 
 专项与方法分开维护。每个公开专题 ID 必须对应一个测试方法。测试矩阵按公开目录和方法正文生成，判定条件取自 `criteria`，每次发布核对 CSV 与正文。方法选择与用例执行分别核对。`scripts/check_matrix.py` 只校验方法工作表。`docs/project-template.md` 和 `docs/case-plan.csv` 对应 `scripts/run_plan.py` 的实际列名与运行顺序。每轮只接受同一候选版本，必测单位是用例编号和配置。用 `python3 -B tests/test-run-plan.py` 从执行包检查漏跑、缺证、重复、跨轮次和失败记录。调整列名时同步修改导出器、校验程序和测试。
 
-`content/rfc-blueprints/comparisons/` 中的工具事实、适用条件与取舍进入选型附录。历史算例、原提示词、旧样本和模拟结果不进入测试方案与方案包。`content/topic-reviews/` 保留上一版脚本供历史回归。为维护既有图稿和实验，已有的资料浏览器可在本地加 `?archive=1` 打开，默认阅读路径不显示这些材料。历史实验通过不能作为项目验收依据。默认静态站只加载 `plan-pages/` 的专项与方法正文。术语释义由 `content/glossary-presentation.ts` 投影，不直接改动生成的术语源。
+`content/rfc-blueprints/comparisons/` 中的工具事实、适用条件与取舍进入选型附录。历史算例、原提示词、旧样本和模拟结果不进入测试方案与方案包。`content/topic-reviews/` 保留上一版脚本供历史回归。为维护既有图稿和实验，已有的资料浏览器可在本地加 `?archive=1` 打开，默认阅读路径不显示这些材料。历史实验通过不能作为项目验收依据。默认静态站只加载 `plan-pages/` 的专项与方法正文。术语释义由 `content/glossary-presentation.ts` 读取 `content/glossary-notes/`。`core.ts` 逐条维护含义、机制、核查与误判，其他文件用原词名维护定义与核查方法。原始 `content/glossary.ts` 保留别名和专题编号，不直接改动生成的术语源。
 
 单文件版先运行 `npm run test:site`，再运行 `python3 scripts/verify-lesson-labs.py clean-room.json` 和 `python3 scripts/export-offline.py clean-room.json output/reader.html`。抽查总方案、专项、方法和矩阵的离线下载，确认各项文件可打开。历史资源的来源记录继续单独核验。
+
+## 逐项复算与交付
+
+每个方法在 `content/fieldwork/TD-Mxx.ts` 维护一项易误判的检查。先按[专项流程](专项测试方案编写与复核流程.md)找出能独立采集的对照和事实。用 `capture` 写清每个字段的来源与计量单位，`interpret` 解释哪里会看错、如何复查、还不能证明什么。引用须落到具体判断。分母和被检查的记录尽可能取自不同系统。
+
+`good` 是合成记录，`bad` 只覆盖要改变的字段。`code` 是 Python 3.9 标准库函数体，参数 `r`，返回偏差描述列表。缺少必要的比较组、分母或前提时抛出 `ValueError`。区分“采集缺失”和“有记录证明确实为零”。仅在确实允许零事件的地方接受空清单。嵌套记录使用稳定字段集合，动态主键写进列表。外部文件只作为数据解析。
+
+网页短命令与下载脚本复用 `content/fieldwork/program.ts`。导出时把公共核对程序 `scripts/field_check.py` 追加到各方法的函数和合成记录后。每个文件都可以单独下载。修改后运行 `npm run test:site`，其中 `tests/test-fieldwork.py` 直接从新解压的包比对网页、方法和专项 Markdown 的命令，再核对各项输入和退出码。
+
+[TD-PS10 交付原件](special-topics/README.md)在站点作为延伸阅读单独提供。改版时复核原件和现场用例，勿混入未脱敏的项目数据。
 
 ## 公开仓库验证
 

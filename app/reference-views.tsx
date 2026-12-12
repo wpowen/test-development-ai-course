@@ -21,7 +21,7 @@ export function GlossaryView({ onOpenPage }: { onOpenPage: (pageId: string) => v
       .filter((entry) => category === "全部" || entry.category === category)
       .filter((entry) => {
         if (!keyword) return true;
-        return `${entry.term} ${entry.aka ?? ""} ${entry.plain} ${entry.why ?? ""}`
+        return `${entry.term} ${entry.aka ?? ""} ${entry.staticExplanation}`
           .toLowerCase()
           .includes(keyword);
       })
@@ -37,8 +37,7 @@ export function GlossaryView({ onOpenPage }: { onOpenPage: (pageId: string) => v
         <div className="breadcrumb"><span>参考</span><span>›</span><span>术语表</span></div>
         <h1>术语表</h1>
         <p className="lead">
-          共 {glossary.length} 条，其中 {coreCount} 条是核心术语，附有工作原理、测试要点和常见误区。
-          其他词条按使用场景解释。点击专题编号可回到原文。
+          共 {glossary.length} 条，均附核查方法。可按现象检索，点编号查看相关方案。
         </p>
 
         {sharedPageGlossarySources.length > 0 && <div className="glossary-sources">
@@ -88,21 +87,16 @@ export function GlossaryView({ onOpenPage }: { onOpenPage: (pageId: string) => v
             return <article key={entry.term} className={`glossary-entry ${entry.kind}`}>
               <div className="glossary-category-label">
                 <span>{entry.category}</span>
-                <small>{entry.kind === "core" ? "核心术语" : "页面术语"}</small>
+                {entry.kind === "core" && <small>核心术语</small>}
               </div>
               <h2>
                 {entry.term}
                 {entry.aka && <small>又称 {entry.aka}</small>}
               </h2>
               <p className="glossary-plain">{entry.plain}</p>
-              {entry.why && (
-                <p className="glossary-why">
-                  <b>为什么要关心它</b>
-                  {entry.why}
-                </p>
-              )}
+              {!hasSpecificGlossaryDetails(entry) && <p className="glossary-why"><b>怎么核查</b>{entry.testFocus[0]}</p>}
               {hasSpecificGlossaryDetails(entry) && <div className="glossary-detail-grid">
-                <section><b>它怎么工作</b><p>{entry.mechanism}</p></section>
+                <section><b>机制</b><p>{entry.mechanism}</p></section>
                 <section><b>测试开发看什么</b><ul>{entry.testFocus.map((item) => <li key={item}>{item}</li>)}</ul></section>
                 <section><b>常见误区</b><ul>{entry.pitfalls.map((item) => <li key={item}>{item}</li>)}</ul></section>
               </div>}
@@ -110,7 +104,7 @@ export function GlossaryView({ onOpenPage }: { onOpenPage: (pageId: string) => v
               {sources.length > 0 && <div className="glossary-sources"><b>延伸来源</b><ul>{sources.map((source) => <li key={source.id}><a href={source.url} target="_blank" rel="noreferrer">{source.title}</a><small>{source.kind} · {source.accessed}</small></li>)}</ul></div>}
               {entry.pages.length > 0 && (
                 <p className="glossary-pages">
-                  出现在：
+                  相关方案
                   {entry.pages.slice(0, 6).map((pageId) => (
                     <button key={pageId} onClick={() => onOpenPage(pageId)}>{pageId}</button>
                   ))}

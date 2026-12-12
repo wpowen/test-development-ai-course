@@ -6,7 +6,7 @@ export const tasks = {
 type Task = keyof typeof tasks;
 type Item = { id: string; title: string };
 type Method = Item & {
-  moduleId: string; summary: string; artifact: string;
+  moduleId: string; summary: string; artifact: string; checkpoint?: string;
   readerJob?: string; documentContract?: { readerJob: string };
 };
 export type DirectoryData = {
@@ -19,7 +19,8 @@ const keywords: Record<string, string> = {
   "TD-M03": "RAG 知识库", "TD-T09": "RAG", "TD-T10": "RAG", "TD-T11": "RAG",
   "TD-M09": "LLM 推理性能", "TD-A02": "SSE 流式输出", "TD-A03": "TTFT TPOT 首字延迟 首个词元 首包耗时 吞吐量",
   "TD-FP01": "prompt", "TD-M01": "LLM prompt 大模型", "TD-PS05": "移动端 自适应 适配",
-  "TD-M04": "智能体", "TD-M11": "智能体", "TD-M12": "智能体", "TD-AP08": "SLO",
+  "TD-M04": "智能体", "TD-M11": "智能体", "TD-M12": "智能体",
+  "TD-PS10": "回流 熔断 重试 降级 故障注入 限流 超时 容灾", "TD-AP08": "SLO 消耗率 告警",
   "TD-M05": "CI/CD 回滚", "TD-M07": "CI/CD", "TD-P07": "flaky test",
 };
 const normalize = (word: string) => word.normalize("NFKC").trim().toLowerCase();
@@ -54,7 +55,7 @@ export function searchDirectory(data: DirectoryData, query: string, job: Task) {
   for (const p of data.pages) {
     if (job !== "all" && jobOf(p) !== job) continue;
     const group = data.modules.find(m => m.id === p.moduleId);
-    add(p, group?.title ?? "", p.summary + " " + p.artifact);
+    add(p, group?.title ?? "", [p.summary, p.artifact, p.checkpoint].join(" "));
   }
   return results.sort((a, b) => a.rank - b.rank);
 }

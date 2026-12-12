@@ -143,3 +143,84 @@ test("every specialty assigns its methods to actionable stages without omissions
     assert.ok(route.gate.length <= 8 && route.hold.length <= 9 && route.deliver.length <= 9, id);
   }
 });
+
+test("each published method links the reviewed check, the same copyable program and the primary evidence", async () => {
+  const { checks } = await import("../content/fieldwork/index.ts");
+  const { fieldCommand, fieldProgram } = await import("../content/fieldwork/program.ts");
+  const { copyPlanCommand } = await import("../app/plan-command.ts");
+  const runtime = readFileSync(new URL("../scripts/field_check.py", import.meta.url), "utf8");
+  const source = read("index.html");
+  assert.ok(source.includes(copyPlanCommand.toString()));
+  const copied = [];
+  const copier = new Script("(" + copyPlanCommand.toString() + ")").runInNewContext({
+    navigator: { clipboard: { writeText: text => copied.push(text) } },
+    window: { setTimeout: () => {} },
+  });
+  assert.deepEqual(Object.keys(checks).sort(), index.pages.map(p => p.id).sort());
+  const articles = index.modules.flatMap(m => JSON.parse(read("plan-pages/" + m.id + ".json")).pages);
+  for (const { id, topicHtml } of articles) {
+    const check = checks[id];
+    const command = fieldCommand(check);
+    const py = read("technical-plans/checks/" + id + ".py");
+    assert.equal(py, fieldProgram(id, check, runtime));
+    assert.equal(index.pages.find(p => p.id === id).checkpoint, check.title);
+    assert.ok(topicHtml.includes('data-jump="topic-script"') && topicHtml.includes('id="topic-script"'));
+    assert.ok(check.sources.some(([, url]) => new URL(url).hostname === "github.com"), id);
+    for (const [title, url, use] of check.sources) {
+      assert.equal(new URL(url).protocol, "https:");
+      assert.ok(title.trim() && use.trim() && topicHtml.includes(url.replaceAll("&", "&amp;")), id + " " + url);
+    }
+    const button = { getAttribute: () => "复制脚本", closest: () => ({ querySelector: () => ({ textContent: command }) }) };
+    await copier(button);
+    assert.equal(copied.pop(), command);
+    assert.equal(button.textContent, "已复制");
+  }
+});
+
+test("a direct glossary visit loads the current definitions before rendering and respects navigation away", async () => {
+  const html = read("index.html");
+  const version = createHash("sha256").update(read("glossary.json")).digest("hex").slice(0, 12);
+  assert.ok(html.includes('fetch("glossary.json?v=' + version + '")'));
+  const renderer = html.split("\n").find(line => line.includes("function renderGlossary()"));
+  const elements = new Map();
+  const getElementById = id => {
+    if (!elements.has(id)) elements.set(id, { value: "" });
+    return elements.get(id);
+  };
+  const data = {};
+  let current = "glossary";
+  const render = new Script(renderer + "\nrenderGlossary").runInNewContext({
+    DATA: data, document: { getElementById, querySelectorAll: () => [] },
+    async loadGlossary() { await Promise.resolve(); Object.assign(data, JSON.parse(read("glossary.json"))); },
+    currentId: () => current, renderPageToc() {}, esc: String,
+  });
+  await render();
+  assert.match(getElementById("glossary-count").textContent, /342 条匹配/);
+  const search = getElementById("glossary-search");
+  search.value = "已转交却无人受理";
+  search.oninput();
+  assert.match(getElementById("glossary-list").innerHTML, /安全降级/);
+  assert.equal(getElementById("glossary-count").textContent, "1 条匹配");
+  const pending = render();
+  current = "plan";
+  getElementById("tutorial-content").innerHTML = "总方案";
+  await pending;
+  assert.equal(getElementById("tutorial-content").innerHTML, "总方案");
+});
+
+test("all published glossary entries have an independent check and a route to the updated plans", () => {
+  const { glossary } = JSON.parse(read("glossary.json"));
+  const ids = new Set(index.pages.map(page => page.id));
+  assert.equal(glossary.length, 342);
+  assert.equal(new Set(glossary.map(item => item.term)).size, glossary.length);
+  assert.equal(new Set(glossary.map(item => item.testFocus[0])).size, glossary.length);
+  for (const item of glossary) {
+    assert.ok(item.pages.length && item.pages.every(id => ids.has(id)), item.term);
+    assert.ok(item.plain && item.testFocus[0], item.term);
+    assert.ok(item.staticExplanation.includes(item.testFocus[0]), item.term);
+    assert.doesNotMatch(item.staticExplanation, /上述步骤|本页规则|这是页面判断所依赖|本课程/);
+    if (item.kind === "core") assert.ok(item.mechanism && item.pitfalls[0], item.term);
+  }
+  assert.match(glossary.find(item => item.term === "pass@1 与 pass^k").plain, /全部成功.*至少一次/);
+  assert.match(glossary.find(item => item.term === "TTFT 与 TPOT").staticExplanation, /心跳/);
+});

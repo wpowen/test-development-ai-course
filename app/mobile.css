@@ -73,6 +73,9 @@
   .glossary-drawer > header > button, .glossary-drawer button { min-width: 44px; min-height: 44px; }
   .glossary-drawer-content p, .glossary-drawer-content ul { font-size: 15px; }
   .glossary-controls .search { margin: 0; }
+  .glossary-controls { grid-template-columns: minmax(0, 1fr); }
+  .glossary-controls .glossary-filters { flex-wrap: nowrap; overflow-x: auto; padding-block: 3px; }
+  .glossary-controls .glossary-filters button { flex: none; white-space: nowrap; }
   .nav b, .reference-nav b, .nav-page .page-name, .nav-module h3 { font-size: 14px; line-height: 1.5; }
   .nav small, .reference-nav small, .nav-page .page-name small, .nav-module p { font-size: 12px; }
 
