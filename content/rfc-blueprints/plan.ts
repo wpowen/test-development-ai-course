@@ -1,3 +1,5 @@
+import { solutions } from "../solutions/index.ts";
+import { solutionMarkdown } from "../solutions/markdown.ts";
 import type { TutorialPage } from "../course.ts";
 import { labFaults } from "../curated/lab-observations.ts";
 import { LESSON_EXEC_SPEC_BY_PAGE_ID, MODULE_RFC_BY_ID } from "./index.ts";
@@ -6,7 +8,7 @@ import { applicationFor, comparisons } from "./comparison.ts";
 import { exercises } from "./calculation.ts";
 import type { LessonExecutionSpec, ModuleRfcBlueprint } from "./types.ts";
 
-export const moduleNote = "这是教学案例。业务数据、工期、预算和目标都是示例。立项前先测出当前水平，再确认用哪些样本、需要多少资源、由谁批准。";
+export const moduleNote = "这是一份参考设计。样例数据用于复算，工期和预算供估算。上线前请按项目基线确认阈值和责任人。";
 export const lessonNote = "下面用示例数据演算。离线实验只检查指定规则。项目验收前，请根据实际风险和已有测试结果确定阈值。";
 
 export function moduleRows({ implementation: x }: ModuleRfcBlueprint) {
@@ -39,12 +41,12 @@ function lessonText(page: TutorialPage) {
   const command = commands[0].content;
   const detail = command.includes("specialty_lab.py") ? `脚本只改变“${description}”这条规则的状态。还要在实际环境中检查系统行为和写入结果。`
     : command.includes("scripts/run_lab.py") ? `${description}。脚本只检查预设字段。验收时还需要独立采集原始数据。`
-    : description;
+    : command.includes("pipeline.py page-cycle") ? "该命令检查资料包并按预置阶段演示拦截，无法评价评审意见或判断实际退款次数。" : description;
   const lines = [
     `### ${page.id} ${page.title}`, "", `**交付物** ${page.artifact}`, "",
     textRows(verificationRows(spec)), "", textRows(decisionRows(spec)), "",
     `**工具接入** [${pair.vendor[0]}](${pair.vendor[1]}) 与 [${pair.repo[0]}](${pair.repo[1]})。${pair.application}`, "",
-    `**换一组数据再算一次** ${exercise.context}`, "",
+    `**判定示例** ${exercise.context}`, "",
     ...[exercise.initial, exercise.alternate].map((value) => {
       const { decision, result } = exercise.evaluate(value);
       return `- ${exercise.label} = ${value}，${decision}。${result}`;
@@ -68,13 +70,17 @@ export function buildModulePlan(module: { id: string; title: string }, lessons: 
   const targets = new Set([module.id, ...selected.map((p) => p.id)]);
   const list = (values: string[]) => values.map((v) => "- " + v).join("\n");
   return [
-    `# ${rfc.rfcCode} ${module.title}`, "",
+    solutionMarkdown(module.id, solutions[module.id]), "",
+    "## 实施附录", "",
+    "下表及选型资料供项目评审使用。正文和附录中的算例各自独立，不能把不同版本的记录拼成一次验收。", "",
+    `[在线方案和专题目录](https://wpowen.github.io/test-development-ai-course/#${module.id}) · ${rfc.rfcCode}`, "",
+    "<details>", "<summary>展开分工、选型、排期、风险与逐项复核记录</summary>", "",
     `> ${moduleNote} 资料核查于 ${reviewedOn}。\n> 项目 ______ 候选版本 ______ 对照版本 ______ 责任人 ______ 复核人 ______ 日期 ______`, "",
-    "## 1. 评审范围", "", rfc.problemContext, "", "### 目标与验收", "", list(rfc.goals), "",
-    "### 范围外", "", list(rfc.nonGoals), "", "## 2. 实施设计", "", textRows(moduleRows(rfc)), "",
+    "## 1. 项目边界和验收目标", "", rfc.problemContext, "", "### 目标与验收", "", list(rfc.goals), "",
+    "### 范围外", "", list(rfc.nonGoals), "", "## 2. 任务分工与工具选型", "", textRows(moduleRows(rfc)), "",
     ...rfc.tradeoffs.flatMap((t) => [`### ${t.decision}`, "", textRows([["采用", t.chosen], ["备选", t.rejected], ["取舍", t.rationale]]), ""]),
     "### 市场方案与开源实现", "",
-    "功能说明来自产品文档和公开仓库。选型和接入方法是课程建议。采购或部署前，先在获准的环境中用同一批样本试用两套方案，比较导出结果，再核对版本、费用、许可证和数据去向。", "",
+    "功能说明来自产品文档和公开仓库。选型和接入方法是参考设计。采购或部署前，先在获准的环境中用同一批样本试用两套方案，比较导出结果，再核对版本、费用、许可证和数据去向。", "",
     ...comparisons[module.id].pairs.flatMap(({ topic, vendor, repo, choice }) => [
       `#### ${topic}`, "",
       `- [${vendor[0]}](${vendor[1]}) ${vendor[2]}`,
@@ -84,9 +90,9 @@ export function buildModulePlan(module: { id: string; title: string }, lessons: 
     "## 3. 排期与资源", "", ...rfc.rolloutPhases.flatMap((p) => [`### ${p.phase}（${p.window}）`, "", textRows([["交付物", p.deliverable], ["进入下一阶段的条件", p.exitGate]]), ""]),
     rfc.costBudget, "", "## 4. 风险与恢复", "",
     ...rfc.risksAndRunbook.flatMap((risk) => [`### ${risk.risk}`, "", textRows([["预防", risk.mitigation], ["处置", risk.rollback]]), ""]),
-    `## 5. 逐课实施与验收（${selected.length} 项）`, "",
+    `## 5. 专题核对与离线演示（${selected.length} 项）`, "",
     "### 如何核对实验结果", "",
-    "1. 只下载了这份方案时，请到对应课程末尾的「本课资料」下载实验 ZIP。文中的相对链接适用于整套方案包。",
+    "1. 仅下载了本文时，可从[在线资料库](https://github.com/wpowen/test-development-ai-course/tree/main/public/materials)按文件名取回对应 ZIP。下文相对链接适用于整套方案包。",
     "2. 每次解压到空目录。若打开 ZIP 就能看到 README 和脚本，请把它们放进与压缩包同名的文件夹。",
     "3. 在指定目录下用 Python 3 逐条执行命令。正常、故障、修复三轮的退出码应依次为 0、1、0。如果用一条 cycle 命令运行三轮，命令本身应返回 0。",
     "4. 打开本次生成的报告，核对故障轮是否触发了指定的检查项。旧报告、路径错误或脚本异常都不能证明测试发现了故障。", "",
@@ -101,7 +107,7 @@ export function buildModulePlan(module: { id: string; title: string }, lessons: 
     ...selected.map(lessonText),
     "## 6. 项目复核记录", "",
     "每个风险单列一行，写清原始数据来自哪里，选了哪些样本，又排除了哪些。缺少记录或样本不足时，保留“待核”。", "",
-    "| 课号 / 风险 | 版本和环境 | 窗口及样本 | 预期 / 实测 | 原始记录 | 结论及理由 | 责任人与期限 |",
+    "| 专题 / 风险 | 版本和环境 | 窗口及样本 | 预期 / 实测 | 原始记录 | 结论及理由 | 责任人与期限 |",
     "| --- | --- | --- | --- | --- | --- | --- |",
     ...selected.map((p) => `| ${p.id} | | | | | 待核 | |`), "",
     "- [ ] 逐项核对依据版本、数据授权、失败样本和独立复核结果。",
@@ -111,5 +117,6 @@ export function buildModulePlan(module: { id: string; title: string }, lessons: 
     "## 7. 方法来源与适用范围", "",
     ...methodSources.filter((s) => s.ids.some((id) => targets.has(id))).map((s) =>
       `- [${s.title}](${s.url})（${s.ids.filter((id) => targets.has(id)).join("、")}） ${s.scope}`), "",
+    "</details>", "",
   ].join("\n");
 }

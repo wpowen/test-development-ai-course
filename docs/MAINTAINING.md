@@ -7,6 +7,7 @@
 | `app/` | 动态阅读器、课程总览、术语解释与实验台 |
 | `content/site.ts` | 动态版与静态版共用的课程介绍及仓库链接 |
 | `content/curated/` | 阅读器采用的明细课文及实验说明，保留底层资料与版本合同 |
+| `content/solutions/`、`app/solution-view.ts` | 13 份专项方案及网页正文、可下载的 Python 判定示例 |
 | `content/rfc-blueprints/` | 模块方案、逐课判据、调研来源与下载文件生成逻辑 |
 | `public/examples/refund-review/` | 独立预期与观测结果的跨模块演练 |
 | `content/course.ts` | 公开课程目录、页面合同与发布范围 |
@@ -19,6 +20,9 @@
 站点介绍、界面与 README 可在此维护。修改课程正文时，需在完整工程的 `methodology/dimensions/_sources/*.json` 修改并重新生成，再同步到此仓库；直接修改 `content/modules/` 会被下次生成覆盖。保留稳定页面 ID，避免已有学习链接失效。
 
 ## 技术方案修订
+
+技术方案从 `docs/TECHNICAL-PLAN.md` 的项目决定出发。正文只写当前方案需要解决的问题，指出谁改哪个系统、如何识别成功与失败、证据不足怎么办、哪些数据需要复查。将选型清单、旧实验和预算示例留在附录。同步核对首页入口、Markdown、脚本文件和整包下载。`tests/solutions.test.mjs` 会逐份提取脚本复跑。`scripts/package-solutions.py` 把方案和对应材料打包成 `dist-github-pages/technical-plans.zip`。
+
 
 [实施手册](TECHNICAL-PLAN.md)说明评审范围、跨课案例与验收方法。修订时同时查看 `getCuratedPage` 的实际输出和对应实验清单。模块分工与课页判据在四个 `group*.ts` 中维护。外部方法的来源、核查日期、适用课号和限制在 `methods.ts` 登记。静态站与动态版共用 `plan.ts` 生成下载内容。
 
@@ -54,7 +58,7 @@ node --test tests/rendered-html.test.mjs
 
 ## 发布与链接
 
-在线地址为 <https://wpowen.github.io/test-development-ai-course/>。课程总览用 `#path`，术语表用 `#glossary`，模块和课页直接使用稳定 ID，如 `#TD-M03`、`#TD-F01`。
+在线地址为 <https://wpowen.github.io/test-development-ai-course/>。方案总览用 `#path`，术语表用 `#glossary`，模块和课页直接使用稳定 ID，如 `#TD-M03`、`#TD-F01`。
 
 GitHub Pages 使用 GitHub Actions 发布。`main` 分支推送或手动运行 Pages workflow 时，先执行 `npm run test:site`，再将 `dist-github-pages/` 上传并发布。PR 只运行检查。部署有自己的 `github-pages` 环境；以 workflow 成功及线上读取为发布依据。
 
@@ -62,11 +66,7 @@ GitHub Pages 使用 GitHub Actions 发布。`main` 分支推送或手动运行 P
 
 ## README 截图
 
-截图来自实际运行的静态站，分别对应课程总览（`#path`）、首课（`#TD-F01`）与术语表（`#glossary`）。更新截图前先执行静态导出，再在浏览器中检查页面、等待字体与图片加载并截图；不要用概念图代替产品截图。
-
-保存到 `docs/images/course-overview.png`、`course-reader.png`、`course-glossary.png`。README 使用仓库内相对图片路径与在线绝对页面链接：GitHub 可直接显示图片，点击图片会进入对应课程视图。
-
-当前证据边界仍为离线夹具验证。页面完整、截图正常或构建成功，都不等于真实模型、企业集成、人工评审或生产效果已经通过验证。
+`docs/images/solutions-mobile.jpg` 是方案目录、异步退款和 RAG 三个 390 像素页面的并排预览，`docs/images/solutions-desktop.jpg` 是桌面版 RAG 方案。用浏览器打开静态导出后截图，保留原有图片的历史记录。手机宽度预览与真机验收分别记录。
 
 ## SVG 图片维护
 

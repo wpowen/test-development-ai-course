@@ -27,8 +27,8 @@ test("server-renders the test-development AI tutorial shell", async () => {
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
   const html = await response.text();
   assert.match(html, /测试开发 × AI/);
-  assert.match(html, /从传统测试到 AI 质量工程/);
-  assert.match(html, />搜索课程</);
+  assert.match(html, /质量工程技术方案/);
+  assert.match(html, />搜索方案和专题</);
   assert.match(html, /https:\/\/github\.com\/wpowen\/test-development-ai-course/);
   assert.match(html, /GitHub 源码/);
   assert.doesNotMatch(html, /GitHub Star|点 Star|支持项目/);
@@ -38,12 +38,12 @@ test("server-renders the test-development AI tutorial shell", async () => {
   for (const label of ["Learn · 学会", "Do · 完成任务", "Look up · 查证", "Understand · 理解", "Report / Decide · 报告决策"]) {
     assert.match(html, new RegExp(label));
   }
-  assert.match(html, /部分细节仍需深入调研，方案尚未完成独立评审和生产验证/);
+  assert.match(html, /方案尚未完成独立评审和生产验证/);
   assert.doesNotMatch(html, /已经完成逐题研究|已通过逐题研究/);
   assert.doesNotMatch(html, />设计思路</);
-  assert.match(html, /从第一课开始/);
+  assert.match(html, /读项目总方案/);
   assert.match(html, /实验步骤/);
-  assert.match(html, /每个模块都可下载技术方案/);
+  assert.match(html, /各方案可下载 Markdown/);
   assert.doesNotMatch(html, /cdn\.tailwindcss|codex-preview|Your site is taking shape|SkeletonPreview/);
 });
 
@@ -62,7 +62,7 @@ test("the first lesson renders its execution plan, stage, workbench and reading 
   assert.match(glossaryHtml, /测试开发看什么/);
   assert.match(glossaryHtml, /延伸来源/);
   const html = renderToStaticMarkup(createElement(Home, { initialView: "lesson" }));
-  assert.match(html, /下载模块方案（Markdown）/);
+  assert.match(html, /下载方案（Markdown）/);
   for (const label of ["准备输入", "独立判定", "算例与结论", "交付与复验", "方法来源与适用范围"]) {
     assert.ok(html.includes(label), label);
   }
@@ -138,7 +138,7 @@ test("cold-mirror shell keeps the locked tokens and does not reopen retired dire
   assert.match(css, /--font-plex/);
   assert.match(page, /浏览器实验台/);
   assert.match(page, /technical-workbench/);
-  assert.match(pathOverview, /从第一课开始/);
+  assert.match(pathOverview, /SolutionDirectory/);
   assert.doesNotMatch(`${css}\n${layout}\n${page}\n${pathOverview}`, /cdn\.tailwindcss|#155e4b|#0e4034|#2563eb|#d8f27a|TD-M13/);
 });
 

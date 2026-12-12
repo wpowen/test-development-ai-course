@@ -1,8 +1,33 @@
 /** Verify the promoted semantic redraw without depending on a browser installation. */
 import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
 import {resolve} from 'node:path';
 import {checkGeometry, checkRegistries, checkReviews, readRegular, sha256} from './release-gate.mjs';
 import {checkSemanticEvidence, semanticReleaseDir} from './semantic-evidence.mjs';
+
+// The 2026-12-02 approval covers the original archive. Keep that receipt intact
+// and pin the later calibration fix separately, including the exact member delta.
+const agentArchive = 'public/materials/agent-architecture-system.zip';
+async function checkJudgeRevision(root, approvedHash) {
+  const original = 'docs/material-revisions/agent-architecture-system.2026-12-02.zip';
+  const member = 'agent-architecture-system/scripts/agent_reliability_lab.py';
+  assert.equal(sha256(await readRegular(root, original)), approvedHash, 'Reviewed archive changed');
+  assert.equal(sha256(await readRegular(root, agentArchive)),
+    '1fd8b25024c8d115ac1ede6599c3acb860935e8db65c78a4c5789c443acc0eee', 'Judge revision changed');
+  const script = await readRegular(root, 'public/materials/' + member);
+  const diff = spawnSync('python3', ['-c', `
+import sys, zipfile
+with zipfile.ZipFile(sys.argv[1]) as before, zipfile.ZipFile(sys.argv[2]) as after:
+    names = before.namelist()
+    if names != after.namelist() or len(set(names)) != len(names):
+        sys.exit("ZIP members changed or duplicated")
+    if [n for n in names if before.read(n) != after.read(n)] != [sys.argv[3]]:
+        sys.exit("Expected only the judge script to change")
+    if after.read(sys.argv[3]) != sys.stdin.buffer.read():
+        sys.exit("Published judge script differs from archive")
+`, original, agentArchive, member], {cwd: root, input: script, encoding: 'utf8', timeout: 30_000});
+  assert.equal(diff.status, 0, diff.error?.message ?? diff.stderr);
+}
 
 export async function checkSemanticPublished(root) {
   const releaseRoot = resolve(root, semanticReleaseDir);
@@ -26,7 +51,8 @@ export async function checkSemanticPublished(root) {
   assert.deepEqual(Object.keys(fileHashes).sort(), Object.keys(previous.file_hashes).sort());
   assert.equal(Object.keys(fileHashes).length, 133);
   for (const [path, digest] of Object.entries(fileHashes)) {
-    assert.equal(sha256(await readRegular(root, path)), digest, 'Published file has changed: ' + path);
+    if (path === agentArchive) await checkJudgeRevision(root, digest);
+    else assert.equal(sha256(await readRegular(root, path)), digest, 'Published file has changed: ' + path);
   }
   assert.equal(sha256(JSON.stringify(fileHashes, null, 2) + '\n'), receipt.evidence_hashes['file-hashes.json']);
   const visuals = new Map(manifest.visuals.map(row => [row.path, row]));
@@ -47,6 +73,6 @@ export async function checkSemanticPublished(root) {
   assert.deepEqual(reviewHashes, receipt.review_hashes);
   const presentation = await readEvidence('diagram-presentation.ts', 'content/diagram-presentation.ts', root);
   await checkSemanticEvidence({root, manifest, qc, reviews: reviewed, presentation, fileHashes});
-  console.log('Published visual gate PASS: 126 independently reviewed SVGs, 133 promoted files, '
+  console.log('Published visual gate PASS: 126 independently reviewed SVGs, 133 promoted files + judge-only ZIP revision, '
     + manifest.citation_count + ' current source citations and 116 reader descriptions.');
 }

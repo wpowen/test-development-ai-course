@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { courseIntroduction } from "../content/site";
 import "./globals.css";
 import "./mobile.css";
+import "./solutions.css";
 
 const plex = IBM_Plex_Sans({
   subsets: ["latin"],

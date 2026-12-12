@@ -167,7 +167,8 @@ export default function Home({ initialView = "path" }: { initialView?: "path" | 
     const keyword = query.trim().toLowerCase();
     return pages.filter((page) => {
       const matchesJob = readerJob === "all" || page.documentContract?.readerJob === readerJob;
-      const matchesQuery = !keyword || `${page.id} ${page.title} ${page.summary} ${page.artifact}`.toLowerCase().includes(keyword);
+      const group = publicModules.find((item) => item.id === page.moduleId);
+      const matchesQuery = !keyword || `${group?.id} ${group?.title} ${group?.subtitle} ${page.id} ${page.title} ${page.summary} ${page.artifact}`.toLowerCase().includes(keyword);
       return matchesJob && matchesQuery;
     });
   }, [query, readerJob]);
@@ -251,15 +252,15 @@ export default function Home({ initialView = "path" }: { initialView?: "path" | 
         <button className="mobile-menu" onClick={() => setMobileNav(!mobileNav)} aria-controls="course-sidebar" aria-expanded={mobileNav}>{mobileNav ? "关闭" : "目录"}</button>
         <a className="brand" href={`#${PATH_HASH}`} onClick={() => setMobileNav(false)}>
           <span className="brand-mark">QE</span>
-          <span><b>测试开发 × AI</b><small>从会测试，到会验证 AI 系统</small></span>
+          <span><b>测试开发 × AI</b><small>质量工程技术方案</small></span>
         </a>
         <button
           className="nav-toggle"
           onClick={toggleNav}
           aria-expanded={!navCollapsed}
           aria-controls="course-sidebar"
-          aria-label={navCollapsed ? "展开课程目录" : "收起课程目录"}
-          title={navCollapsed ? "展开课程目录" : "收起课程目录"}
+          aria-label={navCollapsed ? "展开方案目录" : "收起方案目录"}
+          title={navCollapsed ? "展开方案目录" : "收起方案目录"}
         >
           <span aria-hidden="true">{navCollapsed ? "»" : "«"}</span>
         </button>
@@ -268,14 +269,14 @@ export default function Home({ initialView = "path" }: { initialView?: "path" | 
           href={GITHUB_REPOSITORY_URL}
           target="_blank"
           rel="noreferrer"
-          aria-label="在 GitHub 查看课程源码与实验资料"
+          aria-label="在 GitHub 查看项目源码与实验资料"
         >
-          <span aria-hidden="true">↗</span><b>GitHub 源码</b><small>课程与实验</small>
+          <span aria-hidden="true">↗</span><b>GitHub 源码</b><small>方案与脚本</small>
         </a>
-        <div className="top-progress">
+        {view === "lesson" && <div className="top-progress">
           <span>已标记完成 {completed.filter((id) => pages.some((page) => page.id === id)).length}/{pages.length} 页</span>
           <div><i style={{ width: `${(completed.filter((id) => pages.some((page) => page.id === id)).length / pages.length) * 100}%` }} /></div>
-        </div>
+        </div>}
         {view === "lesson" && <button
           className="rail-toggle"
           onClick={toggleRail}
@@ -288,28 +289,33 @@ export default function Home({ initialView = "path" }: { initialView?: "path" | 
         </button>}
       </header>
 
-      {mobileNav && <button className="menu-shade" aria-label="关闭课程目录" onClick={() => setMobileNav(false)} />}
+      {mobileNav && <button className="menu-shade" aria-label="关闭方案目录" onClick={() => setMobileNav(false)} />}
       <aside id="course-sidebar" className={`sidebar ${mobileNav ? "open" : ""}`} aria-hidden={navCollapsed && !mobileNav}>
         <div className="course-summary">
-          <p className="eyebrow">测试开发 × AI 实战</p>
-          <h2>从传统测试到 AI 质量工程</h2>
+          <p className="eyebrow">技术方案库</p>
+          <h2>测试开发 × AI</h2>
           <p>{courseIntroduction.reviewBoundary}</p>
-          <div className="summary-stats"><span><b>{pages.length}</b> 节课</span><span><b>{publicModules.length}</b> 个模块</span></div>
+          <div className="summary-stats"><span><b>{pages.length}</b> 个专题</span><span><b>{publicModules.length}</b> 份方案</span></div>
         </div>
         <div className="course-search">
-          <label htmlFor="course-search-input">搜索课程</label>
+          <label htmlFor="course-search-input">搜索方案和专题</label>
           <div className="search-box">
             <span aria-hidden="true">⌕</span>
-            <input id="course-search-input" aria-label="搜索课程" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="输入 RAG、Agent、CI…" />
+            <input id="course-search-input" aria-label="搜索方案和专题" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="输入 RAG、Agent、CI…" />
           </div>
         </div>
+        <details className="design-filter"><summary>按用途筛选专题</summary>
         <nav className="document-job-nav" aria-label="按阅读任务筛选">
           <button className={readerJob === "all" ? "active" : ""} onClick={() => setReaderJob("all")}>全部文档</button>
           {Object.entries(READER_JOB_LABELS).map(([job, label]) => (
             <button key={job} className={readerJob === job ? "active" : ""} onClick={() => setReaderJob(job as keyof typeof READER_JOB_LABELS)}>{label}</button>
           ))}
         </nav>
+        </details>
         <nav className="reference-nav" aria-label="参考与实验">
+          <button type="button" onClick={() => selectFromMenu(PATH_HASH)}>
+            <b>方案总览</b><small>按系统问题选方案</small>
+          </button>
           <button type="button" className="lab-entry" onClick={openLab}>
             <b>浏览器实验台</b><small>运行示例，观察故障和修复结果</small>
           </button>
@@ -317,7 +323,7 @@ export default function Home({ initialView = "path" }: { initialView?: "path" | 
             <b>术语表</b><small>{glossary.length} 条 · 不懂的词先查这里</small>
           </button>
         </nav>
-        <nav className="course-nav" aria-label="课程目录">
+        <nav className="course-nav" aria-label="方案目录">
           {publicModules.map((group) => {
             const groupPages = visiblePages.filter((page) => page.moduleId === group.id);
             if (!groupPages.length) return null;
@@ -325,12 +331,14 @@ export default function Home({ initialView = "path" }: { initialView?: "path" | 
               <button
                 className={`nav-module ${view === "module" && moduleId === group.id ? "active" : ""}`}
                 onClick={() => selectFromMenu(group.id)}
-                title="打开模块全景"
+                title="打开技术方案"
               >
                 <h3>{group.title}</h3>
                 <p>{group.subtitle}</p>
-                <small className="nav-module-hint">目录 · {groupPages.length} 节课</small>
+                <small className="nav-module-hint">技术方案</small>
               </button>
+              <details className="design-topics" open={!!query || readerJob !== "all" || (view === "lesson" && current.moduleId === group.id)}>
+                <summary>{groupPages.length} 个相关专题</summary>
               {groupPages.map((page) => <button
                 key={page.id}
                 data-page-id={page.id}
@@ -341,23 +349,17 @@ export default function Home({ initialView = "path" }: { initialView?: "path" | 
                 <span className="page-name">{page.title}<small>{page.documentContract ? READER_JOB_LABELS[page.documentContract.readerJob] : page.type} · {statusLabel(page.status)} · {page.id}</small></span>
                 <span className={`status-dot ${completed.includes(page.id) ? "done" : page.status}`} />
               </button>)}
+              </details>
             </section>;
           })}
         </nav>
       </aside>
 
-      {view === "path" && <PathOverview
-        modules={publicModules}
-        pages={pages}
-        completed={completed}
-        onOpenModule={setHash}
-        onOpenPage={setHash}
-        onOpenLab={openLab}
-      />}
+      {view === "path" && <PathOverview modules={publicModules} pages={pages} />}
       {view === "glossary" && <GlossaryView onOpenPage={openFromReference} />}
       {view === "module" && <ModuleOverviewView
         module={publicModules.find((item) => item.id === moduleId)!}
-        pages={visiblePages.filter((page) => page.moduleId === moduleId)}
+        pages={pages.filter((page) => page.moduleId === moduleId)}
         completed={completed}
         onOpenPage={setHash}
         onOpenPath={() => setHash(PATH_HASH)}
@@ -367,7 +369,7 @@ export default function Home({ initialView = "path" }: { initialView?: "path" | 
       <main className="reader">
         <div className="reader-inner">
           <div className="breadcrumb">
-            <button type="button" className="crumb-link" onClick={() => setHash(PATH_HASH)}>课程路径</button>
+            <button type="button" className="crumb-link" onClick={() => setHash(PATH_HASH)}>方案目录</button>
             <span>›</span>
             <button type="button" className="crumb-link" onClick={() => setHash(currentModule.id)}>{currentModule.title}</button>
             <span>›</span>

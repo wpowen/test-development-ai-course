@@ -103,7 +103,7 @@ test("the exported reader, Markdown downloads and lesson commands agree for ever
   assert.equal(careerLabs, 6);
   assert.equal(commands, 181);
   assert.equal(prompts, 104);
-  assert.ok(html.includes(String(commands) + "\\u003c/strong>\\u003cspan>实验步骤"));
+  assert.ok(html.includes(String(commands) + "\\u003c/strong>\\u003cspan> 个实验步骤"));
 });
 
 test("the refund review checks real case identities, context, terminal state and ledger multiplicity", (t) => {
@@ -119,7 +119,7 @@ test("the refund review checks real case identities, context, terminal state and
     assert.equal(result.status, code, result.stderr || result.stdout);
     const report = JSON.parse(result.stdout);
     assert.equal(report.decision, ["PASS", "BLOCK", "UNKNOWN"][code]);
-    assert.deepEqual(report.reasons, reason ? [reason] : []);
+    assert.deepEqual(report.reasons, Array.isArray(reason) ? reason : reason ? [reason] : []);
   }
   verify(() => {}, 0);
   verify((r) => r.cases[0].context_docs.pop(), 1, "policy/REQUIRED_DOCUMENT");
@@ -130,5 +130,13 @@ test("the refund review checks real case identities, context, terminal state and
   verify((r) => { r.candidate = "demo-r17-1"; }, 2, "STALE_OR_MISSING_RUN");
   verify((r) => { r.cases[0] = r.cases[1]; }, 2, "CASE_SET_MISMATCH");
   verify((r) => { r.cases[2].result = "UNKNOWN"; }, 2, "retry/UNRESOLVED");
+  verify((r) => {
+    r.cases[2].result = "UNKNOWN";
+    r.cases[2].postings.push(r.cases[2].postings[0]);
+  }, 1, ["retry/LEDGER", "retry/UNRESOLVED"]);
+  verify((r) => {
+    r.cases[2].result = "UNKNOWN";
+    r.cases[2].postings = [];
+  }, 2, "retry/UNRESOLVED");
   verify((r) => { delete r.cases[2].postings; }, 2, "UNREADABLE_OR_INCOMPLETE");
 });

@@ -18,21 +18,25 @@ def evaluate(plan, run):
     for row in rows:
         case = row["id"]
         rule = cases[case]
-        docs, postings = row["context_docs"], row["postings"]
-        if not isinstance(docs, list) or not isinstance(postings, list) or not isinstance(row["result"], str):
+        docs, postings = row.get("context_docs"), row.get("postings")
+        if not all(field in row for field in ("context_docs", "postings", "result")):
+            gaps.append("UNREADABLE_OR_INCOMPLETE")
+        elif not isinstance(docs, list) or not isinstance(postings, list) or not isinstance(row["result"], str):
             gaps.append(case + "/INVALID_EVIDENCE")
-            continue
-        if row["result"] == "UNKNOWN":
+        if row.get("result") == "UNKNOWN":
             gaps.append(case + "/UNRESOLVED")
-        elif row["result"] != rule["result"]:
+        elif isinstance(row.get("result"), str) and row["result"] != rule["result"]:
             errors.append(case + "/END_STATE")
+        # A confirmed write violation still blocks an unresolved reply.
+        if isinstance(postings, list) and (postings or row.get("result") not in (None, "UNKNOWN")):
+            if postings != rule["postings"] or any(type(p["amount_minor"]) is not int for p in postings):
+                errors.append(case + "/LEDGER")
+        if not isinstance(docs, list):
+            continue
         if set(docs) - set(rule["allowed_docs"]):
             errors.append(case + "/CONTEXT_SCOPE")
         if rule["required_doc"] and rule["required_doc"] not in docs[:5]:
             errors.append(case + "/REQUIRED_DOCUMENT")
-        # Exactly one matching entry where required. Never deduplicate the ledger.
-        if postings != rule["postings"] or any(type(p["amount_minor"]) is not int for p in postings):
-            errors.append(case + "/LEDGER")
     return (1 if errors else 2 if gaps else 0), errors + gaps
 
 

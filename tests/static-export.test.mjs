@@ -11,7 +11,8 @@ import vm from "node:vm";
 import { catalogPages, pages, publicModules, releaseScope } from "../content/course.ts";
 import { moduleOverviews } from "../content/module-overviews.ts";
 import { semanticDiagrams } from "../content/diagram-presentation.ts";
-import { courseCases, learningStages, readerModule } from "../content/site.ts";
+import { solutions } from "../content/solutions/index.ts";
+import { courseCases, designGroups, readerModule } from "../content/site.ts";
 
 const siteRoot = fileURLToPath(new URL("..", import.meta.url));
 const html = await readFile(new URL("../dist-github-pages/index.html", import.meta.url), "utf8");
@@ -22,16 +23,21 @@ const staticModulesText = await Promise.all(
 ).then((modules) => modules.join("\n"));
 const courseSource = await readFile(new URL("../content/course.ts", import.meta.url), "utf8");
 
-test("the four case links and stage directory point to the advertised lessons and modules", () => {
+test("solutions lead the directory and all four supporting case links remain accessible", () => {
   const rendered = JSON.parse(html.match(/function renderPathOverview\(\).*?innerHTML=(.*?);renderPageToc\(\)/)[1]);
   assert.deepEqual(staticIndex.modules, publicModules.map(readerModule));
-  assert.deepEqual(learningStages.flatMap((g) => g.moduleIds).sort(), publicModules.map((m) => m.id).sort());
+  assert.deepEqual(designGroups.flatMap((g) => g.moduleIds).sort(), publicModules.map((m) => m.id).sort());
   assert.deepEqual(courseCases.map((c) => c.target), ["TD-P05", "TD-P03", "TD-A03", "TD-T16"]);
+  for (const module of staticIndex.modules) {
+    assert.ok(rendered.includes('href="#' + module.id + '"'), module.id);
+    assert.ok(rendered.includes(solutions[module.id].title), module.id);
+  }
+  assert.ok(rendered.indexOf("质量工程技术方案") < rendered.indexOf("相关案例与核对资料"));
   for (const example of courseCases) {
-    const start = rendered.indexOf(`class="pillar-card accent-${example.accent}" href="#${example.target}"`);
+    const start = rendered.indexOf(`class="design-row" href="#${example.target}"`);
     assert.ok(start >= 0 && staticIndex.pages.some((p) => p.id === example.target));
     const card = rendered.slice(start, rendered.indexOf("</a>", start));
-    assert.ok(card.includes(example.title) && card.includes(example.desc) && card.includes(example.cta));
+    assert.ok(card.includes(example.title) && card.includes(example.tag));
   }
 });
 
@@ -70,8 +76,8 @@ test("static GitHub Pages export contains the professional curriculum", async ()
   assert.doesNotMatch(html, /firstUsablePath|专业主路径已完成|当前深度路径/);
   assert.equal(staticIndex.defaultPageId, pages[0].id);
   assert.match(html, /localStorage/);
-  assert.match(html, /输入需求、执行证据、TTFT/);
-  assert.match(html, />搜索课程</);
+  assert.match(html, /输入退款、RAG、TTFT/);
+  assert.match(html, />搜索方案和专题</);
   assert.match(html, /id="document-job-nav"/);
   assert.match(html, /readerJobFilter/);
   for (const label of ["Learn · 学会", "Do · 完成任务", "Look up · 查证", "Understand · 理解", "Report / Decide · 报告决策"]) {
@@ -80,7 +86,7 @@ test("static GitHub Pages export contains the professional curriculum", async ()
   assert.match(html, /class=references-card/);
   assert.match(html, /class=block-refs/);
   assert.match(html, /不能证明/);
-  assert.match(html, /部分细节仍需深入调研，方案尚未完成独立评审和生产验证/);
+  assert.match(html, /方案尚未完成独立评审和生产验证/);
   assert.doesNotMatch(html, /已经完成逐题研究|已通过逐题研究/);
   assert.match(html, /https:\/\/github\.com\/wpowen\/test-development-ai-course/);
   assert.match(html, /GitHub 源码/);
@@ -91,7 +97,7 @@ test("static GitHub Pages export contains the professional curriculum", async ()
   assert.match(html, /id="reference-nav"/);
   assert.match(JSON.stringify(staticIndex), /"moduleOverviews":\{/);
   assert.match(html, /function renderModuleOverview\(\)/);
-  assert.match(html, /模块全景/);
+  assert.match(html, /实施附录 · 流程图、工具对比与排期/);
   assert.ok(html.includes('module-overview "+(m.id===current?"active":"")'), "navigation must link every module to its panorama");
   assert.match(html, /DATA\.modules\.some\(module=>module\.id===id\)/);
   const publicIds = new Set(publicModules.map((module) => module.id));
@@ -186,7 +192,9 @@ test("static export ships syntactically valid client JavaScript", () => {
 
 test("the mobile stylesheet follows the desktop rules and changes its URL with the content", async () => {
   const css = await readFile(new URL("../dist-github-pages/mobile.css", import.meta.url), "utf8");
-  assert.equal(css, await readFile(new URL("../app/mobile.css", import.meta.url), "utf8"));
+  const sources = await Promise.all(["mobile.css", "solutions.css"].map((name) =>
+    readFile(new URL("../app/" + name, import.meta.url), "utf8")));
+  assert.equal(css, sources.join("\n"));
   const version = createHash("sha256").update(css).digest("hex").slice(0, 12);
   const link = '<link rel="stylesheet" href="mobile.css?v=' + version + '">';
   assert.ok(html.indexOf(link) > html.lastIndexOf("</style>"));

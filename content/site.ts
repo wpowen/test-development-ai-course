@@ -4,12 +4,11 @@ import type { publicModules } from "./course.ts";
 export const GITHUB_REPOSITORY_URL = "https://github.com/wpowen/test-development-ai-course";
 
 export const courseIntroduction = {
-  title: "测试开发 × AI｜从传统测试到 AI 质量工程",
-  description: "用订单退款、知识库问答和 Agent 工具调用练习测试设计。每个模块附技术方案、实验命令和验收记录表。",
-  planSummary: "退款消息发了两次，怎么确认只退了一笔钱？模型答错了，是没找到资料，还是读错了条款？从账本和检索记录里找出原因，再把问题写成回归用例。",
-  reviewBoundary: "每个模块附技术方案和离线实验。部分细节仍需深入调研，方案尚未完成独立评审和生产验证。",
-  lab: "打开第一课，找到实验命令，点「在页面运行」。对照三次结果，看看哪条检查发现了故障。浏览器首次运行时需要联网加载 Python。",
-  labScope: "实验用的是模拟数据。把测试用到自己的项目时，先确认业务规则和数据权限，再用实际记录核对结果。",
+  title: "测试开发 × AI｜质量工程技术方案",
+  description: "从异步退款、知识库检索到 Agent 可靠性，查阅系统设计、实施步骤、故障处置和可运行的验收示例。",
+  planSummary: "退款重试会不会多退一笔？知识库明明有规定，客服为什么答错了时限？从业务记录追到出错的环节，确定怎么改、拿什么验收、何时回退。",
+  reviewBoundary: "文中数据用于演算，方案尚未完成独立评审和生产验证。接入前请用本项目记录复核。",
+  labScope: "示例使用模拟记录。离线结果只能说明对应规则的行为，正式放量还需核对真实环境、业务数据与授权。",
 };
 
 export const courseCases = [
@@ -39,28 +38,28 @@ export const courseCases = [
   },
 ] as const;
 
-export const learningStages = [
-  {
-    phase: "第一阶段", title: "从一笔退款学测试设计",
-    desc: "先问清哪些订单能退，再画出状态变化。把每个分支写成用例，说明检查什么、凭什么判定。",
-    moduleIds: ["TD-M00", "TD-M08"],
-  },
-  {
-    phase: "第二阶段", title: "用 AI 写用例，测一测模型服务",
-    desc: "在被测程序中引入一个已知错误，看 AI 写的用例能否发现它。再用一次流式请求，分别计算等待时间和生成速度。",
-    moduleIds: ["TD-M01", "TD-M02", "TD-M09"],
-  },
-  {
-    phase: "第三阶段", title: "查清模型答错或执行出错的原因",
-    desc: "回答缺少依据时，先看检索结果。Agent 做错事时，沿工具调用记录找到最早出错的那一步。",
-    moduleIds: ["TD-M03", "TD-M04", "TD-M12", "TD-M11"],
-  },
-  {
-    phase: "第四阶段", title: "用测试结果决定能否发布",
-    desc: "用同一批样本比较新旧版本，列出仍未解决的风险。在发布报告里说明哪些问题必须修复、哪些可以继续观察。",
-    moduleIds: ["TD-M05", "TD-M06", "TD-M07", "TD-M10"],
-  },
+export const designGroups = [
+  { title: "订单、资金与测试代码", moduleIds: ["TD-M00", "TD-M08", "TD-M02"] },
+  { title: "大模型、检索与评测", moduleIds: ["TD-M03", "TD-M01", "TD-M06", "TD-M09"] },
+  { title: "Agent 执行与生产保障", moduleIds: ["TD-M04", "TD-M12", "TD-M11"] },
+  { title: "持续交付与团队投入", moduleIds: ["TD-M05", "TD-M07", "TD-M10"] },
 ] as const;
+
+const designTitles: Record<string, string> = {
+  "TD-M00": "异步退款与账本核对",
+  "TD-M01": "模型升级与请求回放",
+  "TD-M02": "AI 生成测试的合入标准",
+  "TD-M03": "RAG 漏答定位与检索改造",
+  "TD-M04": "Agent 写操作与故障恢复",
+  "TD-M05": "AI 发布门禁与灰度回滚",
+  "TD-M06": "模型选型与基准评测",
+  "TD-M07": "跨系统交付与审批",
+  "TD-M08": "新旧表切换与多端回归",
+  "TD-M09": "流式接口与网关限流",
+  "TD-M10": "AI 辅助测试的投入与收益",
+  "TD-M11": "Agent 容量与稳定性",
+  "TD-M12": "Agent 评估与人工接管",
+};
 
 const moduleGuides: Record<string, string> = {
   "TD-M00": "从退款需求到上线复查，逐步确认谁来测、谁来判断能否发布。",
@@ -73,11 +72,11 @@ const moduleGuides: Record<string, string> = {
   "TD-M05": "把评测接入构建流程。版本退步时，保留能复现问题的输入和输出。",
   "TD-M06": "两次评分相差几分，先核对题集、评分规则和统计方法有没有变。",
   "TD-M07": "把需求、代码版本、测试环境和结果连起来，写一份发布评审报告。",
-  "TD-M10": "用做过的项目评估自己的能力，安排接下来 90 天要补的练习。",
+  "TD-M10": "把编写、复核、返工和工具账单放在一起算，查明漏检和实际成本。",
   "TD-M11": "负载升高时，分开统计没发出的任务、超时的任务和按时完成的任务。",
   "TD-M12": "从模型判断到最终写入，逐层检查工具权限、任务交接和执行结果。",
 };
 
 export function readerModule(module: (typeof publicModules)[number]) {
-  return { ...module, subtitle: moduleGuides[module.id] ?? module.subtitle };
+  return { ...module, title: designTitles[module.id] ?? module.title, subtitle: moduleGuides[module.id] ?? module.subtitle };
 }

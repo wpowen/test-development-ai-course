@@ -24,7 +24,7 @@ function InlineCodeText({ text }: { text: string }) {
   );
 }
 
-function PlanHeader({ id, moduleId, note }: { id: string; moduleId: string; note: string }) {
+export function PlanHeader({ id, moduleId, note }: { id: string; moduleId: string; note: string }) {
   function download() {
     const selectedModule = publicModules.find((item) => item.id === moduleId)!;
     const lessons = pages.filter((page) => page.moduleId === moduleId).map(getCuratedPage);
@@ -38,9 +38,9 @@ function PlanHeader({ id, moduleId, note }: { id: string; moduleId: string; note
   return <>
     <div className="rfc-head">
       <span className="rfc-id">{id}</span>
-      <button type="button" className="rfc-download" onClick={download}>下载模块方案（Markdown）</button>
+      <button type="button" className="rfc-download" onClick={download}>下载方案（Markdown）</button>
     </div>
-    <p className="rfc-note">{note}</p>
+    {note && <p className="rfc-note">{note}</p>}
   </>;
 }
 

@@ -1,17 +1,5 @@
 "use client";
 
-/**
- * 模块全景视图 —— 站点的「总」层。
- *
- * 读者从侧栏点模块标题进到这里，先看清整个模块由哪几段组成、每段交出什么、
- * 为什么是这个顺序，再决定进哪一页。此前站点只有「分」层：点开就是某一页的
- * 细节，模块本身没有落点。
- *
- * 内容全部来自 content/module-overviews.ts，由
- * scripts/build-module-overviews.py 从 methodology/module-overviews.json 投影。
- * 阶段与页面的对应关系由 scripts/validate-content.ts 强制校验，改一边漏一边会构建失败。
- */
-
 import { moduleOverviews } from "../content/module-overviews";
 import type { TutorialPage } from "../content/course";
 import type { readerModule } from "../content/site";
@@ -20,7 +8,8 @@ import { GlossaryText } from "./glossary-interaction";
 import { CourseVisual } from "./course-visual";
 import { VisualWorkbench, getVisualDesignForSrc } from "./visual-workbench";
 import { ModuleMasterArchitectureWorkbench } from "./lifecycle-architecture";
-import { ModuleRfcBlueprintCard } from "./rfc-blueprint";
+import { SolutionBody } from "./solution-view";
+import { ModuleRfcBlueprintCard, PlanHeader } from "./rfc-blueprint";
 import { MODULE_ARCH_BY_ID } from "../content/module-architectures";
 import { getReaderDiagram } from "./reader-diagram";
 
@@ -39,22 +28,18 @@ export function ModuleOverviewView({ module, pages, completed = [], onOpenPage, 
 
   const byId = new Map(pages.map((page) => [page.id, page]));
   const completedSet = new Set(completed);
-  const doneCount = pages.filter((p) => completedSet.has(p.id)).length;
   const diagram = getReaderDiagram(overview.panorama.src);
 
   return (
     <main className="reader reader-wide module-view">
       <div className="reader-inner">
-        <div className="breadcrumb">
-          <button type="button" className="crumb-link" onClick={onOpenPath}>课程路径</button>
-          <span>›</span>
-          <span>{module.id}</span>
+        <div className="design-topline">
+          <button className="crumb-link" onClick={onOpenPath}>← 方案目录</button>
+          <PlanHeader id={module.id} moduleId={module.id} note="" />
         </div>
-
-        <p className="eyebrow">{module.id} · {pages.length} 节课 · {overview.stages.length} 个学习阶段 · 已完成 {doneCount}/{pages.length}</p>
-        <h1><GlossaryText text={module.title} onOpen={onOpenTerm} /></h1>
-        <p className="lead"><GlossaryText text={module.subtitle} onOpen={onOpenTerm} /></p>
-
+        <SolutionBody id={module.id} />
+        <details className="design-extra">
+          <summary>实施附录 · 流程图、工具对比与排期</summary>
         <section className="module-panorama">
           <p className="eyebrow">{MODULE_ARCH_BY_ID[module.id] ? `${module.title} · 流程总览和 ${MODULE_ARCH_BY_ID[module.id].stages.length} 张分步图` : "全景：架构与流程"}</p>
           {diagram && <p className="diagram-question"><GlossaryText text={diagram.question} onOpen={onOpenTerm} /></p>}
@@ -75,15 +60,18 @@ export function ModuleOverviewView({ module, pages, completed = [], onOpenPage, 
 
         <ModuleRfcBlueprintCard moduleId={module.id} />
 
+        </details>
+        <details className="design-extra">
+          <summary>相关资料 · {pages.length} 个专题和离线演示</summary>
         <section className="module-logic">
           <h2>建议先看什么</h2>
           {overview.logic.map((paragraph) => <p key={paragraph}><GlossaryText text={paragraph} onOpen={onOpenTerm} /></p>)}
         </section>
 
         <section className="module-stages">
-          <h2>按阶段选课</h2>
+          <h2>专题索引</h2>
           <p className="section-note">
-            每个阶段列出了要解决的问题和要交的材料。跳着学时，先检查有没有缺少前面步骤的记录。
+            按要核对的业务问题查找材料。每项演示的数据和判定范围单独说明。
           </p>
           <ol>
             {overview.stages.map((stage, index) => (
@@ -115,9 +103,10 @@ export function ModuleOverviewView({ module, pages, completed = [], onOpenPage, 
         </section>
 
         <section className="module-boundary">
-          <h2>本模块不涉及的内容</h2>
+          <h2>适用边界</h2>
           <ul>{overview.boundary.map((item) => <li key={item}><GlossaryText text={item} onOpen={onOpenTerm} /></li>)}</ul>
         </section>
+        </details>
       </div>
     </main>
   );

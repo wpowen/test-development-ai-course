@@ -1,3 +1,6 @@
+import { renderToStaticMarkup } from "react-dom/server";
+import { solutions } from "../content/solutions/index.ts";
+import { SolutionBody, SolutionDirectory } from "../app/solution-view.ts";
 import { createHash } from "node:crypto";
 import { access, cp, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
@@ -18,7 +21,7 @@ import { moduleOverviews } from "../content/module-overviews.ts";
 import { references, referencesByPage, resolveReferences } from "../content/references.ts";
 import { buildBrowserLabSpec } from "../app/browser-lab-contract.ts";
 import { getReaderDiagram } from "../app/reader-diagram.ts";
-import { GITHUB_REPOSITORY_URL, courseCases, courseIntroduction, learningStages, readerModule } from "../content/site.ts";
+import { GITHUB_REPOSITORY_URL, courseIntroduction, readerModule } from "../content/site.ts";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const outputDir = resolve(here, "../dist-github-pages");
@@ -87,25 +90,13 @@ const moduleVersions = Object.fromEntries([...modulePayloads].map(([moduleId, pa
   moduleId,
   createHash("sha256").update(payload).digest("hex").slice(0, 12),
 ]));
-const indexPayload = JSON.stringify({
-  defaultPageId: pages[0]?.id ?? "",
-  modules: publicModules,
-  pages: indexPages,
-  releaseScope,
-  sourceNotes,
-  moduleOverviews: publicModuleOverviews,
-  moduleVersions,
-  glossaryCount: glossary.length,
-})
-  .replaceAll("<", "\\u003c")
-  .replaceAll("\u2028", "\\u2028")
-  .replaceAll("\u2029", "\\u2029");
 const moduleArchPayloads = new Map(
   ALL_MODULE_ARCHITECTURES.map((pack) => [
     pack.moduleId,
     JSON.stringify({
       moduleId: pack.moduleId,
       moduleName: pack.moduleName,
+      designHtml: renderToStaticMarkup(SolutionBody({ id: pack.moduleId, scriptDir: "technical-plans/" })),
       masterSvg: pack.masterSvg,
       stages: pack.stages,
       rfc: { ...MODULE_RFC_BY_ID[pack.moduleId], methodSources: methodsFor(pack.moduleId) },
@@ -116,6 +107,21 @@ const moduleArchPayloads = new Map(
       .replaceAll("\u2029", "\\u2029"),
   ])
 );
+const indexPayload = JSON.stringify({
+  defaultPageId: pages[0]?.id ?? "",
+  modules: publicModules,
+  pages: indexPages,
+  releaseScope,
+  sourceNotes,
+  moduleOverviews: publicModuleOverviews,
+  moduleVersions,
+  designVersions: Object.fromEntries([...moduleArchPayloads].map(([id, payload]) =>
+    [id, createHash("sha256").update(payload).digest("hex").slice(0, 12)])),
+  glossaryCount: glossary.length,
+})
+  .replaceAll("<", "\\u003c")
+  .replaceAll("\u2028", "\\u2028")
+  .replaceAll("\u2029", "\\u2029");
 const glossaryPayload = JSON.stringify({
   glossary: glossary.map((entry) => ({
     ...entry,
@@ -135,58 +141,20 @@ const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (character) => (
   '"': "&quot;",
   "'": "&#39;",
 })[character] ?? character);
-const initialPage = publicPages[0];
-const initialModule = publicModules.find((module) => module.id === initialPage.moduleId);
-const initialContent = `<div class="crumb">${escapeHtml(initialModule?.title ?? "课程首页")} › ${escapeHtml(initialPage.id)}</div>
-<div class="meta"><span>资料已审</span><span>${escapeHtml(initialPage.type)}</span><span>${escapeHtml(initialPage.duration)}</span></div>
-<h1>${escapeHtml(initialPage.title)}</h1><p class="lead">${escapeHtml(initialPage.summary)}</p>
-<section class="why"><b>为什么要做这项检查</b><p>${escapeHtml(initialPage.why)}</p></section>
-<section class="practice"><b>正在加载课程目录</b><p>你可以先读第一课的简介。加载完成后就能查看目录、实验和学习进度。</p></section>`;
-
-const moduleMapStatic = new Map<string, (typeof publicModules)[number]>(publicModules.map((m) => [m.id, m]));
-const pathOverviewHtml = `<section class="hero-banner" aria-label="课程简介">
-  <div class="hero-main">
-    <div class="hero-eyebrow">测试开发案例课</div>
-    <h1>从传统测试到 <span>AI 质量工程</span></h1>
-    <p class="hero-lead">${escapeHtml(courseIntroduction.planSummary)}</p>
-    <div class="hero-actions">
-      <a class="hero-btn-primary" href="#${pages[0].id}">从第一课开始 →</a>
-      <a class="hero-btn-secondary" href="#TD-P03">看退款评审案例</a>
-    </div>
-  </div>
-  <aside class="hero-spec-card" aria-label="课程内容">
-    <div class="hero-spec-head"><span class="hero-dot"></span><b>课程内容</b></div>
-    <div class="hero-spec-grid">
-      <div><strong>${pages.length}</strong><span>课程</span></div>
-      <div><strong>${publicModules.length}</strong><span>学习模块</span></div>
-      <div><strong>${publicPages.reduce((n, p) => n + p.blocks.filter((b) => b.browserLab.kind === "python").length, 0)}</strong><span>实验步骤</span></div>
-      <div><strong>${glossary.length}</strong><span>术语解释</span></div>
-    </div>
-    <div class="hero-spec-foot"><span>每个模块都可下载技术方案</span></div>
-  </aside>
-</section>
-<section class="pro-pillars" aria-label="案例选读">
-  <div class="section-heading"><div><span class="section-kicker">案例选读</span><h2>从一个具体问题开始</h2></div><p>选一个案例，跟着记录查原因。</p></div>
-  <div class="pillars-grid">${courseCases.map((p) => `<a class="pillar-card accent-${p.accent}" href="#${p.target}"><div class="pillar-top"><span class="pillar-num">${p.num}</span><span class="pillar-tag">${escapeHtml(p.tag)}</span></div><h3>${escapeHtml(p.title)}</h3><p>${escapeHtml(p.desc)}</p><span class="pillar-cta">${escapeHtml(p.cta)}</span></a>`).join("")}</div>
-</section>
-<section class="curriculum-phases" aria-label="学习路线">
-  <div class="section-heading"><div><span class="section-kicker">课程目录</span><h2>按四个阶段学习</h2></div><p>打开模块可以看流程图、技术方案和每节课的内容。</p></div>
-  <div class="phases-stack">${learningStages.map((g) => `<div class="phase-block"><div class="phase-header"><span class="phase-badge">${g.phase}</span><div><h3>${escapeHtml(g.title)}</h3><p>${escapeHtml(g.desc)}</p></div></div><div class="phase-cards${g.moduleIds.length === 3 ? " cols-3" : ""}">${g.moduleIds.map((mId) => {
-    const mod = moduleMapStatic.get(mId);
-    if (!mod) return "";
-    const cnt = pages.filter((p) => p.moduleId === mId).length;
-    return `<a class="phase-mod-card" href="#${mod.id}"><div class="phase-mod-top"><span class="phase-mod-id">${escapeHtml(mod.id)}</span><span class="phase-mod-count">${cnt} 节课</span></div><h4>${escapeHtml(mod.title)}</h4><p>${escapeHtml(mod.subtitle)}</p><div class="phase-mod-foot"><span class="phase-mod-link">查看目录 →</span></div></a>`;
-  }).join("")}</div></div>`).join("")}</div>
-</section>
-<section class="lab-strip"><div><b>在浏览器里做第一次实验</b><p>${escapeHtml(courseIntroduction.lab)}</p></div><a href="#TD-F01">打开第一课 →</a></section>
-<p class="footer-note">${escapeHtml(courseIntroduction.labScope)}</p>`;
+const initialContent = '<p class="design-note">正在打开技术方案与核对资料…</p>';
+const pathOverviewHtml = renderToStaticMarkup(SolutionDirectory({
+  archive: "technical-plans.zip",
+  moduleCount: publicModules.length,
+  topicCount: publicPages.length,
+  commandCount: publicPages.reduce((n, p) => n + p.blocks.filter((b) => b.browserLab.kind === "python").length, 0),
+}));
 const staticPathProjection = `function renderPathOverview(){document.getElementById("tutorial-content").innerHTML=${JSON.stringify(pathOverviewHtml).replaceAll('<', '\\u003c')};renderPageToc()}`;
-const staticModuleNavigation = String.raw`function renderNav(){const q=document.getElementById("tutorial-search").value.trim().toLowerCase();const current=currentId();const done=completed();let out="";for(const m of DATA.modules){const group=DATA.pages.filter(p=>p.moduleId===m.id&&(readerJobFilter==="all"||p.readerJob===readerJobFilter)&&(!q||(p.id+" "+p.title+" "+p.summary+" "+p.artifact).toLowerCase().includes(q)));if(!group.length)continue;out+="<section><button data-id=\""+esc(m.id)+"\" class=\"module-overview "+(m.id===current?"active":"")+"\"><span><b>"+esc(m.title)+"</b><small>"+esc(m.subtitle)+"</small></span><i>模块全景 · "+group.length+" 节课</i></button>"+group.map(p=>"<button data-id=\""+esc(p.id)+"\" class=\""+(p.id===current?"active":"")+"\"><span class=num>"+String(p.display_number).padStart(2,"0")+"</span><span><b>"+esc(p.title)+"</b><small>"+esc(readerJobLabels[p.readerJob]||p.type)+" · "+statusLabel[p.status]+"</small></span><i class=\"dot "+(done.includes(p.id)?"done":p.status)+"\"></i></button>").join("")+"</section>"}document.getElementById("course-nav").innerHTML=out;document.querySelectorAll("#course-nav button").forEach(b=>b.onclick=()=>go(b.dataset.id));document.querySelectorAll("#reference-nav button").forEach(b=>{b.classList.toggle("active",b.dataset.reference===current);b.onclick=()=>go(b.dataset.reference)});document.querySelectorAll("#document-job-nav button").forEach(b=>b.classList.toggle("active",b.dataset.readerJob===readerJobFilter))}`;
+const staticModuleNavigation = String.raw`function renderNav(){const q=document.getElementById("tutorial-search").value.trim().toLowerCase();const current=currentId();const done=completed();let out="";for(const m of DATA.modules){const group=DATA.pages.filter(p=>p.moduleId===m.id&&(readerJobFilter==="all"||p.readerJob===readerJobFilter)&&(!q||(m.id+" "+m.title+" "+m.subtitle+" "+p.id+" "+p.title+" "+p.summary+" "+p.artifact).toLowerCase().includes(q)));if(!group.length)continue;out+="<section><button data-id=\""+esc(m.id)+"\" class=\"module-overview "+(m.id===current?"active":"")+"\"><span><b>"+esc(m.title)+"</b><small>"+esc(m.subtitle)+"</small></span><i>技术方案</i></button><details class=design-topics "+(q||readerJobFilter!=="all"||group.some(p=>p.id===current)?"open":"")+"><summary>"+group.length+" 个相关专题</summary>"+group.map(p=>"<button data-id=\""+esc(p.id)+"\" class=\""+(p.id===current?"active":"")+"\"><span class=num>"+String(p.display_number).padStart(2,"0")+"</span><span><b>"+esc(p.title)+"</b><small>"+esc(readerJobLabels[p.readerJob]||p.type)+" · "+statusLabel[p.status]+"</small></span><i class=\"dot "+(done.includes(p.id)?"done":p.status)+"\"></i></button>").join("")+"</details></section>"}document.getElementById("course-nav").innerHTML=out;document.querySelectorAll("#course-nav button").forEach(b=>b.onclick=()=>go(b.dataset.id));document.querySelectorAll("#reference-nav button").forEach(b=>{b.classList.toggle("active",b.dataset.reference===current);b.onclick=()=>go(b.dataset.reference)});document.querySelectorAll("#document-job-nav button").forEach(b=>b.classList.toggle("active",b.dataset.readerJob===readerJobFilter))}`;
 
-const staticModuleProjection = String.raw`const modArchCache=new Map();async function loadModArch(modId){if(modArchCache.has(modId))return modArchCache.get(modId);const r=await fetch("module-architectures/"+modId+".json?v="+DATA.moduleVersions[modId]);if(!r.ok)return null;const d=await r.json();modArchCache.set(modId,d);return d}
+const staticModuleProjection = String.raw`const modArchCache=new Map();async function loadModArch(modId){if(modArchCache.has(modId))return modArchCache.get(modId);const r=await fetch("module-architectures/"+modId+".json?v="+DATA.designVersions[modId]);if(!r.ok)return null;const d=await r.json();modArchCache.set(modId,d);return d}
 function inlineSpec(value){return esc(value).replace(/\x60([^\x60]+)\x60/g,"<code>$1</code>")}
 function planHead(title,id,note){
-  return '<div class=rfc-head><span class=rfc-id>'+esc(title)+'</span><a class=rfc-download download href="technical-plans/'+esc(id)+'.md">下载模块方案（Markdown）</a></div><p class=rfc-note>'+esc(note)+'</p>'
+  return '<div class=rfc-head><span class=rfc-id>'+esc(title)+'</span><a class=rfc-download download href="technical-plans/'+esc(id)+'.md">下载方案（Markdown）</a></div>'+(note?'<p class=rfc-note>'+esc(note)+'</p>':"")
 }
 function planRows(rows){
   return '<dl class=rfc-rows>'+rows.map(([key,val])=>'<div><dt>'+esc(key)+'</dt><dd>'+inlineSpec(val)+'</dd></div>').join("")+'</dl>'
@@ -217,7 +185,19 @@ function lifecycleFigure(svg){
   return '<div class=lc-figure><div class=diagram-controls><button type=button data-diagram-zoom aria-pressed="false">放大图</button><span>左右滑动查看全图</span></div><div class=lc-svg-box>'+svg+'</div></div>';
 }
 function bindLifecycleMaster(lc){if(!lc||lc.moduleId!==currentId())return;const host=document.getElementById("lc-master-host");if(host){let active=lc.stages[0]?.pageId;const cols=lc.stages.length<=9?lc.stages.length:Math.ceil(lc.stages.length/2);const draw=()=>{const cur=lc.stages.find(s=>s.pageId===active)||lc.stages[0];host.innerHTML='<div class=lc-master>'+lifecycleFigure(lc.masterSvg)+'<div class=lc-explorer><div class=lc-explorer-head><div><span class=lc-kicker>分课图解 · 共 '+lc.stages.length+' 节课</span><h3>选一节课，查看流程和分工</h3></div><button type=button class=lc-open-btn data-go="'+esc(cur.pageId)+'">学习 '+esc(cur.pageId)+' →</button></div><div class=lc-stage-strip style="--stage-columns:'+Math.min(cols,9)+'">'+lc.stages.map(s=>'<button type=button data-lc-pick="'+esc(s.pageId)+'" class="'+(s.pageId===cur.pageId?"active":"")+'"><span>'+esc(s.stageCode)+'</span><b>'+esc(s.name)+'</b><small>'+esc(s.pageId)+'</small></button>').join("")+'</div><div class=lc-stage-panel><div class=lc-stage-meta-grid><div class=lc-meta-item><span>准备材料</span><p>'+esc(cur.input)+'</p></div><div class=lc-meta-item><span>完成后交给下一步的材料</span><p><strong>'+esc(cur.output)+'</strong></p></div><div class="lc-meta-item is-gate"><span>哪些情况必须暂停</span><p>'+esc(cur.gate)+'</p></div></div>'+lifecycleFigure(cur.svg)+'<div class=lc-split-roles><div><span>AI 可以协助的工作</span><p>'+esc(cur.aiRole)+'</p></div><div><span>谁来复核</span><p>'+esc(cur.humanRole)+'</p></div></div></div></div></div>';host.querySelectorAll("[data-lc-pick]").forEach(b=>b.onclick=()=>{active=b.dataset.lcPick;draw()});host.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go))};draw()}const rfcHost=document.getElementById("mod-rfc-host");if(rfcHost&&lc.rfc)rfcHost.innerHTML=renderModRfcStatic(lc.rfc,lc.solutions);renderPageToc()}
-function renderModuleOverview(){const m=DATA.modules.find(module=>module.id===currentId());const overview=DATA.moduleOverviews[m.id];if(!overview){location.hash=DATA.defaultPageId;return}const byId=new Map(DATA.pages.filter(page=>page.moduleId===m.id).map(page=>[page.id,page]));let body="<div class=crumb>模块全景 › "+esc(m.id)+"</div><div class=meta><span>"+esc(m.id)+"</span><span>"+byId.size+" 节课</span><span>"+overview.stages.length+" 个学习阶段</span></div><h1>"+terms(m.title)+"</h1><p class=lead>"+terms(m.subtitle)+"</p>";body+="<section class=module-panorama><div class=eyebrow>"+esc(m.title)+" · 流程总览和 "+byId.size+" 张分步图</div>"+(overview.diagram?"<p class=diagram-question>"+terms(overview.diagram.question)+"</p>":"")+'<div id="lc-master-host"><p style="color:var(--muted);font-size:13px">正在加载流程图…</p></div>'+"</section><div id=\"mod-rfc-host\"></div>";body+="<section class=module-logic><h2>建议先看什么</h2>"+overview.logic.map(paragraph=>"<p>"+terms(paragraph)+"</p>").join("")+"</section><section class=module-stages><h2>按阶段选课</h2><p>每个阶段列出了要解决的问题和要交的材料。跳着学时，先检查有没有缺少前面步骤的记录。</p><ol>"+overview.stages.map((stage,index)=>"<li><div class=stage-head><b>"+String(index+1).padStart(2,"0")+"</b><div><h3>"+terms(stage.name)+"</h3><p>"+terms(stage.question)+"</p></div></div><p class=stage-output><span>完成后交给下一步的材料</span>"+terms(stage.output)+"</p><div class=stage-pages>"+stage.pages.map(pageId=>{const page=byId.get(pageId);return page?"<button data-go=\""+esc(pageId)+"\"><span class=num>"+String(page.display_number).padStart(2,"0")+"</span><span><b>"+esc(page.title)+"</b><small>"+esc(page.duration)+" · "+esc(page.artifact)+"</small></span></button>":""}).join("")+"</div></li>").join("")+"</ol></section><section class=module-boundary><h2>本模块不涉及的内容</h2><ul>"+overview.boundary.map(item=>"<li>"+terms(item)+"</li>").join("")+"</ul></section>";document.getElementById("tutorial-content").innerHTML=body;renderPageToc();document.querySelectorAll("[data-go]").forEach(button=>button.onclick=()=>go(button.dataset.go));bindGlossaryTerms();loadModArch(m.id).then(bindLifecycleMaster)}`;
+async function renderModuleOverview(){
+  const m=DATA.modules.find(module=>module.id===currentId());
+  const overview=DATA.moduleOverviews[m.id];
+  const byId=new Map(DATA.pages.filter(page=>page.moduleId===m.id).map(page=>[page.id,page]));
+  const root=document.getElementById("tutorial-content");
+  const bar='<div class="design-topline"><a class="crumb-link" href="#path">← 方案目录</a>'+planHead(m.id,m.id,"")+'</div>';
+  root.innerHTML=bar+'<p class="design-note">正在打开方案…</p>';
+  const lc=await loadModArch(m.id);
+  if(currentId()!==m.id)return;
+  if(!lc?.designHtml){root.innerHTML=bar+'<p>正文暂时无法加载，请刷新或下载 Markdown。</p>';return}
+  let body=bar+lc.designHtml+'<details class="design-extra"><summary>实施附录 · 流程图、工具对比与排期</summary>';
+  body+="<section class=module-panorama><div class=eyebrow>"+esc(m.title)+" · 流程总览和 "+byId.size+" 张分步图</div>"+(overview.diagram?"<p class=diagram-question>"+terms(overview.diagram.question)+"</p>":"")+'<div id="lc-master-host"><p style="color:var(--muted);font-size:13px">正在加载流程图…</p></div>'+"</section><div id=\"mod-rfc-host\"></div></details>";
+  body+="<details class=design-extra><summary>相关资料 · "+byId.size+" 个专题和离线演示</summary><section class=module-logic><h2>建议先看什么</h2>"+overview.logic.map(paragraph=>"<p>"+terms(paragraph)+"</p>").join("")+"</section><section class=module-stages><h2>专题索引</h2><p>按要核对的业务问题查找材料。每项演示的数据和判定范围单独说明。</p><ol>"+overview.stages.map((stage,index)=>"<li><div class=stage-head><b>"+String(index+1).padStart(2,"0")+"</b><div><h3>"+terms(stage.name)+"</h3><p>"+terms(stage.question)+"</p></div></div><p class=stage-output><span>完成后交给下一步的材料</span>"+terms(stage.output)+"</p><div class=stage-pages>"+stage.pages.map(pageId=>{const page=byId.get(pageId);return page?"<button data-go=\""+esc(pageId)+"\"><span class=num>"+String(page.display_number).padStart(2,"0")+"</span><span><b>"+esc(page.title)+"</b><small>"+esc(page.duration)+" · "+esc(page.artifact)+"</small></span></button>":""}).join("")+"</div></li>").join("")+"</ol></section><section class=module-boundary><h2>适用边界</h2><ul>"+overview.boundary.map(item=>"<li>"+terms(item)+"</li>").join("")+"</ul></section></details>";root.innerHTML=body;renderPageToc();document.querySelectorAll("[data-go]").forEach(button=>button.onclick=()=>go(button.dataset.go));bindGlossaryTerms();bindLifecycleMaster(lc)}`;
 
 // 冷镜台静态壳跟线上 Pages 对齐：accent #0f766e，正文栏宽 100%。
 // --forest 只保留给旧选择器当别名，色值与 accent 相同，避免退回 #174a3a。
@@ -289,9 +269,9 @@ const html = String.raw`<!doctype html>
 .technical-toolbar{min-height:42px;padding:8px 10px 8px 14px;display:flex;align-items:center;color:#aebfb8;border-bottom:1px solid #263b34}.technical-toolbar>div{margin-left:auto;display:flex;gap:7px}.code .technical-toolbar button,.browser-lab-panel button{position:static}.primary-action{border-color:#9fca54!important;background:#d8f27a!important;color:#17382c!important;font-weight:850}.explanation-label{margin-left:auto;padding:4px 8px;border:1px solid #42574f;border-radius:99px;font-size:10px}.code>small{display:block;padding:0 18px 16px;color:#9db0a8}.browser-lab-panel{padding:18px;border-top:1px solid #344b43;background:#f7faf8;color:var(--ink)}.browser-lab-panel[hidden]{display:none}.lab-status{color:var(--forest);font-weight:750}.lab-error{padding:13px;border:1px solid #efc4bb;border-radius:8px;background:#fce7e3}.lab-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.lab-tabs button{border-color:var(--line);background:white;color:var(--muted)}.lab-tabs button.active{border-color:var(--forest);background:var(--forest);color:white}.browser-lab-panel textarea{width:100%;min-height:280px;padding:14px;resize:vertical;border:1px solid var(--line);border-radius:8px;background:#101c18;color:#e0f0e9;font:12px/1.7 ui-monospace}.browser-lab-panel>button{margin-top:10px;background:var(--forest);color:white}.lab-result{padding:15px;border:1px solid var(--line);border-radius:9px;background:white}.lab-result.pass{border-color:#abd0bd}.lab-result.fail{border-color:#e3a997}.lab-result pre{position:static;margin-top:10px;padding:12px;border-radius:7px;background:#12201b;color:#e0f0e9}.lab-result .stderr{color:#ffd0c7}.lab-result article{margin-top:9px;padding-top:9px;border-top:1px solid var(--line)}.lab-result>small{display:block;margin-top:12px;color:var(--muted)}
 .glossary-term-trigger{display:inline;margin:0;padding:0 1px;border:0;border-bottom:1px dashed #5f8c7d;border-radius:0;background:transparent;color:inherit;font:inherit;font-weight:inherit;line-height:inherit;letter-spacing:inherit;text-align:inherit;cursor:help}.glossary-term-trigger:hover{color:var(--forest);border-bottom-style:solid;background:#edf6f1}.glossary-term-trigger:focus-visible{outline:2px solid var(--forest);outline-offset:2px}.glossary-drawer-layer{position:fixed;z-index:100;inset:0;pointer-events:none}.glossary-drawer-layer[hidden]{display:none}.glossary-drawer-backdrop{position:absolute;inset:0;width:100%;border:0;background:rgba(10,30,24,.34);pointer-events:auto}.glossary-drawer{position:absolute;z-index:1;top:0;right:0;bottom:0;width:min(440px,92vw);display:grid;grid-template-rows:auto minmax(0,1fr) auto;border-left:1px solid var(--line);background:var(--paper);box-shadow:-20px 0 60px rgba(10,30,24,.18);pointer-events:auto}.glossary-drawer>header{display:flex;justify-content:space-between;gap:18px;padding:24px 24px 18px;border-bottom:1px solid var(--line);background:#f3f7f4}.glossary-drawer>header span{display:block;margin-bottom:7px;color:var(--forest);font-size:11px;font-weight:800}.glossary-drawer>header h2{margin:0;font-size:24px;line-height:1.25}.glossary-drawer>header small{display:block;margin-top:7px;color:var(--muted)}.glossary-drawer>header>button{flex:none;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;background:white;color:var(--muted);font-size:23px;cursor:pointer}.glossary-drawer-content{padding:20px 24px 32px;overflow-y:auto}.glossary-drawer-content section{margin-bottom:22px}.glossary-drawer-content section>b{display:block;margin-bottom:7px;color:var(--forest);font-size:12px}.glossary-drawer-content p,.glossary-drawer-content ul{margin:0;color:#3f4a45;font-size:13px;line-height:1.78}.glossary-drawer-content ul{padding-left:20px}.glossary-drawer-plain{padding:16px;border-radius:10px;background:#edf5f1}.glossary-drawer-related{display:flex;flex-wrap:wrap;gap:7px}.glossary-drawer-related button,.glossary-drawer-related span{padding:4px 8px;border:1px solid var(--line);border-radius:7px;background:white;color:var(--forest);font-size:11px}.glossary-drawer-related button{cursor:pointer}.glossary-drawer-sources{padding:0!important;list-style:none}.glossary-drawer-sources li{display:grid;gap:2px;margin-bottom:9px}.glossary-drawer-sources a{color:var(--forest);font-weight:700}.glossary-drawer-sources small{color:var(--muted);font-size:10px}.glossary-drawer>footer{padding:14px 24px;border-top:1px solid var(--line);background:white}.glossary-drawer>footer button{width:100%;padding:11px 14px;border:0;border-radius:8px;background:var(--forest);color:white;font-weight:800;cursor:pointer}@media(max-width:980px){.glossary-drawer-layer{display:flex;align-items:flex-end}.glossary-drawer{position:relative;top:auto;right:auto;bottom:auto;width:100%;max-height:min(82vh,720px);border-top:1px solid var(--line);border-left:0;border-radius:18px 18px 0 0;box-shadow:0 -20px 60px rgba(10,30,24,.2)}.glossary-drawer>header{padding:20px 18px 15px}.glossary-drawer-content{padding:18px 18px 26px}.glossary-drawer>footer{padding:12px 18px calc(12px + env(safe-area-inset-bottom))}}
 @media(max-width:1239px){.right-rail,#page-toc,.rail-toggle{display:none}.reader{margin-right:0!important}}</style></head><body class="app-shell">
-<header class="top"><button type="button" class="menu" id="menu" aria-controls="side" aria-expanded="false">目录</button><button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="true" aria-controls="side" aria-label="收起课程目录" title="收起课程目录">«</button><a class="brand" href="#path" style="text-decoration:none">测试开发 × AI<small>从传统测试到 AI 质量工程</small></a><div class="progress"><span id="progressText"></span><div class="bar"><i id="progress-bar"></i></div></div><a class="repository-link" href="${GITHUB_REPOSITORY_URL}" target="_blank" rel="noreferrer" aria-label="在 GitHub 查看课程源码与实验资料"><span aria-hidden="true">↗</span>GitHub 源码</a><button class="rail-toggle" id="rail-toggle" type="button" aria-expanded="true" aria-controls="page-toc" aria-label="收起本页导航" title="收起本页导航">»</button></header>
-<button type="button" class="menu-shade" aria-label="关闭课程目录"></button>
-<aside class="side" id="side"><div class="summary"><div class="eyebrow">测试开发 × AI 实战</div><h2>从传统测试到 AI 质量工程</h2><p>${escapeHtml(courseIntroduction.reviewBoundary)}</p><div class="stats" id="stats"></div></div><label class="search" for="tutorial-search"><span>搜索课程</span><input id="tutorial-search" aria-label="搜索课程" placeholder="输入需求、执行证据、TTFT、Agent…"></label><nav class="document-job-nav" id="document-job-nav" aria-label="按阅读任务筛选"><button type="button" data-reader-job="all" class="active">全部</button><button type="button" data-reader-job="learn">Learn · 学会</button><button type="button" data-reader-job="do">Do · 完成任务</button><button type="button" data-reader-job="look-up">Look up · 查证</button><button type="button" data-reader-job="understand">Understand · 理解</button><button type="button" data-reader-job="report-decide">Report / Decide · 报告决策</button></nav><nav class="reference-nav" id="reference-nav" aria-label="参考"><button type="button" data-reference="path"><b>课程总览</b><small>了解课程内容与学习顺序</small></button><button type="button" data-reference="glossary"><b>术语表</b><small>${glossary.length} 条 · 不懂的词先查这里</small></button></nav><nav class="nav" id="course-nav"></nav></aside>
+<header class="top"><button type="button" class="menu" id="menu" aria-controls="side" aria-expanded="false">目录</button><button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="true" aria-controls="side" aria-label="收起方案目录" title="收起方案目录">«</button><a class="brand" href="#path" style="text-decoration:none">测试开发 × AI<small>质量工程技术方案</small></a><div class="progress"><span id="progressText"></span><div class="bar"><i id="progress-bar"></i></div></div><a class="repository-link" href="${GITHUB_REPOSITORY_URL}" target="_blank" rel="noreferrer" aria-label="在 GitHub 查看项目源码与实验资料"><span aria-hidden="true">↗</span>GitHub 源码</a><button class="rail-toggle" id="rail-toggle" type="button" aria-expanded="true" aria-controls="page-toc" aria-label="收起本页导航" title="收起本页导航">»</button></header>
+<button type="button" class="menu-shade" aria-label="关闭方案目录"></button>
+<aside class="side" id="side"><div class="summary"><div class="eyebrow">技术方案库</div><h2>质量工程技术方案</h2><p>${escapeHtml(courseIntroduction.reviewBoundary)}</p><div class="stats" id="stats"></div></div><label class="search" for="tutorial-search"><span>搜索方案和专题</span><input id="tutorial-search" aria-label="搜索方案和专题" placeholder="输入退款、RAG、TTFT…"></label><details class="design-filter"><summary>按用途筛选专题</summary><nav class="document-job-nav" id="document-job-nav" aria-label="按阅读任务筛选"><button type="button" data-reader-job="all" class="active">全部</button><button type="button" data-reader-job="learn">Learn · 学会</button><button type="button" data-reader-job="do">Do · 完成任务</button><button type="button" data-reader-job="look-up">Look up · 查证</button><button type="button" data-reader-job="understand">Understand · 理解</button><button type="button" data-reader-job="report-decide">Report / Decide · 报告决策</button></nav></details><nav class="reference-nav" id="reference-nav" aria-label="参考"><button type="button" data-reference="path"><b>方案总览</b><small>按系统问题选方案</small></button><button type="button" data-reference="glossary"><b>术语表</b><small>${glossary.length} 条 · 不懂的词先查这里</small></button></nav><nav class="nav" id="course-nav"></nav></aside>
 <main class="reader"><article class="inner reader-inner" id="tutorial-content">${initialContent}</article></main>
 <aside class="right-rail" id="page-toc" aria-label="本页导航"><h2>本页导航</h2><div id="page-toc-list"></div></aside>
 <div class="glossary-drawer-layer" id="glossary-drawer-layer" hidden><button class="glossary-drawer-backdrop" id="glossary-drawer-backdrop" type="button" aria-label="关闭术语解释"></button><aside class="glossary-drawer" id="glossary-drawer" role="dialog" aria-modal="true" aria-labelledby="glossary-drawer-title"><header><div><span id="glossary-drawer-category"></span><h2 id="glossary-drawer-title"></h2><small id="glossary-drawer-aka"></small></div><button id="glossary-drawer-close" type="button" aria-label="关闭术语解释">×</button></header><div class="glossary-drawer-content" id="glossary-drawer-content"></div><footer><button id="glossary-drawer-full" type="button">打开完整术语表</button></footer></aside></div>
@@ -345,7 +325,7 @@ document.addEventListener("keydown",event=>{
 });
 function go(id){closeGlossaryTerm();location.hash=id==="__glossary__"?"glossary":id;window.scrollTo(0,0);setMobileNav(false)}
 function updateProgress(){const done=completed();const count=done.filter(id=>DATA.pages.some(page=>page.id===id)).length;document.getElementById("progressText").textContent="已标记完成 "+count+"/"+DATA.pages.length+" 页";document.getElementById("progress-bar").style.width=(count/DATA.pages.length*100)+"%"}
-function renderNav(){const q=document.getElementById("tutorial-search").value.trim().toLowerCase();const current=currentId();const done=completed();let out="";for(const m of DATA.modules){const group=DATA.pages.filter(p=>p.moduleId===m.id&&(!q||(p.id+" "+p.title+" "+p.summary+" "+p.artifact).toLowerCase().includes(q)));if(!group.length)continue;out+="<section><h3>"+esc(m.title)+"</h3><p>"+esc(m.subtitle)+"</p>"+group.map(p=>"<button data-id=\""+esc(p.id)+"\" class=\""+(p.id===current?"active":"")+"\"><span class=num>"+String(p.display_number).padStart(2,"0")+"</span><span><b>"+esc(p.title)+"</b><small>"+esc(p.type)+" · "+statusLabel[p.status]+"</small></span><i class=\"dot "+(done.includes(p.id)?"done":p.status)+"\"></i></button>").join("")+"</section>"}document.getElementById("course-nav").innerHTML=out;document.querySelectorAll("#course-nav button").forEach(b=>b.onclick=()=>go(b.dataset.id));document.querySelectorAll("#reference-nav button").forEach(b=>{b.classList.toggle("active",b.dataset.reference===current);b.onclick=()=>go(b.dataset.reference)})}
+function renderNav(){const q=document.getElementById("tutorial-search").value.trim().toLowerCase();const current=currentId();const done=completed();let out="";for(const m of DATA.modules){const group=DATA.pages.filter(p=>p.moduleId===m.id&&(!q||(m.id+" "+m.title+" "+m.subtitle+" "+p.id+" "+p.title+" "+p.summary+" "+p.artifact).toLowerCase().includes(q)));if(!group.length)continue;out+="<section><h3>"+esc(m.title)+"</h3><p>"+esc(m.subtitle)+"</p>"+group.map(p=>"<button data-id=\""+esc(p.id)+"\" class=\""+(p.id===current?"active":"")+"\"><span class=num>"+String(p.display_number).padStart(2,"0")+"</span><span><b>"+esc(p.title)+"</b><small>"+esc(p.type)+" · "+statusLabel[p.status]+"</small></span><i class=\"dot "+(done.includes(p.id)?"done":p.status)+"\"></i></button>").join("")+"</section>"}document.getElementById("course-nav").innerHTML=out;document.querySelectorAll("#course-nav button").forEach(b=>b.onclick=()=>go(b.dataset.id));document.querySelectorAll("#reference-nav button").forEach(b=>{b.classList.toggle("active",b.dataset.reference===current);b.onclick=()=>go(b.dataset.reference)})}
 function renderGlossary(){const coreCount=DATA.glossary.filter(x=>x.kind==="core").length;document.getElementById("tutorial-content").innerHTML="<div class=crumb>参考 › 术语表</div><h1>术语表</h1><p class=lead>共 "+DATA.glossary.length+" 条。其中 "+coreCount+" 条是核心术语，附有机制、例子和常见误区。其他词条解释本课中的用法。点课号可回到原文。</p>"+(DATA.sharedPageGlossarySources.length?"<p class=glossary-sources><b>逐页术语的通用参考</b> "+DATA.sharedPageGlossarySources.map(source=>"<a href=\""+esc(source.url)+"\" target=_blank rel=noreferrer>"+esc(source.title)+"</a>").join(" · ")+"</p>":"")+"<section class=glossary-controls><label class=search><span>搜索术语</span><input id=glossary-search aria-label=\"搜索术语\" placeholder=\"搜索术语、别名或解释…\"></label><div class=glossary-filters id=glossary-filters></div></section><p class=glossary-count id=glossary-count></p><div class=glossary-list id=glossary-list></div>";let category="全部";const draw=()=>{const keyword=document.getElementById("glossary-search").value.trim().toLowerCase();const filtered=DATA.glossary.filter(x=>(category==="全部"||x.category===category)&&(!keyword||(x.term+" "+(x.aka||"")+" "+x.plain+" "+(x.why||"")).toLowerCase().includes(keyword))).sort((a,b)=>a.kind===b.kind?0:a.kind==="core"?-1:1);document.getElementById("glossary-count").textContent=filtered.length+" 条匹配";document.getElementById("glossary-list").innerHTML=filtered.map(x=>"<article class=\"glossary-entry "+x.kind+"\"><h2>"+esc(x.term)+(x.aka?"<small>又称 "+esc(x.aka)+"</small>":"")+"</h2><p class=glossary-plain>"+esc(x.plain)+"</p>"+(x.hasSpecificDetails?"<div class=glossary-detail-grid><section><b>机制</b><p>"+esc(x.mechanism||"")+"</p></section><section><b>测试开发看什么</b><ul>"+(x.testFocus||[]).map(item=>"<li>"+esc(item)+"</li>").join("")+"</ul></section><section><b>可复用例子</b><p>"+esc(x.example||"")+"</p></section><section><b>常见误区</b><ul>"+(x.pitfalls||[]).map(item=>"<li>"+esc(item)+"</li>").join("")+"</ul></section></div>":"")+((x.specificSources??x.sources)?.length?"<p class=glossary-sources><b>延伸来源</b> "+(x.specificSources??x.sources).map(s=>"<a href=\""+esc(s.url)+"\" target=_blank rel=noreferrer>"+esc(s.title)+"</a>").join(" · ")+"</p>":"")+(x.why?"<p class=glossary-why><b>为什么要关心它</b>"+esc(x.why)+"</p>":"")+(x.pages.length?"<p class=glossary-pages>出现在："+x.pages.slice(0,6).map(id=>"<button data-go=\""+esc(id)+"\">"+esc(id)+"</button>").join("")+(x.pages.length>6?"<span>等 "+x.pages.length+" 页</span>":"")+"</p>":"")+"</article>").join("")||"<p>没有匹配的术语。</p>";document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));document.querySelectorAll("#glossary-filters button").forEach(b=>b.classList.toggle("active",b.dataset.category===category))};document.getElementById("glossary-filters").innerHTML=["全部",...DATA.glossaryCategories].map(name=>"<button type=button data-category=\""+esc(name)+"\">"+esc(name)+"</button>").join("");document.querySelectorAll("#glossary-filters button").forEach(b=>b.onclick=()=>{category=b.dataset.category;draw()});document.getElementById("glossary-search").oninput=draw;draw();renderPageToc()}
 function renderVisualWorkbenchStatic(design,src,diagram){
   const labels={compare:"同轴对照",matrix:"判定矩阵",sequence:"消息时序",state:"状态迁移",decision:"条件分流",boundary:"系统边界",trace:"证据剖面",annotation:"契约批注",timeline:"阶段路径",interval:"时间区间",metric:"指标构成",hierarchy:"结构树",cycle:"反馈闭环",quadrant:"定性象限",proportion:"比例构成"};
@@ -432,7 +412,7 @@ function renderLessonArchitecture(architecture,diagram,visualDesign,lifecycleSta
   return body+"</section>";
 }
 
-function render(){const id=currentId();if(id==="glossary"){renderGlossary();return}const p=DATA.pages.find(x=>x.id===id)||DATA.pages[0];const m=DATA.modules.find(x=>x.id===p.moduleId);const idx=DATA.pages.findIndex(x=>x.id===p.id);let body="<div class=crumb>"+esc(m.title)+" › "+esc(p.id)+"</div><div class=meta><span>"+statusLabel[p.status]+"</span><span>"+esc(p.type)+"</span><span>"+esc(p.duration)+"</span><span>原课程校验 "+esc(DATA.releaseScope.validatedAt)+"</span><span>方案修订 ${reviewedOn}</span></div><h1>"+terms(p.title)+"</h1><p class=lead>"+terms(p.summary)+"</p>";
+function render(){const id=currentId();if(id==="glossary"){renderGlossary();return}const p=DATA.pages.find(x=>x.id===id)||DATA.pages[0];const m=DATA.modules.find(x=>x.id===p.moduleId);const idx=DATA.pages.findIndex(x=>x.id===p.id);let body="<div class=crumb><a href=\"#"+esc(m.id)+"\">← "+esc(m.title)+" · 完整方案</a> › "+esc(p.id)+"</div><div class=meta><span>"+statusLabel[p.status]+"</span><span>"+esc(p.type)+"</span><span>"+esc(p.duration)+"</span><span>原课程校验 "+esc(DATA.releaseScope.validatedAt)+"</span><span>方案修订 ${reviewedOn}</span></div><h1>"+terms(p.title)+"</h1><p class=lead>"+terms(p.summary)+"</p>";
 body+="<section class=outcomes><div><b>学习目标</b><ul>"+p.outcomes.map(x=>"<li>"+terms(x)+"</li>").join("")+"</ul></div><div><b>练习成果</b><br><strong>"+terms(p.artifact)+"</strong></div></section>";
 body+="<section class=why><b>为什么要做这项检查</b><p>"+terms(p.why)+"</p></section>";
 if(p.executionSpec){
@@ -452,8 +432,8 @@ if(p.materials?.length)body+="<details class=materials><summary><span><span clas
 body+=renderReferenceCards(p.resolvedReferences);
 body+="<nav class=pager>"+(idx>0?"<button data-go=\""+DATA.pages[idx-1].id+"\">← 上一页<br><b>"+esc(DATA.pages[idx-1].title)+"</b></button>":"<span></span>")+(idx<DATA.pages.length-1?"<button data-go=\""+DATA.pages[idx+1].id+"\">下一页 →<br><b>"+esc(DATA.pages[idx+1].title)+"</b></button>":"")+"</nav>";document.getElementById("tutorial-content").innerHTML=body;renderPageToc();
 document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>navigator.clipboard.writeText(p.blocks[Number(b.dataset.copy)].technicalPresentation.content));document.querySelectorAll("[data-lab-run]").forEach(button=>button.onclick=()=>runStaticPythonLab(Number(button.dataset.labRun),p.blocks[Number(button.dataset.labRun)].browserLab));document.querySelectorAll("[data-prompt-open]").forEach(button=>button.onclick=()=>openStaticPrompt(Number(button.dataset.promptOpen),p.blocks[Number(button.dataset.promptOpen)].browserLab));document.querySelectorAll("[data-config-open]").forEach(button=>button.onclick=()=>openStaticConfig(Number(button.dataset.configOpen),p.blocks[Number(button.dataset.configOpen)].browserLab));bindGlossaryTerms();const cb=document.getElementById("complete");if(cb)cb.onclick=()=>{let d=completed();d=d.includes(p.id)?d.filter(x=>x!==p.id):d.concat(p.id);localStorage.setItem("career-ai-completed",JSON.stringify(d));renderAll()}}
-function renderAll(){document.getElementById("stats").innerHTML="<span><b>"+DATA.pages.length+"</b> 节课</span><span><b>"+DATA.modules.length+"</b> 个模块</span>";updateProgress();renderNav();render()}
-function setNavCollapsed(collapsed){document.body.classList.toggle("nav-collapsed",collapsed);const toggle=document.getElementById("nav-toggle");toggle.textContent=collapsed?"»":"«";toggle.setAttribute("aria-expanded",String(!collapsed));toggle.setAttribute("aria-label",collapsed?"展开课程目录":"收起课程目录");toggle.title=collapsed?"展开课程目录":"收起课程目录";localStorage.setItem("career-ai-nav-collapsed",collapsed?"1":"0")}function setRailCollapsed(collapsed){document.body.classList.toggle("rail-collapsed",collapsed);const toggle=document.getElementById("rail-toggle");if(!toggle)return;toggle.textContent=collapsed?"«":"»";toggle.setAttribute("aria-expanded",String(!collapsed));toggle.setAttribute("aria-label",collapsed?"展开本页导航":"收起本页导航");toggle.title=collapsed?"展开本页导航":"收起本页导航";localStorage.setItem("career-ai-rail-collapsed",collapsed?"1":"0")}function renderPageToc(){const list=document.getElementById("page-toc-list");if(!list)return;const heads=[...document.querySelectorAll("#tutorial-content h2")].filter((h)=>!h.closest(".glossary-entry"));list.innerHTML=heads.length?heads.map((h,i)=>{if(!h.id)h.id="section-"+(i+1);return "<button type=button data-toc=\""+h.id+"\">"+esc(h.textContent||("段落 "+(i+1)))+"</button>"}).join(""):"<p style=\"color:var(--muted);font-size:11px\">本页暂无分节</p>";list.querySelectorAll("[data-toc]").forEach(b=>b.onclick=()=>{const el=document.getElementById(b.dataset.toc);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})})}
+function renderAll(){document.querySelector(".top .progress").hidden=!DATA.pages.some(page=>page.id===currentId());document.getElementById("stats").innerHTML="<span><b>"+DATA.pages.length+"</b> 个专题</span><span><b>"+DATA.modules.length+"</b> 份方案</span>";updateProgress();renderNav();render()}
+function setNavCollapsed(collapsed){document.body.classList.toggle("nav-collapsed",collapsed);const toggle=document.getElementById("nav-toggle");toggle.textContent=collapsed?"»":"«";toggle.setAttribute("aria-expanded",String(!collapsed));toggle.setAttribute("aria-label",collapsed?"展开方案目录":"收起方案目录");toggle.title=collapsed?"展开方案目录":"收起方案目录";localStorage.setItem("career-ai-nav-collapsed",collapsed?"1":"0")}function setRailCollapsed(collapsed){document.body.classList.toggle("rail-collapsed",collapsed);const toggle=document.getElementById("rail-toggle");if(!toggle)return;toggle.textContent=collapsed?"«":"»";toggle.setAttribute("aria-expanded",String(!collapsed));toggle.setAttribute("aria-label",collapsed?"展开本页导航":"收起本页导航");toggle.title=collapsed?"展开本页导航":"收起本页导航";localStorage.setItem("career-ai-rail-collapsed",collapsed?"1":"0")}function renderPageToc(){const list=document.getElementById("page-toc-list");if(!list)return;const heads=[...document.querySelectorAll("#tutorial-content h2")].filter((h)=>!h.closest(".glossary-entry, .design-extra"));list.innerHTML=heads.length?heads.map((h,i)=>{if(!h.id)h.id="section-"+(i+1);return "<button type=button data-toc=\""+h.id+"\">"+esc(h.textContent||("段落 "+(i+1)))+"</button>"}).join(""):"<p style=\"color:var(--muted);font-size:11px\">本页暂无分节</p>";list.querySelectorAll("[data-toc]").forEach(b=>b.onclick=()=>{const el=document.getElementById(b.dataset.toc);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})})}
 document.getElementById("tutorial-search").oninput=renderNav;document.querySelectorAll("#document-job-nav button").forEach(button=>button.onclick=()=>setReaderJob(button.dataset.readerJob));document.getElementById("nav-toggle").onclick=()=>setNavCollapsed(!document.body.classList.contains("nav-collapsed"));document.getElementById("rail-toggle").onclick=()=>setRailCollapsed(!document.body.classList.contains("rail-collapsed"));document.getElementById("glossary-drawer-close").onclick=closeGlossaryTerm;document.getElementById("glossary-drawer-backdrop").onclick=closeGlossaryTerm;document.getElementById("glossary-drawer-full").onclick=()=>go("glossary");document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!document.getElementById("glossary-drawer-layer").hidden)closeGlossaryTerm()});window.addEventListener("hashchange",()=>{setMobileNav(false);closeGlossaryTerm();window.scrollTo(0,0);renderAll()});setNavCollapsed(localStorage.getItem("career-ai-nav-collapsed")==="1");setRailCollapsed(localStorage.getItem("career-ai-rail-collapsed")==="1");renderAll();
 </script></body></html>`;
 
@@ -465,9 +445,15 @@ await Promise.all(Object.keys(moduleOverviews)
 await mkdir(outputDir, { recursive: true });
 await mkdir(resolve(outputDir, "course-modules"), { recursive: true });
 await mkdir(resolve(outputDir, "technical-plans"), { recursive: true });
-await Promise.all(publicModules.map((module) => writeFile(
-  resolve(outputDir, "technical-plans", module.id + ".md"), buildModulePlan(module, publicPages), "utf8",
-)));
+await Promise.all(publicModules.map(async (module) => {
+  const folder = resolve(outputDir, "technical-plans");
+  await writeFile(resolve(folder, module.id + ".md"), buildModulePlan(module, publicPages), "utf8");
+  for (const block of solutions[module.id].sections.flatMap(section => section.blocks)) {
+    if (typeof block !== "string" && "language" in block && block.language === "python") {
+      await writeFile(resolve(folder, block.filename), block.code, "utf8");
+    }
+  }
+}));
 await mkdir(resolve(outputDir, "module-architectures"), { recursive: true });
 await writeFile(resolve(outputDir, "course-index.json"), indexPayload, "utf8");
 await writeFile(resolve(outputDir, "glossary.json"), glossaryPayload, "utf8");
@@ -489,7 +475,8 @@ await build({
   },
 });
 const planCss = await readFile(resolve(here, "../app/rfc.css"), "utf8");
-const mobileCss = await readFile(resolve(here, "../app/mobile.css"), "utf8");
+const mobileCss = (await Promise.all(["mobile.css", "solutions.css"].map((name) =>
+  readFile(resolve(here, "../app/" + name), "utf8")))).join("\n");
 const cssVersion = createHash("sha256").update(mobileCss).digest("hex").slice(0, 12);
 await writeFile(resolve(outputDir, "mobile.css"), mobileCss);
 const publishedHtml = html
@@ -504,12 +491,12 @@ const publishedHtml = html
   )
   .replace(
     'function render(){const id=currentId();if(id==="glossary")',
-    `${staticPathProjection}\n${staticModuleProjection}\nasync function render(){const id=currentId();if(id==="path"){renderPathOverview();return}await loadGlossary();if(currentId()!==id)return;if(DATA.modules.some(module=>module.id===id)){renderModuleOverview();return}if(id==="glossary")`,
+    `${staticPathProjection}\n${staticModuleProjection}\nasync function render(){const id=currentId();if(id==="path"){renderPathOverview();return}await loadGlossary();if(currentId()!==id)return;if(DATA.modules.some(module=>module.id===id)){await renderModuleOverview();return}if(id==="glossary")`,
   )
   .replace('if(id==="glossary"){renderGlossary();return}', 'if(id==="glossary"){await renderGlossary();return}')
   .replace(
     'const p=DATA.pages.find(x=>x.id===id)||DATA.pages[0];',
-    'const pageMeta=DATA.pages.find(x=>x.id===id)||DATA.pages[0];document.getElementById("tutorial-content").innerHTML="<section class=practice><b>正在载入课程页面</b><p>按模块加载内容，避免首次下载整套 103 页课程。</p></section>";const p=await loadPage(pageMeta.id);if(currentId()!==id)return;',
+    'const pageMeta=DATA.pages.find(x=>x.id===id)||DATA.pages[0];document.getElementById("tutorial-content").innerHTML="<section class=practice><b>正在载入专题</b><p>按需加载正文与相关资料。</p></section>";const p=await loadPage(pageMeta.id);if(currentId()!==id)return;',
   )
   .replace('renderNav();render()}', 'renderNav();void render().catch(error=>{document.getElementById("tutorial-content").innerHTML="<section class=practice><b>页面载入失败</b><p>"+esc(error.message)+"</p></section>"})}')
   .replace('<article class=\\"glossary-entry "+x.kind+"\\"><h2>', '<article class=\\"glossary-entry "+x.kind+"\\"><div class=glossary-category-label>"+esc(x.category)+"<small>"+(x.kind==="core"?"核心术语":"页面术语")+"</small></div><h2>')

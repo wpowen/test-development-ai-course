@@ -53,10 +53,10 @@ def wilson_interval(successes: int, total: int, z: float = Z95) -> tuple[float, 
     return (max(0.0, center - margin), min(1.0, center + margin))
 
 
-def cohens_kappa(pairs: list[list[str]]) -> float:
-    """两名评分者的 Cohen's κ。pairs 为 [[a, b], ...] 的标签对。"""
+def cohens_kappa(pairs: list[list[str]]) -> float | None:
+    """空样本或随机一致率为 1 时，κ 没有定义。"""
     if not pairs:
-        return 0.0
+        return None
     labels = sorted({label for pair in pairs for label in pair})
     n = len(pairs)
     observed = sum(1 for a, b in pairs if a == b) / n
@@ -66,7 +66,7 @@ def cohens_kappa(pairs: list[list[str]]) -> float:
         pb = sum(1 for _, b in pairs if b == label) / n
         expected += pa * pb
     if expected >= 1.0:
-        return 1.0
+        return None
     return (observed - expected) / (1 - expected)
 
 
@@ -85,58 +85,84 @@ def percentile(values: list[float], q: float) -> float:
 
 
 def gate_judge(data: dict) -> tuple[dict, list[str]]:
-    human = data["human_labels"]          # [[标注员1, 标注员2], ...]
-    judge = data["judge_labels"]          # ["好", "坏", ...] 与 human 等长
-    swaps = data["position_swaps"]        # [{"ab": "甲", "ba": "甲"}, ...]
-    verbosity = data["verbosity_probe"]   # [{"plain": 3, "padded": 3}, ...]
-    self_pref = data["self_preference"]   # {"same_family_wins": n, "cross_family_wins": n}
+    human = data.get("human_labels")
+    judge = data.get("judge_labels")
+    labels = ("好", "坏")
+    if (not isinstance(human, list) or not human or not isinstance(judge, list)
+            or len(human) != len(judge) or any(j not in labels for j in judge)
+            or any(not isinstance(p, list) or len(p) != 2 or any(a not in labels for a in p)
+                   for p in human)):
+        return {"kappa_human_human": None, "kappa_judge_human": None,
+                "consensus_sample_size": 0}, [
+            "D0-1/INSUFFICIENT-EVIDENCE：证据不足。逐题对齐两份人工标签和一份裁判标签，"
+            "补齐缺失值后再测。每个标签须为好或坏。"
+        ]
+    swaps = data.get("position_swaps", [])
+    verbosity = data.get("verbosity_probe", [])
+    self_pref = data.get("self_preference", {})
     thresholds = data["thresholds"]
 
     kappa_human = cohens_kappa(human)
     # judge 与「人类共识」比较：只用两名标注员一致的样本，避免把人类分歧算成 judge 错
-    consensus = [(pair[0], j) for pair, j in zip(human, judge) if pair[0] == pair[1]]
-    kappa_judge = cohens_kappa([[a, j] for a, j in consensus])
+    consensus = [[a, j] for (a, b), j in zip(human, judge) if a == b]
+    # 仅有一类人工参考时，无法验证区分好坏的能力。裁判只预测一类而金标有两类时仍应计算 κ。
+    kappa_judge = cohens_kappa(consensus) if len({a for a, _ in consensus}) == 2 else None
 
     stable = sum(1 for s in swaps if s["ab"] == s["ba"])
-    position_consistency = stable / len(swaps) if swaps else 0.0
+    position_consistency = stable / len(swaps) if swaps else None
 
     verbosity_gain = (
         sum(v["padded"] - v["plain"] for v in verbosity) / len(verbosity)
-        if verbosity else 0.0
+        if verbosity else None
     )
-    same = self_pref["same_family_wins"]
-    cross = self_pref["cross_family_wins"]
-    self_pref_gap = abs(same - cross) / max(1, same + cross)
+    same = self_pref.get("same_family_wins")
+    cross = self_pref.get("cross_family_wins")
+    self_pref_gap = (abs(same - cross) / (same + cross)
+                     if same is not None and cross is not None and same + cross > 0 else None)
+
+    def rounded(value):
+        return round(value, 4) if value is not None else None
 
     metrics = {
-        "kappa_human_human": round(kappa_human, 4),
-        "kappa_judge_human": round(kappa_judge, 4),
+        "kappa_human_human": rounded(kappa_human),
+        "kappa_judge_human": rounded(kappa_judge),
         "consensus_sample_size": len(consensus),
-        "position_consistency": round(position_consistency, 4),
-        "verbosity_mean_gain": round(verbosity_gain, 4),
-        "self_preference_gap": round(self_pref_gap, 4),
+        "position_consistency": rounded(position_consistency),
+        "verbosity_mean_gain": rounded(verbosity_gain),
+        "self_preference_gap": rounded(self_pref_gap),
         "judge_generator_same_family": data["judge_generator_same_family"],
         "judge_card_present": data["judge_card_present"],
     }
 
     problems: list[str] = []
-    if kappa_judge < thresholds["kappa_judge_min"]:
+    if kappa_judge is None:
+        problems.append("D0-1/INSUFFICIENT-EVIDENCE：证据不足。人工共识样本须同时覆盖好、坏两类。"
+                        "补充样本并重新盲标前，暂停自动评分，转人工复核。")
+    elif kappa_judge < thresholds["kappa_judge_min"]:
         problems.append(
             f"D0-1/KAPPA：judge–human κ={kappa_judge:.3f} < 约定 {thresholds['kappa_judge_min']}；"
             "本轮所有下游分数无效，judge 停用并回退人审"
         )
-    if kappa_human < thresholds["kappa_human_min"]:
+    if kappa_human is None:
+        problems.append("D0-4/INSUFFICIENT-EVIDENCE：证据不足。随机一致率 Pe = 1，双人 κ 无定义。")
+    elif kappa_human < thresholds["kappa_human_min"]:
         problems.append(
             f"D0-4/RUBRIC-AMBIGUITY：标注者间 κ={kappa_human:.3f} 过低，"
             "说明评分标准本身有歧义——先改 rubric，不要改 judge"
         )
-    if position_consistency < thresholds["position_consistency_min"]:
+    if position_consistency is None:
+        problems.append("D0-1/INSUFFICIENT-EVIDENCE：证据不足。请补充交换顺序前后的配对结果。")
+    elif position_consistency < thresholds["position_consistency_min"]:
         problems.append(
             f"D0-1/POSITION-STABILITY：交换一致率={position_consistency:.3f}，存在位置偏置"
         )
-    if verbosity_gain > thresholds["verbosity_gain_max"]:
+    if verbosity_gain is None:
+        problems.append("D0-1/INSUFFICIENT-EVIDENCE：证据不足。请补充扩写前后的评分。")
+    elif verbosity_gain > thresholds["verbosity_gain_max"]:
         problems.append(f"D0-1/VERBOSITY-BIAS：加入无关文字后平均分上升 {verbosity_gain:.2f}")
-    if self_pref_gap > thresholds["self_preference_gap_max"]:
+    if self_pref_gap is None:
+        problems.append("D0-1/INSUFFICIENT-EVIDENCE：证据不足。请补充同族与异族对比结果。")
+    elif self_pref_gap > thresholds["self_preference_gap_max"]:
         problems.append(f"D0-1/SELF-PREFERENCE：同族/异族胜率差 {self_pref_gap:.3f}")
     if metrics["judge_generator_same_family"]:
         problems.append("D0-1/FAMILY-SEPARATION：judge 与 generator 属同一模型族，自偏好不可控")
