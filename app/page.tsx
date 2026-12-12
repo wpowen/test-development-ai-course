@@ -26,7 +26,9 @@ import { getReaderDiagram } from "./reader-diagram";
 import { PathOverview } from "./path-overview";
 import { GlossaryDrawer, GlossaryText } from "./glossary-interaction";
 import { TechnicalWorkbench } from "./technical-workbench";
-import { courseIntroduction, GITHUB_REPOSITORY_URL, readerModule } from "../content/site";
+import { Directory } from "./directory";
+import { bindDirectory } from "./directory-client";
+import { GITHUB_REPOSITORY_URL, readerModule } from "../content/site";
 
 const pages = catalogPages.map(getCuratedPage).map(readerTopic);
 const publicModules = catalogModules.map(readerModule);
@@ -35,14 +37,6 @@ const publicModules = catalogModules.map(readerModule);
 const DEFAULT_PAGE_ID = pages[0]?.id ?? "";
 const PATH_HASH = "path";
 const LAB_PAGE_ID = "TD-F01";
-const READER_JOB_LABELS = {
-  learn: "识别风险",
-  do: "实施验证",
-  "look-up": "查证规则",
-  understand: "定位原因",
-  "report-decide": "评审决策",
-} as const;
-
 const REFERENCE_KIND_LABEL: Record<ReferenceEntry["kind"], string> = {
   repo: "开源实现",
   spec: "规范",
@@ -86,10 +80,10 @@ function scrollToWorkbench() {
 export default function Home({ initialView = "plan", initialArchive = false }: { initialView?: "path" | "lesson" | "plan"; initialArchive?: boolean }) {
   const [archive, setArchive] = useState(initialArchive);
   const [currentId, setCurrentId] = useState(DEFAULT_PAGE_ID);
-  const [query, setQuery] = useState("");
-  const [readerJob, setReaderJob] = useState<"all" | keyof typeof READER_JOB_LABELS>("all");
   const [completed, setCompleted] = useState<string[]>([]);
   const [mobileNav, setMobileNav] = useState(false);
+  const sidebar = useRef<HTMLElement>(null);
+  const directory = useRef<ReturnType<typeof bindDirectory> | null>(null);
   // 先用全宽阅读，挂载后恢复用户主动选择的侧栏状态。
   const [navCollapsed, setNavCollapsed] = useState(true);
   const [railCollapsed, setRailCollapsed] = useState(true);
@@ -102,7 +96,26 @@ export default function Home({ initialView = "plan", initialArchive = false }: {
   const [selectedGlossaryEntry, setSelectedGlossaryEntry] = useState<GlossaryEntry | null>(null);
 
   useEffect(() => {
+    const controls = bindDirectory(sidebar.current!, { modules: publicModules, pages }, id => {
+      setMobileNav(false);
+      setHash(id);
+    });
+    directory.current = controls;
+    return () => controls.destroy();
+  }, []);
+
+  const selected = view === "lesson" ? currentId : view === "module" ? moduleId : view;
+  useEffect(() => {
+    directory.current?.sync(selected, completed);
+  }, [selected, completed]);
+  useEffect(() => {
+    if (mobileNav || !navCollapsed) directory.current?.opened();
+  }, [mobileNav, navCollapsed]);
+
+  useEffect(() => {
     if (!mobileNav) return;
+    const controls = directory.current;
+    controls?.drawer(true);
     const closeMenu = (event: KeyboardEvent) => {
       if (event.key === "Escape") setMobileNav(false);
     };
@@ -111,6 +124,7 @@ export default function Home({ initialView = "plan", initialArchive = false }: {
     mobile.addEventListener("change", closeDrawer);
     window.addEventListener("keydown", closeMenu);
     return () => {
+      controls?.drawer(false);
       mobile.removeEventListener("change", closeDrawer);
       window.removeEventListener("keydown", closeMenu);
     };
@@ -173,21 +187,10 @@ export default function Home({ initialView = "plan", initialArchive = false }: {
   }, [view, currentId]);
 
   const current = pages.find((page) => page.id === currentId) ?? pages[0];
-  const readCount = completed.filter(id => pages.some(page => page.id === id)).length;
   const workbenchIndex = current.blocks.findIndex((item) => getLearnerTechnicalBlockPresentation(item)?.kind === "command");
   const currentIndex = pages.findIndex((page) => page.id === current.id);
   const previous = currentIndex > 0 ? pages[currentIndex - 1] : undefined;
   const next = currentIndex < pages.length - 1 ? pages[currentIndex + 1] : undefined;
-  const visiblePages = useMemo(() => {
-    const keyword = query.trim().toLowerCase();
-    return pages.filter((page) => {
-      const matchesJob = readerJob === "all" || page.documentContract?.readerJob === readerJob;
-      const group = publicModules.find((item) => item.id === page.moduleId);
-      const matchesQuery = !keyword || `${group?.id} ${group?.title} ${group?.subtitle} ${page.id} ${page.title} ${page.summary} ${page.artifact}`.toLowerCase().includes(keyword);
-      return matchesJob && matchesQuery;
-    });
-  }, [query, readerJob]);
-
   const toggleComplete = () => {
     const updated = completed.includes(current.id)
       ? completed.filter((id) => id !== current.id)
@@ -198,11 +201,6 @@ export default function Home({ initialView = "plan", initialArchive = false }: {
 
   // 术语表里的「出现在 TD-xxx」和每页底部的术语入口都走这里。
   const openFromReference = (pageId: string) => setHash(pageId === "__glossary__" ? "glossary" : pageId);
-
-  const selectFromMenu = (id: string) => {
-    setMobileNav(false);
-    setHash(id);
-  };
 
   const toggleNav = () => {
     const next = !navCollapsed;
@@ -277,7 +275,7 @@ export default function Home({ initialView = "plan", initialArchive = false }: {
           aria-label={navCollapsed ? "展开方案目录" : "收起方案目录"}
           title={navCollapsed ? "展开方案目录" : "收起方案目录"}
         >
-          <span aria-hidden="true">{navCollapsed ? "»" : "«"}</span>
+          <i aria-hidden="true" className={navCollapsed ? "dir-icon di-sidebar-expand" : "dir-icon di-sidebar-collapse"} />
         </button>
         <a
           className="repository-link"
@@ -301,77 +299,17 @@ export default function Home({ initialView = "plan", initialArchive = false }: {
       </header>
 
       {mobileNav && <button className="menu-shade" aria-label="关闭方案目录" onClick={() => setMobileNav(false)} />}
-      <aside id="course-sidebar" className={`sidebar ${mobileNav ? "open" : ""}`} aria-hidden={navCollapsed && !mobileNav}>
-        <div className="course-summary">
-          <p className="eyebrow">测试方案库</p>
-          <h2>测试开发 × AI</h2>
-          <p>{courseIntroduction.reviewBoundary}</p>
-          <div className="summary-stats"><span><b>{pages.length}</b> 个专题</span><span><b>{publicModules.length}</b> 份方案</span>{readCount > 0 && <span>已读专题 {readCount}</span>}</div>
-        </div>
-        <div className="course-search">
-          <label htmlFor="course-search-input">搜索方案和专题</label>
-          <div className="search-box">
-            <span aria-hidden="true">⌕</span>
-            <input id="course-search-input" aria-label="搜索方案和专题" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="输入回归、RAG、TTFT…" />
-          </div>
-        </div>
-        <details className="design-filter"><summary>按用途筛选专题</summary>
-        <nav className="document-job-nav" aria-label="按阅读任务筛选">
-          <button className={readerJob === "all" ? "active" : ""} onClick={() => setReaderJob("all")}>全部文档</button>
-          {Object.entries(READER_JOB_LABELS).map(([job, label]) => (
-            <button key={job} className={readerJob === job ? "active" : ""} onClick={() => setReaderJob(job as keyof typeof READER_JOB_LABELS)}>{label}</button>
-          ))}
-        </nav>
-        </details>
-        <nav className="reference-nav" aria-label="参考与实验">
-          <button type="button" onClick={() => selectFromMenu(PATH_HASH)}>
-            <b>方案总览</b><small>按系统问题选方案</small>
-          </button>
-          <button type="button" onClick={() => selectFromMenu("plan")}><b>测试总方案</b><small>风险、执行与发布条件</small></button>
-          {archive && <button type="button" className="lab-entry" onClick={openLab}>
-            <b>浏览器实验台</b><small>运行示例，观察故障和修复结果</small>
-          </button>}
-          <button className={view === "glossary" ? "active" : ""} onClick={() => selectFromMenu("glossary")}>
-            <b>术语表</b><small>{glossary.length} 条 · 不懂的词先查这里</small>
-          </button>
-        </nav>
-        <nav className="course-nav" aria-label="方案目录">
-          {publicModules.map((group) => {
-            const groupPages = visiblePages.filter((page) => page.moduleId === group.id);
-            if (!groupPages.length) return null;
-            return <section key={group.id}>
-              <button
-                className={`nav-module ${view === "module" && moduleId === group.id ? "active" : ""}`}
-                onClick={() => selectFromMenu(group.id)}
-                title="打开技术方案"
-              >
-                <h3>{group.title}</h3>
-                <p>{group.subtitle}</p>
-                <small className="nav-module-hint">技术方案</small>
-              </button>
-              <details className="design-topics" open={!!query || readerJob !== "all" || (view === "lesson" && current.moduleId === group.id)}>
-                <summary>{groupPages.length} 个相关专题</summary>
-              {groupPages.map((page) => <button
-                key={page.id}
-                data-page-id={page.id}
-                className={`nav-page ${view === "lesson" && page.id === current.id ? "active" : ""}`}
-                onClick={() => selectFromMenu(page.id)}
-              >
-                <span className="page-number">{String(page.display_number).padStart(2, "0")}</span>
-                <span className="page-name">{page.title}<small>{page.documentContract ? READER_JOB_LABELS[page.documentContract.readerJob] : page.type} · {page.id}</small></span>
-                <span className={`status-dot ${completed.includes(page.id) ? "done" : page.status}`} />
-              </button>)}
-              </details>
-            </section>;
-          })}
-        </nav>
+      <aside ref={sidebar} id="course-sidebar" className={`sidebar directory${mobileNav ? " open" : ""}`}
+        tabIndex={-1} aria-label="方案目录" aria-hidden={navCollapsed && !mobileNav}>
+        <Directory modules={publicModules} pages={pages} glossaryCount={glossary.length} />
+        {archive && <button type="button" className="lab-entry" onClick={openLab}>浏览器实验台</button>}
       </aside>
 
       {view === "path" && <PathOverview modules={publicModules} pages={pages} />}
       {view === "glossary" && <GlossaryView onOpenPage={openFromReference} />}
       {view === "plan" && <main className="reader reader-wide"><div className="reader-inner">
         <div className="design-topline">
-          <button className="crumb-link" onClick={() => setHash(PATH_HASH)}>← 方案目录</button>
+          <button className="crumb-link" onClick={() => setHash(PATH_HASH)}>← 方案总览</button>
           <a className="rfc-download" download="TECHNICAL-PLAN.md" href={"data:text/markdown;charset=utf-8," + encodeURIComponent(solutionMarkdown("总方案", overview))}>下载总方案（Markdown）</a>
         </div>
         <SolutionBody id="plan" folder="https://wpowen.github.io/test-development-ai-course/technical-plans/" />

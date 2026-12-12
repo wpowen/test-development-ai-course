@@ -12,15 +12,6 @@
   .rail-toggle::before { content: "本页导航"; }
   .top .brand + .repository-link, .topbar .brand + .nav-toggle + .repository-link { margin-left: auto; }
 }
-.side .nav .module-overview > i { display: none; }
-.design-filter, .design-topics { min-width: 0; }
-.design-filter > summary, .design-topics > summary {
-  padding: 9px 16px; font-size: 12px; color: #486176; cursor: pointer;
-}
-.design-filter > summary { padding-block: 12px; font-size: 13px; }
-.design-topics > summary { padding-block: 5px 10px; }
-.nav .module-overview small, .sidebar .nav-module p, .sidebar .nav-module-hint, .nav .module-overview > i { display: none; }
-.nav .module-overview, .sidebar .nav-module { padding-bottom: 6px; }
 .solution-directory, .design-article, .design-topline, .design-extra {
   min-width: 0; width: 100%; overflow-wrap: anywhere;
 }
@@ -113,7 +104,6 @@
   .design-table td:first-child { background: #eaf4f4; border-radius: 7px 7px 0 0; }
   .design-table td + td { border-top: 1px solid #edf1f4; }
   .design-label { display: block; font-size: 12px; color: #506779; margin-bottom: 3px; font-weight: 500; }
-  .design-filter > summary, .design-topics > summary { min-height: 44px; display: list-item; padding-block: 12px; }
   .design-extra[open] { padding: 0 12px 12px; }
   .design-extra[open] > summary { margin-inline: -12px; }
   .design-sources li > a, .design-extra a[target="_blank"] { display: block; padding-block: 6px; }

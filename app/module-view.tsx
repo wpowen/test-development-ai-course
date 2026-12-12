@@ -35,7 +35,7 @@ export function ModuleOverviewView({ archive, module, pages, completed = [], onO
     <main className="reader reader-wide module-view">
       <div className="reader-inner">
         <div className="design-topline">
-          <button className="crumb-link" onClick={onOpenPath}>← 方案目录</button>
+          <button className="crumb-link" onClick={onOpenPath}>← 方案总览</button>
           <PlanHeader id={module.id} moduleId={module.id} note="" />
         </div>
         <SolutionBody key={module.id} id={module.id} />

@@ -5,6 +5,8 @@ import { courseIntroduction } from "../content/site";
 import "./globals.css";
 import "./mobile.css";
 import "./solutions.css";
+import "./directory-icons.css";
+import "./directory.css";
 
 const plex = IBM_Plex_Sans({
   subsets: ["latin"],

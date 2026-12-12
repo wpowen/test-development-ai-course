@@ -12,6 +12,7 @@ import { catalogPages, pages, publicModules, releaseScope } from "../content/cou
 import { moduleOverviews } from "../content/module-overviews.ts";
 import { semanticDiagrams } from "../content/diagram-presentation.ts";
 import { solutions } from "../content/solutions/index.ts";
+import { searchDirectory } from "../app/directory-client.ts";
 import { designGroups, readerModule } from "../content/site.ts";
 
 const siteRoot = fileURLToPath(new URL("..", import.meta.url));
@@ -75,7 +76,7 @@ test("static GitHub Pages export contains the professional curriculum", async ()
   assert.match(html, /输入回归、RAG、TTFT/);
   assert.match(html, />搜索方案和专题</);
   assert.match(html, /id="document-job-nav"/);
-  assert.match(html, /readerJobFilter/);
+  assert.match(html, /aria-controls="document-job-nav"/);
   for (const label of ["识别风险", "实施验证", "查证规则", "定位原因", "评审决策"]) {
     assert.match(html, new RegExp(label));
   }
@@ -94,7 +95,11 @@ test("static GitHub Pages export contains the professional curriculum", async ()
   assert.equal(staticIndex.moduleOverviews, undefined);
   assert.match(html, /function renderModuleOverview\(\)/);
   assert.match(html, /实施附录 · 流程图、工具对比与排期/);
-  assert.ok(html.includes('module-overview "+(m.id===current?"active":"")'), "navigation must link every module to its panorama");
+  const directory = html.match(/<nav id="course-nav"[\s\S]*?<\/nav>/)[0];
+  assert.deepEqual(Array.from(directory.matchAll(/<div class="dir-row"><a href="#([^"]+)"/g), m => m[1]),
+    designGroups.flatMap(group => group.moduleIds));
+  assert.deepEqual(Array.from(directory.matchAll(/data-page-id="([^"]+)"/g), m => m[1]).sort(),
+    pages.map(page => page.id).sort());
   assert.match(html, /DATA\.modules\.some\(module=>module\.id===id\)/);
   const publicIds = new Set(publicModules.map((module) => module.id));
   for (const [moduleId, overview] of Object.entries(moduleOverviews)) {
@@ -122,8 +127,8 @@ test("static GitHub Pages export contains the professional curriculum", async ()
   assert.ok(html.includes('fetch("course-modules/"+moduleId+".json?v="+DATA.moduleVersions[moduleId])'));
   assert.match(html, /<details class=diagram-reading><summary>读图文字版<\/summary>/);
   assert.match(html, /glossary\.json/);
-  assert.match(html, /data-reference="glossary"/);
-  assert.doesNotMatch(html, /data-reference="design"/);
+  const references = html.match(/<nav id="reference-nav"[\s\S]*?<\/nav>/)[0];
+  assert.deepEqual(Array.from(references.matchAll(/href="#([^"]+)"/g), m => m[1]), ["plan", "path", "glossary"]);
   assert.match(html, />术语表</);
   assert.ok(staticGlossary.glossary.length > 0);
   assert.match(JSON.stringify(staticGlossary), /AI（人工智能）/);
@@ -196,13 +201,32 @@ test("static export ships syntactically valid client JavaScript", () => {
 
 test("the mobile stylesheet follows the desktop rules and changes its URL with the content", async () => {
   const css = await readFile(new URL("../dist-github-pages/mobile.css", import.meta.url), "utf8");
-  const sources = await Promise.all(["mobile.css", "solutions.css"].map((name) =>
+  const sources = await Promise.all(["mobile.css", "solutions.css", "directory-icons.css", "directory.css"].map((name) =>
     readFile(new URL("../app/" + name, import.meta.url), "utf8")));
   assert.equal(css, sources.join("\n"));
   const version = createHash("sha256").update(css).digest("hex").slice(0, 12);
   const link = '<link rel="stylesheet" href="mobile.css?v=' + version + '">';
   assert.ok(html.indexOf(link) > html.lastIndexOf("</style>"));
   assert.ok(html.indexOf(link) < html.indexOf("</head>"));
+});
+
+test("directory search resolves public IDs, abbreviations and tasks without promoting every sibling", () => {
+  const ids = (q, task = "all") => searchDirectory(staticIndex, q, task).map(hit => hit.id);
+  for (const entry of [...staticIndex.modules, ...staticIndex.pages]) {
+    assert.deepEqual(ids(entry.id), [entry.id]);
+    assert.deepEqual(ids(entry.id.slice(3).replaceAll("-", "").toLowerCase()), [entry.id]);
+    assert.ok(ids(entry.title).includes(entry.id), entry.title);
+  }
+  assert.deepEqual(ids(" ＴＴＦＴ "), ["TD-A03"]);
+  assert.equal(ids("rag")[0], "TD-T12");
+  assert.ok(ids("RAG").includes("TD-M03"));
+  assert.ok(ids("agent 吞吐").includes("TD-AP02"));
+  assert.ok(!ids("agent").includes("TD-AP06"));
+  assert.deepEqual(ids("rag", "do"), ["TD-T09", "TD-T10", "TD-T11"]);
+  assert.deepEqual(ids("没这个编号123"), []);
+  for (const job of new Set(staticIndex.pages.map(p => p.readerJob))) {
+    assert.deepEqual(ids("", job), staticIndex.pages.filter(p => p.readerJob === job).map(p => p.id));
+  }
 });
 
 test("the reading area and diagrams fill the space left by the navigation panels", async () => {

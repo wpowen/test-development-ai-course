@@ -30,6 +30,10 @@ python3 run_plan.py report round-01
 
 ## 专项测试方案
 
+在[电脑目录](docs/images/plan-directory-desktop.jpg)或[手机目录](docs/images/plan-directory-mobile.jpg)里，点专项名称打开方案，点右侧数字展开测试方法。电脑按 `/` 可直接搜索，输入 `TTFT` 或 `TD-A03` 后按回车即可打开对应方法。
+
+搜索后，点“返回目录”回到刚才浏览的位置。点“定位当前”会展开所属专项，[高亮正在读的方法](docs/images/plan-directory-current.jpg)。
+
 | 专项 | 测试方法数 |
 | --- | ---: |
 | [基于风险的测试策略与变更回归方案](https://wpowen.github.io/test-development-ai-course/#TD-M00) | 9 |
