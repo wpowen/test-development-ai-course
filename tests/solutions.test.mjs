@@ -164,6 +164,13 @@ test("each published method links the reviewed check, the same copyable program 
     const py = read("technical-plans/checks/" + id + ".py");
     assert.equal(py, fieldProgram(id, check, runtime));
     assert.equal(index.pages.find(p => p.id === id).checkpoint, check.title);
+    assert.ok(topicHtml.includes('data-plan="technical-plans/' + id + '.html"'), id);
+    assert.ok(!topicHtml.includes('href="technical-plans/' + id + '.html"'), id);
+    assert.ok(topicHtml.includes('download="' + id + '.zip"'), id);
+    const full = read("technical-plans/" + id + ".html");
+    const shortcuts = [...topicHtml.matchAll(/data-detail="([^"]+)"/g)];
+    assert.ok(shortcuts.length >= 2, id);
+    for (const [, key] of shortcuts) assert.ok(full.includes('id="' + key + '"'), id + " " + key);
     assert.ok(topicHtml.includes('data-jump="topic-script"') && topicHtml.includes('id="topic-script"'));
     assert.ok(check.sources.some(([, url]) => new URL(url).hostname === "github.com"), id);
     for (const [title, url, use] of check.sources) {

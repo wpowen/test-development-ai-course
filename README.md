@@ -6,7 +6,7 @@
 
 ## 从一条故障查到现场用例
 
-103 个测试方法都可以单独阅读和下载。[现场用例总表](https://wpowen.github.io/test-development-ai-course/technical-plans/drill-catalog.csv)按专项列出前置条件、操作、观察位置、预期与收尾动作。可按风险关键词筛选，从最后两列进入对应方案和执行包。
+在目录选择方法后，完整方案直接显示在当前页。103 个测试方法也都可以单独下载。[现场用例总表](https://wpowen.github.io/test-development-ai-course/technical-plans/drill-catalog.csv)按专项列出前置条件、操作、观察位置、预期与收尾动作。可按风险关键词筛选，从最后两列进入对应方案和执行包。
 
 - [前端响应错序](https://wpowen.github.io/test-development-ai-course/technical-plans/TD-PS04.html)可以手动放行两个响应，对比短暂正确和最终正确。
 - [迁移中途切回旧库](https://wpowen.github.io/test-development-ai-course/technical-plans/TD-PS08.html)用两座独立数据库复查新增、修改和删除。两边合计相同时也查逐键差异。
